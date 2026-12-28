@@ -1,0 +1,48 @@
+.local/photos/18_occluded_ped_36 {'vehicle.mercedes.sprinter': [268, 0, 56.063316345214844], 'walker.pedestrian.0001': [269, 0, 61.07418441772461]}
+.local/photos/18_occluded_ped_48 {'vehicle.mercedes.sprinter': [268, 0, 44.08053207397461], 'walker.pedestrian.0001': [269, 0, 49.09230422973633]}
+.local/photos/18_occluded_ped_60 {'vehicle.mercedes.sprinter': [268, 0, 32.11064147949219], 'walker.pedestrian.0001': [269, 0, 37.122196197509766]}
+.local/photos/18_occluded_ped_68 {'vehicle.mercedes.sprinter': [268, 0, 24.14732551574707], 'walker.pedestrian.0001': [269, 0, 29.155710220336914]}
+.local/photos/18_occluded_ped_76 {'vehicle.mercedes.sprinter': [268, 0, 16.220144271850586], 'walker.pedestrian.0001': [269, 0, 21.214513778686523]}
+.local/photos/18_occluded_ped_82 {'vehicle.mercedes.sprinter': [268, 0, 10.348550796508789], 'walker.pedestrian.0001': [269, 0, 15.298859596252441]}
+.local/photos/18_visible_ped_36 {'walker.pedestrian.0001': [279, 0, 61.07418441772461]}
+.local/photos/18_visible_ped_48 {'walker.pedestrian.0001': [279, 0, 49.09233856201172]}
+.local/photos/18_visible_ped_60 {'walker.pedestrian.0001': [279, 0, 37.12215042114258]}
+.local/photos/18_visible_ped_68 {'walker.pedestrian.0001': [279, 0, 29.155710220336914]}
+.local/photos/18_visible_ped_76 {'walker.pedestrian.0001': [279, 0, 21.214513778686523]}
+.local/photos/18_visible_ped_82 {'walker.pedestrian.0001': [279, 0, 15.298859596252441]}
+.local/photos/107_van_only_36 {'vehicle.mercedes.sprinter': [289, 0, 56.0551872253418]}
+.local/photos/107_van_only_48 {'vehicle.mercedes.sprinter': [289, 0, 44.07263946533203]}
+.local/photos/107_van_only_60 {'vehicle.mercedes.sprinter': [289, 0, 32.103111267089844]}
+.local/photos/107_van_only_68 {'vehicle.mercedes.sprinter': [289, 0, 24.140254974365234]}
+.local/photos/107_van_only_76 {'vehicle.mercedes.sprinter': [289, 0, 16.213998794555664]}
+.local/photos/107_van_only_82 {'vehicle.mercedes.sprinter': [289, 0, 10.348540306091309]}
+.local/photos/101_clear_0 {}
+.local/photos/101_clear_14 {}
+.local/photos/101_clear_28 {}
+.local/photos/101_clear_42 {}
+.local/photos/101_clear_56 {}
+.local/photos/101_clear_70 {}
+.local/photos/101_clear_84 {}
+.local/photos/101_clear_98 {}
+.local/photos/101_clear_112 {}
+.local/photos/101_clear_126 {}
+.local/photos/15_clear_0 {}
+.local/photos/15_clear_14 {}
+.local/photos/15_clear_28 {}
+.local/photos/15_clear_42 {}
+.local/photos/15_clear_56 {}
+.local/photos/15_clear_70 {}
+.local/photos/15_clear_84 {}
+.local/photos/15_clear_98 {}
+.local/photos/15_clear_112 {}
+.local/photos/15_clear_126 {}
+.local/photos/18_clear_0 {}
+.local/photos/18_clear_14 {}
+.local/photos/18_clear_28 {}
+.local/photos/18_clear_42 {}
+.local/photos/18_clear_56 {}
+.local/photos/18_clear_70 {}
+.local/photos/18_clear_84 {}
+.local/photos/18_clear_98 {}
+.local/photos/18_clear_112 {}
+.local/photos/18_clear_126 {}

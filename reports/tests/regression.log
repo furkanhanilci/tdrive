@@ -1,0 +1,16 @@
+........................................................................ [ 20%]
+..............F......................................................... [ 41%]
+............................................................................................................................................................. [ 85%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+_ test_2_4_tcp_ipc_latency_malformed_packet_resilience_and_gpu_device_isolation _
+tests/audit_carbon/test_team02_sim_infra.py:117: in test_2_4_tcp_ipc_latency_malformed_packet_resilience_and_gpu_device_isolation
+    with ReusableTCPServer(("127.0.0.1", 0), Handler) as srv:
+/usr/lib/python3.10/socketserver.py:448: in __init__
+    self.socket = socket.socket(self.address_family,
+/usr/lib/python3.10/socket.py:232: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+=========================== short test summary info ============================
+FAILED tests/audit_carbon/test_team02_sim_infra.py::test_2_4_tcp_ipc_latency_malformed_packet_resilience_and_gpu_device_isolation
+1 failed, 350 passed, 189 warnings, 59 subtests passed in 121.12s (0:02:01)

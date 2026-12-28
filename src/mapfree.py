@@ -1,0 +1,127 @@
+"""Online sensor geometry. X forward, Y right, Z up, distances in m."""
+from collections import deque
+import math
+import cv2
+import numpy as np
+from vision import to_body,to_world
+
+F=480/math.tan(math.radians(35))
+X=np.linspace(4.5,22.,40)
+Y=np.arange(-4,4.01,.035)
+MX=(480+F*Y[None,:]/(X[:,None]-.8)).astype('f')
+MY=(270+F*1.6/(X[:,None]-.8)+np.zeros_like(MX)).astype('f')
+def ridge(im):
+    roi=cv2.remap(im,MX,MY,cv2.INTER_LINEAR)
+    v=cv2.cvtColor(roi,cv2.COLOR_BGRA2GRAY).astype('f')
+    left,right=np.roll(v,5,axis=1),np.roll(v,-5,axis=1)
+    return v-np.maximum(left,right)
+class Corridor:
+    def __init__(self):self.last=None
+    def read(self,im,pose,aim,enabled=True):
+        # A single sparse next goal, never the polylines of the scorer.
+        x,y=aim
+        if x<=0:raise ValueError('sparse goal behind vehicle')
+        nav=np.arctan2(y,x)
+        prior=X*np.tan(nav)
+        if self.last is not None:
+            prev=np.array([to_body(pose,*p) for p in self.last])
+            prior=np.interp(X,prev[:,0],prev[:,1])
+        raw=ridge(im)
+        points=[]
+        for side in [-1,1]:
+            err=abs(Y[None,:]-prior[:,None]-side*1.78)
+            w=np.where((err<1.05)&(raw>10)&(abs(Y)<3.8),np.minimum(raw,50)/(1+err*err*4),0.)
+            j=w.argmax(1)
+            good=w.max(1)>0
+            for a,b in zip(X[good],Y[j[good]]-side*1.78):points.append([a,b])
+        support=len(points)
+        ok=enabled and support>=8
+        d=np.arange(-2.,34.,1.)
+        if ok:
+            f,z=np.array(points).T
+            mat=np.c_[np.ones_like(f),f,f*f]
+            prior_c=np.polynomial.polynomial.polyfit(X,prior,2)
+            reg=np.diag([1.,250.,90000.])
+            c=prior_c.copy()
+            for _ in range(3):
+                w=1/np.maximum(1.,abs(mat@c-z)/.14)
+                c=np.linalg.solve(mat.T@(mat*w[:,None])+reg,mat.T@(w*z)+reg@prior_c)
+            c[2]=np.clip(c[2],-.018,.018)
+            b=np.polynomial.polynomial.polyval(d,c)
+            if abs(b[2])>1.45:ok=False
+        if not ok:
+            if self.last is None or not enabled:b=d*math.tan(nav)
+            else:
+                b=np.interp(d,prev[:,0],prev[:,1])
+                b+=np.clip((y-np.interp(x,d,b))/max(x,10),-.08,.08)*d*.18
+        self.last=[to_world(pose,x,y) for x,y in zip(d,b)]
+        return np.c_[d,b],support,ok
+
+def points3(raw):
+    if not raw:return np.empty((0,4))
+    rv,h,e,r=np.frombuffer(raw,dtype='f').reshape(-1,4).T
+    pts=np.c_[2.4+r*np.cos(h)*np.cos(e),r*np.sin(h)*np.cos(e),.8+r*np.sin(e),rv]
+    return pts[np.isfinite(pts).all(1)&(pts[:,2]>.24)&(pts[:,2]<3.2)&(pts[:,0]>2.5)]
+def occupancy(raw,tracks):
+    # Columns cover .25 m laterally. Isolated single radar hits cannot prove free space.
+    p=points3(raw)
+    grid=np.zeros((130,80),np.uint8)
+    ix=np.floor(p[:,0]*2).astype(int)
+    iy=np.floor(p[:,1]*4+40).astype(int)
+    valid=(ix>=0)&(ix<130)&(iy>=0)&(iy<80)
+    np.maximum.at(grid,(ix[valid],iy[valid]),np.floor(10*p[valid,2]).astype('uint8'))
+    blind=1000.
+    for o in tracks:
+        x,y=o['x'],o['y']
+        if o['kind']=='pedestrian' or not 2<x<58 or abs(y)>5:continue
+        if abs(o['vx'])>2.5:continue
+        half=max(.7,min(1.25,.5*o['width']))
+        hits=p[(abs(p[:,0]-x)<max(2.,.13*x))&(abs(p[:,1]-y)<half+.45)]
+        if len(hits)<2:continue
+        # Project angular extent at the near face onto the far sidewalk.
+        depth=np.arange(x+.5,min(65.,x+10.),.5)
+        lo=(y-half)*(depth-.8)/(x-.8)
+        hi=(y+half)*(depth-.8)/(x-.8)
+        if np.any((lo<4.)&(hi>-4.)) and abs(y)>1.35:
+            blind=min(blind,x)
+            for i,a,b in zip((depth*2).astype(int),lo,hi):
+                row=grid[i,max(0,int(40+a*4)):max(0,int(40+b*4)+1)]
+                row[row==0]=255
+    return dict(occupied=int(((grid>0)&(grid<255)).sum()),shadow=int((grid==255).sum()),blind=blind)
+
+class Lamps:
+    def __init__(self):
+        self.votes=deque(maxlen=3)
+        self.red=False
+        self.distance=None
+    def step(self,im,path,v):
+        roi=im[30:268,180:780,:3]
+        hsv=cv2.cvtColor(roi,cv2.COLOR_BGR2HSV)
+        h,s,b=cv2.split(hsv)
+        options=[]
+        for name,test in [('red',(h<10)|(h>170)),('green',(h>40)&(h<96))]:
+            mask=(test&(s>115)&(b>160)).astype('uint8')
+            n,_,regions,_=cv2.connectedComponentsWithStats(mask)
+            for x,y,w,a,size in regions[1:]:
+                if not (2<=size<=440 and .45<w/a<2.2):continue
+                px=x+w/2+180
+                py=y+a/2+30
+                z=F*3./max(1.,270-py)
+                if not 4<z<80:continue
+                lateral=(px-480)*z/F
+                error=abs(lateral-np.interp(z,*path.T))
+                if error>5:continue
+                r=max(4,w*2)
+                surround=b[max(0,y-r):y+a+r,max(0,x-r):x+w+r]
+                if (surround<95).mean()<.25:continue
+                options.append((error,z,name))
+        chosen=min(options,default=(None,None,'unknown'))
+        self.votes.append(chosen[2])
+        if self.distance is not None:self.distance=max(0.,self.distance-v*.05)
+        if self.votes.count('red')>=2 and chosen[2]=='red':
+            self.red=True
+            self.distance=chosen[1] if self.distance is None else .9*self.distance+.1*chosen[1]
+        if self.votes.count('green')>=2:
+            self.red=False
+            self.distance=None
+        return (self.distance if self.red else None),chosen[2]
