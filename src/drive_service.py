@@ -4,7 +4,8 @@ import numpy as np
 import cv2
 from mapfree import Corridor,Lamps,occupancy
 from decision import Decision
-from vision import Camera,Tracker,radar_points,to_body
+from legacy import Legacy
+from vision import Detr,Camera,Tracker,radar_points,to_body
 from semantic import request,infer
 from planner import verify,pool
 cv2.setNumThreads(1)
@@ -12,11 +13,12 @@ class Driver:
     def __init__(self,setup):
         if set(setup)!={'arm','kmh','off','goals'}:raise ValueError('input boundary')
         arm,self.speed,self.off=setup['arm'],setup['kmh'],set(setup['off'])
-        if arm not in ('classic','core','full'):raise ValueError(arm)
+        if arm not in ('classic','core','full','v1'):raise ValueError(arm)
         self.goals=np.asarray(setup['goals'],float)
         if self.goals.ndim!=2 or self.goals.shape[1]!=2 or not 1<=len(self.goals)<=6 or not np.isfinite(self.goals).all() or np.any(np.linalg.norm(np.diff(np.vstack([[0.,0.],self.goals]),axis=0),axis=1)<35):raise ValueError('invalid navigation')
         self.full=arm=='full'
-        self.cam=Camera()
+        self.legacy=Legacy() if arm=='v1' else None
+        self.cam=Camera() if 'detr' in self.off else Detr()
         self.tracker=Tracker()
         self.ctl=Decision(os.urandom(12).hex(),arm,self.off)
         self.road=Corridor()
@@ -52,7 +54,7 @@ class Driver:
         road,support,good=timed('lane',self.road.read,images[0],self.pose,aim,'lane' not in off)
         red,lamp=timed('signal',self.lamps.step,images[0],road,v) if 'signal' not in off else (None,'off')
         boxes,_=timed('camera',self.cam.infer,images)
-        times['ssd']=self.cam.profile
+        times['ssd' if 'detr' in off else 'detr']=self.cam.profile
         if 'crops' in off:boxes=self.cam.single
         if 'radar' in off:raw=b''
         rp=timed('radar',radar_points,raw)
@@ -72,10 +74,11 @@ class Driver:
             times.update(model['stats'])
         ep=timed('epistemic',verify,self.scores,tracks,occ,red is not None) if self.full and 'epistemic' not in off else ('DISABLED','UNKNOWN',0.)
         if pred is not None:generated=timed('pool',pool,pred,v,road)
-        out=self.ctl.step(n,state,self.speed,tracks,road,occ,red,ep,generated)
+        if self.legacy:out=self.legacy.step(n,state,self.speed,tracks,road,self.pose,red,images[0],frame)
+        else:out=self.ctl.step(n,state,self.speed,tracks,road,occ,red,ep,generated)
         return dict(out,frame=frame,times=times,ep=ep,proposals=len(generated),occ=occ,red=red,lamp=lamp,
                     age=None if self.lastsem is None else (n-self.lastsem)*50,support=support,lane_fit=good,
-                    tracks=tracks,road=road.tolist(),scores=self.scores,generated=generated)
+                    tracks=tracks,pose=self.pose,boxes=boxes,aim=aim,radar=rp.tolist(),road=road.tolist(),scores=self.scores,generated=generated)
 def value(x):
     if isinstance(x,np.generic):return x.item()
     raise TypeError(type(x))
@@ -98,9 +101,11 @@ class Handler(socketserver.StreamRequestHandler):
         except Exception as exc:
             traceback.print_exc()
             self.send(dict(error=str(exc)))
-        finally:d.cam.close()
+        finally:
+            d.cam.close()
+            if d.legacy:d.legacy.close()
 if __name__=='__main__':
-    addr=os.environ.get('DRIVE_SOCKET','.local/drive.sock')
+    addr=os.environ.get('DRIVE_SOCKET','.local/drive2.sock')
     with socketserver.UnixStreamServer(addr,Handler) as server:
         os.chmod(addr,0o600)
         print('ready',flush=True)

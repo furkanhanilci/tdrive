@@ -43,6 +43,7 @@ class Tracker:
     def __init__(self):
         self.tracks={}
         self.uid=0
+        self.samples={}
         self.last=-1
     def step(self,f,pose,speed,boxes,radar,fuse=True,multiple=True):
         if f<self.last:raise ValueError('time travel')
@@ -89,6 +90,13 @@ class Tracker:
             c,s=math.cos(pose[2]),math.sin(pose[2])
             along=c*vx+s*vy
             side=max(-4.,min(4.,c*vy-s*vx))
+            if kind=='vehicle':
+                history=self.samples.setdefault(key,deque(maxlen=8))
+                history.append((f,wx,wy))
+                # Median displacement in one body frame. Do not gate longitudinal proximity.
+                slopes=[(c*(wy-oy)-s*(wx-ox))/((f-of)*.05) for of,ox,oy in history if 3<=f-of<=8]
+                if len(slopes)>=3:
+                    side=float(np.clip(np.median(slopes),-4.,4.))
             if radial is not None:
                 norm=math.hypot(x-2.4,y)
                 vel=speed+(radial*norm-side*y)/max(x-2.4,.5)
@@ -153,3 +161,16 @@ class Camera:
         self.f.close()
         self.s.close()
 
+
+class Detr(Camera):
+    def __init__(self):
+        self.s=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+        self.s.connect('.local/detr.sock')
+        self.f=self.s.makefile('rb')
+    def infer(self,images):
+        if images[0].shape!=(540,960,4):raise ValueError('front resolution')
+        self.s.sendall(memoryview(images[0]).cast('B'))
+        r=json.loads(self.f.readline())
+        self.profile=r['profile']
+        self.single=r['boxes']
+        return self.single,self.profile[0]

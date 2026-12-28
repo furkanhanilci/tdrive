@@ -2,6 +2,7 @@
 import gzip,json,sys,time,socket,traceback
 from pathlib import Path
 from stimulus import *
+from course import lights
 from sensors import *
 def call(f,msg,streams=()):
     f.write(json.dumps(msg,allow_nan=False).encode()+b'\n')
@@ -41,16 +42,26 @@ def episode(w,j,items,rows,m):
         s.listen(lambda e,key=key:m[key].append(e.frame))
     traffic=Traffic(w,items,j['sc'],path,j['seed'])
     sensors=Sensors(w,ego,items)
+    lines=lights(w,path)
+    light=None
+    if j['sc']=='signal':
+        ds,light,line=next(z for z in lines if z[0]>45)
+        light.freeze(True)
+        light.set_state(carla.TrafficLightState.Red)
+        m['signal_distance']=ds
+    m.update(red_line=0,signal_valid=False)
+    last={}
     coords=np.array([[p.location.x,p.location.y] for p in path])
     goals=sparse(start,path)
     m.update(goals=goals,path=coords.tolist(),finish=False,progress=0.)
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as sock:
-        sock.connect(os.environ.get('DRIVE_SOCKET','.local/drive.sock'))
+        sock.connect(os.environ.get('DRIVE_SOCKET','.local/drive2.sock'))
         with sock.makefile('rwb') as f:
             assert call(f,dict(arm=j['arm'],kmh=j['k'],off=j['off'],goals=goals))['ok']
             for _ in range(12):frame=w.tick()
             starttime=time.perf_counter()
             for n in range(620):
+                if light is not None and n==260:light.set_state(carla.TrafficLightState.Green)
                 traffic.tick(n,ego)
                 t=time.perf_counter()
                 imgs,raw,inst=sensors.read(frame)
@@ -71,7 +82,17 @@ def episode(w,j,items,rows,m):
                 ix=int(dist.argmin())
                 m['progress']=max(m['progress'],ix*100./(len(path)-1))
                 mask=inst[:,:,2]
-                rows.append(dict(state=state,pose=pos,wall=wall,truth=traffic.truth(),info=info,
+                lamps=[]
+                for _,actor,stop in lines:
+                    u=stop.get_forward_vector()
+                    diff=ego.get_location()+tf.get_forward_vector()*ego.bounding_box.extent.x-stop.location
+                    value=diff.x*u.x+diff.y*u.y
+                    state_name=str(actor.get_state())
+                    lamps.append([actor.id,state_name,value])
+                    if last.get(actor.id,value)<0<=value and state_name=='Red':m['red_line']+=1
+                    last[actor.id]=value
+                    if actor==light and state_name=='Red' and -60<=value<=-20 and (mask[:,:,2]==7).sum()>0:m['signal_valid']=True
+                rows.append(dict(lights=lamps,state=state,pose=pos,wall=wall,truth=traffic.truth(),info=info,
                                  cte=float(dist[ix]),ped_px=int((mask==12).sum()),van_px=int((mask==15).sum()),lamp_px=int((mask==7).sum())))
                 frame=w.tick()
                 if dist[-1]<5:
@@ -93,7 +114,9 @@ def campaign(group,jobs):
             traceback.print_exc()
             m['error']=repr(e)
         finally:
-            if items:discard(w,items)
+            if items:
+                if j['sc']=='signal':w.freeze_all_traffic_lights(False)
+                discard(w,items)
             with gzip.open(file,'xt',compresslevel=2) as f:json.dump([m,rows],f,allow_nan=False)
         print(name,len(rows),m.get('progress'),len(m.get('contacts',[])),len(m.get('lanes',[])),flush=True)
         if 'error' in m:break

@@ -1,0 +1,12 @@
+single False 4 0 0 0.429
+single True 4 0 0 2.166
+triple False 6 2 0 1.202
+triple True 8 2 0 2.058
+detr False 12 5 0 1.722
+detr True 12 5 0 2.071
+both False 12 5 0 1.853
+both True 12 5 0 1.904
+q0 41
+q1 33
+combined 44
+accepted 0 lane/coarse 0.006263231066770764 0.0011126018962187426

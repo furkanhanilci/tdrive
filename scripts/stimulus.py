@@ -36,8 +36,13 @@ class Traffic:
             spawned.append(a)
         if sc in ('van_only','occluded_ped'):add('vehicle.mercedes.sprinter',92,2.65)
         if sc in ('occluded_ped','visible_ped'):add('walker.pedestrian.0001',97,2.85)
-        if sc in ('lead_brake','lead_resume'):add('vehicle.audi.a2',48,0.)
+        if sc in ('lead_brake','lead_resume','low_grip'):add('vehicle.audi.a2',48,0.)
         if sc=='cut_in':add('vehicle.audi.a2',49,3.45)
+        if sc in ('parked','queue'):
+            add('vehicle.audi.a2',83,2.30 if sc=='parked' else 0.)
+            if sc=='parked':
+                self.actors[0].set_light_state(carla.VehicleLightState(carla.VehicleLightState.LeftBlinker|carla.VehicleLightState.RightBlinker))
+            self.actors[0].apply_control(carla.VehicleControl(brake=1.,hand_brake=True))
     def place(self,x,y,z):
         i=min(int(x/2),len(self.road)-1)
         t=self.road[i]
@@ -47,13 +52,18 @@ class Traffic:
     def tick(self,step,ego):
         # NPC trajectories only. The ego always receives ordinary VehicleControl.
         t=.05*step
-        if self.sc.startswith('lead'):
-            u=min(1.5,max(0,t-8))
-            x=48+6*min(t,8)+6*u-2*u*u
-            if self.sc=='lead_resume':
+        if self.sc=='queue' and t>=15:
+            self.actors[0].apply_control(carla.VehicleControl())
+            r=t-15
+            self.move(83+min(r,4)**2+8*max(0,r-4),0.,min(8,2*r))
+        if self.sc.startswith('lead') or self.sc=='low_grip':
+            rate=6 if self.sc=="low_grip" else 4
+            u=min(6/rate,max(0,t-8))
+            x=48+6*min(t,8)+6*u-.5*rate*u*u
+            if self.sc in ('lead_resume','low_grip'):
                 r=max(0,t-17)
                 x+=min(r,4)**2+8*max(0,r-4)
-            self.move(x,0.,6.-4*u+(min(8.,2*max(0,t-17)) if self.sc=='lead_resume' else 0.))
+            self.move(x,0.,6.-rate*u+(min(8.,2*max(0,t-17)) if self.sc=='lead_resume' else 0.))
         if self.sc=='cut_in':
             u=max(0,min(1,(t-6.)/2.5))
             self.move(49+5*t,3.45*(1-u*u*(3-2*u)),5.,-3.45*6*u*(1-u)/2.5)

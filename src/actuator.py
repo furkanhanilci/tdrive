@@ -42,6 +42,9 @@ class Servo:
         if not adaptive:self.i=0.
         # The measured state is unaltered. A slack on a0 costs slack² and never relaxes future limits.
         req=sat(want,-6.5,3.5)
+        # Unload torque ahead of the static-friction transition. Emergency returned above.
+        if smooth and 0<=v<1.1 and req<0:
+            req=max(req,-.7*v*v-.10)
         rate=.05*(5 if req>=self.ref else (10 if req<-2 else 5))
         if smooth:req=self.ref+sat(req-self.ref,-rate,rate)
         self.ref=req

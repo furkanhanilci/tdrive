@@ -22,7 +22,7 @@ class Corridor:
         x,y=aim
         if x<=0:raise ValueError('sparse goal behind vehicle')
         nav=np.arctan2(y,x)
-        prior=X*np.tan(nav)
+        prior=X*np.tan(nav)*np.minimum(1.,X/max(5.,x))
         if self.last is not None:
             prev=np.array([to_body(pose,*p) for p in self.last])
             prior=np.interp(X,prev[:,0],prev[:,1])

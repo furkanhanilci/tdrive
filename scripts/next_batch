@@ -1,0 +1,13 @@
+#!/bin/bash
+source "$(dirname "$0")/env"
+# Wait until the first coordinator has released tick ownership.
+while [ ! -f records/loo1/Town04_107_307_156_50_occluded_ped_full_signal.json.gz ]; do
+    sleep 5
+    [ -z "$(grep -E 'Traceback|Error:' reports/development_actions/loo1.log || :)" ] || exit 23
+done
+gzip -t records/loo1/*signal.json.gz
+python3 scripts/telemetry.py hardware2 &
+trap 'touch .local/stop_hardware2' EXIT
+"$CPY" -u scripts/lighting.py > reports/development_actions/signals.log 2>&1 || cat reports/development_actions/signals.log
+"$CPY" -u scripts/run.py trial2 Town04:107:50:occluded_ped:full Town04:0:50:clear:full Town04:107:50:lead_resume:full Town04:107:50:occluded_ped:core Town04:107:50:occluded_ped:classic Town04:107:50:occluded_ped:v1 Town04:18:40:cut_in:full Town04:308:50:signal:full Town04:18:50:low_grip:full
+

@@ -12,6 +12,8 @@ def verify(scores,actors,occ,signal):
     if scores is None:return 'NO_SAMPLE','UNKNOWN',float(blind or ped or cut)
     a=np.asarray(scores,float)
     if a.shape!=(2,6) or not np.isfinite(a).all() or (a<0).any() or not np.allclose(a.sum(1),1):raise ValueError('semantic schema')
+    a=a**(1/.75)
+    a/=a.sum(axis=1,keepdims=True)
     k=int(a[0].argmax())
     if a[1].argmax() in (3,4,5) and a[1].max()>.55:k=int(a[1].argmax())
     disagrees=int(a[0].argmax()!=a[1].argmax())
