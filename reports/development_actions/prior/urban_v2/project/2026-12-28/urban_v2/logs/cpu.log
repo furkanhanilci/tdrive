@@ -1,0 +1,21 @@
+1755712  3.7 1583004  05:14:03 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u scripts/v2/detect.py
+1760054  2.8 829380   05:13:08 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u scripts/v2/cpu_server.py 19641
+1766457  230 3108696  05:11:39 /home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping CarlaUE4 /Game/Carla/Maps/Town04 -RenderOffScreen -nosound -quality-level=Low -carla-rpc-port=28740 -userdir=/tmp/urban_v2_carla_28740
+1780224  128 3174172  05:08:29 /home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping CarlaUE4 /Game/Carla/Maps/Town04 -RenderOffScreen -nosound -quality-level=Low -carla-rpc-port=28750 -userdir=/tmp/urban_v2_carla_28750
+1794715  1.7 1570200  05:05:13 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u scripts/v2/detect.py
+1814329  0.2 759620   05:00:51 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19642 --learned
+1839880  3.2 825776   04:54:51 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u fast.py 19647
+1841215  1.6 1570048  04:54:34 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u scripts/v2/detect.py
+1845915  0.1 759264   04:53:27 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19643 --learned
+1852989  1.3 759780   04:51:47 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19644 --learned
+1853240  1.3 759748   04:51:44 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19645 --learned
+1853490  2.7 825296   04:51:41 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u fast.py 19648
+2808723  4.7 761264      16:41 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19649 --learned
+2811134  177 3144008     16:06 /home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping CarlaUE4 /Game/Carla/Maps/Town10HD_Opt -graphicsadapter=1 -RenderOffScreen -nosound -quality-level=Low -carla-rpc-port=28770 -userdir=/tmp/urban_v2_carla_28770
+2829611  148 3250892     11:45 /home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping /Game/Carla/Maps/Town05 -graphicsadapter=1 -RenderOffScreen -nosound -quality-level=Epic -carla-rpc-port=28780 -userdir=/tmp/urban_v2_carla_28780
+2838504  150 3788776     09:45 /home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping /Game/Carla/Maps/Town03 -graphicsadapter=1 -RenderOffScreen -nosound -quality-level=Epic -carla-rpc-port=28790 -userdir=/tmp/urban_v2_carla_28790
+2839050 26.4 1570056     09:40 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u scripts/v2/detect.py
+2839616  7.0 759252      09:37 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19650 --learned
+2857878  208 3155080     05:16 /home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping CarlaUE4 /Game/Carla/Maps/Town04 -RenderOffScreen -nosound -quality-level=Low -carla-rpc-port=28760 -userdir=/tmp/urban_v2_carla_28760
+2875545  0.2 42336       01:10 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19652
+2875601  0.2 42368       01:09 /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/../tdrive/.venv/bin/python -u /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/bridge.py 19651

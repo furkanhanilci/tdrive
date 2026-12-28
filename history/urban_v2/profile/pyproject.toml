@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taudrive"
+version = "0.1.0"
+description = "τDRIVE: Evidence-grounded hybrid autonomous driving architecture"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<2.3",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "pyarrow>=15.0",
+    "scikit-learn>=1.4",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "filterpy>=1.4.5",
+    "casadi>=3.6.5,<=3.8.1",
+    "Cython>=3,<4",
+    "requests>=2.31",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "opencv-python-headless>=4.9",
+    "einops>=0.7",
+    "safetensors>=0.4",
+    "timm>=1.0",
+    "transformers>=4.45",
+    "accelerate>=0.34",
+    "diffusers>=0.30",
+    "huggingface-hub>=0.25",
+    "gymnasium>=0.29",
+    "stable-baselines3>=2.3",
+    "sb3-contrib>=2.3",
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "tensordict>=0.5",
+    "torchrl>=0.5",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+taudrive = "taudrive.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["taudrive*"]

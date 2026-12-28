@@ -1,0 +1,130 @@
+start Town04_18_218_156_40_clear_classic 05:48:45
+end Town04_18_218_156_40_clear_classic 335 96.9 peak 39.8 col 0 lane 0 p95 11.81
+start Town04_18_218_156_40_clear_core 05:49:03
+end Town04_18_218_156_40_clear_core 331 96.8 peak 40.0 col 0 lane 0 p95 14.5
+start Town04_18_218_156_40_clear_full 05:49:19
+end Town04_18_218_156_40_clear_full 336 97.0 peak 40.3 col 0 lane 0 p95 21.27
+start Town04_18_218_156_40_clear_v1 05:49:36
+end Town04_18_218_156_40_clear_v1 620 24.1 peak 18.9 col 0 lane 0 p95 53.73
+start Town04_18_218_156_50_low_grip_core 05:50:07
+end Town04_18_218_156_50_low_grip_core 279 97.1 peak 50.4 col 0 lane 0 p95 14.31
+start Town04_18_218_156_50_low_grip_full 05:50:22
+end Town04_18_218_156_50_low_grip_full 283 97.0 peak 50.7 col 0 lane 0 p95 21.01
+start Town04_18_218_156_50_low_grip_v1 05:50:36
+end Town04_18_218_156_50_low_grip_v1 620 57.1 peak 37.5 col 0 lane 0 p95 53.2
+start Town04_18_218_156_50_low_grip_classic 05:51:08
+end Town04_18_218_156_50_low_grip_classic 284 96.9 peak 51.3 col 0 lane 0 p95 11.3
+start Town04_18_218_156_40_lead_brake_full 05:51:23
+end Town04_18_218_156_40_lead_brake_full 620 61.1 peak 39.2 col 0 lane 0 p95 21.01
+start Town04_18_218_156_40_lead_brake_v1 05:51:54
+end Town04_18_218_156_40_lead_brake_v1 620 10.2 peak 10.9 col 0 lane 0 p95 56.4
+start Town04_18_218_156_40_lead_brake_classic 05:52:28
+end Town04_18_218_156_40_lead_brake_classic 620 60.4 peak 39.2 col 0 lane 0 p95 12.12
+start Town04_18_218_156_40_lead_brake_core 05:52:59
+end Town04_18_218_156_40_lead_brake_core 620 61.1 peak 39.3 col 0 lane 0 p95 14.74
+start Town04_18_218_156_50_lead_resume_v1 05:53:30
+end Town04_18_218_156_50_lead_resume_v1 620 13.5 peak 18.7 col 0 lane 0 p95 54.8
+start Town04_18_218_156_50_lead_resume_classic 05:54:03
+end Town04_18_218_156_50_lead_resume_classic 468 96.9 peak 47.9 col 0 lane 0 p95 11.93
+start Town04_18_218_156_50_lead_resume_core 05:54:27
+end Town04_18_218_156_50_lead_resume_core 496 96.8 peak 41.6 col 0 lane 0 p95 13.77
+start Town04_18_218_156_50_lead_resume_full 05:54:52
+end Town04_18_218_156_50_lead_resume_full 506 97.0 peak 39.1 col 0 lane 0 p95 20.29
+start Town04_18_218_156_40_cut_in_classic 05:55:18
+end Town04_18_218_156_40_cut_in_classic 457 96.9 peak 39.5 col 0 lane 0 p95 11.49
+start Town04_18_218_156_40_cut_in_core 05:55:40
+end Town04_18_218_156_40_cut_in_core 477 96.9 peak 39.1 col 0 lane 0 p95 13.28
+start Town04_18_218_156_40_cut_in_full 05:56:04
+end Town04_18_218_156_40_cut_in_full 477 96.9 peak 39.0 col 0 lane 0 p95 19.65
+start Town04_18_218_156_40_cut_in_v1 05:56:27
+end Town04_18_218_156_40_cut_in_v1 620 9.6 peak 18.9 col 0 lane 0 p95 55.74
+start Town04_18_218_156_50_visible_ped_core 05:57:01
+end Town04_18_218_156_50_visible_ped_core 371 96.8 peak 50.3 col 0 lane 0 p95 13.77
+start Town04_18_218_156_50_visible_ped_full 05:57:19
+end Town04_18_218_156_50_visible_ped_full 381 97.0 peak 50.4 col 0 lane 0 p95 19.33
+start Town04_18_218_156_50_visible_ped_v1 05:57:39
+end Town04_18_218_156_50_visible_ped_v1 620 19.8 peak 19.0 col 0 lane 0 p95 55.48
+start Town04_18_218_156_50_visible_ped_classic 05:58:12
+end Town04_18_218_156_50_visible_ped_classic 385 97.1 peak 51.0 col 0 lane 0 p95 12.48
+start Town04_18_218_156_40_van_only_full 05:58:31
+end Town04_18_218_156_40_van_only_full 377 97.1 peak 40.1 col 0 lane 0 p95 18.96
+start Town04_18_218_156_40_van_only_v1 05:58:50
+end Town04_18_218_156_40_van_only_v1 620 7.7 peak 19.1 col 0 lane 0 p95 53.7
+start Town04_18_218_156_40_van_only_classic 05:59:23
+end Town04_18_218_156_40_van_only_classic 349 96.9 peak 39.8 col 0 lane 0 p95 11.77
+start Town04_18_218_156_40_van_only_core 05:59:40
+end Town04_18_218_156_40_van_only_core 374 97.1 peak 39.9 col 0 lane 0 p95 13.82
+start Town04_18_218_156_50_occluded_ped_v1 05:59:59
+end Town04_18_218_156_50_occluded_ped_v1 620 31.9 peak 19.4 col 0 lane 0 p95 54.21
+start Town04_18_218_156_50_occluded_ped_classic 06:00:32
+end Town04_18_218_156_50_occluded_ped_classic 384 96.8 peak 51.1 col 0 lane 0 p95 11.64
+start Town04_18_218_156_50_occluded_ped_core 06:00:51
+end Town04_18_218_156_50_occluded_ped_core 375 97.1 peak 50.3 col 0 lane 0 p95 14.45
+start Town04_18_218_156_50_occluded_ped_full 06:01:10
+INVALID SENSOR STREAM, recorded, same conditions rig_missing_stream [19, 0, 19, 19, 19, 19, 20]
+start Town04_18_218_156_50_occluded_ped_full 06:01:11
+end Town04_18_218_156_50_occluded_ped_full 383 96.9 peak 49.4 col 0 lane 0 p95 19.94
+start Town04_107_307_156_50_clear_core 06:01:31
+end Town04_107_307_156_50_clear_core 285 97.1 peak 50.4 col 0 lane 0 p95 13.23
+start Town04_107_307_156_50_clear_full 06:01:46
+end Town04_107_307_156_50_clear_full 288 96.9 peak 50.7 col 0 lane 0 p95 17.0
+start Town04_107_307_156_50_clear_v1 06:01:59
+end Town04_107_307_156_50_clear_v1 620 94.9 peak 44.6 col 0 lane 0 p95 49.37
+start Town04_107_307_156_50_clear_classic 06:02:29
+end Town04_107_307_156_50_clear_classic 288 97.2 peak 51.3 col 0 lane 0 p95 9.95
+start Town04_107_307_156_40_low_grip_full 06:02:42
+end Town04_107_307_156_40_low_grip_full 332 96.8 peak 40.3 col 0 lane 0 p95 19.07
+start Town04_107_307_156_40_low_grip_v1 06:02:58
+end Town04_107_307_156_40_low_grip_v1 620 96.8 peak 35.5 col 0 lane 0 p95 45.82
+start Town04_107_307_156_40_low_grip_classic 06:03:28
+end Town04_107_307_156_40_low_grip_classic 332 97.0 peak 39.9 col 0 lane 0 p95 10.08
+start Town04_107_307_156_40_low_grip_core 06:03:44
+end Town04_107_307_156_40_low_grip_core 327 96.8 peak 40.0 col 0 lane 0 p95 11.75
+start Town04_107_307_156_50_lead_brake_v1 06:04:00
+end Town04_107_307_156_50_lead_brake_v1 620 12.6 peak 19.1 col 0 lane 0 p95 56.62
+start Town04_107_307_156_50_lead_brake_classic 06:04:34
+end Town04_107_307_156_50_lead_brake_classic 620 60.5 peak 48.1 col 0 lane 0 p95 10.83
+start Town04_107_307_156_50_lead_brake_core 06:05:02
+end Town04_107_307_156_50_lead_brake_core 620 61.0 peak 41.7 col 0 lane 0 p95 12.42
+start Town04_107_307_156_50_lead_brake_full 06:05:31
+end Town04_107_307_156_50_lead_brake_full 620 61.0 peak 39.4 col 0 lane 0 p95 18.63
+start Town04_107_307_156_40_lead_resume_classic 06:05:59
+end Town04_107_307_156_40_lead_resume_classic 471 97.0 peak 39.2 col 0 lane 0 p95 10.61
+start Town04_107_307_156_40_lead_resume_core 06:06:21
+end Town04_107_307_156_40_lead_resume_core 498 96.8 peak 39.4 col 0 lane 0 p95 13.28
+start Town04_107_307_156_40_lead_resume_full 06:06:45
+end Town04_107_307_156_40_lead_resume_full 508 96.9 peak 39.2 col 0 lane 0 p95 18.72
+start Town04_107_307_156_40_lead_resume_v1 06:07:09
+end Town04_107_307_156_40_lead_resume_v1 620 87.7 peak 35.9 col 0 lane 1 p95 52.99
+start Town04_107_307_156_50_cut_in_core 06:07:40
+end Town04_107_307_156_50_cut_in_core 481 96.9 peak 49.5 col 0 lane 0 p95 13.34
+start Town04_107_307_156_50_cut_in_full 06:08:03
+end Town04_107_307_156_50_cut_in_full 481 96.8 peak 47.9 col 0 lane 0 p95 19.31
+start Town04_107_307_156_50_cut_in_v1 06:08:26
+end Town04_107_307_156_50_cut_in_v1 620 86.2 peak 40.1 col 0 lane 0 p95 54.0
+start Town04_107_307_156_50_cut_in_classic 06:08:57
+end Town04_107_307_156_50_cut_in_classic 458 96.9 peak 49.5 col 0 lane 0 p95 11.01
+start Town04_107_307_156_40_visible_ped_full 06:09:18
+end Town04_107_307_156_40_visible_ped_full 414 96.8 peak 40.2 col 0 lane 0 p95 18.85
+start Town04_107_307_156_40_visible_ped_v1 06:09:38
+end Town04_107_307_156_40_visible_ped_v1 620 51.7 peak 35.4 col 0 lane 0 p95 57.76
+start Town04_107_307_156_40_visible_ped_classic 06:10:11
+end Town04_107_307_156_40_visible_ped_classic 407 96.8 peak 39.8 col 0 lane 0 p95 10.5
+start Town04_107_307_156_40_visible_ped_core 06:10:30
+end Town04_107_307_156_40_visible_ped_core 401 97.0 peak 39.9 col 0 lane 0 p95 11.91
+start Town04_107_307_156_50_van_only_v1 06:10:49
+end Town04_107_307_156_50_van_only_v1 620 38.0 peak 38.9 col 0 lane 0 p95 57.05
+start Town04_107_307_156_50_van_only_classic 06:11:22
+end Town04_107_307_156_50_van_only_classic 303 96.8 peak 51.2 col 0 lane 0 p95 10.92
+start Town04_107_307_156_50_van_only_core 06:11:36
+end Town04_107_307_156_50_van_only_core 307 97.0 peak 50.3 col 0 lane 0 p95 12.51
+start Town04_107_307_156_50_van_only_full 06:11:51
+end Town04_107_307_156_50_van_only_full 364 96.8 peak 49.5 col 0 lane 0 p95 18.42
+start Town04_107_307_156_40_occluded_ped_classic 06:12:08
+end Town04_107_307_156_40_occluded_ped_classic 401 97.0 peak 39.8 col 0 lane 0 p95 10.2
+start Town04_107_307_156_40_occluded_ped_core 06:12:27
+end Town04_107_307_156_40_occluded_ped_core 400 97.1 peak 39.9 col 0 lane 0 p95 12.23
+start Town04_107_307_156_40_occluded_ped_full 06:12:46
+end Town04_107_307_156_40_occluded_ped_full 412 96.9 peak 40.1 col 0 lane 0 p95 17.45
+start Town04_107_307_156_40_occluded_ped_v1 06:13:05
+end Town04_107_307_156_40_occluded_ped_v1 620 27.6 peak 20.9 col 0 lane 0 p95 55.29

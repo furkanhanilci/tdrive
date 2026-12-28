@@ -1,0 +1,12 @@
+start Town04_18_218_156_40_occluded_ped_full_m05 10:38:41
+end Town04_18_218_156_40_occluded_ped_full_m05 413 97.0 peak 40.1 col 0 lane 0 p95 17.95
+start Town04_18_218_156_40_occluded_ped_full_prior 10:39:05
+end Town04_18_218_156_40_occluded_ped_full_prior 411 97.1 peak 39.9 col 0 lane 0 p95 20.57
+start Town04_18_218_156_40_occluded_ped_full_residual 10:39:27
+end Town04_18_218_156_40_occluded_ped_full_residual 424 96.9 peak 39.9 col 0 lane 0 p95 21.16
+start Town04_18_218_156_50_occluded_ped_full_m05 10:39:50
+end Town04_18_218_156_50_occluded_ped_full_m05 386 97.2 peak 49.4 col 0 lane 0 p95 17.8
+start Town04_18_218_156_50_occluded_ped_full_prior 10:40:11
+end Town04_18_218_156_50_occluded_ped_full_prior 381 96.9 peak 49.6 col 0 lane 0 p95 20.41
+start Town04_18_218_156_50_occluded_ped_full_residual 10:40:32
+end Town04_18_218_156_50_occluded_ped_full_residual 392 97.1 peak 48.9 col 0 lane 0 p95 21.69

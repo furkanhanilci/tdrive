@@ -1,0 +1,12 @@
+inventory 769 314821
+changes ['pyproject.toml', 'docs/INTEGRATION_STATUS.md', 'experiments/carla_balance_all_methods.py', 'experiments/carla_complete_c01_c24_and_c4.py', 'experiments/carla_extended_campaign.py', 'experiments/carla_real_closed_loop.py', 'experiments/carla_refresh_criticals.py', 'experiments/download_models.py', 'experiments/e11_t12_internvl2b.py', 'experiments/e11_t12_qwendrive_vlm.py', 'experiments/e12_real_runtime_profiles.py', 'experiments/e14_real_data_iteration.py', 'experiments/e1_navsim_n1_egostatus.py', 'experiments/e2_navsim_real_camera_qwen_drive.py', 'experiments/e2_navsim_real_camera_recogdrive.py', 'experiments/e2_score_navsim_hetero_dual.py', 'experiments/e2_score_navsim_real_camera.py', 'experiments/e2_score_navsim_v2_parallel.py', 'experiments/e4_e5_real_navsim_semantics.py', 'experiments/e6_cvar_ppo_training.py', 'experiments/e6_real_navsim_cvar_ppo.py', 'experiments/e8_control_benchmark.py', 'experiments/faz0_lock_protocol.py', 'experiments/g0_carla_live_eval.py', 'experiments/g0_navsim_multi_eval.py', 'experiments/g0_navsim_render_tables_figs.py', 'experiments/g0_verify_checkpoints.py', 'experiments/g0_verify_qwen_drive.py', 'experiments/g2_proposer_eval.py', 'experiments/g2_recogdrive_b02_probe.py', 'experiments/g2_render_proposer_figs.py', 'experiments/g3_semantics_benchmark.py', 'experiments/g5_runtime_xai_benchmark.py', 'experiments/render_atlas_carla_and_master_pdf.py', 'experiments/render_atlas_core.py', 'src/taudrive/_acados_init.py', 'src/taudrive/contracts/__init__.py', 'src/taudrive/contracts/env_config.py', 'src/taudrive/semantics/teacher.py', 'workers/qwen_drive_carla_worker.py', 'workers/solver.py', 'workers/taudrive_carla_server.py']
+static 117 Counter({'long-function': 22, 'trust-boundary': 20})
+artifacts 299 low DPI 0 new PNG 46
+T11=G23 True
+src 42 9674
+workers 9 2661
+tests 31 3950
+experiments 44 16592
+configs 13 972
+outputs 441 260617
+.. 83 7902

@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 7438.61it/s]
+ready
+outputs/v2/filtered_rgb/lead_brake_1_v2/9959.npz VEHICLE 3795.946424
+outputs/v2/filtered_rgb/lead_brake_1_v2/10079.npz VEHICLE 607.121822
+outputs/v2/filtered_rgb/lead_brake_1_v2/10139.npz VEHICLE 606.58984
+outputs/v2/filtered_rgb/lead_brake_1_v2/10019.npz VEHICLE 596.99518
+outputs/v2/filtered_rgb/lead_brake_1_v2/10199.npz VEHICLE 592.097286
+outputs/v2/filtered_rgb/lead_brake_1_v2/10259.npz VEHICLE 605.048764
+outputs/v2/filtered_rgb/lead_brake_1_v2/10319.npz VEHICLE 593.570957
+outputs/v2/filtered_rgb/lead_brake_1_v2/10379.npz VEHICLE 592.436344
+outputs/v2/filtered_rgb/lead_brake_1_v2/10439.npz VEHICLE 584.864133
+outputs/v2/filtered_rgb/lead_brake_1_v2/10499.npz VEHICLE 584.067921
+outputs/v2/filtered_rgb/lead_brake_1_v2/10559.npz VEHICLE 567.487712
+outputs/v2/filtered_rgb/cut_in_1_v2/10581.npz VEHICLE 595.877757
+outputs/v2/filtered_rgb/cut_in_1_v2/10641.npz VEHICLE 597.283242
+outputs/v2/filtered_rgb/cut_in_1_v2/10701.npz VEHICLE 638.950613
+outputs/v2/filtered_rgb/cut_in_1_v2/10761.npz VEHICLE 615.854066
+outputs/v2/filtered_rgb/cut_in_1_v2/10821.npz VEHICLE 659.183853
+outputs/v2/filtered_rgb/cut_in_1_v2/10881.npz VEHICLE 611.630408
+outputs/v2/filtered_rgb/cut_in_1_v2/10941.npz VEHICLE 600.122819
+outputs/v2/filtered_rgb/cut_in_1_v2/11001.npz VEHICLE 609.324028
+outputs/v2/filtered_rgb/cut_in_1_v2/11061.npz VEHICLE 597.457153
+outputs/v2/filtered_rgb/cut_in_1_v2/11121.npz VEHICLE 595.994595
+outputs/v2/filtered_rgb/cut_in_1_v2/11181.npz VEHICLE 588.589817
+outputs/v2/filtered_rgb/lead_resume_1_v2/11203.npz VEHICLE 592.668258
+outputs/v2/filtered_rgb/lead_resume_1_v2/11263.npz VEHICLE 595.858941
+outputs/v2/filtered_rgb/lead_resume_1_v2/11323.npz VEHICLE 590.04055
+outputs/v2/filtered_rgb/lead_resume_1_v2/11383.npz VEHICLE 606.210505
+outputs/v2/filtered_rgb/lead_resume_1_v2/11443.npz VEHICLE 595.904757
+outputs/v2/filtered_rgb/lead_resume_1_v2/11503.npz VEHICLE 595.308074
+outputs/v2/filtered_rgb/lead_resume_1_v2/11563.npz VEHICLE 584.009426
+outputs/v2/filtered_rgb/lead_resume_1_v2/11623.npz VEHICLE 589.731484
+outputs/v2/filtered_rgb/lead_resume_1_v2/11683.npz VEHICLE 591.264589
+outputs/v2/filtered_rgb/lead_resume_1_v2/11743.npz VEHICLE 582.125046
+outputs/v2/filtered_rgb/lead_resume_1_v2/11803.npz VEHICLE 580.308775

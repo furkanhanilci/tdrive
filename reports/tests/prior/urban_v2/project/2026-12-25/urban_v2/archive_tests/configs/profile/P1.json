@@ -1,0 +1,16 @@
+{
+  "name": "P1",
+  "description": "Asynchronous multi-rate execution with source semantic model and dual planners.",
+  "policy": "age",
+  "timeout_s": 0.5,
+  "semantic_mode": "source",
+  "services": [
+    {"name": "bev", "depth": 2, "max_age": 0.5, "period": 0.1, "deadline": 0.1, "conditional": false},
+    {"name": "teacher", "depth": 1, "max_age": 0.5, "period": 0.5, "deadline": 0.4, "conditional": false},
+    {"name": "flow", "depth": 2, "max_age": 0.5, "period": 0.2, "deadline": 0.2, "conditional": false},
+    {"name": "diffusion", "depth": 2, "max_age": 0.5, "period": 0.2, "deadline": 0.2, "conditional": false}
+  ],
+  "control_hz": 20.0,
+  "guardian_deadline_ms": 50.0,
+  "min_remaining_support_s": 2.0
+}

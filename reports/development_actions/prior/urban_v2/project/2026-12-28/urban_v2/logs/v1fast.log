@@ -1,0 +1,7 @@
+start Town04_18_218_156_50_clear_v1 05:45:51
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/drive.py", line 256, in <module>
+    campaign(name,jobs,int(port))
+  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/drive.py", line 240, in campaign
+    assert all(meta['streams']),meta['streams']
+AssertionError: [608, 608, 610, 0, 611, 611, 619]

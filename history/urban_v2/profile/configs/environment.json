@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "taudrive_root": "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/profile",
+  "reference_root": "/home/otonom/Desktop/FH/Academic/Thesis/TAUDRIVE_Entegrasyon",
+  "venv_python": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/.venv/bin/python",
+  "cache_root": "/media/otonom/DATADRIVE1/taudrive_cache",
+  "acados_source_dir": "/media/otonom/DATADRIVE1/taudrive_cache/acados",
+  "vendor_root": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/vendor",
+  "vendor_extra_root": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/vendor_extra",
+  "models_root": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/models",
+  "models_store": "/media/otonom/DATADRIVE1/taudrive_models",
+  "setup_root": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57",
+  "dataset_root": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset",
+  "sensor_blobs_root": "/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs",
+  "carla_root": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15",
+  "isolated_model_envs": {
+    "qwen_drive": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/qwen_drive/bin/python",
+    "recogdrive": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/recogdrive/bin/python",
+    "auto_e2e": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/auto_e2e/bin/python"
+  },
+  "benchmark_envs": {
+    "navsim_v1.1": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/navsim_v1.1/bin/python",
+    "navsim_v2.1.2": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/navsim_v2.1.2/bin/python",
+    "Bench2Drive": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/Bench2Drive/bin/python"
+  },
+  "gpu": {
+    "default_cuda_device": 1,
+    "note": "GPU 0 hosts llama-server (~20.8 GiB used); GPU 1 (RTX A5000 24 GiB) is available for TAUDRIVE workloads."
+  }
+}

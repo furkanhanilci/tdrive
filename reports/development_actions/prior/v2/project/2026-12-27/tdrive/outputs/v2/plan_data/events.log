@@ -1,0 +1,34 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 7886.41it/s]
+ready
+outputs/v2/plan_data/acc_sample_1_v2/13050.npz VEHICLE 4393.241135
+outputs/v2/plan_data/acc_sample_1_v2/13230.npz VEHICLE 1190.383327
+outputs/v2/plan_data/acc_sample_1_v2/13170.npz VEHICLE 1173.849741
+outputs/v2/plan_data/acc_sample_1_v2/13290.npz VEHICLE 1182.093655
+outputs/v2/plan_data/acc_sample_1_v2/13350.npz VEHICLE 1179.545201
+outputs/v2/plan_data/acc_sample_1_v2/13410.npz VEHICLE 1152.80879
+outputs/v2/plan_data/acc_sample_1_v2/13470.npz VEHICLE 1191.863242
+outputs/v2/plan_data/pie_median_1_v2/13482.npz VEHICLE 1203.267596
+outputs/v2/plan_data/pie_median_1_v2/13542.npz VEHICLE 1224.685569
+outputs/v2/plan_data/pie_median_1_v2/13602.npz PEDESTRIAN 1184.062412
+outputs/v2/plan_data/pie_median_1_v2/13662.npz VEHICLE 1183.147009
+outputs/v2/plan_data/acc_sample_1_v2/13110.npz VEHICLE 1174.79307
+outputs/v2/plan_data/pie_median_1_v2/13722.npz VEHICLE 1205.57749
+outputs/v2/plan_data/pie_median_1_v2/13782.npz VEHICLE 1212.436238
+outputs/v2/plan_data/pie_median_1_v2/13842.npz VEHICLE 1196.538493
+outputs/v2/plan_data/pie_median_1_v2/13902.npz VEHICLE 1196.921244
+outputs/v2/plan_data/van_only_1_v2/13914.npz VEHICLE 1199.592247
+outputs/v2/plan_data/van_only_1_v2/13974.npz VEHICLE 1190.670128
+outputs/v2/plan_data/van_only_1_v2/14034.npz VEHICLE 1189.445796
+outputs/v2/plan_data/van_only_1_v2/14094.npz VEHICLE 1191.751099
+outputs/v2/plan_data/van_only_1_v2/14154.npz VEHICLE 1196.176591
+outputs/v2/plan_data/van_only_1_v2/14214.npz VEHICLE 1191.504683
+outputs/v2/plan_data/van_only_1_v2/14274.npz VEHICLE 1199.40033
+outputs/v2/plan_data/van_only_1_v2/14334.npz VEHICLE 1206.030383
+outputs/v2/plan_data/camera_gap_1_v2/14346.npz CLEAR 599.443151
+outputs/v2/plan_data/camera_gap_1_v2/14406.npz CLEAR 600.689798
+outputs/v2/plan_data/camera_gap_1_v2/14466.npz CLEAR 598.451355
+outputs/v2/plan_data/camera_gap_1_v2/14526.npz CLEAR 616.664808
+outputs/v2/plan_data/camera_gap_1_v2/14586.npz CLEAR 601.1874
+outputs/v2/plan_data/camera_gap_1_v2/14646.npz CLEAR 600.034275
+outputs/v2/plan_data/camera_gap_1_v2/14706.npz CLEAR 600.823535
+outputs/v2/plan_data/camera_gap_1_v2/14766.npz CLEAR 564.410678

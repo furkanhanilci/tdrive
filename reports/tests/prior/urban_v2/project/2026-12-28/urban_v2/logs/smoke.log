@@ -1,0 +1,8 @@
+start Town04_18_218_156_40_clear_classic 10:46:13
+end Town04_18_218_156_40_clear_classic 335 96.9 peak 39.8 col 0 lane 0 p95 10.07
+start Town04_18_218_156_40_clear_core 10:46:29
+end Town04_18_218_156_40_clear_core 331 96.8 peak 40.0 col 0 lane 0 p95 13.11
+start Town04_18_218_156_40_clear_full 10:46:44
+end Town04_18_218_156_40_clear_full 336 97.0 peak 40.3 col 0 lane 0 p95 17.69
+start Town04_18_218_156_40_clear_v1 10:46:59
+end Town04_18_218_156_40_clear_v1 620 3.9 peak 12.2 col 0 lane 0 p95 57.9

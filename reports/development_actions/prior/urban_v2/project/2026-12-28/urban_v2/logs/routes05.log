@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/routes.py", line 21, in <module>
+    w=prepare(connect(),sys.argv[1],101,False)
+  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/world_setup.py", line 11, in connect
+    if c.get_server_version()!="0.9.15":raise RuntimeError(c.get_server_version())
+RuntimeError: time-out of 40000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:28760

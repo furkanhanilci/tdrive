@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "models": {
+    "qwen_drive": {
+      "repo": "Qwen-Drive-1.0",
+      "commit": "28091c1532e869bc7aee91fc0aef6b3e6fd0b2e0",
+      "hf_id": "Qwen/Qwen-Drive-1.0-4B",
+      "role": ["M03", "M07"],
+      "native_horizon_s": 5.0,
+      "native_dt_s": 0.1,
+      "native_steps": 50
+    },
+    "recogdrive": {
+      "repo": "recogdrive",
+      "commit": "5831ee83c7a6a40bf6919715b96b0e9ba2b48335",
+      "hf_ids": ["owl10/ReCogDrive-VLM-2B", "owl10/ReCogDrive-2B-RL"],
+      "role": ["M08"],
+      "native_horizon_s": 4.0,
+      "native_dt_s": 0.5,
+      "native_steps": 8
+    },
+    "uniad_tiny": {
+      "repo": "Bench2DriveZoo",
+      "commit": "d9caa0af805ec3c435533aa268e2723d80c20017",
+      "hf_id": "rethinklab/Bench2DriveZoo",
+      "role": ["M02", "C10"]
+    },
+    "auto_e2e": {
+      "repo": "auto_e2e",
+      "commit": "bc7e27cdfaa961cbc6aabab8c75ea0304479e795",
+      "hf_id": "AutowareFoundation/auto_e2e",
+      "role": ["M04", "M05", "M18", "N9"]
+    },
+    "traffic_light_classifier": {
+      "repo": "autoware_universe",
+      "commit": "5f8fccaaf85d7aed68c723a7d6b566dff6d49c99",
+      "hf_id": "AutowareFoundation/traffic_light_classifier",
+      "role": ["M02"]
+    }
+  }
+}

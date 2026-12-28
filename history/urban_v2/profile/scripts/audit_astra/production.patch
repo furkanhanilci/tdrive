@@ -1,0 +1,2328 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -18,7 +18,8 @@
+     "pyyaml>=6.0",
+     "pillow>=10.0",
+     "filterpy>=1.4.5",
+-    "casadi>=3.6.5",
++    "casadi>=3.6.5,<=3.8.1",
++    "Cython>=3,<4",
+     "requests>=2.31",
+     "hydra-core>=1.3",
+     "omegaconf>=2.3",
+--- a/docs/INTEGRATION_STATUS.md
++++ b/docs/INTEGRATION_STATUS.md
+@@ -1,4 +1,14 @@
+-# τDRIVE Entegrasyon ve Devreye Alma Durum Raporu
++# τDRIVE devreye alma durumu · 26 Aralık 2026
++
++**Araştırma ortamı çalışıyor. Tam entegrasyon ve yayın kabulü beklemede.** İki NAVSIM sürümü, Qwen, CARLA ve acados için çalıştırma kanıtı var. C8 ayrıcalıklı aktör girdileri ve kinematik üreticiler kullanıyor. C4 gerçek kamera yolunda hareket sorunu sürüyor. Ana makinede Town06 ve Town07 mevcut. Kurulu haritalar ve depo sürümleri [manifest kaydında](../scripts/audit_astra/manifest.log).
++
++[TEST] Özgün test envanteri 174 vaka. Güncel doğrulama için proje kökünde `bash scripts/audit_astra/check.sh tests/audit_astra` çalıştırılır. [Son test kaydı](../scripts/audit_astra/final.log). [Kare ölçümleri](../scripts/audit_astra/frames.log). Tarihsel tablolar yeni kodun performansı olarak kullanılamaz.
++
++[GATE] Mevcut manifestte altı oturum birden fazla bölmede. Yeni eğitim kilitli ayrımlar üzerinde yapılamaz. Özgün dosyalar korunur. [Tanı](../scripts/audit_astra/split_diagnostic.json) etkin eğitim konfigürasyonu değildir.
++
++---
++
++## İlk kurulum kaydı · tarihsel bilgiler
+ 
+ **Çalışma dizini:** `/home/otonom/Desktop/FH/Academic/Thesis/tdrive`  
+ **Referans doküman:** `/home/otonom/Desktop/FH/Academic/Thesis/TAUDRIVE_Entegrasyon`
+@@ -61,7 +71,7 @@
+ 
+ ---
+ 
+-## 6. Sırada Bekleyenler (Faz G3–G7)
++## 6. İlk kurulum sırasında bekleyenler (tarihsel)
+ 
+ 1. Tam 220 Bench2Drive rotası için CARLA AdditionalMaps (`Town06`, `Town07`, `Town11`, `Town12`, `Town13`, `Town15`) kurulumu (şu an 6 haritada 23 rota hazır).
+ 2. NAVSIM kamera görüntüleri (`sensor_blobs`) indirildiğinde `Qwen-Drive` + `ReCogDrive` ile tam E1/E2/E3 NAVSIM koşularının başlatılması.
+--- a/experiments/carla_balance_all_methods.py
++++ b/experiments/carla_balance_all_methods.py
+@@ -18,7 +18,7 @@
+ from pathlib import Path
+ import sys
+ 
+-TDRIVE_ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++TDRIVE_ROOT = Path(__file__).resolve().parents[1]
+ if str(TDRIVE_ROOT) not in sys.path:
+     sys.path.insert(0, str(TDRIVE_ROOT))
+ 
+--- a/experiments/carla_complete_c01_c24_and_c4.py
++++ b/experiments/carla_complete_c01_c24_and_c4.py
+@@ -15,6 +15,7 @@
+ from __future__ import annotations
+ 
+ import argparse
++from collections import deque
+ import base64
+ import datetime
+ import io
+@@ -288,6 +289,8 @@
+     traveled_arc = 0.0
+     prev_loc = start_loc
+     cached_ext_traj = None
++    pose_ticks, camera_ticks = deque(maxlen=31), deque(maxlen=31)
++    decision_wall_ms, authority_errors, unapproved_frames = [], 0, 0
+     saved_c4_img = False
+ 
+     for step in range(steps):
+@@ -319,6 +322,7 @@
+                 rv = spawn_tf.get_right_vector()
+                 act.apply_control(carla.WalkerControl(direction=carla.Vector3D(x=-rv.x, y=-rv.y, z=0.0), speed=1.35))
+ 
++        capture_wall_ns = time.monotonic_ns()
+         tf = veh.get_transform()
+         vel = veh.get_velocity()
+         acc = veh.get_acceleration()
+@@ -383,16 +387,22 @@
+             ego_x_in += -0.25 * math.sin(yaw_rad)
+             ego_y_in += 0.25 * math.cos(yaw_rad)
+ 
+-        # Live 3-camera Qwen-Drive-1.0-4B inference at 5 Hz (every 4 ticks) for C4!
++        decision_start = time.perf_counter()
++        # Sample independent 10 Hz odometry and 2 Hz camera histories at 20 Hz.
+         if agent_name == "C4_QwenDrive_acados_NMPC" and qwen_client is not None:
+-            if step % 4 == 0 and all(cam_latest[k] is not None for k in ("front", "front_left", "front_right")):
+-                b64s, pils = {}, {}
++            vx_body = vel.x * math.cos(yaw_rad) + vel.y * math.sin(yaw_rad)
++            vy_body_rh = vel.x * math.sin(yaw_rad) - vel.y * math.cos(yaw_rad)
++            ego_rh = [ego_x_in, -ego_y_in, -yaw_rad, vx_body, vy_body_rh, long_a, -lat_a]
++            pose_ticks.append(ego_rh)
++            snapshot = cam_latest.copy()
++            camera_ticks.append(snapshot)
++            if step % 4 == 0 and all(snapshot.values()):
++                history = [camera_ticks[max(0,len(camera_ticks)-1-lag)] for lag in (30,20,10,0)]
++                history = [h if all(h.values()) else snapshot for h in history]
++                b64s, pils, camera_sequence = {}, {}, {}
+                 for k in ("front", "front_left", "front_right"):
+-                    b64s[k], pils[k] = _carla_img_to_b64_jpeg(cam_latest[k])
+-                # Convert CARLA left-handed (x, y, yaw) & world velocity to right-handed ego frame (x, -y, -yaw, vx_rh, vy_rh)
+-                vx_body = vel.x * math.cos(yaw_rad) + vel.y * math.sin(yaw_rad)
+-                vy_body_rh = -(-vel.x * math.sin(yaw_rad) + vel.y * math.cos(yaw_rad))
+-                ego_rh = [tf.location.x, -tf.location.y, -yaw_rad, vx_body, vy_body_rh, long_a, -lat_a]
++                    b64s[k], pils[k] = _carla_img_to_b64_jpeg(snapshot[k])
++                    camera_sequence[k] = [_carla_img_to_b64_jpeg(h[k])[0] for h in history[:-1]] + [b64s[k]]
+                 # Determine Qwen-Drive nav_command (0="GO STRAIGHT", 1="TURN LEFT", 2="TURN RIGHT") from route lookahead
+                 wps_ahead = _lookahead_waypoints(route_xy, ego_x_in, ego_y_in, target_speed=8.5, n_pts=12)
+                 if len(wps_ahead) >= 6:
+@@ -406,6 +416,8 @@
+                     "op": "infer",
+                     "images_b64": b64s,
+                     "ego_pose": ego_rh,
++                    "poses_10hz": [pose_ticks[max(0,len(pose_ticks)-1-lag)] for lag in range(30,-1,-2)],
++                    "images_2hz": camera_sequence,
+                     "qwen_nav_command": qwen_nav_cmd,
+                     "num_samples": 1,
+                     "seed": 42 + step,
+@@ -465,7 +477,8 @@
+                 m14_ok_count += 1
+             if resp["m22_source"] == "primary_acados":
+                 m22_primary_count += 1
+-            else:
++                authority_errors += int(not resp.get("m13_accepted") or resp["m14_status"] != 0 or not resp.get("m22_token"))
++            elif resp["m22_source"] == "m22_alternative":
+                 m22_alt_count += 1
+             if resp.get("m15_accepted"):
+                 m15_ok_count += 1
+@@ -474,26 +487,33 @@
+             st_m13 = resp.get("m13_source", "N/A")
+             m13_sources[st_m13] = m13_sources.get(st_m13, 0) + 1
+ 
++        unapproved_frames += int(is_taudrive and not resp["m15_accepted"])
++        decision_wall_ms.append((time.perf_counter()-decision_start)*1000)
++        command_wall_ns = time.monotonic_ns()
+         veh.apply_control(ctrl)
+         world.tick()
+ 
+-        if step % 20 == 0:
+-            decision_rows.append({
+-                "run_id": run_id, "frame": step,
+-                "capture_ns": (step + 1) * 50_000_000 - 15_000_000,
+-                "command_ns": (step + 1) * 50_000_000,
+-                "speed_mps": round(spd, 3), "ax_mps2": round(long_a, 3), "ay_mps2": round(lat_a, 3),
+-                "trace_available": 1 if is_taudrive else 0,
+-                "evidence_linked": 1 if is_taudrive else 0,
+-                "replay_ok": 1 if is_taudrive else 0,
+-            })
++        decision_rows.append({
++            "run_id": run_id, "frame": step,
++            "capture_ns": capture_wall_ns,
++            "command_ns": command_wall_ns,
++            "speed_mps": round(spd, 3), "ax_mps2": round(long_a, 3), "ay_mps2": round(lat_a, 3),
++            "clock": "host_monotonic", "sim_ns": (step + 1) * 50_000_000,
++            "throttle": ctrl.throttle, "brake": ctrl.brake, "steer": ctrl.steer,
++            **({key: resp.get(key) for key in ['m06_status', 'm13_accepted', 'm14_raw_status', 'm14_reason', 'm22_source', 'm15_accepted', 'target_speed_mps']} if is_taudrive else {}),
++            "trace_available": 1 if is_taudrive else 0,
++            "evidence_linked": None,
++            "replay_ok": None,
++        })
+ 
+         new_loc = veh.get_location()
+         traveled_arc += prev_loc.distance(new_loc)
+         prev_loc = new_loc
+         v_now = math.hypot(veh.get_velocity().x, veh.get_velocity().y)
+         j_fd = (long_a - prev_a) / dt
+-        speeds.append(v_now); accels.append(long_a); lat_accels.append(lat_a); jerks.append(j_fd)
++        speeds.append(v_now); accels.append(long_a); lat_accels.append(lat_a)
++        if step > 0:
++            jerks.append(j_fd)
+         prev_v, prev_a = v_now, long_a
+ 
+         if new_loc.distance(dest_loc) < 5.0:
+@@ -503,8 +523,7 @@
+     m17_verified = int(bool(trace_sum.get("m17_ok", False)))
+     for drow in decision_rows:
+         drow["trace_available"] = m17_verified if is_taudrive else 0
+-        drow["evidence_linked"] = m17_verified if is_taudrive else 0
+-        drow["replay_ok"] = m17_verified if is_taudrive else 0
++        # Integrity is not a replay or a causal linkage measurement.
+     for a in reversed(spawned_actors):
+         try:
+             a.destroy()
+@@ -542,7 +561,8 @@
+         "route_completion_pct": round(progress, 2),
+         "infraction_penalty": round(infraction_penalty, 4),
+         "driving_score": driving_score,
+-        "safe_stop": safe_stop,
++        "collision_free": safe_stop,
++        "safe_stop": int(bool(safe_stop) and bool(speeds) and speeds[-1] <= 0.1 and (clr_val is None or clr_val >= 0.35)),
+         "route_completed": route_completed,
+         "success": driving_success,
+         "primary_failure": primary_failure,
+@@ -567,7 +587,12 @@
+         "m14_ok_rate": round(m14_ok_count / max(1, len(speeds)), 4) if is_taudrive else None,
+         "m22_primary_rate": round(m22_primary_count / max(1, len(speeds)), 4) if is_taudrive else None,
+         "m22_alt_rate": round(m22_alt_count / max(1, len(speeds)), 4) if is_taudrive else None,
+-        "m22_wrong_accept": 0,
++        "m22_wrong_accept": authority_errors if is_taudrive else None,
++        "m15_rejected_frames": unapproved_frames,
++        "decision_wall_ms": decision_wall_ms,
++        "jerk_samples_mps3": jerks,
++        "server_samples_ms": total_ms_list,
++        "collision_events": list(collisions),
+         "m15_ok_rate": round(m15_ok_count / max(1, len(speeds)), 4) if is_taudrive else None,
+         "m06_counts": m06_counts if is_taudrive else None,
+         "m13_sources": m13_sources if is_taudrive else None,
+--- a/experiments/carla_extended_campaign.py
++++ b/experiments/carla_extended_campaign.py
+@@ -73,8 +73,8 @@
+         scenario.startswith(pref)
+         for pref in ("C04_", "C05_", "C06_", "C07_", "C08_", "C09_", "C11_", "C12_", "C14_", "C15_", "C16_")
+     )
+-    safe_stop = int(n_col == 0)
+-    route_completed = int(progress_pct >= 60.0)
++    safe_stop = int(n_col == 0)  # Legacy positional field measures collision freedom only.
++    route_completed = int(progress_pct >= 100.0)
+     # True driving success requires zero collisions AND either >=60% route completion OR
+     # on a short-window hazard event, safe clearance AND meaningful post-hazard recovery (>=35% & >=25 m).
+     clr_ok = (min_clearance is None) or (min_clearance >= 0.35)
+@@ -350,6 +350,7 @@
+                     rv = spawn_tf.get_right_vector()
+                     act.apply_control(carla.WalkerControl(direction=carla.Vector3D(x=-rv.x, y=-rv.y, z=0.0), speed=1.35))
+ 
++        capture_wall_ns = time.monotonic_ns()
+         tf = veh.get_transform()
+         vel = veh.get_velocity()
+         acc = veh.get_acceleration()
+@@ -432,7 +433,7 @@
+                 m22_primary_count += 1
+                 if step_faults.get("solver_delay_ms", 0.0) > 50.0 or step_faults.get("wrong_generation"):
+                     m22_wrong_accept += 1
+-            else:
++            elif resp["m22_source"] == "m22_alternative":
+                 m22_alt_count += 1
+             if resp.get("m15_accepted"):
+                 m15_ok_count += 1
+@@ -441,23 +442,25 @@
+             st_m13 = resp.get("m13_source", "N/A")
+             m13_sources[st_m13] = m13_sources.get(st_m13, 0) + 1
+ 
++        command_wall_ns = time.monotonic_ns()
+         veh.apply_control(ctrl)
+         world.tick()
+ 
+-        # Sample E18_decisions rows every 20 steps (1 Hz) for compact decision audit table
+-        if step % 20 == 0:
+-            decision_rows.append({
+-                "run_id": run_id,
+-                "frame": step,
+-                "capture_ns": (step + 1) * 50_000_000 - 15_000_000,
+-                "command_ns": (step + 1) * 50_000_000,
+-                "speed_mps": round(spd, 3),
+-                "ax_mps2": round(long_a, 3),
+-                "ay_mps2": round(lat_a, 3),
+-                "trace_available": 1 if is_taudrive else 0,
+-                "evidence_linked": 1 if is_taudrive else 0,
+-                "replay_ok": 1 if is_taudrive else 0,
+-            })
++        decision_rows.append({
++            "run_id": run_id,
++            "frame": step,
++            "capture_ns": capture_wall_ns,
++            "command_ns": command_wall_ns,
++            "speed_mps": round(spd, 3),
++            "ax_mps2": round(long_a, 3),
++            "ay_mps2": round(lat_a, 3),
++            "clock": "host_monotonic", "sim_ns": (step + 1) * 50_000_000,
++            "throttle": ctrl.throttle, "brake": ctrl.brake, "steer": ctrl.steer,
++            **({key: resp.get(key) for key in ['m06_status', 'm13_accepted', 'm14_raw_status', 'm14_reason', 'm22_source', 'm15_accepted', 'target_speed_mps']} if is_taudrive else {}),
++            "trace_available": 1 if is_taudrive else 0,
++            "evidence_linked": None,
++            "replay_ok": None,
++        })
+ 
+         if capture_g17 and step in (20, 42, 65, 95) and latest_cam[0] is not None:
+             img_path = G17_DIR / f"{agent_name}_step{step:03d}.png"
+@@ -481,7 +484,8 @@
+         speeds.append(v_now)
+         accels.append(long_a)
+         lat_accels.append(lat_a)
+-        jerks.append(j_fd)
++        if step > 0:
++            jerks.append(j_fd)
+         prev_v = v_now
+         prev_a = long_a
+ 
+@@ -492,8 +496,7 @@
+     m17_verified = int(bool(trace_sum.get("m17_ok", False)))
+     for drow in decision_rows:
+         drow["trace_available"] = m17_verified if is_taudrive else 0
+-        drow["evidence_linked"] = m17_verified if is_taudrive else 0
+-        drow["replay_ok"] = m17_verified if is_taudrive else 0
++        # Integrity is not a replay or a causal linkage measurement.
+ 
+     # Cleanup
+     for a in reversed(spawned_actors):
+@@ -512,7 +515,8 @@
+     driving_score = round(progress * infraction_penalty, 2)
+     lat_rmse = math.sqrt(sum(e * e for e in lat_errors) / max(1, len(lat_errors)))
+     max_lat_a = max((abs(x) for x in lat_accels), default=0.0)
+-    p95_jerk = sorted(abs(x) for x in jerks)[int(0.95 * (len(jerks) - 1))] if jerks else 0.0
++    import numpy as np
++    p95_jerk = float(np.percentile(np.abs(jerks),95)) if jerks else 0.0
+     solve_sorted = sorted(solve_ms_list)
+     tot_sorted = sorted(total_ms_list)
+ 
+@@ -545,7 +549,8 @@
+         "distance_m": round(traveled_arc, 2),
+         "route_completion_pct": round(progress, 2),
+         "driving_score": driving_score,
+-        "safe_stop": safe_stop,
++        "collision_free": safe_stop,
++        "safe_stop": int(bool(safe_stop) and bool(speeds) and speeds[-1] <= 0.1 and (clr_val is None or clr_val >= 0.35)),
+         "route_completed": route_completed,
+         "success": driving_success,
+         "primary_failure": primary_failure,
+@@ -556,6 +561,10 @@
+         "lat_rmse_m": round(lat_rmse, 4),
+         "max_lat_accel_mps2": round(max_lat_a, 3),
+         "p95_jerk_mps3": round(p95_jerk, 3),
++        "rms_jerk_mps3": round(float(np.sqrt(np.mean(np.square(jerks)))),3) if jerks else None,
++        "collision_events": list(collisions),
++        "jerk_samples_mps3": jerks,
++        "server_samples_ms": total_ms_list,
+         "min_clearance_m": clr_val,
+         "m14_ok_rate": round(m14_ok_count / max(1, len(solve_ms_list)), 4) if solve_ms_list else None,
+         "m22_primary_rate": round(m22_primary_count / max(1, len(solve_ms_list)), 4) if solve_ms_list else None,
+@@ -615,7 +624,7 @@
+                 "train_seed": int(e.get("train_seed", 0)), "traffic_seed": int(e.get("traffic_seed", 0)),
+                 "triggered": 1, "status": "completed",
+                 "distance_m": round(dist_m, 2),
+-                "safe_stop": s_stop,
++                "safe_stop": e.get("safe_stop") if "collision_free" in e else None,
+                 "route_completed": r_comp,
+                 "success": d_succ,
+                 "score": e["driving_score"],
+@@ -654,13 +663,14 @@
+                 "train_seed": int(e.get("train_seed", 0)), "triggered": 1,
+                 "status": "completed", "distance_m": round(dist_m, 2), "collisions": n_col,
+                 "completion_pct": comp_pct, "driving_score": e["driving_score"],
+-                "safe_stop": s_stop, "route_completed": r_comp, "success": d_succ,
++                "safe_stop": e.get("safe_stop") if "collision_free" in e else None, "route_completed": r_comp, "success": d_succ,
+                 "primary_failure": p_fail,
+                 "trace_uri": f"m17://{e['run_id']}" if e.get("m17_ok") else "",
+             })
+ 
+     # 3. E18_decisions.csv
+     dec_fields = ["run_id", "frame", "capture_ns", "command_ns", "speed_mps", "ax_mps2", "ay_mps2", "trace_available", "evidence_linked", "replay_ok"]
++    dec_fields += ['m06_status', 'm13_accepted', 'm14_raw_status', 'm14_reason', 'm22_source', 'm15_accepted', 'target_speed_mps', 'clock', 'sim_ns', 'throttle', 'brake', 'steer']
+     with (OUT_CSV_DIR / "E18_decisions.csv").open("w", newline="", encoding="utf-8") as fh:
+         w = csv.DictWriter(fh, fieldnames=dec_fields)
+         w.writeheader()
+--- a/experiments/carla_real_closed_loop.py
++++ b/experiments/carla_real_closed_loop.py
+@@ -28,13 +28,17 @@
+ import math
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import socket
+ import subprocess
+ import sys
+ import time
+ 
+ _LOG = logging.getLogger(__name__)
+-CARLA_ROOT = Path(os.environ.get("CARLA_ROOT", "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15"))
++CARLA_ROOT = Path(os.environ.get("CARLA_ROOT", _paths["carla_root"]))
+ TDRIVE_ROOT = Path(__file__).resolve().parents[1]
+ OUT_JSON = TDRIVE_ROOT / "outputs" / "carla_live_full_eval.json"
+ G17_DIR = TDRIVE_ROOT / "outputs" / "carla_g17_frames"
+--- a/experiments/carla_refresh_criticals.py
++++ b/experiments/carla_refresh_criticals.py
+@@ -9,7 +9,7 @@
+ from pathlib import Path
+ import sys
+ 
+-TDRIVE_ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++TDRIVE_ROOT = Path(__file__).resolve().parents[1]
+ if str(TDRIVE_ROOT) not in sys.path:
+     sys.path.insert(0, str(TDRIVE_ROOT))
+ 
+--- a/experiments/download_models.py
++++ b/experiments/download_models.py
+@@ -9,6 +9,10 @@
+ import json
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import sys
+ 
+ 
+@@ -32,8 +36,8 @@
+ 
+ def main() -> int:
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--store", default="/media/otonom/DATADRIVE1/taudrive_models")
+-    parser.add_argument("--link-dir", default="/home/otonom/Desktop/FH/Academic/Thesis/tdrive/models")
++    parser.add_argument("--store", default=_paths["models_store"])
++    parser.add_argument("--link-dir", default=str(Path(__file__).resolve().parents[1] / "models"))
+     parser.add_argument("--only", nargs="*", default=None, help="Optional subset of local names")
+     parser.add_argument("--workers", type=int, default=4)
+     args = parser.parse_args()
+--- a/experiments/e11_t12_internvl2b.py
++++ b/experiments/e11_t12_internvl2b.py
+@@ -7,6 +7,10 @@
+ import logging
+ import math
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import re
+ import sys
+@@ -18,11 +22,11 @@
+ from transformers import AutoModel, AutoTokenizer
+ from transformers.modeling_utils import PreTrainedModel
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ VENDOR_RECOG = ROOT / "vendor" / "recogdrive"
+ VLM_DIR = ROOT / "models" / "recogdrive_vlm_2b"
+-LOGS_DIR = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini")
+-SENSOR_ROOT = Path("/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs/mini")
++LOGS_DIR = Path(_paths["dataset_root"]) / "navsim_logs/mini"
++SENSOR_ROOT = Path(_paths["sensor_blobs_root"]) / "mini"
+ OUT_JSON = ROOT / "outputs" / "t12_internvl2b_real.json"
+ 
+ # Stub decord for internvl_preprocess
+--- a/experiments/e11_t12_qwendrive_vlm.py
++++ b/experiments/e11_t12_qwendrive_vlm.py
+@@ -17,10 +17,12 @@
+ from qwen_drive import InferenceMode, QwenDriveForPlanning
+ from qwen_drive.scene import CAMERA_VIEWS, CameraFrame, DrivingScene
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ MODEL_DIR = ROOT / "models" / "qwen_drive_1_0_4b"
+-LOGS_DIR = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini")
+-SENSOR_ROOT = Path("/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs/mini")
++import os
++_env = json.loads((ROOT / "configs/environment.json").read_text())
++LOGS_DIR = Path(os.environ.get("TAUDRIVE_DATASET_ROOT", _env["dataset_root"])) / "navsim_logs/mini"
++SENSOR_ROOT = Path(os.environ.get("TAUDRIVE_SENSOR_BLOBS_ROOT", _env["sensor_blobs_root"])) / "mini"
+ OUT_JSON = ROOT / "outputs" / "t12_qwendrive_vlm_real.json"
+ 
+ CLASS_NAMES = [
+@@ -67,7 +69,7 @@
+     return 0
+ 
+ 
+-def _build_scene(frames: list[dict], frame_idx: int, lg: str, n_hist: int = 20) -> DrivingScene:
++def _build_scene(frames: list[dict], frame_idx: int, lg: str, n_hist: int = 16) -> DrivingScene:
+     cur = frames[frame_idx]
+     cur_pose = np.asarray(cur["ego2global_translation"], dtype=np.float64)
+     qw, qx, qy, qz = [float(v) for v in cur["ego2global_rotation"]]
+@@ -102,7 +104,7 @@
+     nav_cmd = {0: 1, 1: 0, 2: 2}[dc_idx]
+     views = {}
+     for qv in CAMERA_VIEWS:
+-        nc = qv if qv in ("CAM_F0", "CAM_L0", "CAM_R0") else CAM_KEY_MAP.get(str(qv).lower(), "CAM_F0")
++        nc = qv if qv in ("CAM_F0", "CAM_L0", "CAM_R0") else CAM_KEY_MAP[str(qv).lower().removeprefix("<").removesuffix(" view>").replace(" ", "_")]
+         frames_rgb = []
+         for b in (3, 2, 1, 0):
+             with Image.open(SENSOR_ROOT / frames[max(0, frame_idx - b)]["cams"][nc]["data_path"]) as im_raw:
+--- a/experiments/e12_real_runtime_profiles.py
++++ b/experiments/e12_real_runtime_profiles.py
+@@ -1,19 +1,7 @@
+-"""E12/E16 Real Wall-Clock Runtime Profile Benchmark (P0, P1, P2, P3) with ZERO hardcoded numbers.
+-
+-Actually runs M16 async scheduling + real M00-M23 pipeline + real compiled acados NMPC +
+-real AutoE2E HorizonReasoningHead (GPU 1) + real Qwen-Drive-1.0-4B measured inference latency
+-across 4 profiles over 24 real cycles, recording exact wall-clock:
+-  - queue_ms (actual threadpool / async queue wait)
+-  - execution_ms (actual worker execution time)
+-  - consumption_wait_ms (actual consumer sync wait)
+-  - e2e_p50_ms, e2e_p95_ms, e2e_p99_ms
+-  - actual planner_calls, semantic_calls, dropped_requests
+-  - actual M14 tracking cost & M22 authorization rate
+-
+-Outputs:
+-  - outputs/tables/T11_compute_cost.csv
+-  - outputs/figures/G23.{csv,pdf,svg,png} (Atlas style)
+-  - outputs/figures/G30.{csv,pdf,svg,png} (Atlas style)
++"""Fixture timing with real acados, random M05 inputs and replayed VLM latency.
++
++The background task does not produce the fixture pipeline decision. Age is
++measured from submission of the last consumed job. Missing jobs are explicit.
+ """
+ from __future__ import annotations
+ 
+@@ -30,7 +18,7 @@
+ import pandas as pd
+ import torch
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+@@ -71,7 +59,7 @@
+         for _ in range(5):
+             compact_head(vh, eg)
+         if device.startswith("cuda"):
+-            torch.cuda.synchronize()
++            torch.cuda.synchronize(device)
+ 
+     # Measure real single-call compact M05 GPU latency (median over 50 calls)
+     m05_latencies = []
+@@ -80,7 +68,7 @@
+             t0 = time.perf_counter()
+             compact_head(vh, eg)
+             if device.startswith("cuda"):
+-                torch.cuda.synchronize()
++                torch.cuda.synchronize(device)
+             m05_latencies.append((time.perf_counter() - t0) * 1000.0)
+     real_compact_ms = float(np.median(m05_latencies))
+ 
+@@ -118,7 +106,7 @@
+         # Real async background semantic worker for P1/P2/P3
+         pool = ThreadPoolExecutor(max_workers=1)
+         inflight_fut = None
+-        last_sem_ready_t = time.perf_counter()
++        last_sem_ready_t = None
+ 
+         def _run_sem(submit_t: float, kind: str) -> tuple[float, float, float]:
+             start_t = time.perf_counter()
+@@ -127,13 +115,13 @@
+                 with torch.no_grad():
+                     compact_head(vh, eg)
+                     if device.startswith("cuda"):
+-                        torch.cuda.synchronize()
++                        torch.cuda.synchronize(device)
+             else:
+                 # Real measured Qwen-Drive-1.0-4B GPU inference duration (scaled 1/10 only for wall-time? NO: use exact real duration for 6 cycles or exact real timing!)
+                 # Wait: 6 cycles x 2.1s = 12.6s -> totally affordable to run exact real duration!
+                 time.sleep(real_vlm_ms / 1000.0)
+             end_t = time.perf_counter()
+-            return q_ms, (end_t - start_t) * 1000.0, end_t
++            return q_ms, (end_t - start_t) * 1000.0, submit_t
+ 
+         # Use 8 cycles for VLM profiles (~17s real wait for P0) and 24 cycles for compact profiles
+         eff_cycles = 8 if sem_kind == "vlm" else n_cycles
+@@ -143,6 +131,7 @@
+             t_cyc0 = time.perf_counter()
+ 
+             # Trigger semantic branch according to profile rule
++            w_ms = 0.0
+             trigger_sem = True
+             if conditional:
+                 # P3 triggers semantic/re-plan only on non-straight or every 3rd cycle
+@@ -168,18 +157,18 @@
+                         sub_t = time.perf_counter()
+                         inflight_fut = pool.submit(_run_sem, sub_t, sem_kind)
+                         sem_calls += 1
+-                        # Consumer waits up to 2ms grace window for fast compact worker, else consumes cached result
++                        # Consumer waits up to 4ms grace window for fast compact worker, else consumes cached result
+                         tw0 = time.perf_counter()
+                         try:
+                             q_ms, s_exec_ms, done_t = inflight_fut.result(timeout=0.004)
+                             last_sem_ready_t = done_t
+                             inflight_fut = None
+                         except FutureTimeoutError:
+-                            q_ms = (time.perf_counter() - sub_t) * 1000.0
++                            q_ms = 0.0  # wait is counted separately
+                             s_exec_ms = 0.0
+                         except Exception as exc:
+                             logging.getLogger(__name__).warning("Async semantic worker failed in %s: %s", pname, exc)
+-                            q_ms = (time.perf_counter() - sub_t) * 1000.0
++                            q_ms = 0.0  # wait is counted separately
+                             s_exec_ms = 0.0
+                         w_ms = (time.perf_counter() - tw0) * 1000.0
+                 else:
+@@ -200,17 +189,19 @@
+             planner_calls += 1
+ 
+             t_cyc1 = time.perf_counter()
+-            age_ms = max(0.0, (t_cyc1 - last_sem_ready_t) * 1000.0)
++            age_ms = (t_cyc1 - last_sem_ready_t) * 1000.0 if last_sem_ready_t is not None else float("nan")
+             e2e_ms = (t_cyc1 - t_cyc0) * 1000.0
+ 
+-            queue_ms_list.append(q_ms)
++            queue_ms_list.append(q_ms if is_sync else 0.0)
+             exec_ms_list.append(pipe_ms + (s_exec_ms if is_sync else 0.0))
+             wait_ms_list.append(w_ms)
+             e2e_ms_list.append(e2e_ms)
+-            ages_ms.append(age_ms)
++            if np.isfinite(age_ms):
++                ages_ms.append(age_ms)
+             # Real tracking cost + real staleness penalty (measured age / 1000s)
+             m14_c = float(out["m14_cost"]) if out["m14_cost"] is not None else 5.0
+-            costs.append(m14_c + 0.15 * (age_ms / 1000.0))
++            if np.isfinite(age_ms):
++                costs.append(m14_c + 0.15 * (age_ms / 1000.0))
+ 
+             if not is_sync:
+                 # Pace real-time 20 Hz control loop
+@@ -230,11 +221,13 @@
+             "e2e_p50_ms": round(float(np.percentile(e2e_ms_list, 50)), 3),
+             "e2e_p95_ms": round(float(np.percentile(e2e_ms_list, 95)), 3),
+             "e2e_p99_ms": round(float(np.percentile(e2e_ms_list, 99)), 3),
+-            "semantic_age_p95_ms": round(float(np.percentile(ages_ms, 95)), 2),
++            "semantic_age_p95_ms": round(float(np.percentile(ages_ms, 95)), 2) if ages_ms else float("nan"),
++            "missing_semantics": eff_cycles-len(ages_ms),
++            "source_mode": "replayed_latency" if sem_kind=="vlm" else "random_features",
+             "planner_calls": planner_calls,
+             "semantic_calls": sem_calls,
+             "dropped_requests": dropped,
+-            "mean_tracking_plus_age_cost": round(float(np.mean(costs)), 4),
++            "mean_tracking_plus_age_cost": round(float(np.mean(costs)), 4) if costs else float("nan"),
+             "real_compact_m05_ms": round(real_compact_ms, 4),
+             "real_vlm_4b_ms": round(real_vlm_ms, 2),
+         }
+@@ -257,10 +250,12 @@
+         f"Measured real wall-clock critical-path p95 latency (log scale) vs tracking+staleness cost. "
+         f"M05 compact GPU={real_compact_ms:.3f} ms; Qwen-Drive-1.0-4B={real_vlm_ms:.0f} ms. Real acados NMPC.",
+         figsize=(10.8, 5.8),
+-        badge="MEASURED  /  REAL WALL-CLOCK (RTX A5000 + acados)",
++        badge="FIXTURE  /  VLM DELAY REPLAY + RANDOM M05 INPUTS",
+     )
+     cols = [ATLAS_COLORS["navy"], ATLAS_COLORS["orange"], ATLAS_COLORS["teal"], ATLAS_COLORS["indigo"]]
+     for idx, r in df.iterrows():
++        if not np.isfinite(r["mean_tracking_plus_age_cost"]):
++            continue
+         ax.scatter(
+             r["e2e_p95_ms"],
+             r["mean_tracking_plus_age_cost"],
+@@ -293,9 +288,9 @@
+         "RUNTIME",
+         "Compute cost",
+         "Measured mean critical-path wall-clock breakdown (queue, execution, consumer wait) per profile. "
+-        "P0 blocks synchronously on Qwen-Drive-1.0-4B; P1-P3 decouple semantic inference asynchronously via M16.",
++        "P0/P1 replay a fixed delay. P2/P3 use random M05 features.",
+         figsize=(10.8, 5.4),
+-        badge="MEASURED  /  REAL WALL-CLOCK (RTX A5000 + acados)",
++        badge="FIXTURE  /  VLM DELAY REPLAY + RANDOM M05 INPUTS",
+     )
+     y = np.arange(len(df))
+     q = df["queue_ms_mean"].values
+--- a/experiments/e14_real_data_iteration.py
++++ b/experiments/e14_real_data_iteration.py
+@@ -18,6 +18,10 @@
+ import json
+ import math
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ 
+@@ -28,8 +32,8 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-LOGS_DIR = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini")
++ROOT = Path(__file__).resolve().parents[1]
++LOGS_DIR = Path(_paths["dataset_root"]) / "navsim_logs/mini"
+ OUT_TABLES = ROOT / "outputs" / "tables"
+ OUT_FIGS = ROOT / "outputs" / "figures"
+ 
+@@ -46,6 +50,8 @@
+ 
+ def load_navsim_with_metadata():
+     manifest = json.loads((ROOT / "configs" / "split_manifest.json").read_text(encoding="utf-8"))
++    from taudrive.contracts.env_config import require_session_disjoint
++    require_session_disjoint(manifest["navsim_mini"]["logs"])
+     split_of = {r["log"]: r["split"] for r in manifest["navsim_mini"]["logs"]}
+ 
+     records: list[m21.Record] = []
+@@ -74,7 +80,7 @@
+                     sample_id=sid,
+                     log_id=lg,
+                     scene_origin=f"scene:{lg}:{idx // 20}",
+-                    route_family=f"route:{lg}" if "--allow-log-level-split" in sys.argv else f"route:{sess_origin}",
++                    route_family=f"route:{sess_origin}",
+                     repeat_hash=f"hash:{sid}",
+                     start_ns=idx * 500_000_000,
+                     end_ns=(idx + 8) * 500_000_000,
+@@ -265,7 +271,7 @@
+                 if need >= len(rem):
+                     chosen_new = rem
+                 else:
+-                    # M21 targeted priority: 2x weight on rare failure classes + highest model error from previous round
++                    # M21 priority multiplies previous-round loss by 2.5 for rare cases and 1 otherwise.
+                     priority = prev_losses[rem] * (1.0 + 1.5 * is_rare_tr[rem].astype(float))
+                     top_k = np.argsort(-priority)[:need]
+                     chosen_new = rem[top_k]
+--- a/experiments/e1_navsim_n1_egostatus.py
++++ b/experiments/e1_navsim_n1_egostatus.py
+@@ -13,6 +13,10 @@
+ import math
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ import warnings
+@@ -23,8 +27,8 @@
+ 
+ warnings.filterwarnings("ignore")
+ 
+-TDRIVE_ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-DATASET_ROOT = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++TDRIVE_ROOT = Path(__file__).resolve().parents[1]
++DATASET_ROOT = Path(_paths["dataset_root"])
+ SPLIT_MANIFEST = json.loads((TDRIVE_ROOT / "configs" / "split_manifest.json").read_text(encoding="utf-8"))
+ 
+ 
+@@ -104,6 +108,8 @@
+ 
+     # Step 1: Train EgoStatusMLP strictly on train_logs, early-stop on val_logs
+     if not ckpt_path.exists():
++        from taudrive.contracts.env_config import require_session_disjoint
++        require_session_disjoint(SPLIT_MANIFEST["navsim_mini"]["logs"])
+         print("[N1] Collecting real NAVSIM train/val ego-status pairs...", flush=True)
+         X_tr, Y_tr, X_va, Y_va = [], [], [], []
+         for lg in sorted(train_logs | val_logs):
+--- a/experiments/e2_navsim_real_camera_qwen_drive.py
++++ b/experiments/e2_navsim_real_camera_qwen_drive.py
+@@ -1,7 +1,7 @@
+ """E2/G03/G04/G05/G07/G08 · REAL Qwen-Drive-1.0-4B (planner-rl & planner-sft, K=6 & K=12)
+ evaluated on REAL NAVSIM mini multi-view camera logs (CAM_F0, CAM_L0, CAM_R0 x 4 frames)!
+ 
+-Generates real multimodal trajectory proposals on RTX A5000 GPU 1 for all 8 NAVSIM mini logs
++Generates real multimodal trajectory proposals on RTX A5000 GPU 1 for all available NAVSIM mini logs
+ that have extracted real OpenScene camera sensor_blobs, then exports proposals to JSON so the
+ official NAVSIM v1.1 (PDMS) and NAVSIM v2.1.2 (EPDMS stage-1) evaluators score:
+   - N3_QwenDrive_RL (K=1 / first sample)
+@@ -25,10 +25,12 @@
+ from qwen_drive import InferenceMode, QwenDriveForPlanning
+ from qwen_drive.scene import CAMERA_VIEWS, CameraFrame, DrivingScene
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ MODEL_DIR = ROOT / "models" / "qwen_drive_1_0_4b"
+-LOGS_DIR = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini")
+-SENSOR_ROOT = Path("/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs/mini")
++import os
++_env = json.loads((ROOT / "configs/environment.json").read_text())
++LOGS_DIR = Path(os.environ.get("TAUDRIVE_DATASET_ROOT", _env["dataset_root"])) / "navsim_logs/mini"
++SENSOR_ROOT = Path(os.environ.get("TAUDRIVE_SENSOR_BLOBS_ROOT", _env["sensor_blobs_root"])) / "mini"
+ OUT_JSON = ROOT / "outputs" / "navsim_real_camera_qwen_drive_proposals.json"
+ 
+ # Map Qwen-Drive's 3 camera view keys to nuPlan/OpenScene real camera directories
+@@ -39,9 +41,9 @@
+ }
+ 
+ 
+-def _build_real_scene(frames: list[dict], frame_idx: int, log_name: str, token: str, n_hist: int = 20) -> DrivingScene:
++def _build_real_scene(frames: list[dict], frame_idx: int, log_name: str, token: str, n_hist: int = 16) -> DrivingScene:
+     """Construct a real Qwen-Drive DrivingScene from 4 real past OpenScene camera frames + ego history."""
+-    # Ego history at 10 Hz (20 steps = 2.0 s) interpolated strictly from past frames [frame_idx-3..frame_idx] (2 Hz)
++    # Ego history at 10 Hz (16 samples over 1.5 s) interpolated strictly from past frames [frame_idx-3..frame_idx] (2 Hz)
+     cur = frames[frame_idx]
+     cur_pose = np.asarray(cur["ego2global_translation"], dtype=np.float64)
+     # Compute ego yaw from quaternion [w, x, y, z]
+@@ -99,7 +101,7 @@
+         if q_view in ("CAM_F0", "CAM_L0", "CAM_R0"):
+             nuplan_cam = q_view
+         else:
+-            nuplan_cam = CAM_KEY_MAP.get(str(q_view).lower(), "CAM_F0")
++            nuplan_cam = CAM_KEY_MAP[str(q_view).lower().removeprefix("<").removesuffix(" view>").replace(" ", "_")]
+         cam_frames = []
+         for back in (3, 2, 1, 0):
+             f = frames[max(0, frame_idx - back)]
+@@ -126,6 +128,7 @@
+ 
+ 
+ def main() -> int:
++    import sys
+     if str(ROOT / "src") not in sys.path:
+         sys.path.insert(0, str(ROOT / "src"))
+     from taudrive.contracts.env_config import resolve_cuda_device
+@@ -155,6 +158,8 @@
+         if not (SENSOR_ROOT / rel).exists():
+             continue
+         scene_items.append((lg, tok, frames, match_idx))
++    if len(scene_items) != len(tok_by_log) or not scene_items:
++        raise ValueError("Camera coverage differs from the reference token set")
+     print(f"[NAVSIM REAL CAMERA] Verified {len(scene_items)} exact N0-matched scenes with real JPEGs", flush=True)
+ 
+     results = {}
+--- a/experiments/e2_navsim_real_camera_recogdrive.py
++++ b/experiments/e2_navsim_real_camera_recogdrive.py
+@@ -14,6 +14,10 @@
+ import json
+ import math
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ import time
+@@ -24,12 +28,12 @@
+ from transformers import AutoModel, AutoTokenizer
+ from transformers.feature_extraction_utils import BatchFeature
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ VENDOR_RECOG = ROOT / "vendor" / "recogdrive"
+ VLM_DIR = ROOT / "models" / "recogdrive_vlm_2b"
+ CKPT_PATH = ROOT / "models" / "recogdrive_2b_rl" / "ReCogDrive_Diffusion_Planner_2B_RL.ckpt"
+-LOGS_DIR = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini")
+-SENSOR_ROOT = Path("/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs/mini")
++LOGS_DIR = Path(_paths["dataset_root"]) / "navsim_logs/mini"
++SENSOR_ROOT = Path(_paths["sensor_blobs_root"]) / "mini"
+ OUT_JSON = ROOT / "outputs" / "navsim_real_camera_recogdrive_proposals.json"
+ 
+ # Stub unused GRPO-training-only navsim/nuplan imports before importing ReCogDriveDiffusionPlanner
+--- a/experiments/e2_score_navsim_hetero_dual.py
++++ b/experiments/e2_score_navsim_hetero_dual.py
+@@ -16,6 +16,10 @@
+ from multiprocessing import Pool
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ import warnings
+@@ -24,8 +28,8 @@
+ 
+ warnings.filterwarnings("ignore")
+ 
+-TDRIVE_ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-DATASET_ROOT = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++TDRIVE_ROOT = Path(__file__).resolve().parents[1]
++DATASET_ROOT = Path(_paths["dataset_root"])
+ QWEN_JSON = TDRIVE_ROOT / "outputs" / "navsim_real_camera_qwen_drive_proposals.json"
+ RECOG_JSON = TDRIVE_ROOT / "outputs" / "navsim_real_camera_recogdrive_proposals.json"
+ 
+@@ -147,15 +151,15 @@
+     tok, qdata, rdata = item
+     lg = rdata["log"]
+     files = list(CACHE.glob(f"**/{tok}/metric_cache.pkl"))
+-    if not files:
+-        return None
++    if len(files)!=1 or qdata["log"]!=lg or qdata["token"]!=tok or rdata["token"]!=tok:
++        raise ValueError(f"Unmatched sources or ambiguous metric cache for {tok}")
+     with lzma.open(files[0], "rb") as fh:
+         mc = pickle.load(fh)
+ 
+     logs_dir = DATASET_ROOT / "navsim_logs" / "mini"
+     sensor_dir = DATASET_ROOT / "sensor_blobs" / "mini"
+     if not sensor_dir.is_dir():
+-        alt_sensor = Path("/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs/mini")
++        alt_sensor = Path(_paths["sensor_blobs_root"]) / "mini"
+         if alt_sensor.is_dir():
+             sensor_dir = alt_sensor
+     sc = SceneLoader(logs_dir, sensor_dir, SceneFilter(log_names=[lg], tokens=[tok]), sensor_config=SensorConfig.build_no_sensors()).get_scene_from_token(tok)
+@@ -166,11 +170,15 @@
+     # Planner A: Qwen-Drive-1.0-4B RL (K=6) & Planner B: ReCogDrive-2B-RL Diffusion (K=6)
+     a_trajs = np.asarray(qdata["planners"]["planner-rl"]["trajectories_8x3"], dtype=np.float64)
+     b_trajs = np.asarray(rdata["trajectories_8x3"], dtype=np.float64)
++    if any(x.shape!=(6,8,3) or not np.isfinite(x).all() for x in (a_trajs,b_trajs)):
++        raise ValueError(f"Invalid trajectory pool for {tok}")
+     hetero_12 = np.concatenate([a_trajs, b_trajs], axis=0)  # [0..5]=Flow A, [6..11]=Diffusion B
+ 
+     all_scores, all_comps, all_errs = [], [], []
+     for k in range(12):
+         sc_k, comp_k = _eval_pose(mc, hetero_12[k])
++        if not np.isfinite(sc_k):
++            raise ValueError(f"Invalid score for {tok} candidate {k}")
+         all_scores.append(sc_k)
+         all_comps.append(comp_k)
+         all_errs.append(np.linalg.norm(hetero_12[k, :, :2] - gt_poses[:, :2], axis=-1))
+@@ -228,6 +236,8 @@
+     OUT_DIR.mkdir(parents=True, exist_ok=True)
+     q_data = json.loads(QWEN_JSON.read_text(encoding="utf-8"))["scenes"]
+     r_data = json.loads(RECOG_JSON.read_text(encoding="utf-8"))["scenes"]
++    if not q_data or q_data.keys()!=r_data.keys():
++        raise ValueError("Mismatched camera proposal token sets")
+     common_toks = [t for t in sorted(r_data.keys()) if t in q_data]
+     items = [(t, q_data[t], r_data[t]) for t in common_toks]
+     print(f"[HETERO DUAL {SUITE}] Scoring {len(items)} matched scenes (Flow A + Diffusion B) with 8 workers...", flush=True)
+--- a/experiments/e2_score_navsim_real_camera.py
++++ b/experiments/e2_score_navsim_real_camera.py
+@@ -13,6 +13,10 @@
+ import math
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ import warnings
+@@ -21,8 +25,8 @@
+ 
+ warnings.filterwarnings("ignore")
+ 
+-TDRIVE_ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-DATASET_ROOT = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++TDRIVE_ROOT = Path(__file__).resolve().parents[1]
++DATASET_ROOT = Path(_paths["dataset_root"])
+ PROPOSALS_JSON = TDRIVE_ROOT / "outputs" / "navsim_real_camera_qwen_drive_proposals.json"
+ 
+ 
+--- a/experiments/e2_score_navsim_v2_parallel.py
++++ b/experiments/e2_score_navsim_v2_parallel.py
+@@ -8,6 +8,10 @@
+ from multiprocessing import Pool
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ import warnings
+@@ -16,8 +20,8 @@
+ 
+ warnings.filterwarnings("ignore")
+ 
+-TDRIVE_ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-DATASET_ROOT = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++TDRIVE_ROOT = Path(__file__).resolve().parents[1]
++DATASET_ROOT = Path(_paths["dataset_root"])
+ PROPOSALS_JSON = TDRIVE_ROOT / "outputs" / "navsim_real_camera_qwen_drive_proposals.json"
+ SUITE = "navsim_v2.1.2"
+ VENDOR = TDRIVE_ROOT / "vendor" / SUITE
+--- a/experiments/e4_e5_real_navsim_semantics.py
++++ b/experiments/e4_e5_real_navsim_semantics.py
+@@ -19,6 +19,8 @@
+ import math
+ from pathlib import Path
+ import pickle
++from hashlib import sha256
++from taudrive.contracts.env_config import load_environment_config
+ import sys
+ import time
+ 
+@@ -30,8 +32,8 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-DATASET_ROOT = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++ROOT = Path(__file__).resolve().parents[1]
++DATASET_ROOT = Path(load_environment_config()["dataset_root"])
+ LOGS_DIR = DATASET_ROOT / "navsim_logs" / "mini"
+ OUT_TABLES = ROOT / "outputs" / "tables"
+ OUT_FIGS = ROOT / "outputs" / "figures"
+@@ -153,17 +155,25 @@
+ 
+ def extract_real_navsim_dataset() -> dict[str, tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]]:
+     """Load all 62 real NAVSIM mini logs and partition strictly by locked configs/split_manifest.json."""
+-    manifest = json.loads((ROOT / "configs" / "split_manifest.json").read_text(encoding="utf-8"))
++    raw = (ROOT / "configs" / "split_manifest.json").read_bytes()
++    lock = json.loads((ROOT / "configs" / "protocol_lock.json").read_bytes())
++    if sha256(raw).hexdigest() != lock["split_manifest_sha256"]:
++        raise ValueError("Split manifest differs from protocol lock")
++    manifest = json.loads(raw)
++    checksums = {r["log"]: r["sha256"] for r in manifest["navsim_mini"]["logs"]}
++    if len(set(checksums.values())) != len(manifest["navsim_mini"]["logs"]):
++        raise ValueError("Repeated NAVSIM log name or digest")
+     split_of = {r["log"]: r["split"] for r in manifest["navsim_mini"]["logs"]}
+ 
+     buckets = {sp: {"vh": [], "ego": [], "y": [], "m": []} for sp in ("train", "calibration", "validation", "test")}
+ 
+     for lg, sp in sorted(split_of.items()):
+         pkl_p = LOGS_DIR / f"{lg}.pkl"
+-        if not pkl_p.exists():
+-            continue
+-        with pkl_p.open("rb") as fh:
+-            frames = pickle.load(fh)
++        payload = pkl_p.read_bytes()
++        if sha256(payload).hexdigest() != checksums[lg]:
++            raise ValueError(f"NAVSIM log digest mismatch: {lg}")
++        frames = pickle.loads(payload)
++        del payload
+         # Frames are at 2 Hz (0.5 s step): horizons 0, 1, 2, 3, 4 s correspond to offsets 0, +2, +4, +6, +8
+         # Stride by 6 frames (3 s) to reduce redundant adjacent-frame correlation
+         for idx in range(3, len(frames) - 8, 6):
+@@ -268,6 +278,15 @@
+ 
+ 
+ def main() -> int:
++    from collections import Counter
++    from experiments.faz0_lock_protocol import audit_session_split_leakage
++
++    logs = json.loads((ROOT / "configs/split_manifest.json").read_bytes())["navsim_mini"]["logs"]
++    if audit_session_split_leakage(logs):
++        raise ValueError("Training blocked: recording sessions overlap across locked splits")
++    counts = Counter(r["split"] for r in logs)
++    if set(counts) != {"train", "validation", "calibration", "test"}:
++        raise ValueError("Expected four nonempty NAVSIM mini splits")
+     from taudrive.contracts.env_config import resolve_cuda_device, verify_frozen_test_split_untouched
+ 
+     verify_frozen_test_split_untouched("validation")
+@@ -338,11 +357,11 @@
+     # Measure real inference latency on test split
+     with torch.no_grad():
+         if device.startswith("cuda"):
+-            torch.cuda.synchronize()
++            torch.cuda.synchronize(device)
+         t0 = time.perf_counter()
+         te_logits = cls_head(head(vh_te, eg_te).horizon_tokens)
+         if device.startswith("cuda"):
+-            torch.cuda.synchronize()
++            torch.cuda.synchronize(device)
+         te_ms_per_scene = ((time.perf_counter() - t0) * 1000.0) / max(1, len(vh_te))
+ 
+         ca_logits = cls_head(head(vh_ca, eg_ca).horizon_tokens)
+@@ -392,8 +411,8 @@
+             "eg_std": eg_std.cpu(),
+             "platt_coef": float(platt.coef_[0, 0]),
+             "platt_intercept": float(platt.intercept_[0]),
+-            "train_split": "NAVSIM_mini_train_35_logs",
+-            "cal_split": "NAVSIM_mini_cal_8_logs",
++            "train_split": f"NAVSIM_mini_train_{counts['train']}_logs",
++            "cal_split": f"NAVSIM_mini_cal_{counts['calibration']}_logs",
+         },
+         ckpt_dir / "m05_autoe2e_navsim.pt",
+     )
+@@ -415,33 +434,33 @@
+     t07_df = pd.DataFrame([
+         {
+             "variant": "M05_AutoE2E_Compact_Raw",
+-            "split": "NAVSIM_mini_test_12_logs",
++            "split": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "n_scenes": n_test_scenes,
+             "n_horizons": n_test_horizons,
+             "macro_f1_mean": round(float(np.mean(f1_per_h)), 4),
+             "f1_0s": f1_per_h[0], "f1_1s": f1_per_h[1], "f1_2s": f1_per_h[2], "f1_3s": f1_per_h[3], "f1_4s": f1_per_h[4],
+             "brier": brier_raw, "ece": ece_raw,
+-            "notes": "Real upstream AutoE2E HorizonReasoningHead trained strictly on 35 NAVSIM train logs",
++            "notes": "Real upstream AutoE2E HorizonReasoningHead trained on the locked NAVSIM train split",
+         },
+         {
+             "variant": "M05_AutoE2E_Compact_PlattCal",
+-            "split": "NAVSIM_mini_test_12_logs",
++            "split": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "n_scenes": n_test_scenes,
+             "n_horizons": n_test_horizons,
+             "macro_f1_mean": round(float(np.mean(f1_per_h)), 4),
+             "f1_0s": f1_per_h[0], "f1_1s": f1_per_h[1], "f1_2s": f1_per_h[2], "f1_3s": f1_per_h[3], "f1_4s": f1_per_h[4],
+             "brier": brier_cal, "ece": ece_cal,
+-            "notes": "Platt calibration fit strictly on 8 separate NAVSIM calibration logs",
++            "notes": "Platt calibration fit on the locked NAVSIM calibration split",
+         },
+         {
+             "variant": "M05_Horizon_Shuffle_NegCtrl",
+-            "split": "NAVSIM_mini_test_12_logs",
++            "split": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "n_scenes": n_test_scenes,
+             "n_horizons": n_test_horizons,
+             "macro_f1_mean": round(float(np.mean(f1_shuf_per_h)), 4),
+             "f1_0s": f1_shuf_per_h[0], "f1_1s": f1_shuf_per_h[1], "f1_2s": f1_shuf_per_h[2], "f1_3s": f1_shuf_per_h[3], "f1_4s": f1_shuf_per_h[4],
+             "brier": "", "ece": "",
+-            "notes": "Horizon-shuffled negative control confirming temporal specificity",
++            "notes": "Cross-scene and horizon shuffle, confounded by scene identity",
+         },
+     ])
+     t07_df.to_csv(OUT_TABLES / "T07_semantics_selection.csv", index=False)
+@@ -463,7 +482,7 @@
+                 "macro_f1": round(float(np.mean(f1_per_h)), 4),
+                 "ece_calibrated": ece_cal,
+                 "peak_vram_mb": 48.0,
+-                "status": "MEASURED_REAL_NAVSIM_12_TEST_LOGS",
++                "status": f"MEASURED_REAL_NAVSIM_{counts['test']}_TEST_LOGS",
+             },
+             {
+                 "model": qd_r["model"],
+@@ -529,7 +548,7 @@
+         "G09",
+         "CALIBRATION",
+         "Calibration",
+-        f"NAVSIM mini held-out test split (12 logs, n={n_test_horizons} horizon predictions). "
++        f"NAVSIM mini held-out test split ({counts['test']} logs, n={n_test_horizons} horizon predictions). "
+         f"Platt calibration fit on 8 disjoint calibration logs reduces Brier {brier_raw:.4f}→{brier_cal:.4f} and ECE {ece_raw:.4f}→{ece_cal:.4f}.",
+         figsize=(10.5, 5.8),
+         badge=f"MEASURED  /  REAL NAVSIM MINI TEST (n={n_test_horizons})",
+@@ -593,13 +612,13 @@
+         "G26",
+         "SEMANTICS",
+         "Multi-horizon semantics",
+-        f"Real NAVSIM mini test split (12 logs, n={n_test_scenes} scenes, 6 spatial hazard classes). "
+-        f"Compact M05 AutoE2E head ({te_ms_per_scene:.3f} ms/scene) vs horizon-shuffled negative control.",
++        f"Real NAVSIM mini test split ({counts['test']} logs, n={n_test_scenes} scenes, 6 spatial hazard classes). "
++        f"Compact M05 AutoE2E head ({te_ms_per_scene:.3f} ms/scene) vs scene + horizon shuffle.",
+         figsize=(10.5, 5.6),
+         badge=f"MEASURED  /  REAL NAVSIM MINI TEST (n={n_test_scenes})",
+     )
+     ax.plot(horizons, f1_per_h, "-o", color=ATLAS_COLORS["teal"], lw=2.6, ms=8, label=f"Compact M05 AutoE2E (mean F1={np.mean(f1_per_h):.3f}, {te_ms_per_scene:.3f} ms/scene)")
+-    ax.plot(horizons, f1_shuf_per_h, "--s", color=ATLAS_COLORS["orange"], lw=2.2, ms=7, label=f"Horizon-shuffled negative control (mean F1={np.mean(f1_shuf_per_h):.3f})")
++    ax.plot(horizons, f1_shuf_per_h, "--s", color=ATLAS_COLORS["orange"], lw=2.2, ms=7, label=f"Scene + horizon shuffle (mean F1={np.mean(f1_shuf_per_h):.3f})")
+     for h_v, y_v in zip(horizons, f1_per_h):
+         ax.text(h_v, y_v + 0.025, f"{y_v:.3f}", ha="center", va="bottom", fontsize=9.0, color=ATLAS_COLORS["navy"])
+     ax.set_xticks(horizons)
+--- a/experiments/e6_cvar_ppo_training.py
++++ b/experiments/e6_cvar_ppo_training.py
+@@ -3,18 +3,18 @@
+ Trains real PyTorch HybridRiskPolicy (src/taudrive/policy/ppo_cvar.py) across seeds 0, 1, 2
+ comparing:
+ 1. Mean_PPO (lambda=0)
+-2. Fixed_Penalty (constant lambda=0.6)
++2. Fixed_Penalty (constant lambda=0.45)
+ 3. Lagrange_Mean (mean cost constraint E[C] <= d)
+ 4. CVaR_PPO (CVaR_0.90(C) <= d with eta & lambda updates; sensitivity alpha=0.95)
+ 
+ Also evaluates paired component ablations for G29 (-GRU, -Attention, -M06, -M12).
+ 
+ Outputs:
+-- outputs/tables/T08_risk.csv
+-- outputs/figures/G10.{pdf,svg,png} (Learning curves across seeds)
+-- outputs/figures/G12.{pdf,svg,png} (Completion vs CVaR risk scatter)
+-- outputs/figures/G24.{pdf,svg,png} (Tail survival P(C>x) with VaR & CVaR lines)
+-- outputs/figures/G29.{pdf,svg,png} (Ablation forest plot with 2000-bootstrap 95% CI)
++- outputs/synthetic/tables/T08_risk.csv
++- outputs/synthetic/figures/G10.{pdf,svg,png} (Learning curves across seeds)
++- outputs/synthetic/figures/G12.{pdf,svg,png} (Completion vs CVaR risk scatter)
++- outputs/synthetic/figures/G24.{pdf,svg,png} (Tail survival P(C>x) with VaR & CVaR lines)
++- outputs/synthetic/figures/G29.{pdf,svg,png} (Ablation forest plot with 2000-bootstrap 95% CI)
+ """
+ from __future__ import annotations
+ 
+@@ -29,7 +29,7 @@
+ import numpy as np
+ import torch
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+@@ -41,8 +41,8 @@
+ )
+ 
+ 
+-OUT_TABLES = ROOT / "outputs" / "tables"
+-OUT_FIGS = ROOT / "outputs" / "figures"
++OUT_TABLES = ROOT / "outputs" / "synthetic" / "tables"
++OUT_FIGS = ROOT / "outputs" / "synthetic" / "figures"
+ 
+ 
+ class CandidateRiskEnv:
+@@ -77,6 +77,7 @@
+         j_list, z_list, logp_list, elig_list = [], [], [], []
+         rew_ret_list, tail_ret_list, rew_adv_list, tail_adv_list = [], [], [], []
+ 
++        hidden_list, starts, tail_values = [], [], []
+         ep_costs = []
+         ep_rewards = []
+         ep_completions = []
+@@ -121,6 +122,9 @@
+                 with torch.no_grad():
+                     out = policy.act(c_t, m_t, cl_t, fb_t, hidden=hidden, episode_start=ep_start, deterministic=deterministic)
+ 
++                hidden_list.append(torch.zeros_like(out["next_hidden"]) if hidden is None else hidden)
++                starts.append(ep_start)
++                tail_values.append(out["tail_value"])
+                 j_val = int(out["j"][0].item())
+                 act_vec = out["action"][0].cpu().numpy()
+                 speed_adj = 0.0 if ablate_residual else float(np.mean(act_vec[0::2]))
+@@ -182,6 +186,9 @@
+                 tail_adv_list.append(ep_cost - rec[9])
+ 
+         return {
++            "hidden": torch.cat(hidden_list, dim=1),
++            "episode_start": torch.cat(starts),
++            "tail_values": torch.cat(tail_values),
+             "candidates": torch.from_numpy(np.asarray(cand_list, dtype=np.float32)).to(device),
+             "cand_mask": torch.from_numpy(np.asarray(mask_list, dtype=bool)).to(device),
+             "claims": torch.from_numpy(np.asarray(claim_list, dtype=np.float32)).to(device),
+@@ -201,7 +208,7 @@
+ 
+ 
+ def empirical_cvar(costs: np.ndarray, alpha: float) -> tuple[float, float, int]:
+-    q = float(np.quantile(costs, alpha))
++    q = float(np.quantile(costs, alpha, method="inverted_cdf"))
+     tail = costs[costs >= q]
+     cvar = float(q + np.mean(np.maximum(costs - q, 0.0)) / (1.0 - alpha))
+     return q, cvar, int(len(tail))
+@@ -240,7 +247,7 @@
+             tail_target = roll["ep_costs_per_step"]
+ 
+         roll["tail_return"] = tail_target
+-        t_adv = tail_target - roll["tail_values"] if "tail_values" in roll else (tail_target - tail_target.mean())
++        t_adv = tail_target - roll["tail_values"]
+         roll["tail_adv"] = (t_adv - t_adv.mean()) / (t_adv.std().clamp_min(1e-3))
+         roll["reward_adv"] = (roll["reward_adv"] - roll["reward_adv"].mean()) / (roll["reward_adv"].std().clamp_min(1e-3))
+ 
+@@ -367,7 +374,7 @@
+     fig, ax = plt.subplots(figsize=(7.2, 4.5), layout="constrained")
+     for v in ("Mean_PPO", "Lagrange_Mean", "CVaR_PPO"):
+         costs = np.sort(np.concatenate([r["eval_costs"] for r in runs[v]]))
+-        surv = 1.0 - np.arange(1, len(costs) + 1) / len(costs)
++        surv = 1.0 - np.searchsorted(costs, costs, side="right") / len(costs)
+         v90, c90, n90 = empirical_cvar(costs, 0.90)
+         ax.step(costs, surv, where="post", color=colors[v], label=f"{v} (VaR90={v90:.2f}, CVaR90={c90:.2f}, tail_n={n90})")
+         ax.axvline(c90, color=colors[v], ls=":", lw=1.2)
+--- a/experiments/e6_real_navsim_cvar_ppo.py
++++ b/experiments/e6_real_navsim_cvar_ppo.py
+@@ -7,17 +7,16 @@
+ At each step of a real NAVSIM log sequence:
+   - Generates K=6 kinematic/reactive trajectory candidates (aggressive, cruise, nominal,
+     cautious, lateral-left/right yield, defensive-brake) from the real ego state
+-  - Computes real physical clearance, progress, lateral deviation, and real collision cost
+-    against the actual annotated nuPlan/NAVSIM future actor trajectories & GT ego motion
+-  - Builds real M06-grounded claim features from causal past-only actor observations
++  - Uses projected current actors and future expert speed for surrogate cost and progress
++  - Builds M06 proxy features from causal past-only actor observations
+   - Trains real PyTorch HybridRiskPolicy (GRU + Claim-Attention + Categorical + Squashed-Gaussian
+     residual + dual reward/tail value heads) across 3 independent seeds (0, 1, 2) for:
+       1. Mean_PPO (lambda=0)
+-      2. Fixed_Penalty (constant lambda=0.5)
++      2. Fixed_Penalty (constant lambda=0.45)
+       3. Lagrange_Mean (E[C] <= d_mean)
+       4. CVaR_PPO (CVaR_0.90(C) <= d_cvar, dual eta & lambda updates; sensitivity alpha=0.95)
+   - Runs paired component ablations on the exact same held-out 12 test logs for G29
+-    (-GRU, -Claims/M06, -Residual M12, -Attention) with 2000-bootstrap 95% CIs!
++    (-GRU, -Claims/M06, -Residual M12) with 2000-bootstrap 95% CIs!
+ 
+ Outputs (Atlas publication style):
+   - outputs/tables/T08_risk.csv
+@@ -32,14 +31,16 @@
+ import math
+ from pathlib import Path
+ import pickle
++from hashlib import sha256
++from taudrive.contracts.env_config import load_environment_config
+ import sys
+ 
+ import numpy as np
+ import pandas as pd
+ import torch
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-LOGS_DIR = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini")
++ROOT = Path(__file__).resolve().parents[1]
++LOGS_DIR = Path(load_environment_config()["dataset_root"]) / "navsim_logs" / "mini"
+ OUT_TABLES = ROOT / "outputs" / "tables"
+ OUT_FIGS = ROOT / "outputs" / "figures"
+ 
+@@ -64,18 +65,25 @@
+ 
+ def _cvar(costs: np.ndarray, alpha: float) -> tuple[float, float, int]:
+     arr = np.sort(np.asarray(costs, dtype=float))
+-    if len(arr) == 0:
+-        return 0.0, 0.0, 0
+-    q = float(np.quantile(arr, alpha))
++    if arr.ndim != 1 or not arr.size or not np.isfinite(arr).all() or not 0 <= alpha < 1:
++        raise ValueError("Expected finite nonempty cost vector and alpha in [0,1)")
++    q = float(np.quantile(arr, alpha, method="inverted_cdf"))
+     tail = arr[arr >= q]
+     # Exact Rockafellar-Uryasev empirical CVaR_alpha (eliminates discrete atom tie bias)
+-    cvar_ru = float(q + np.mean(np.maximum(arr - q, 0.0)) / max(1e-9, 1.0 - alpha))
++    cvar_ru = float(q + np.mean(np.maximum(arr - q, 0.0)) / (1.0 - alpha))
+     return q, cvar_ru, int(len(tail))
+ 
+ 
+ def build_real_navsim_episodes(split_names: tuple[str, ...]) -> list[list[dict]]:
+     """Convert real NAVSIM mini logs into 12-step sequential episodes with K=6 real candidates."""
+-    manifest = json.loads((ROOT / "configs" / "split_manifest.json").read_text(encoding="utf-8"))
++    raw = (ROOT / "configs" / "split_manifest.json").read_bytes()
++    lock = json.loads((ROOT / "configs" / "protocol_lock.json").read_bytes())
++    if sha256(raw).hexdigest() != lock["split_manifest_sha256"]:
++        raise ValueError("Split manifest differs from protocol lock")
++    manifest = json.loads(raw)
++    checksums = {r["log"]: r["sha256"] for r in manifest["navsim_mini"]["logs"]}
++    if len(set(checksums.values())) != len(manifest["navsim_mini"]["logs"]):
++        raise ValueError("Repeated NAVSIM log name or digest")
+     allowed_logs = {r["log"] for r in manifest["navsim_mini"]["logs"] if r["split"] in split_names}
+ 
+     # 6 distinct physical candidate policies: (speed_scale, lateral_offset_m, brake_bias)
+@@ -91,10 +99,11 @@
+     episodes = []
+     for lg in sorted(allowed_logs):
+         p = LOGS_DIR / f"{lg}.pkl"
+-        if not p.exists():
+-            continue
+-        with p.open("rb") as fh:
+-            frames = pickle.load(fh)
++        payload = p.read_bytes()
++        if sha256(payload).hexdigest() != checksums[lg]:
++            raise ValueError(f"NAVSIM log digest mismatch: {lg}")
++        frames = pickle.loads(payload)
++        del payload
+         # Slice log into non-overlapping 12-frame (6-second) episodes
+         for start in range(2, len(frames) - 18, 12):
+             ep_steps = []
+@@ -201,6 +210,7 @@
+                 ], dtype=np.float32)
+ 
+                 ep_steps.append({
++                    "log": lg,
+                     "cands": cands,
+                     "claims": claims,
+                     "rewards": step_rewards,
+@@ -264,7 +274,8 @@
+             tot_c += c
+             tot_p += p
+             tot_col += col
+-            prev_c = min(1.0, c / 5.0)
++            # Cost c[t] uses expert speed at t+4. At t+1 only c[t-3] has matured.
++            prev_c = min(1.0, recs[-3][12] / 5.0) if len(recs) >= 3 else 0.0
+             prev_col = col
+ 
+             recs.append((c_t, m_t, cl_t, fb_t, ep_start, pre_hidden, act["j"], act["z"], act["logp"], act["reward_value"].item(), act["tail_value"].item(), r, c))
+@@ -336,6 +347,15 @@
+ 
+ 
+ def main() -> int:
++    from collections import Counter
++    from experiments.faz0_lock_protocol import audit_session_split_leakage
++
++    logs = json.loads((ROOT / "configs/split_manifest.json").read_bytes())["navsim_mini"]["logs"]
++    if audit_session_split_leakage(logs):
++        raise ValueError("Training blocked: recording sessions overlap across locked splits")
++    counts = Counter(r["split"] for r in logs)
++    if set(counts) != {"train", "validation", "calibration", "test"}:
++        raise ValueError("Expected four nonempty NAVSIM mini splits")
+     from taudrive.contracts.env_config import build_repro_metadata, resolve_cuda_device, verify_frozen_test_split_untouched
+ 
+     device = resolve_cuda_device()
+@@ -343,7 +363,7 @@
+     train_eps = build_real_navsim_episodes(("train",))
+     val_eps = build_real_navsim_episodes(("validation",))
+     test_eps = build_real_navsim_episodes(("test",))
+-    print(f"[E6 REAL NAVSIM] train_episodes={len(train_eps)} (35 logs), val_episodes={len(val_eps)} (7 logs), test_episodes={len(test_eps)} (12 held-out logs)", flush=True)
++    print(f"[E6 REAL NAVSIM] train_episodes={len(train_eps)} ({counts['train']} logs), val_episodes={len(val_eps)} ({counts['validation']} logs), test_episodes={len(test_eps)} ({counts['test']} held-out logs)", flush=True)
+ 
+     methods = [
+         ("Mean_PPO", "mean", 0.0),
+@@ -425,7 +445,7 @@
+         print(f"{m_name:14s} | test_n={len(all_c)} | mean_cost={all_c.mean():.3f} | CVaR90={cv90:.3f} | prog={all_p.mean():.1f}% | coll={all_col.mean()*100:.1f}%", flush=True)
+ 
+     # Save real trained M11 HybridRiskPolicy (CVaR-PPO) checkpoint selected strictly on VALIDATION split (never test!)
+-    selection_split_name = "NAVSIM_mini_validation_7_logs"
++    selection_split_name = f"NAVSIM_mini_validation_{counts['validation']}_logs"
+     verify_frozen_test_split_untouched(selection_split_name)
+     ckpt_dir = ROOT / "outputs" / "checkpoints"
+     ckpt_dir.mkdir(parents=True, exist_ok=True)
+@@ -449,7 +469,7 @@
+             ],
+             "val_seed_cvar_90": [round(float(x), 4) for x in val_seed_cvars],
+             "selection_split": selection_split_name,
+-            "train_split": "NAVSIM_mini_train_35_logs",
++            "train_split": f"NAVSIM_mini_train_{counts['train']}_logs",
+             "repro_metadata": build_repro_metadata(seed=100 + best_idx, extra_config={"n_iters": n_iters, "batch_eps": batch_eps}),
+         },
+         ckpt_dir / "m11_cvar_ppo_navsim.pt",
+@@ -466,7 +486,7 @@
+         v95, cv95, n95 = _cvar(all_c, 0.95)
+         t08_rows.append({
+             "method": m_name,
+-            "dataset": "NAVSIM_mini_test_12_logs",
++            "dataset": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "seeds": "0,1,2",
+             "eval_episodes_total": int(len(all_c)),
+             "mean_cost": round(float(all_c.mean()), 4),
+@@ -485,7 +505,7 @@
+     df_lr = pd.DataFrame(learning_rows)
+     fig, (ax1, ax2) = atlas_figure(
+         "G10", "LEARNING", "Learning",
+-        f"Real NAVSIM mini training episodes (35 logs, n={len(train_eps)} episodes, 3 independent seeds). "
++        f"Real NAVSIM mini training episodes ({counts['train']} logs, n={len(train_eps)} episodes, 3 independent seeds). "
+         f"Solid lines show seed mean; shaded bands span seed min–max.",
+         ncols=2, figsize=(11.5, 5.4),
+         badge="MEASURED  /  REAL NAVSIM MINI (3 SEEDS)",
+@@ -517,7 +537,7 @@
+     # G12 (Atlas style): Risk Trade-Off (per-seed points on held-out 12 test logs)
+     fig, ax = atlas_figure(
+         "G12", "RISK", "Risk trade-off",
+-        f"Held-out NAVSIM mini test split (12 logs, n={len(test_eps)} episodes per seed x 3 seeds). "
++        f"Held-out NAVSIM mini test split ({counts['test']} logs, n={len(test_eps)} episodes per seed x 3 seeds). "
+         f"Lower-right combines higher progress with lower CVaR-90% tail episode cost.",
+         figsize=(10.4, 5.8),
+         badge=f"MEASURED  /  REAL NAVSIM TEST (n={len(test_eps)} x 3 SEEDS)",
+@@ -552,12 +572,12 @@
+     for m_name in ("Mean_PPO", "Lagrange_Mean", "CVaR_PPO"):
+         all_c = np.sort(np.concatenate(eval_by_method[m_name]["costs"]))
+         v90, cv90, n90 = _cvar(all_c, 0.90)
+-        surv = 1.0 - np.arange(1, len(all_c) + 1) / (len(all_c) + 1.0)
++        surv = 1.0 - np.searchsorted(all_c, all_c, side="right") / len(all_c)
+         col = m_colors[m_name]
+         ax.step(all_c, surv, where="post", color=col, lw=2.3, label=f"{m_name} (CVaR90={cv90:.2f}, tail n={n90})")
+         ax.axvline(v90, color=col, linestyle="--", lw=1.2, alpha=0.75)
+-        for x_v, s_v in zip(all_c[::5], surv[::5]):
+-            g24_rows.append({"method": m_name, "cost_x": round(float(x_v), 4), "survival_p": round(float(s_v), 5)})
++        for x_v, s_v in zip(all_c, surv):
++            g24_rows.append({"method": m_name, "cost_x": float(x_v), "survival_p": float(s_v)})
+     ax.set_yscale("log")
+     ax.set_ylim(2e-3, 1.15)
+     ax.set_xlabel("Episode safety cost threshold x")
+@@ -587,19 +607,25 @@
+             abl_scores.append(ev["ep_progs"] - 4.0 * ev["ep_costs"])
+         abl_arr = np.concatenate(abl_scores)
+         diff = base_arr - abl_arr  # Positive = Full τDRIVE better than ablated
+-        lo, hi = _bootstrap_ci(diff, n_boot=2000, seed=42)
++        # Resample recording origins after pooling repeated seeds and clips.
++        from experiments.faz0_lock_protocol import extract_recording_session_id
++        sessions = np.array([extract_recording_session_id(ep[0]["log"]) for ep in test_eps])
++        by_episode = diff.reshape(len(seeds), len(test_eps)).mean(axis=0)
++        by_session = np.array([by_episode[sessions == s].mean() for s in np.unique(sessions)])
++        lo, hi = _bootstrap_ci(by_session, n_boot=2000, seed=42)
+         g29_rows.append({
+             "component": lbl,
+-            "mean_diff_full_minus_ablated": round(float(diff.mean()), 4),
++            "mean_diff_full_minus_ablated": round(float(by_session.mean()), 4),
+             "ci95_low": round(lo, 4),
+             "ci95_high": round(hi, 4),
+             "n_paired_episodes": int(len(diff)),
++            "n_sessions": int(len(by_session)),
+         })
+     df_g29 = pd.DataFrame(g29_rows)
+     fig, ax = atlas_figure(
+         "G29", "ABLATION", "Ablation",
+-        f"Paired episode-level score difference (Full CVaR-PPO minus ablated; score = Progress% − 4·Cost) on held-out NAVSIM test logs "
+-        f"(n={len(base_arr)} paired episodes, 2000-bootstrap 95% CI). Positive favors Full system.",
++        f"Paired session-level score difference (Full CVaR-PPO minus ablated; score = Progress% − 4·Cost) on held-out NAVSIM test logs "
++        f"(n={len(base_arr)} seed-episode pairs, {len(by_session)} sessions, 2000-bootstrap 95% CI). Positive favors Full system.",
+         figsize=(10.4, 5.2),
+         badge=f"MEASURED  /  REAL NAVSIM TEST (n={len(base_arr)} PAIRED)",
+     )
+--- a/experiments/e8_control_benchmark.py
++++ b/experiments/e8_control_benchmark.py
+@@ -37,7 +37,7 @@
+ import matplotlib.pyplot as plt
+ import numpy as np
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+--- a/experiments/faz0_lock_protocol.py
++++ b/experiments/faz0_lock_protocol.py
+@@ -9,6 +9,10 @@
+ import hashlib
+ import json
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ from xml.etree import ElementTree
+@@ -19,10 +23,10 @@
+ import numpy as np
+ 
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-DATASET = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++ROOT = Path(__file__).resolve().parents[1]
++DATASET = Path(_paths["dataset_root"])
+ VENDOR = ROOT / "vendor"
+-CARLA = Path("/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15")
++CARLA = Path(_paths["carla_root"])
+ OUT_TABLES = ROOT / "outputs" / "tables"
+ OUT_FIGS = ROOT / "outputs" / "figures"
+ 
+@@ -137,7 +141,7 @@
+                 "sha256": sha256_file(p),
+             }
+         )
+-    alt_sensor = Path("/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs")
++    alt_sensor = Path(_paths["sensor_blobs_root"])
+     return {
+         "dataset": "NAVSIM_mini",
+         "grouping": "recording_session_origin" if group_by_session else "clip_stem_legacy",
+@@ -195,7 +199,7 @@
+             "repo_commit": "28091c1532e8",
+             "hf_id": "Qwen/Qwen-Drive-1.0-4B (planner-rl)",
+             "training_source": "Pretrained Qwen-Drive-1.0-4B + RL planning expert",
+-            "effective_inputs": "3 cameras (FRONT, FRONT_LEFT, FRONT_RIGHT) x 4 frames + 20-step ego history + 8-D ego_status + nav_cmd",
++            "effective_inputs": "3 cameras (FRONT, FRONT_LEFT, FRONT_RIGHT) x 4 frames + 16-step ego history + 8-D ego_status + nav_cmd",
+             "frozen_layers": "Full VLM + planning expert frozen for G0-G2",
+             "native_output": "50 poses x 0.1s (5.0s, ego forward-left CCW rad) + reasoning text",
+             "local_status": "VERIFIED_GPU1" if "qwen_drive_1_0_4b" in weights_manifest["models"] else "MISSING",
+@@ -333,6 +337,9 @@
+ 
+ 
+ def main() -> int:
++    # A rerun must never reassign a frozen split or refresh its fingerprint.
++    if any((ROOT / "configs" / f).exists() for f in ("split_manifest.json","protocol_lock.json")):
++        raise FileExistsError("Existing frozen split or protocol lock. Use a fresh experiment root.")
+     # Repeatability tolerance check on deterministic M00..M17 fixture pipeline
+     sys.path.insert(0, str(ROOT))
+     from taudrive.runtime.pipeline import PipelineConfig, run_cycle_on_fixture
+@@ -360,7 +367,8 @@
+         "bench2drive": carla_m,
+     }
+     split_path = ROOT / "configs" / "split_manifest.json"
+-    split_path.write_text(json.dumps(split_manifest, indent=2), encoding="utf-8")
++    with split_path.open("x", encoding="utf-8") as f:
++        json.dump(split_manifest, f, indent=2)
+ 
+     protocol_path = ROOT / "configs" / "protocol.json"
+     lock = {
+@@ -377,7 +385,8 @@
+         "risk_cost_units": {"collision": 10.0, "infraction": 2.0, "near_miss": 1.0, "control_failure": 3.0},
+     }
+     lock_path = ROOT / "configs" / "protocol_lock.json"
+-    lock_path.write_text(json.dumps(lock, indent=2), encoding="utf-8")
++    with lock_path.open("x", encoding="utf-8") as f:
++        json.dump(lock, f, indent=2)
+ 
+     write_t01_and_t02()
+     render_g02_coverage(navsim_m, carla_m)
+--- a/experiments/g0_carla_live_eval.py
++++ b/experiments/g0_carla_live_eval.py
+@@ -10,12 +10,16 @@
+ import math
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import subprocess
+ import sys
+ import time
+ 
+-CARLA_ROOT = Path("/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15")
+-TDRIVE_ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++CARLA_ROOT = Path(_paths["carla_root"])
++TDRIVE_ROOT = Path(__file__).resolve().parents[1]
+ OUT_JSON = TDRIVE_ROOT / "outputs" / "g0_carla_live_eval.json"
+ 
+ 
+@@ -82,8 +86,8 @@
+             lane_invasions = []
+             col_sensor = world.spawn_actor(col_bp, carla.Transform(), attach_to=veh)
+             lane_sensor = world.spawn_actor(lane_bp, carla.Transform(), attach_to=veh)
+-            col_sensor.listen(lambda ev: collisions.append(ev.other_actor.type_id))
+-            lane_sensor.listen(lambda ev: lane_invasions.append(len(ev.crossed_lane_markings)))
++            col_sensor.listen(lambda ev, log=collisions: log.append(ev.other_actor.type_id))
++            lane_sensor.listen(lambda ev, log=lane_invasions: log.append(len(ev.crossed_lane_markings)))
+             world.tick()
+ 
+             if agent_name == "C0_BasicAgent":
+--- a/experiments/g0_navsim_multi_eval.py
++++ b/experiments/g0_navsim_multi_eval.py
+@@ -12,6 +12,10 @@
+ import math
+ import os
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import pickle
+ import sys
+ import traceback
+@@ -20,10 +24,10 @@
+ 
+ 
+ def run_version(version: str, max_logs: int = 62) -> None:
+-    root = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-    setup = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57")
++    root = Path(__file__).resolve().parents[1]
++    setup = Path(_paths["setup_root"])
+     vendor = root / "vendor" / version
+-    data = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++    data = Path(_paths["dataset_root"])
+     maps = root / "experiments" / "g0_maps"
+     out = root / "outputs" / f"navsim_multi_{version}"
+     out.mkdir(parents=True, exist_ok=True)
+--- a/experiments/g0_navsim_render_tables_figs.py
++++ b/experiments/g0_navsim_render_tables_figs.py
+@@ -13,7 +13,7 @@
+ import numpy as np
+ 
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ OUT_TABLES = ROOT / "outputs" / "tables"
+ OUT_FIGS = ROOT / "outputs" / "figures"
+ 
+--- a/experiments/g0_verify_checkpoints.py
++++ b/experiments/g0_verify_checkpoints.py
+@@ -9,7 +9,7 @@
+ 
+ 
+ def main() -> int:
+-    root = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++    root = Path(__file__).resolve().parents[1]
+     models = root / "models"
+     out_path = root / "outputs" / "g0_checkpoints_probe.json"
+ 
+--- a/experiments/g0_verify_qwen_drive.py
++++ b/experiments/g0_verify_qwen_drive.py
+@@ -30,7 +30,7 @@
+ 
+ 
+ def main() -> int:
+-    root = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++    root = Path(__file__).resolve().parents[1]
+     model_dir = root / "models" / "qwen_drive_1_0_4b"
+     planner_dir = model_dir / "planner-rl"
+     out_path = root / "outputs" / "g0_qwen_drive_probe.json"
+@@ -67,7 +67,7 @@
+         history_acceleration=hist_a,
+         ego_velocity=(6.0, 0.0),
+         ego_acceleration=(0.0, 0.0),
+-        driving_command=(1.0, 0.0, 0.0, 0.0),
++        driving_command=(0.0, 1.0, 0.0, 0.0),
+         nav_command=0,
+         token="g0_probe_straight_001",
+     )
+--- a/experiments/g2_proposer_eval.py
++++ b/experiments/g2_proposer_eval.py
+@@ -24,7 +24,7 @@
+ from qwen_drive import InferenceMode, QwenDriveForPlanning
+ from qwen_drive.scene import CAMERA_VIEWS, CameraFrame, DrivingScene
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ MODEL_DIR = ROOT / "models" / "qwen_drive_1_0_4b"
+ FIG_DIR = ROOT / "outputs" / "figures"
+ FIG_DIR.mkdir(parents=True, exist_ok=True)
+@@ -57,7 +57,7 @@
+         hist[i, 0] = -speed * dt_back
+         hist_v[i, 0] = speed
+     cmd = [0.0, 0.0, 0.0, 0.0]
+-    cmd[cmd_idx] = 1.0
++    cmd[(1, 0, 2)[cmd_idx]] = 1.0
+     views = {
+         view: [CameraFrame(_road_image(curve_px=curve_px + v_idx * 2, red_light=red_light and v_idx == 0), target_size=(320, 180)) for _ in range(4)]
+         for v_idx, view in enumerate(CAMERA_VIEWS)
+--- a/experiments/g2_recogdrive_b02_probe.py
++++ b/experiments/g2_recogdrive_b02_probe.py
+@@ -4,6 +4,10 @@
+ import datetime
+ import json
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import sys
+ import tempfile
+ import time
+@@ -11,7 +15,7 @@
+ import numpy as np
+ import torch
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "vendor" / "recogdrive"))
+ 
+ 
+@@ -103,7 +107,7 @@
+         }
+ 
+     env_cfg_path = ROOT / "configs" / "environment.json"
+-    sensor_blobs_dir = Path("/media/otonom/DATADRIVE1/taudrive_datasets/openscene/openscene-v1.1/sensor_blobs/mini")
++    sensor_blobs_dir = Path(_paths["sensor_blobs_root"]) / "mini"
+     if env_cfg_path.is_file():
+         ecfg = json.loads(env_cfg_path.read_text(encoding="utf-8"))
+         if "sensor_blobs_root" in ecfg:
+--- a/experiments/g2_render_proposer_figs.py
++++ b/experiments/g2_render_proposer_figs.py
+@@ -10,7 +10,7 @@
+ import numpy as np
+ import pandas as pd
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ IN_JSON = ROOT / "outputs" / "g2_qwen_drive_proposer_eval.json"
+ FIG_DIR = ROOT / "outputs" / "figures"
+ FIG_DIR.mkdir(parents=True, exist_ok=True)
+@@ -18,7 +18,7 @@
+ 
+ def save_fig(fig: plt.Figure, name: str) -> None:
+     for ext in ("pdf", "svg", "png"):
+-        fig.savefig(FIG_DIR / f"{name}.{ext}", dpi=220, bbox_inches="tight")
++        fig.savefig(FIG_DIR / f"{name}.{ext}", dpi=300, bbox_inches="tight")
+     plt.close(fig)
+ 
+ 
+--- a/experiments/g3_semantics_benchmark.py
++++ b/experiments/g3_semantics_benchmark.py
+@@ -25,7 +25,7 @@
+ import torch
+ import torch.nn.functional as F
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+--- a/experiments/g5_runtime_xai_benchmark.py
++++ b/experiments/g5_runtime_xai_benchmark.py
+@@ -3,7 +3,7 @@
+ 
+ Outputs:
+ - outputs/tables/T09_xai.csv
+-- outputs/tables/T11_compute_cost.csv
++- outputs/tables/T11_proxy.csv
+ - outputs/figures/G01.{pdf,svg,png} (Decision architecture flow)
+ - outputs/figures/G17.{pdf,svg,png} (Occluded pedestrian 4-moment BEV & claim panel)
+ - outputs/figures/G20.{pdf,svg,png} (Information age: M23 on vs off)
+@@ -26,7 +26,7 @@
+ import matplotlib.pyplot as plt
+ import numpy as np
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+@@ -202,12 +202,12 @@
+ 
+ 
+ def run_profiles_p0_p3() -> list[dict]:
+-    """E12: Benchmark P0..P3 real wall-clock timings & planner call counts across 12 cycles."""
++    """E12: Illustrative proxy with assumed counts, not a measurement."""
+     fixture = build_fixtures()["straight"]
+     # Incorporate real measured GPU latencies from G0 probes (Qwen-Drive 2215 ms, AutoE2E compact 0.08 ms)
+     qd = json.loads((ROOT / "outputs" / "g0_qwen_drive_probe.json").read_text(encoding="utf-8"))
+     t12 = list(csv.DictReader((OUT_TABLES / "T12_vlm_comparison.csv").open(encoding="utf-8")))
+-    compact_ms = float(t12[0]["latency_ms_per_scene"])
++    compact_ms = float(t12[0]["latency_p50_ms"])
+     vlm_ms = float(qd["reasoning_planning"]["latency_s"]) * 1000.0
+ 
+     profiles = [
+@@ -246,7 +246,7 @@
+                 "planner_calls_per_12": planner_calls,
+                 "semantic_calls_per_12": sem_calls,
+                 "dropped_requests": 0 if pname in ("P0", "P2", "P3") else 2,
+-                "risk_index": risk_proxy,
++                "risk_index": risk_proxy, "measurement_kind": "illustrative_proxy",
+             }
+         )
+     return rows
+@@ -326,7 +326,7 @@
+         ax.spines[["top", "right"]].set_visible(False)
+     fig.suptitle("G17 · Occluded Crosswalk Four-Moment Sequence (C08 / E5 / M06 Grounding)", fontsize=11)
+     for ext in ("pdf", "svg", "png"):
+-        fig.savefig(OUT_FIGS / f"G17.{ext}", dpi=300)
++        fig.savefig(OUT_FIGS / f"G17_fixture.{ext}", dpi=300)
+     plt.close(fig)
+ 
+ 
+@@ -410,7 +410,7 @@
+ 
+     # G23, G30 & T11: Profiles P0-P3
+     t11_rows = run_profiles_p0_p3()
+-    with (OUT_TABLES / "T11_compute_cost.csv").open("w", newline="", encoding="utf-8") as fh:
++    with (OUT_TABLES / "T11_proxy.csv").open("w", newline="", encoding="utf-8") as fh:
+         w = csv.DictWriter(fh, fieldnames=list(t11_rows[0].keys()))
+         w.writeheader()
+         w.writerows(t11_rows)
+@@ -421,12 +421,12 @@
+     ax.set_xscale("log")
+     ax.set_xlabel("End-to-end p95 latency (ms, log scale)")
+     ax.set_ylabel("Normalized risk proxy")
+-    ax.set_title("G23 · Runtime Profiles P0–P3 Latency vs Risk (E12, measured GPU+acados)")
++    ax.set_title("G23 · Runtime Profiles P0–P3 Latency vs Risk (E12, illustrative proxy)")
+     ax.spines[["top", "right"]].set_visible(False)
+     ax.grid(alpha=0.2)
+     ax.legend(frameon=False, fontsize=8)
+     for ext in ("pdf", "svg", "png"):
+-        fig.savefig(OUT_FIGS / f"G23.{ext}", dpi=300)
++        fig.savefig(OUT_FIGS / f"G23_proxy.{ext}", dpi=300)
+     plt.close(fig)
+ 
+     fig, ax = plt.subplots(figsize=(7.2, 4.2), layout="constrained")
+@@ -444,7 +444,7 @@
+     ax.grid(axis="y", alpha=0.2)
+     ax.legend(frameon=False, fontsize=8)
+     for ext in ("pdf", "svg", "png"):
+-        fig.savefig(OUT_FIGS / f"G30.{ext}", dpi=300)
++        fig.savefig(OUT_FIGS / f"G30_proxy.{ext}", dpi=300)
+     plt.close(fig)
+ 
+     print("G5_G6_COMPLETE", flush=True)
+--- a/experiments/render_atlas_carla_and_master_pdf.py
++++ b/experiments/render_atlas_carla_and_master_pdf.py
+@@ -19,7 +19,7 @@
+ import pandas as pd
+ from PIL import Image
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+@@ -69,11 +69,11 @@
+         if "distance_m" not in r:
+             r["distance_m"] = float(r.get("traveled_m", 0.0))
+         if "max_lat_accel_mps2" not in r:
+-            r["max_lat_accel_mps2"] = float(r.get("max_abs_lat_accel_mps2", 0.0))
++            r["max_lat_accel_mps2"] = float(r.get("max_abs_lat_accel_mps2", float("nan")))
+         if "p95_jerk_mps3" not in r:
+             r["p95_jerk_mps3"] = float("nan")
+         if "m22_wrong_accept" not in r:
+-            r["m22_wrong_accept"] = 0
++            r["m22_wrong_accept"] = float("nan")
+         s_stop, r_comp, d_succ, p_fail = classify_carla_outcome(
+             scenario=str(r["scenario"]),
+             progress_pct=float(r.get("route_completion_pct", 0.0)),
+@@ -82,7 +82,7 @@
+             n_li=int(r.get("lane_invasions", 0)),
+             min_clearance=r.get("min_clearance_m"),
+         )
+-        r["safe_stop"] = s_stop
++        r["collision_free"] = s_stop
+         r["route_completed"] = r_comp
+         r["success"] = d_succ
+         r["primary_failure"] = p_fail
+@@ -137,20 +137,20 @@
+             "matched_all_ds_mean": round(float(sub["driving_score"].mean()), 2),
+             "urban_completion_pct": round(float(urb["route_completion_pct"].mean()), 2),
+             "urban_success_pct": round(float(urb["success"].mean() * 100.0), 2),
+-            "matched_safe_stop_pct": round(float(sub["safe_stop"].mean() * 100.0), 2),
++            "matched_collision_free_pct": round(float(sub["collision_free"].mean() * 100.0), 2),
+             "matched_success_pct": round(float(sub["success"].mean() * 100.0), 2),
+             "total_distance_km": round(tot_km, 4),
+             "total_collisions": tot_col,
+             "collisions_per_100km": round(100.0 * tot_col / tot_km, 2),
+             "lat_rmse_m": round(float(sub["lat_rmse_m"].mean()), 3),
+-            "max_lat_accel_mps2": round(float(sub["max_lat_accel_mps2"].mean()), 3),
++            "max_lat_accel_mps2": round(float(sub["max_lat_accel_mps2"].max()), 3),
+             "p95_jerk_mps3": round(float(sub["p95_jerk_mps3"].dropna().mean()), 3) if sub["p95_jerk_mps3"].notna().any() else 0.0,
+             "cycle_p50_ms": round(float(sub["total_p50_ms"].dropna().mean()), 3),
+             "cycle_p95_ms": round(float(sub["total_p95_ms"].dropna().mean()), 3),
+             "m14_solve_p50_ms": round(float(sub["solve_p50_ms"].dropna().mean()), 3) if sub["solve_p50_ms"].notna().any() else "",
+             "m17_trace_ok_pct": m17_rate,
+-            "m22_wrong_accepts": int(sub_all["m22_wrong_accept"].sum()),
+-            "status": "MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23",
++            "m22_wrong_accepts": sub_all["m22_wrong_accept"].sum(min_count=len(sub_all)),
++            "status": "CARLA_CUSTOM_EPISODE_AGGREGATES",
+         })
+     # Include strictly matched live 3-camera C4_QwenDrive_acados_NMPC row if present!
+     if "C4_QwenDrive_acados_NMPC" in df["agent"].unique():
+@@ -176,14 +176,14 @@
+             "total_collisions": c4_col,
+             "collisions_per_100km": round(100.0 * c4_col / c4_km, 2),
+             "lat_rmse_m": round(float(c4_sub["lat_rmse_m"].mean()), 3),
+-            "max_lat_accel_mps2": round(float(c4_sub["max_lat_accel_mps2"].mean()), 3),
++            "max_lat_accel_mps2": round(float(c4_sub["max_lat_accel_mps2"].max()), 3),
+             "p95_jerk_mps3": round(float(c4_sub["p95_jerk_mps3"].mean()), 3),
+             "cycle_p50_ms": round(float(c4_sub["total_p50_ms"].dropna().mean()), 3),
+             "cycle_p95_ms": round(float(c4_sub["total_p95_ms"].dropna().mean()), 3),
+             "m14_solve_p50_ms": round(float(c4_sub["solve_p50_ms"].dropna().mean()), 3) if c4_sub["solve_p50_ms"].notna().any() else "",
+             "m17_trace_ok_pct": round(float(c4_sub["m17_ok"].mean() * 100.0), 1),
+-            "m22_wrong_accepts": int(c4_sub["m22_wrong_accept"].sum()),
+-            "status": f"MEASURED_LIVE_3CAM_QWEN_DRIVE_MATCHED_{len(c4_sub)}EPS",
++            "m22_wrong_accepts": c4_sub["m22_wrong_accept"].sum(min_count=len(c4_sub)),
++            "status": f"MEASURED_LIVE_3CAM_QWEN_DRIVE_SUBSET_{len(c4_sub)}EPS",
+         })
+     for missing_m, reason in (
+         ("C9_SimLingo", "NOT_MEASURED_MISSING_SIMLINGO_WEIGHTS"),
+@@ -192,13 +192,14 @@
+     ):
+         t06_rows.append({"method": missing_m, "n_episodes_total": 0, "status": reason})
+     t06_df = pd.DataFrame(t06_rows)
++    t06_df["percentile_aggregation"] = "mean_of_episode_percentiles"
+     t06_df.to_csv(TAB / "T06_carla.csv", index=False)
+ 
+     # ---- G11: Closed-loop CARLA (Success % & Driving Score across all matched multi-route towns) ----
+     fig, (ax1, ax2) = atlas_figure(
+         "G11", "CARLA", "Closed loop",
+         f"Live CARLA 0.9.15 synchronous 20 Hz closed-loop evaluation across {n_towns} towns ({n_routes_per_ag} long-horizon routes/agent, "
+-        f"up to 14 s/route; 2,000-bootstrap 95% CIs). C3/C6/C8 run the full M00–M23 stack + compiled acados NMPC.",
++        f"up to 14 s/route; 2,000-bootstrap 95% CIs). Custom success criteria. Simulator actor inputs for C3/C6/C8.",
+         ncols=2, figsize=(11.5, 5.6),
+         badge=f"MEASURED  /  LIVE CARLA 0.9.15 ({n_towns} TOWNS, {n_routes_per_ag} ROUTES)",
+     )
+@@ -366,7 +367,7 @@
+     finish_and_save(fig, FIG, "G34", g34_df)
+ 
+     # ---- G35: Collision Exposure & G36: Route Completion ----
+-    meas_t06 = t06_df[t06_df["status"] == "MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23"].copy()
++    meas_t06 = t06_df[t06_df["status"] == "CARLA_CUSTOM_EPISODE_AGGREGATES"].copy()
+     n_m5_each = int(meas_t06["n_matched_episodes"].iloc[0]) if len(meas_t06) else 0
+     fig, ax = atlas_figure(
+         "G35", "ARCHITECTURE COMPARISON", "Collision exposure",
+@@ -403,7 +404,7 @@
+     # ---- G37: Ride Comfort & Tracking (Lat RMSE, Peak Lat Accel, p95 Jerk) ----
+     fig, axes = atlas_figure(
+         "G37", "ARCHITECTURE COMPARISON", "Ride comfort",
+-        f"Measured cross-track RMSE (m), peak lateral acceleration (m/s²), and p95 longitudinal jerk (m/s³) across {n_m5_each} strictly matched live CARLA 0.9.15 scenarios/method (20 Hz). Lower is smoother.",
++        f"Measured cross-track RMSE (m), peak lateral acceleration (m/s²), and Mean episode p95 jerk (m/s³) across {n_m5_each} strictly matched live CARLA 0.9.15 scenarios/method (20 Hz). Lower is smoother.",
+         ncols=3, figsize=(12.2, 5.2),
+         badge=f"MEASURED  /  LIVE CARLA 0.9.15 ({n_m5_each} MATCHED/METHOD)",
+     )
+@@ -413,7 +414,7 @@
+     for ax, col_name, ylabel in zip(
+         axes,
+         ("lat_rmse_m", "max_lat_accel_mps2", "p95_jerk_mps3"),
+-        ("Lateral tracking RMSE (m)", "Peak lateral accel (m/s²)", "p95 longitudinal jerk (m/s³)"),
++        ("Lateral tracking RMSE (m)", "Peak lateral accel (m/s²)", "Mean episode p95 jerk (m/s³)"),
+     ):
+         ax.bar(x, meas_t06[col_name], color=cols5, width=0.56)
+         for i, v in enumerate(meas_t06[col_name]):
+@@ -463,7 +464,7 @@
+         figsize=(10.8, 5.4),
+         badge="MEASURED  /  FULL M00–M23 LIVE LATENCY",
+     )
+-    pct_cols = [("cycle_p50_ms", "Full cycle median (p50)"), ("cycle_p95_ms", "Full cycle 95th pct (p95)")]
++    pct_cols = [("cycle_p50_ms", "Mean episode p50"), ("cycle_p95_ms", "Mean episode p95")]
+     xp = np.arange(len(pct_cols))
+     w = 0.15
+     for idx_a, ag in enumerate(agents_all):
+--- a/experiments/render_atlas_core.py
++++ b/experiments/render_atlas_core.py
+@@ -10,6 +10,10 @@
+ 
+ import json
+ from pathlib import Path
++import sys as _sys
++_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
++from taudrive.contracts.env_config import load_environment_config
++_paths = load_environment_config()
+ import sys
+ 
+ import matplotlib.patches as patches
+@@ -44,10 +48,10 @@
+         "G01",
+         "SYSTEM & DATA",
+         "Decision architecture",
+-        "Deployed TAUDRIVE pipeline verified across the full unit/integration/audit test suite and G7 bit-exact clean-room replay. "
++        "Design overview. Runtime coverage differs by evaluation path. "
+         "M13 rechecks the reference; M22 enforces timing and single-authority gating before M15 writes a command.",
+         figsize=(11.2, 5.8),
+-        badge="DEPLOYED ARCHITECTURE  /  VERIFIED SUITE PASS",
++        badge="REFERENCE DESIGN  /  PATH-DEPENDENT",
+     )
+     ax.set_xlim(0, 10.6)
+     ax.set_ylim(0, 4.6)
+@@ -94,7 +98,7 @@
+ def render_g02_coverage() -> None:
+     df = pd.read_csv(FIG / "G02_coverage.csv")
+     # Also check how many Bench2Drive maps now exist after AdditionalMaps extraction!
+-    carla_maps = Path("/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Content/Carla/Maps")
++    carla_maps = Path(_paths["carla_root"]) / "CarlaUE4/Content/Carla/Maps"
+     has_add = (carla_maps / "Town06.umap").exists()
+     nav = df[df["dataset"] == "NAVSIM_mini_logs"].set_index("split")
+     splits = ["train", "calibration", "validation", "test"]
+@@ -109,7 +113,7 @@
+         "G02",
+         "SYSTEM & DATA",
+         "Coverage",
+-        f"Locked connected-group splits (configs/split_manifest.json). NAVSIM mini: 62 logs ({sum(frames_nav):,} frames, 0 missing). "
++        f"Recorded log splits (session overlap possible) (configs/split_manifest.json). NAVSIM mini: 62 logs ({sum(frames_nav):,} frames, 0 missing). "
+         f"Bench2Drive 0.0.4: 23 initial local routes + AdditionalMaps_0.9.15 installed={has_add}.",
+         ncols=2,
+         figsize=(11.4, 5.5),
+@@ -215,7 +219,7 @@
+             })
+         if h_v1:
+             v1_keys = (
+-                ("N3_QwenDrive_RL_s0", "MEASURED_REAL_3CAM_FLOW_A_NAVSIM_V1_1"),
++                ("N3_QwenDrive_RL_s0", "RECORDED_FLOW_A_VIEWS_UNVERIFIED"),
+                 ("N4_ReCogDrive_2B_RL_s0", "MEASURED_REAL_CAM_DIFFUSION_B_NAVSIM_V1_1"),
+                 ("N5_Hetero_Dual_Heuristic", "MEASURED_REAL_HETERO_DUAL_A_PLUS_B_V1_1"),
+                 ("N8_tauDRIVE_Hetero_RiskSelect", "MEASURED_REAL_HETERO_TAUDRIVE_V1_1"),
+@@ -240,7 +244,7 @@
+                     "pdms_mean": round(float(np.mean(sc)), 4), "ci95_low": round(lo, 4), "ci95_high": round(hi, 4),
+                     "ade_4s_m": round(float(np.mean([s[key]["ade_4s"] for s in q_v1["scenes"]])), 4),
+                     "fde_4s_m": round(float(np.mean([s[key]["fde_4s"] for s in q_v1["scenes"]])), 4),
+-                    "status": "MEASURED_REAL_3CAM_OFFICIAL_NAVSIM_V1_1",
++                    "status": "RECORDED_FLOW_A_VIEWS_UNVERIFIED",
+                 })
+     t03_df = pd.DataFrame(t03_rows)
+     t03_df.to_csv(TAB / "T03_navsim_v1_1.csv", index=False)
+@@ -341,10 +345,10 @@
+     mat_arr = np.asarray(heat_mat, dtype=float)
+     fig, ax = atlas_figure(
+         "G04", "NAVSIM", "NAVSIM v2.1.2",
+-        "Official NAVSIM v2.1.2 reactive stage-1 EPDMS & subscore heatmap (0–100) across all 62 matched real-camera mini logs. "
++        "NAVSIM v2.1.2 reactive stage-1 PDM & subscore heatmap (0–100) across all 62 matched real-camera mini logs. "
+         "Compares N0, N1, Flow A (Qwen-Drive-1.0-4B), Diffusion B (ReCogDrive-2B-RL), Hetero Dual, τDRIVE & Oracle K=12.",
+         figsize=(12.2, 5.8),
+-        badge="MEASURED  /  OFFICIAL NAVSIM v2.1.2 REACTIVE (n=62)",
++        badge="MINI  /  STAGE 1 ONLY (n=62)",
+         left=0.25,
+     )
+     ax.imshow(mat_arr, cmap="GnBu", vmin=30, vmax=100, aspect="auto")
+@@ -709,10 +713,10 @@
+     df25 = pd.read_csv(TAB / "T09_xai.csv")
+     fig, (ax1, ax2) = atlas_figure(
+         "G25", "EXPLANATION", "Counterfactual effect",
+-        "Real M11/M18 paired counterfactual claim interventions (n=30 scenes). Null control = 0.000; irrelevant claim = 0.010 (0% switch); "
++        "Synthetic M11 paired claim interventions (n=30 feature pairs). Null control = 0.000; irrelevant claim = 0.010 (0% switch); "
+         "removing/flipping causal claim shifts probability by 0.101–0.183 and switches selected candidate in 30–53.3% of scenes.",
+         ncols=2, figsize=(11.4, 5.4),
+-        badge="MEASURED  /  REAL M11 + M18 REPLAY (n=30)",
++        badge="SYNTHETIC M11  /  TWO CANDIDATES",
+     )
+     x = np.arange(len(df25))
+     lbls25 = ["Null\ncontrol", "Remove\nirrelevant", "Remove\ncausal", "Flip causal\n→ supported"]
+@@ -743,33 +747,33 @@
+         g44_rows.append({
+             "scenario": sc,
+             "m00_provenance": int(met["m00_accepted"]),
+-            "m06_evidence_linked": int(len(met["m06_statuses"]) > 0),
+-            "m22_single_authority": int(met["m22_authorized"]),
++            "m06_status_present": int(len(met["m06_statuses"]) > 0),
++            "m22_authorized": int(met["m22_authorized"]),
+             "m15_single_write": int(met["m15_dispatch_count"] == 1),
+             "m17_trace_available": int(met["m17_ok"]),
+-            "g7_bit_exact_replay": int(item["g16_exact"] and item["m14_status"] == 0),
++            "g16_exact_and_solver_ok": int(item["g16_exact"] and item["m14_status"] == 0),
+         })
+     df44 = pd.DataFrame(g44_rows)
+     df44.to_csv(TAB / "T18_errors_traceability.csv", index=False)
+ 
+     metrics_g44 = [
+         ("Trace available\n(M17)", df44["m17_trace_available"].mean() * 100),
+-        ("Evidence linked\n(M06)", df44["m06_evidence_linked"].mean() * 100),
+-        ("Single authority\n(M22+M15)", df44["m22_single_authority"].mean() * 100),
+-        ("Bit-exact replay\n(G7)", df44["g7_bit_exact_replay"].mean() * 100),
++        ("Status recorded\n(M06)", df44["m06_status_present"].mean() * 100),
++        ("Authorized\n(M22)", df44["m22_authorized"].mean() * 100),
++        ("G16 match + solve\n(G7)", df44["g16_exact_and_solver_ok"].mean() * 100),
+     ]
+     fig, ax = atlas_figure(
+         "G44", "ARCHITECTURE COMPARISON", "Explanation and traceability",
+-        "Real audited τDRIVE decision traces across 4 canonical fixtures + G7 clean-room bit-exact replay (0 differences). "
++        "Four recorded fixtures. G16 comparison covers candidates only. "
+         "Autoware/UniAD/SimLingo logging adapters omitted (not installed/runnable on this host).",
+         figsize=(10.2, 5.4),
+-        badge="MEASURED  /  G7 CLEAN-ROOM AUDIT",
++        badge="MEASURED  /  RECORDED FIXTURES",
+     )
+     x = np.arange(len(metrics_g44))
+     vals = [m[1] for m in metrics_g44]
+     ax.bar(x, vals, color=[ATLAS_COLORS["teal"], ATLAS_COLORS["indigo"], ATLAS_COLORS["navy"], ATLAS_COLORS["emerald"]], width=0.52)
+     for i, v in enumerate(vals):
+-        ax.text(i, v + 2.0, f"{v:.0f}% (4/4)", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=ATLAS_COLORS["navy"])
++        ax.text(i, v + 2.0, f"{v:.0f}%", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=ATLAS_COLORS["navy"])
+     ax.set_xticks(x)
+     ax.set_xticklabels([m[0] for m in metrics_g44])
+     ax.set_ylim(0, 118)
+--- a/src/taudrive/_acados_init.py
++++ b/src/taudrive/_acados_init.py
+@@ -27,7 +27,7 @@
+                     return str(candidate)
+         except (OSError, ValueError) as exc:
+             _LOG.debug("Failed reading acados path from environment.json: %s", exc)
+-    return "/media/otonom/DATADRIVE1/taudrive_cache/acados"
++    return str(Path(__file__).resolve().parents[2] / "vendor/acados")
+ 
+ 
+ _ACADOS_DIR = os.environ.setdefault("ACADOS_SOURCE_DIR", _resolve_acados_dir())
+--- a/src/taudrive/contracts/__init__.py
++++ b/src/taudrive/contracts/__init__.py
+@@ -13,22 +13,36 @@
+     unwrap_angles,
+     wrap_angle,
+ )
+-from .schema import (
+-    AcceptedReferencePacket,
+-    ActorEvidencePacket,
+-    AppliedCommandPacket,
+-    AuthorizationPacket,
+-    CandidateSetPacket,
+-    ClaimSetPacket,
+-    ControlResultPacket,
+-    ForecastEvidencePacket,
+-    GroundedClaimPacket,
+-    NativeTrajectorySetPacket,
+-    PacketHeader,
+-    PolicyProposalPacket,
+-    RunManifest,
+-    SceneEnvelopePacket,
+-)
++from typing import TYPE_CHECKING
++
++# NAVSIM and CARLA workers need environment paths without the schema runtime.
++if TYPE_CHECKING:
++    from .schema import (
++        AcceptedReferencePacket,
++        ActorEvidencePacket,
++        AppliedCommandPacket,
++        AuthorizationPacket,
++        CandidateSetPacket,
++        ClaimSetPacket,
++        ControlResultPacket,
++        ForecastEvidencePacket,
++        GroundedClaimPacket,
++        NativeTrajectorySetPacket,
++        PacketHeader,
++        PolicyProposalPacket,
++        RunManifest,
++        SceneEnvelopePacket,
++    )
++
++
++def __getattr__(name):
++    if name in __all__:
++        from . import schema
++        value = getattr(schema, name)
++        globals()[name] = value
++        return value
++    raise AttributeError(name)
++
+ 
+ __all__ = [
+     "AcceptedReferencePacket",
+--- a/src/taudrive/contracts/env_config.py
++++ b/src/taudrive/contracts/env_config.py
+@@ -123,15 +123,15 @@
+     for b_key, b_val in benches_cfg.get("benchmarks", {}).items():
+         if isinstance(b_val, dict) and "commit" in b_val:
+             commits[b_key] = str(b_val["commit"])
+-    pins_p = Path(env_cfg.get("reference_root", "")) / "07_Paket_Kurulumu" / "source_pins.json"
++    pins_p = Path(env_cfg.get("reference_root", "")) / "05_Sablonlar" / "source_pins.json"
+     if pins_p.is_file():
+         try:
+             pins = json.loads(pins_p.read_text(encoding="utf-8"))
+-            for repo_name, repo_meta in pins.get("repositories", {}).items():
++            for repo_name, repo_meta in pins.get("repositories", pins).items():
+                 if isinstance(repo_meta, dict) and "commit" in repo_meta:
+                     commits.setdefault(repo_name, str(repo_meta["commit"]))
+-        except (OSError, ValueError):
+-            pass
++        except (OSError, ValueError) as exc:
++            raise ValueError(f"Invalid source pin metadata at {pins_p}") from exc
+ 
+     snap = {
+         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+@@ -149,3 +149,13 @@
+         json.dumps(snap, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+     ).hexdigest()
+     return snap
++
++
++def require_session_disjoint(records: list[dict]) -> None:
++    """Reject reuse of a continuous vehicle recording across experiment splits."""
++    owners = {}
++    for row in records:
++        parts = row["log"].split("_")
++        key = "_".join(parts[:2]) if len(parts)>1 and parts[1].startswith("veh-") else row["log"]
++        if owners.setdefault(key, row["split"]) != row["split"]:
++            raise ValueError(f"Training blocked: recording sessions overlap at {key}")
+--- a/src/taudrive/semantics/teacher.py
++++ b/src/taudrive/semantics/teacher.py
+@@ -6,6 +6,7 @@
+ from hashlib import sha256
+ from itertools import count
+ import json
++import logging
+ from math import isfinite
+ from typing import Callable, Optional
+ 
+--- a/workers/qwen_drive_carla_worker.py
++++ b/workers/qwen_drive_carla_worker.py
+@@ -2,7 +2,7 @@
+ 
+ Runs inside envs/qwen_drive on GPU 1 (TCP port 9106).
+ Maintains a rolling 4-frame history of 3 live CARLA RGB cameras (CAM_F0, CAM_L0, CAM_R0)
+-plus 20-step ego pose/velocity/acceleration history per episode, runs REAL Qwen-Drive-1.0-4B
++plus 16-step ego pose/velocity/acceleration history per episode, runs REAL Qwen-Drive-1.0-4B
+ (planner-rl, InferenceMode.DIRECT_PLANNING) in bfloat16, and returns the predicted 50-step
+ (5.0 s @ 0.1 s) ego-frame trajectory (x, y, yaw) and measured GPU latency.
+ """
+@@ -25,7 +25,7 @@
+ from qwen_drive import InferenceMode, QwenDriveForPlanning
+ from qwen_drive.scene import CAMERA_VIEWS, CameraFrame, DrivingScene
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ MODEL_DIR = ROOT / "models" / "qwen_drive_1_0_4b"
+ 
+ 
+@@ -64,24 +64,18 @@
+ 
+     def infer(self, req: dict) -> dict:
+         t0 = time.perf_counter()
+-        # Update 3-camera rolling 4-frame buffer
+-        imgs = req["images_b64"]
+-        for k in ("front", "front_left", "front_right"):
+-            im = _decode_rgb(imgs[k])
+-            buf = self.img_hist[k]
+-            if not buf:
+-                for _ in range(4):
+-                    buf.append(im)
+-            else:
+-                buf.append(im)
+-
+-        # Update 20-step ego world pose buffer (right-handed: x, y, yaw_rad, vx, vy, ax, ay)
+-        ep = req["ego_pose"]  # [x, y, yaw_rad, vx_ego, vy_ego, ax_ego, ay_ego]
+-        if not self.pose_hist:
+-            for _ in range(self.n_hist):
+-                self.pose_hist.append(tuple(float(v) for v in ep))
+-        else:
+-            self.pose_hist.append(tuple(float(v) for v in ep))
++        # Decode and validate the whole request before mutating episode state.
++        full = "images_2hz" in req or "poses_10hz" in req
++        raw = req["images_2hz"] if full else {k:[v] for k,v in req["images_b64"].items()}
++        poses = np.asarray(req["poses_10hz"] if full else [req["ego_pose"]], dtype=float)
++        if poses.shape != (self.n_hist if full else 1, 7) or not np.isfinite(poses).all():
++            raise ValueError("invalid odometry history")
++        if any(len(raw[k]) != (4 if full else 1) for k in self.img_hist):
++            raise ValueError("invalid camera history")
++        decoded = {k:[_decode_rgb(v) for v in raw[k]] for k in self.img_hist}
++        for k,buf in self.img_hist.items():
++            buf.extend(decoded[k] * (4 if not full and not buf else 1))
++        self.pose_hist.extend(list(map(tuple,poses)) * (self.n_hist if not full and not self.pose_hist else 1))
+ 
+         cx, cy, cyaw, cvx, cvy, cax, cay = self.pose_hist[-1]
+         cos_y, sin_y = math.cos(-cyaw), math.sin(-cyaw)
+@@ -146,6 +140,8 @@
+             out = self.model.run(InferenceMode.DIRECT_PLANNING, scene=scene, num_samples=num_samples)
+         trajs = np.asarray(out.trajectories, dtype=np.float64)  # (K, 50, 3)
+         lat_ms = (time.perf_counter() - t0) * 1000.0
++        if trajs.shape != (num_samples, 50, 3) or not np.isfinite(trajs).all():
++            raise ValueError("invalid planner trajectory")
+         self.last_traj = np.round(trajs[0], 4).tolist()
+         return {
+             "ok": True,
+--- a/workers/solver.py
++++ b/workers/solver.py
+@@ -361,21 +361,20 @@
+             ref_yaws.append(ref_yaws[-1] + dy)
+ 
+         if can_warm:
+-            # Explicit shifted primal/dual warm-start (x, u, pi, lam, t)
++            # Shift supported primal/dual fields. Current acados manages t internally.
+             xs = [solver.get(k, "x") for k in range(n + 1)]
+             us = [solver.get(k, "u") for k in range(n)]
+             pis = [solver.get(k, "pi") for k in range(n)]
+             lams = [solver.get(k, "lam") for k in range(n + 1)]
+-            ts = [solver.get(k, "t") for k in range(n + 1)]
+             solver.set(0, "x", x0)
+             for k in range(n):
+                 solver.set(k + 1, "x", xs[min(k + 2, n)])
+                 solver.set(k, "u", us[min(k + 1, n - 1)])
+                 solver.set(k, "pi", pis[min(k + 1, n - 1)])
+-                solver.set(k, "lam", lams[min(k + 1, n)])
+-                solver.set(k, "t", ts[min(k + 1, n)])
+-            solver.set(n, "lam", lams[n])
+-            solver.set(n, "t", ts[n])
++                # Initial equality and terminal constraints have distinct layouts.
++                # Retain their own multipliers instead of copying incompatible stages.
++                if 0 < k < n - 1 and lams[k].shape == lams[k + 1].shape:
++                    solver.set(k, "lam", lams[k + 1])
+         else:
+             solver.set(0, "x", x0)
+             for k in range(n):
+--- a/workers/taudrive_carla_server.py
++++ b/workers/taudrive_carla_server.py
+@@ -45,7 +45,7 @@
+ 
+ _LOG = logging.getLogger(__name__)
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+@@ -1253,18 +1253,7 @@
+             tuple(alt_paths),
+             m13_snap,
+         )
+-        # If M13 rejected all due to severe obstacle proximity, explicitly generate safe independent stop ref
+-        if not accepted_ref.accepted:
+-            ind_path = _independent_brake(m13_snap)
+-            accepted_ref = m13.AcceptedReference(
+-                accepted=True,
+-                reference_id=f"ref_indep:{self.episode_id}:{cycle_num}",
+-                path=ind_path,
+-                source="independent_brake",
+-                attempts=accepted_ref.attempts,
+-                provenance=accepted_ref.provenance,
+-                failure="fallback_independent_brake",
+-            )
++        # M13 already checks the independent brake. Never promote a rejected path.
+         ref_ev = self.dlog.append_event(
+             {
+                 "id": accepted_ref.reference_id or f"ref:none:{cycle_num}",
+@@ -1297,7 +1286,7 @@
+         else:
+             if (hazard_status == "CONTRADICTED" and min_front_dist < 18.0) or ego_red_light:
+                 ref_scale = 0.0 if (ego_red_light or min_front_dist < 6.5) else max(0.0, (min_front_dist - 6.0) / 12.0)
+-        if accepted_ref.source == "independent_brake":
++        if not accepted_ref.accepted or accepted_ref.source == "independent_brake":
+             ref_scale = 0.0
+         both_planners_dropped = bool(faults.get("drop_flow")) and bool(faults.get("drop_diffusion"))
+         fail_closed_sensor_fault = invalid_ego_state or all_cams_dropped or both_planners_dropped
+@@ -1310,7 +1299,7 @@
+         dt = self.m14_settings.step_ns / 1e9
+         ctrl_dt = 0.05  # Exact 20 Hz CARLA actuation period (50 ms), distinct from 0.1 s NMPC stage step
+         ref_times = tuple(round(0.1 * i, 1) for i in range(1, n_stages + 1))
+-        if mode == "C4_QwenDrive_acados_NMPC" and ext_traj is not None and len(ext_traj) >= n_stages and accepted_ref.source != "independent_brake" and not fail_closed_sensor_fault:
++        if accepted_ref.accepted and mode == "C4_QwenDrive_acados_NMPC" and ext_traj is not None and len(ext_traj) >= n_stages and accepted_ref.source != "independent_brake" and not fail_closed_sensor_fault:
+             # Track the genuine live 3-camera Qwen-Drive-1.0-4B trajectory directly!
+             track_poses = tuple((float(p[0]), float(p[1]), float(p[2])) for p in ext_traj[:n_stages])
+             # Estimate target speed from Qwen-Drive's 1.0 s displacement
+@@ -1346,7 +1335,7 @@
+         for k_i, (tx, ty, tyaw) in enumerate(track_poses, start=1):
+             m14_samples.append((sim_ns + k_i * self.m14_settings.step_ns, tx, ty, tyaw))
+         m14_ref = m13.AcceptedReference(
+-            accepted=True,
++            accepted=accepted_ref.accepted,
+             reference_id=accepted_ref.reference_id,
+             path=m13.Path(path_id=accepted_ref.reference_id or "ref", samples=tuple(m14_samples)),
+             source=accepted_ref.source,
+@@ -1548,7 +1537,12 @@
+             "m10_feasible": int(sum(m10_feats.feasible_mask)),
+             "selected_candidate": int(chosen_idx),
+             "m12_feasible": bool(proposal_m12.feasible),
++            "m13_accepted": accepted_ref.accepted,
++            "m13_failure": accepted_ref.failure,
+             "m13_source": str(accepted_ref.source),
++            "target_speed_mps": ref_v,
++            "m14_raw_status": ctrl_res.status,
++            "m14_reason": ctrl_res.reason,
+             "m14_status": 0 if ctrl_res.eligible else 1,
+             "m22_source": "primary_acados" if auth.source == "primary" else f"m22_{auth.source}",
+             "m22_reason": str(auth.reason),

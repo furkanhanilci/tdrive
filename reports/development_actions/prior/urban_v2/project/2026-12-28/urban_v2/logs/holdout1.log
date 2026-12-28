@@ -1,0 +1,20 @@
+start Town04_107_307_156_40_low_grip_full_learned 10:40:36
+end Town04_107_307_156_40_low_grip_full_learned 327 96.8 peak 40.0 col 0 lane 0 p95 13.62
+start Town04_107_307_156_40_lead_resume_full_learned 10:40:58
+end Town04_107_307_156_40_lead_resume_full_learned 498 96.8 peak 39.4 col 0 lane 0 p95 14.11
+start Town04_107_307_156_40_visible_ped_full_learned 10:41:29
+end Town04_107_307_156_40_visible_ped_full_learned 399 97.1 peak 39.9 col 0 lane 0 p95 12.62
+start Town04_107_307_156_40_occluded_ped_full_learned 10:41:54
+end Town04_107_307_156_40_occluded_ped_full_learned 399 97.1 peak 39.9 col 0 lane 0 p95 12.83
+start Town04_107_307_156_50_clear_full_learned 10:42:19
+end Town04_107_307_156_50_clear_full_learned 285 97.1 peak 50.4 col 0 lane 0 p95 13.63
+start Town04_107_307_156_50_lead_brake_full_learned 10:42:37
+end Town04_107_307_156_50_lead_brake_full_learned 620 61.0 peak 41.7 col 0 lane 0 p95 13.26
+start Town04_107_307_156_50_cut_in_full_learned 10:43:16
+end Town04_107_307_156_50_cut_in_full_learned 481 96.9 peak 49.5 col 0 lane 0 p95 12.99
+start Town04_107_307_156_50_van_only_full_learned 10:43:45
+end Town04_107_307_156_50_van_only_full_learned 327 97.0 peak 50.0 col 0 lane 0 p95 13.56
+start Town04_107_307_156_40_occluded_ped_full 10:44:06
+end Town04_107_307_156_40_occluded_ped_full 416 97.1 peak 40.1 col 0 lane 0 p95 19.91
+start Town04_18_218_156_50_occluded_ped_full 10:44:34
+end Town04_18_218_156_50_occluded_ped_full 387 97.1 peak 49.5 col 0 lane 0 p95 20.31

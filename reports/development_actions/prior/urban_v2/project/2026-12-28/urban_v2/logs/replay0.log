@@ -1,0 +1,18 @@
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M05 AutoE2E checkpoint!
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M11 CVaR-PPO checkpoint!
+Town04_107_307_156_40_lead_resume_full.json.gz 508 918 0
+Town04_107_307_156_40_low_grip_full.json.gz 332 594 0
+Town04_107_307_156_40_occluded_ped_full.json.gz 412 738 0
+Town04_107_307_156_40_visible_ped_full.json.gz 414 747 0
+Town04_107_307_156_50_clear_full.json.gz 288 522 0
+Town04_107_307_156_50_cut_in_full.json.gz 481 873 0
+Town04_107_307_156_50_lead_brake_full.json.gz 620 1116 0
+Town04_107_307_156_50_van_only_full.json.gz 364 657 0
+Town04_18_218_156_40_clear_full.json.gz 336 603 0
+Town04_18_218_156_40_cut_in_full.json.gz 477 864 0
+Town04_18_218_156_40_lead_brake_full.json.gz 620 1116 0
+Town04_18_218_156_40_van_only_full.json.gz 377 675 0
+Town04_18_218_156_50_lead_resume_full.json.gz 506 909 0
+Town04_18_218_156_50_low_grip_full.json.gz 283 513 0
+Town04_18_218_156_50_occluded_ped_full.json.gz 383 693 0
+Town04_18_218_156_50_visible_ped_full.json.gz 381 693 0

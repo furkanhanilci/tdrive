@@ -1,0 +1,56 @@
+{
+  "28740": {
+    "version": "0.9.15",
+    "map": "Carla/Maps/Town04",
+    "sync": true,
+    "rendering": true,
+    "step": 0.05,
+    "substep": 0.01,
+    "frame": 77753
+  },
+  "28750": {
+    "version": "0.9.15",
+    "map": "Carla/Maps/Town04",
+    "sync": true,
+    "rendering": true,
+    "step": 0.05,
+    "substep": 0.01,
+    "frame": 59681
+  },
+  "28760": {
+    "version": "0.9.15",
+    "map": "Carla/Maps/Town04",
+    "sync": true,
+    "rendering": true,
+    "step": 0.05,
+    "substep": 0.01,
+    "frame": 4402
+  },
+  "28770": {
+    "version": "0.9.15",
+    "map": "Carla/Maps/Town04",
+    "sync": true,
+    "rendering": true,
+    "step": 0.05,
+    "substep": 0.01,
+    "frame": 9270
+  },
+  "28780": {
+    "version": "0.9.15",
+    "map": "Carla/Maps/Town05",
+    "sync": true,
+    "rendering": true,
+    "step": 0.05,
+    "substep": 0.01,
+    "frame": 0
+  },
+  "28790": {
+    "version": "0.9.15",
+    "map": "Carla/Maps/Town03",
+    "sync": true,
+    "rendering": true,
+    "step": 0.05,
+    "substep": 0.01,
+    "frame": 0
+  }
+}

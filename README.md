@@ -1,3 +1,5 @@
-# τDRIVE V1.1
+# τDRIVE urban_v2
 
-Uyarlanmış CARLA arşivi. history/v1.1/v1copy tarihsel karşılaştırma koludur. Faz 1 ayrı bir kısıtsız taramadır. 03_episodes.csv içinde arm=v1 ile süzün. Ağırlıklar ve üretilmiş ikililer hariçtir. Kayıtlar MAP_FREE kanıtı sağlamaz.
+[Karar ve sonuçlar](history/urban_v2/SONUCLAR.md) · [İnceleme](history/urban_v2/incele.html) · [Geçmiş denetimler](reports/audit/prior_audits/INDEX.md)
+
+Kaynak ve rapor kesiti. Tarihsel deneyin arşiv hedefi reddedildi. Model ağırlıkları, ikililer ve büyük ham dökümler hariçtir.

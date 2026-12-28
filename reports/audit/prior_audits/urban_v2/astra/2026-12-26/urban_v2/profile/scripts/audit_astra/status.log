@@ -1,0 +1,89 @@
+$ git status --short
+fatal: not a git repository (or any of the parent directories): .git
+$ git diff --stat
+warning: Not a git repository. Use --no-index to compare two paths outside a working tree
+/tmp/astra-orig-td/pyproject.toml => pyproject.toml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+{/tmp/astra-orig-td/docs => docs}/INTEGRATION_STATUS.md | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+.../experiments => experiments}/carla_balance_all_methods.py            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+.../carla_complete_c01_c24_and_c4.py               | 73 +++++++++++++++-------
+ 1 file changed, 49 insertions(+), 24 deletions(-)
+.../carla_extended_campaign.py                     | 58 +++++++++++++---------
+ 1 file changed, 34 insertions(+), 24 deletions(-)
+.../experiments => experiments}/carla_real_closed_loop.py           | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+.../experiments => experiments}/carla_refresh_criticals.py              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+.../astra-orig-td/experiments => experiments}/download_models.py  | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+.../experiments => experiments}/e11_t12_internvl2b.py          | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+.../experiments => experiments}/e11_t12_qwendrive_vlm.py     | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+.../e12_real_runtime_profiles.py                   | 63 ++++++++++------------
+ 1 file changed, 29 insertions(+), 34 deletions(-)
+.../experiments => experiments}/e14_real_data_iteration.py | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+.../experiments => experiments}/e1_navsim_n1_egostatus.py      | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+.../e2_navsim_real_camera_qwen_drive.py               | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+.../e2_navsim_real_camera_recogdrive.py                        | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+.../e2_score_navsim_hetero_dual.py                   | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+.../experiments => experiments}/e2_score_navsim_real_camera.py    | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+.../experiments => experiments}/e2_score_navsim_v2_parallel.py    | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+.../e4_e5_real_navsim_semantics.py                 | 63 ++++++++++++++--------
+ 1 file changed, 41 insertions(+), 22 deletions(-)
+.../e6_cvar_ppo_training.py                        | 31 +++++++++++++---------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
+.../e6_real_navsim_cvar_ppo.py                     | 86 ++++++++++++++--------
+ 1 file changed, 56 insertions(+), 30 deletions(-)
+{/tmp/astra-orig-td/experiments => experiments}/e8_control_benchmark.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+.../faz0_lock_protocol.py                          | 23 +++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+.../experiments => experiments}/g0_carla_live_eval.py        | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+.../experiments => experiments}/g0_navsim_multi_eval.py        | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+.../experiments => experiments}/g0_navsim_render_tables_figs.py         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+.../astra-orig-td/experiments => experiments}/g0_verify_checkpoints.py  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+.../astra-orig-td/experiments => experiments}/g0_verify_qwen_drive.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+{/tmp/astra-orig-td/experiments => experiments}/g2_proposer_eval.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+.../experiments => experiments}/g2_recogdrive_b02_probe.py        | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+.../experiments => experiments}/g2_render_proposer_figs.py            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+.../astra-orig-td/experiments => experiments}/g3_semantics_benchmark.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+.../g5_runtime_xai_benchmark.py                      | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+.../render_atlas_carla_and_master_pdf.py           | 33 +++++++++++-----------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
+.../render_atlas_core.py                           | 42 ++++++++++++----------
+ 1 file changed, 23 insertions(+), 19 deletions(-)
+{/tmp/astra-orig-td/src => src}/taudrive/_acados_init.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+.../src => src}/taudrive/contracts/__init__.py     | 46 ++++++++++++++--------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
+.../src => src}/taudrive/contracts/env_config.py       | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+{/tmp/astra-orig-td/src => src}/taudrive/semantics/teacher.py | 1 +
+ 1 file changed, 1 insertion(+)
+.../workers => workers}/qwen_drive_carla_worker.py | 36 ++++++++++------------
+ 1 file changed, 16 insertions(+), 20 deletions(-)
+{/tmp/astra-orig-td/workers => workers}/solver.py | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+.../workers => workers}/taudrive_carla_server.py   | 26 +++++++++-------------
+ 1 file changed, 10 insertions(+), 16 deletions(-)
+42 files changed, 507 insertions, 321 deletions

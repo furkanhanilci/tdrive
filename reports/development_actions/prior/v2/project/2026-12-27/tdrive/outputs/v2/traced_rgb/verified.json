@@ -1,0 +1,30 @@
+{
+  "clear_1_v2": {
+    "frames": 546,
+    "linked": 543,
+    "with_track": 0,
+    "events": 10,
+    "matched": 10
+  },
+  "cut_in_1_v2": {
+    "frames": 620,
+    "linked": 617,
+    "with_track": 617,
+    "events": 11,
+    "matched": 11
+  },
+  "lead_brake_1_v2": {
+    "frames": 620,
+    "linked": 615,
+    "with_track": 615,
+    "events": 11,
+    "matched": 11
+  },
+  "visible_ped_1_v2": {
+    "frames": 583,
+    "linked": 580,
+    "with_track": 36,
+    "events": 11,
+    "matched": 11
+  }
+}

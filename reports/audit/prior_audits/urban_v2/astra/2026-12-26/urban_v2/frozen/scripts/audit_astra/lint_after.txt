@@ -1,0 +1,154 @@
+ruff 0.17.8
+experiments/carla_complete_c01_c24_and_c4.py:27:8: F401 [*] `socket` imported but unused
+experiments/carla_complete_c01_c24_and_c4.py:298:18: B007 Loop control variable `kind` not used within loop body
+experiments/carla_complete_c01_c24_and_c4.py:517:9: F841 Local variable `prev_v` is assigned to but never used
+experiments/carla_extended_campaign.py:23:8: F401 [*] `sys` imported but unused
+experiments/carla_extended_campaign.py:489:9: F841 Local variable `prev_v` is assigned to but never used
+experiments/carla_real_closed_loop.py:36:8: F401 [*] `subprocess` imported but unused
+experiments/carla_real_closed_loop.py:211:5: F841 Local variable `init_goal_dist` is assigned to but never used
+experiments/carla_real_closed_loop.py:270:17: F841 Local variable `vloc` is assigned to but never used
+experiments/carla_real_closed_loop.py:271:17: F841 Local variable `ploc` is assigned to but never used
+experiments/carla_real_closed_loop.py:350:9: F841 Local variable `a_fd` is assigned to but never used
+experiments/carla_refresh_criticals.py:19:5: F401 [*] `experiments.carla_extended_campaign._select_clean_routes` imported but unused
+experiments/download_models.py:16:8: F401 [*] `sys` imported but unused
+experiments/e12_real_runtime_profiles.py:9:8: F401 [*] `csv` imported but unused
+experiments/e12_real_runtime_profiles.py:14:8: F401 [*] `threading` imported but unused
+experiments/e14_real_data_iteration.py:19:8: F401 [*] `math` imported but unused
+experiments/e1_navsim_n1_egostatus.py:105:5: F841 Local variable `all_logs` is assigned to but never used
+experiments/e1_navsim_n1_egostatus.py:180:9: B007 Loop control variable `idx` not used within loop body
+experiments/e4_e5_real_navsim_semantics.py:245:5: F841 Local variable `rng` is assigned to but never used
+experiments/e4_e5_real_navsim_semantics.py:326:9: B007 Loop control variable `epoch` not used within loop body
+experiments/e4_e5_real_navsim_semantics.py:588:5: F841 Local variable `im` is assigned to but never used
+experiments/e4_e5_real_navsim_semantics.py:622:21: B905 `zip()` without an explicit `strict=` parameter
+experiments/e6_cvar_ppo_training.py:22:8: F401 [*] `json` imported but unused
+experiments/e6_cvar_ppo_training.py:174:31: B905 `zip()` without an explicit `strict=` parameter
+experiments/e6_cvar_ppo_training.py:237:9: B007 Loop control variable `it` not used within loop body
+experiments/e6_real_navsim_cvar_ppo.py:117:17: F841 Local variable `vels` is assigned to but never used
+experiments/e6_real_navsim_cvar_ppo.py:145:17: F841 Local variable `gt_decel` is assigned to but never used
+experiments/e6_real_navsim_cvar_ppo.py:237:5: F841 Local variable `rng` is assigned to but never used
+experiments/e6_real_navsim_cvar_ppo.py:295:28: B905 `zip()` without an explicit `strict=` parameter
+experiments/e6_real_navsim_cvar_ppo.py:579:25: B905 `zip()` without an explicit `strict=` parameter
+experiments/e6_real_navsim_cvar_ppo.py:589:5: F841 Local variable `full_scores` is assigned to but never used
+experiments/e8_control_benchmark.py:27:8: F401 [*] `datetime` imported but unused
+experiments/e8_control_benchmark.py:28:8: F401 [*] `json` imported but unused
+experiments/e8_control_benchmark.py:29:56: F401 [*] `math.tan` imported but unused
+experiments/e8_control_benchmark.py:201:36: B008 Do not perform function call `m14.Parameters` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+experiments/e8_control_benchmark.py:202:36: B008 Do not perform function call `m14.Parameters` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+experiments/g0_carla_live_eval.py:111:17: B007 Loop control variable `step` not used within loop body
+experiments/g0_navsim_multi_eval.py:8:8: F401 [*] `csv` imported but unused
+experiments/g0_navsim_multi_eval.py:21:8: F401 [*] `traceback` imported but unused
+experiments/g0_navsim_multi_eval.py:28:5: F841 Local variable `setup` is assigned to but never used
+experiments/g2_recogdrive_b02_probe.py:15:17: F401 [*] `numpy` imported but unused
+experiments/g2_render_proposer_figs.py:43:26: B905 `zip()` without an explicit `strict=` parameter
+experiments/g3_semantics_benchmark.py:154:9: B007 Loop control variable `epoch` not used within loop body
+experiments/g3_semantics_benchmark.py:201:5: F841 Local variable `rng` is assigned to but never used
+experiments/g3_semantics_benchmark.py:282:18: F541 [*] f-string without any placeholders
+experiments/g5_runtime_xai_benchmark.py:37:42: F401 [*] `taudrive.runtime.guardian` imported but unused
+experiments/g5_runtime_xai_benchmark.py:120:9: F841 Local variable `valid_frac_off` is assigned to but never used
+experiments/g5_runtime_xai_benchmark.py:304:58: B905 `zip()` without an explicit `strict=` parameter
+experiments/render_atlas_carla_and_master_pdf.py:94:5: F841 Local variable `unseen_towns` is assigned to but never used
+experiments/render_atlas_carla_and_master_pdf.py:414:33: B905 `zip()` without an explicit `strict=` parameter
+experiments/render_atlas_core.py:124:33: B905 `zip()` without an explicit `strict=` parameter
+experiments/render_atlas_core.py:419:5: F841 Local variable `ok_n0` is assigned to but never used
+experiments/render_atlas_core.py:447:9: F841 Local variable `ks` is assigned to but never used
+experiments/render_atlas_core.py:513:27: B905 `zip()` without an explicit `strict=` parameter
+experiments/render_atlas_core.py:620:19: B905 `zip()` without an explicit `strict=` parameter
+experiments/repolish_saved_atlas_figs.py:84:21: B905 `zip()` without an explicit `strict=` parameter
+experiments/repolish_saved_atlas_figs.py:206:5: F841 Local variable `y_min` is assigned to but never used
+src/taudrive/baselines/registry.py:156:59: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/control/nmpc.py:247:38: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/control/nmpc.py:356:25: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/control/supervisor.py:160:60: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/control/supervisor.py:277:24: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/explain/replay.py:105:65: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/explain/replay.py:126:48: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/explain/replay.py:129:33: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/explain/replay.py:205:19: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/io/scene.py:88:59: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/io/scene.py:126:61: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/io/scene.py:128:47: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/io/scene.py:129:28: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/io/scene.py:129:58: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/io/scene.py:227:78: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/perception/export.py:11:36: F401 [*] `dataclasses.field` imported but unused
+src/taudrive/perception/export.py:296:19: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/perception/export.py:344:47: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/perception/propagate.py:19:20: F401 [*] `typing.Optional` imported but unused
+src/taudrive/perception/propagate.py:300:59: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planners/diffusion.py:152:17: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planners/flow.py:124:48: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planners/flow.py:161:38: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planners/flow.py:187:32: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planners/flow.py:189:31: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planners/flow.py:190:39: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planners/flow.py:203:49: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/canonical.py:191:36: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/canonical.py:205:31: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/canonical.py:211:24: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/canonical.py:303:48: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:178:12: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:209:17: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:238:44: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:263:29: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:284:20: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:305:17: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:308:17: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:357:61: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:360:58: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/planning/features.py:487:19: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:147:36: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:148:52: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:156:41: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:231:17: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:294:31: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:306:42: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:316:43: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:330:23: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/residual.py:349:37: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/selector.py:10:20: F401 [*] `typing.Callable` imported but unused
+src/taudrive/policy/selector.py:10:30: F401 [*] `typing.Mapping` imported but unused
+src/taudrive/policy/selector.py:27:43: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/selector.py:205:44: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/selector.py:232:28: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/selector.py:309:52: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/selector.py:312:23: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/policy/selector.py:361:40: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/runtime/pipeline.py:6:36: F401 [*] `dataclasses.field` imported but unused
+src/taudrive/runtime/pipeline.py:127:29: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/runtime/pipeline.py:286:5: F841 Local variable `wall_clock` is assigned to but never used
+src/taudrive/runtime/pipeline.py:931:9: F841 Local variable `write_ev` is assigned to but never used
+src/taudrive/runtime/pipeline.py:1088:24: B007 Loop control variable `t_s` not used within loop body
+src/taudrive/runtime/pipeline.py:1088:55: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/runtime/scheduler.py:20:20: F401 [*] `typing.Callable` imported but unused
+src/taudrive/semantics/compact.py:6:36: F401 [*] `dataclasses.field` imported but unused
+src/taudrive/semantics/compact.py:156:31: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/semantics/compact.py:175:34: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/semantics/compact.py:228:40: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/semantics/compact.py:237:41: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/semantics/compact.py:272:54: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/semantics/compact.py:283:30: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/semantics/compact.py:285:30: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/semantics/compact.py:347:30: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/trace/events.py:140:51: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/trace/events.py:210:48: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/trace/events.py:227:24: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/vehicle/writer.py:328:45: B905 `zip()` without an explicit `strict=` parameter
+src/taudrive/vehicle/writer.py:331:41: B905 `zip()` without an explicit `strict=` parameter
+tests/test_carla_server_full_m00_m23.py:62:10: B017 Do not assert blind exception: `Exception`
+tests/test_m06.py:51:34: B905 `zip()` without an explicit `strict=` parameter
+tests/test_m07.py:70:29: B905 `zip()` without an explicit `strict=` parameter
+tests/test_m09.py:54:32: B905 `zip()` without an explicit `strict=` parameter
+tests/test_m09.py:60:57: B905 `zip()` without an explicit `strict=` parameter
+tests/test_m11.py:96:44: B023 Function definition does not bind loop variable `u`
+tests/test_m14.py:76:46: B905 `zip()` without an explicit `strict=` parameter
+tests/test_m14.py:140:57: B023 Function definition does not bind loop variable `bad`
+workers/diffusion.py:39:21: B007 Loop control variable `r_idx` not used within loop body
+workers/flow.py:70:13: B007 Loop control variable `idx` not used within loop body
+workers/flow.py:79:17: B007 Loop control variable `step_idx` not used within loop body
+workers/taudrive_carla_server.py:254:36: B905 `zip()` without an explicit `strict=` parameter
+workers/taudrive_carla_server.py:850:30: B905 `zip()` without an explicit `strict=` parameter
+workers/taudrive_carla_server.py:1204:39: B905 `zip()` without an explicit `strict=` parameter
+workers/teacher.py:9:32: F401 [*] `concurrent.futures.ThreadPoolExecutor` imported but unused
+workers/teacher.py:12:20: F401 [*] `typing.Any` imported but unused
+Found 151 errors.
+[*] 26 fixable with `--fix` (119 unsafe fixes available with `--fix --unsafe-fixes`).

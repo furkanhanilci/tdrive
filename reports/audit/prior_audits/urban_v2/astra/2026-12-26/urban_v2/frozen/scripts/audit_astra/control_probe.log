@@ -1,0 +1,7 @@
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M05 AutoE2E checkpoint!
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M11 CVaR-PPO checkpoint!
+lambda dimensions [20, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0]
+max_y14 0.0
+False {'m00_m01': 1.36, 'm23': 1.034, 'm06': 74.565, 'plan': 55.648, 'm14_acados': 11.118, 'total': 145.313} primary_acados accepted True
+max_y14 0.0002925895379293752
+True {'m00_m01': 1.502, 'm23': 0.599, 'm06': 70.656, 'plan': 24.02, 'm14_acados': 5.528, 'total': 103.178} primary_acados accepted True

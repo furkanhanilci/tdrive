@@ -1,0 +1,9 @@
+begin p1_30_clear_1 2026-12-28T05:28:20
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/phase1.py", line 47, in <module>
+    if __name__=='__main__':run()
+  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/phase1.py", line 25, in run
+    w=prepare(c,job['town'],job['seed'],reload='--no-reload' not in sys.argv)
+  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/world_setup.py", line 38, in prepare
+    w.reset_all_traffic_lights()
+RuntimeError: time-out of 40000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:28740

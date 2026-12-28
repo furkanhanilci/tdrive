@@ -1,0 +1,5 @@
+P0 (sync_source        ) | p50=2210.82ms | p95=2252.75ms | age_p95= 2252.8ms | sem_calls= 8/8 | drops=0
+P1 (async_source       ) | p50=  53.19ms | p95=  86.00ms | age_p95=    nanms | sem_calls= 1/8 | drops=7
+P2 (async_compact      ) | p50=  55.56ms | p95=  93.38ms | age_p95=  207.5ms | sem_calls=16/24 | drops=8
+P3 (conditional_compact) | p50=  54.61ms | p95=  96.36ms | age_p95=  415.0ms | sem_calls= 9/24 | drops=7
+E12_REAL_PROFILES_COMPLETE

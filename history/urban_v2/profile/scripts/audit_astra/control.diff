@@ -1,0 +1,29 @@
+--- /tmp/astra_ctl_solver_before.py	2026-12-26 21:46:11.227719371 +0300
++++ workers/solver.py	2026-12-26 21:46:11.250719517 +0300
+@@ -361,21 +361,20 @@
+             ref_yaws.append(ref_yaws[-1] + dy)
+ 
+         if can_warm:
+-            # Explicit shifted primal/dual warm-start (x, u, pi, lam, t)
++            # Shift supported primal/dual fields. Current acados manages t internally.
+             xs = [solver.get(k, "x") for k in range(n + 1)]
+             us = [solver.get(k, "u") for k in range(n)]
+             pis = [solver.get(k, "pi") for k in range(n)]
+             lams = [solver.get(k, "lam") for k in range(n + 1)]
+-            ts = [solver.get(k, "t") for k in range(n + 1)]
+             solver.set(0, "x", x0)
+             for k in range(n):
+                 solver.set(k + 1, "x", xs[min(k + 2, n)])
+                 solver.set(k, "u", us[min(k + 1, n - 1)])
+                 solver.set(k, "pi", pis[min(k + 1, n - 1)])
+-                solver.set(k, "lam", lams[min(k + 1, n)])
+-                solver.set(k, "t", ts[min(k + 1, n)])
+-            solver.set(n, "lam", lams[n])
+-            solver.set(n, "t", ts[n])
++                # Initial equality and terminal constraints have distinct layouts.
++                # Retain their own multipliers instead of copying incompatible stages.
++                if 0 < k < n - 1 and lams[k].shape == lams[k + 1].shape:
++                    solver.set(k, "lam", lams[k + 1])
+         else:
+             solver.set(0, "x", x0)
+             for k in range(n):

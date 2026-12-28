@@ -1,0 +1,44 @@
+{
+  "clear_1_v2": {
+    "frames": 515,
+    "linked": 512,
+    "with_track": 0,
+    "events": 9,
+    "matched": 9
+  },
+  "cut_in_1_v2": {
+    "frames": 680,
+    "linked": 677,
+    "with_track": 677,
+    "events": 12,
+    "matched": 12
+  },
+  "lead_brake_1_v2": {
+    "frames": 680,
+    "linked": 677,
+    "with_track": 677,
+    "events": 12,
+    "matched": 12
+  },
+  "lead_resume_1_v2": {
+    "frames": 680,
+    "linked": 675,
+    "with_track": 675,
+    "events": 12,
+    "matched": 12
+  },
+  "occluded_ped_1_v2": {
+    "frames": 680,
+    "linked": 676,
+    "with_track": 676,
+    "events": 12,
+    "matched": 12
+  },
+  "visible_ped_1_v2": {
+    "frames": 630,
+    "linked": 627,
+    "with_track": 29,
+    "events": 12,
+    "matched": 12
+  }
+}

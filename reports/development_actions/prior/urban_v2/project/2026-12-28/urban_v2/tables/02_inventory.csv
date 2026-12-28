@@ -1,0 +1,19 @@
+module,state,evidence,counter,frames,N
+M00/01,aktif,RGB zaman ve biçim denetimi,stale,4163,27358
+M02/M23,kısmi,"Ön RGB tek nesne ve dünya konumu filtresi, gerçek çok kameralı BEV yok",kalman,9050,27358
+M03,pasif,VLM komut tüketicisi yok,,0,27358
+M04/M06,kırık,"Boş taslaklar, UNKNOWN dışındaki kare",claims,0,27358
+M05,kısmi,"Donuk sınıflandırma M11 girişinde, yardımcı başlıklar çalışmıyor",m05,27358,27358
+M07/M08,pasif,"Akış ve difüzyon çıkarımı yok, geometrik ikame",,0,27358
+M09/M10,kısmi,"Kanonik havuz ve puan var, M11 farklı maske kullanıyor",multiple,27358,27358
+M11,kısmi,"PPO seçimi, 0 dışı indeks. UNKNOWN kuralı seçimi ezebiliyor",chosen,20123,27358
+M12,kısmi,Düzeltilmiş referans seçiliyor,corrected,14033,27358
+M13,aktif,Kabul ve bağımsız fren denetimi,frames,27358,27358
+M14,aktif,"Ayrık hız ve yön, aday kabulü",candidate,21491,27358
+M22/M15,aktif,"Yetkilendirilip istemciye geçirilen komut, geç kalırsa ayrıca istemci freni",issued,21043,27358
+M17,aktif,"İz bütünlüğü, karar yetkisi yok",frames,27358,27358
+Radar,pasif,"Paketler var, kontrole bağlanmamış",,0,27358
+multi.py,kırık,"Tek iz kullanılıyor, eski sınıf başına bastırma çatışıyor",,0,27358
+Adaptif,pasif,Komut sonrasında kestirim,,0,27358
+GTRS,pasif,Çevrimdışı uzman seçimi,,0,27358
+Taktik QP,kısmi,Deneme durumları feasible veya blocked,tactical,1814,27358

@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 7764.52it/s]
+ready
+outputs/v2/validation_rgb/clear_6_v2/19605.npz CLEAR 4137.839243
+outputs/v2/validation_rgb/clear_6_v2/19785.npz CLEAR 673.461114
+outputs/v2/validation_rgb/clear_6_v2/19725.npz CLEAR 630.174893
+outputs/v2/validation_rgb/clear_6_v2/19845.npz CLEAR 678.07444
+outputs/v2/validation_rgb/clear_6_v2/19665.npz CLEAR 630.271101
+outputs/v2/validation_rgb/clear_6_v2/19905.npz CLEAR 635.282825
+outputs/v2/validation_rgb/clear_6_v2/19965.npz CLEAR 636.303255
+outputs/v2/validation_rgb/clear_6_v2/20025.npz CLEAR 627.396972
+outputs/v2/validation_rgb/clear_6_v2/20085.npz CLEAR 591.216688
+outputs/v2/validation_rgb/lead_resume_6_v2/20096.npz VEHICLE 635.400435
+outputs/v2/validation_rgb/lead_resume_6_v2/20156.npz VEHICLE 608.372148
+outputs/v2/validation_rgb/lead_resume_6_v2/20216.npz VEHICLE 626.920465
+outputs/v2/validation_rgb/lead_resume_6_v2/20276.npz VEHICLE 629.551968
+outputs/v2/validation_rgb/lead_resume_6_v2/20336.npz VEHICLE 674.031293
+outputs/v2/validation_rgb/lead_resume_6_v2/20396.npz VEHICLE 627.835848
+outputs/v2/validation_rgb/lead_resume_6_v2/20456.npz VEHICLE 622.216932
+outputs/v2/validation_rgb/lead_resume_6_v2/20516.npz VEHICLE 648.108089
+outputs/v2/validation_rgb/lead_resume_6_v2/20576.npz VEHICLE 618.678729
+outputs/v2/validation_rgb/lead_resume_6_v2/20636.npz VEHICLE 620.192153
+outputs/v2/validation_rgb/lead_resume_6_v2/20696.npz VEHICLE 602.987595

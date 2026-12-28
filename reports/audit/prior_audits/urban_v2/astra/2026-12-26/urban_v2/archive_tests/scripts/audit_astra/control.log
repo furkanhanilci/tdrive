@@ -1,0 +1,129 @@
+C01_straight_10mps acados 0.15555555555555556 Counter({'invalid_candidate': 31, 'candidate': 7, "AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].": 7}) ["AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats']."]
+C02_scurve acados 0.044444444444444446 Counter({'invalid_candidate': 29, 'solver_failure': 12, 'candidate': 2, "AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].": 2}) ["AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats']."]
+C03_stop_and_go acados 0.15555555555555556 Counter({'solver_failure': 31, 'candidate': 7, "AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].": 7}) ["AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats']."]
+C04_hard_brake acados 0.28888888888888886 Counter({'initial_constraint': 14, 'candidate': 13, "AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].": 13, 'invalid_candidate': 5}) ["AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats']."]
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 41.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 37.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 29.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 29.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 30.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 41.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 31.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 29.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 32.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 32.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 32.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 6.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 9.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 13.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 17.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 13.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 12.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 14.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 14.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 14.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 13.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 13.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 45.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 43.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 42.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 31.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 34.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 34.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 34.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 31.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 31.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QC19_low_grip_scurve acados 0.044444444444444446 Counter({'invalid_candidate': 29, 'solver_failure': 12, 'candidate': 2, "AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].": 2}) ["AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats']."]
+P iteration 35.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 32.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 35.
+C01_straight_10mps kinematic 1.0 Counter({'candidate': 45}) None
+C02_scurve kinematic 1.0 Counter({'candidate': 45}) None
+C03_stop_and_go kinematic 0.9777777777777777 Counter({'candidate': 44, 'solver_failure': 1}) None
+C04_hard_brake kinematic 1.0 Counter({'candidate': 45}) None
+C19_low_grip_scurve kinematic 0.15555555555555556 Counter({'initial_constraint': 16, 'invalid_candidate': 13, 'solver_failure': 9, 'candidate': 7}) None
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M05 AutoE2E checkpoint!
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M11 CVaR-PPO checkpoint!
+{'m00_m01': [0.769, 0.9223, 0.9681, 0.996], 'm23': [0.3285, 0.3896, 0.4115, 0.784], 'm06': [4.333, 5.0984, 5.3743, 6.702], 'plan': [23.5805, 26.8096, 28.9646, 212.175], 'm14_acados': [5.1965, 5.9184, 6.3169, 6.37], 'total': [35.133, 39.7562, 42.1418, 224.577], 'wall': [35.333, 40.0771, 42.3675, 224.9307]} miss 1 rss 802.953125 811.59375
+{'i': 1, 'v': 7.5, 'd': None, 'true_m13': True, 'raw_source': 'corrected', 'raw_failure': None, 'max_abs_y13': 0.0002925895379293752, 'raw_status': 0, 'raw_reason': 'candidate', 'max_abs_y14': 0.0, 'm00_m01': 0.985, 'm23': 0.784, 'm06': 6.702, 'plan': 26.069, 'm14_acados': 5.056, 'total': 40.485, 'wall': 40.666096, 'rss_mib': 802.953125, 'm06_status': 'SUPPORTED', 'm13_source': 'corrected', 'm22_source': 'primary_acados', 'm22_reason': 'accepted', 'm15_accepted': True, 'brake': 0.0, 'throttle': 0.2687, 'steer': -0.0}
+{'i': 251, 'v': 0.0, 'd': 5.0, 'true_m13': False, 'raw_source': None, 'raw_failure': 'M22_NO_FEASIBLE_REFERENCE', 'max_abs_y13': None, 'raw_status': 0, 'raw_reason': 'candidate', 'max_abs_y14': 0.0, 'm00_m01': 0.764, 'm23': 0.563, 'm06': 4.618, 'plan': 28.246, 'm14_acados': 5.981, 'total': 40.937, 'wall': 41.196121, 'rss_mib': 808.66015625, 'm06_status': 'CONTRADICTED', 'm13_source': 'independent_brake', 'm22_source': 'primary_acados', 'm22_reason': 'accepted', 'm15_accepted': True, 'brake': 0.0, 'throttle': 0.0, 'steer': -0.0}
+{'i': 301, 'v': 0.0, 'd': None, 'true_m13': True, 'raw_source': 'corrected', 'raw_failure': None, 'max_abs_y13': 0.00017384208038311348, 'raw_status': 0, 'raw_reason': 'candidate', 'max_abs_y14': 0.0, 'm00_m01': 0.781, 'm23': 0.322, 'm06': 4.419, 'plan': 23.037, 'm14_acados': 5.366, 'total': 34.685, 'wall': 34.938198, 'rss_mib': 809.640625, 'm06_status': 'SUPPORTED', 'm13_source': 'corrected', 'm22_source': 'primary_acados', 'm22_reason': 'accepted', 'm15_accepted': True, 'brake': 0.0, 'throttle': 0.533, 'steer': -0.0}
+{'i': 351, 'v': 7.5, 'd': None, 'true_m13': True, 'raw_source': 'corrected', 'raw_failure': None, 'max_abs_y13': 0.00029557062595364936, 'raw_status': 0, 'raw_reason': 'deadline', 'max_abs_y14': 0.0, 'm00_m01': 0.451, 'm23': 0.309, 'm06': 3.921, 'plan': 25.132, 'm14_acados': 5.99, 'total': 36.628, 'wall': 36.909895, 'rss_mib': 810.65625, 'm06_status': 'UNKNOWN', 'm13_source': 'corrected', 'm22_source': 'm22_alternative', 'm22_reason': 'late', 'm15_accepted': True, 'brake': 0.65, 'throttle': 0.0, 'steer': 0.0}
+{'i': 376, 'v': 7.5, 'd': None, 'true_m13': True, 'raw_source': 'corrected', 'raw_failure': None, 'max_abs_y13': 0.00036074341534635693, 'raw_status': 0, 'raw_reason': 'deadline', 'max_abs_y14': 0.0, 'm00_m01': 0.827, 'm23': 0.375, 'm06': 4.711, 'plan': 23.949, 'm14_acados': 5.072, 'total': 35.49, 'wall': 35.837395, 'rss_mib': 811.11328125, 'm06_status': 'SUPPORTED', 'm13_source': 'corrected', 'm22_source': 'm22_none', 'm22_reason': 'expired', 'm15_accepted': False, 'brake': 0.5, 'throttle': 0.0, 'steer': 0.0}
+{'m17_ok': True, 'm17_event_count': 4325, 'm17_errors': [], 'm15_total_writes': 375, 'm15_rejected_writes': 25, 'm22_events': 400, 'm05_loaded': True, 'm11_loaded': True}

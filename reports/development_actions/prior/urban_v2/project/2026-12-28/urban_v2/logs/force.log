@@ -1,0 +1,2 @@
+initial 421 Counter({'gear': 238, 'other': 100, 'brake': 83})
+full tracking {'n': 13532, 'tracked': 6619, 'radar': 6466, 'multi': 690, 'near_conflict': 0, 'same_id': 0, 'age_violation': 0, 'sensor_stamp': 0, 'red': 0, 'red_without_brake': 0, 'stale_without_brake': 0}

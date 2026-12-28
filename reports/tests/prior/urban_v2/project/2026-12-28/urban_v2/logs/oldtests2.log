@@ -1,0 +1,65 @@
+................................F...................F.................F. [ 20%]
+...........F..F..F................................................F..... [ 41%]
+............................................................................................................................................................. [ 85%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+_______________________________ test_xai_export ________________________________
+tests/audit_astra/test_gates.py:45: in test_xai_export
+    with open(name) as f:
+E   FileNotFoundError: [Errno 2] No such file or directory: 'outputs/tables/T09_xai.csv'
+________________ test_missing_actor_is_not_a_camera_experiment _________________
+tests/audit_astra/test_resume.py:32: in test_missing_actor_is_not_a_camera_experiment
+    p=pd.read_csv(F/'perturb.csv').pivot(index='i',columns='variant',values='m06_status')
+../../tdrive/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py:1026: in read_csv
+    return _read(filepath_or_buffer, kwds)
+../../tdrive/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py:620: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+../../tdrive/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py:1620: in __init__
+    self._engine = self._make_engine(f, self.engine)
+../../tdrive/.venv/lib/python3.10/site-packages/pandas/io/parsers/readers.py:1880: in _make_engine
+    self.handles = get_handle(
+../../tdrive/.venv/lib/python3.10/site-packages/pandas/io/common.py:873: in get_handle
+    handle = open(
+E   FileNotFoundError: [Errno 2] No such file or directory: 'outputs/figures/audit_astra/perturb.csv'
+_________ test_pipeline_manifest_records_git_commits_and_profile_spec __________
+tests/audit_carbon/test_00_core_regressions.py:69: in test_pipeline_manifest_records_git_commits_and_profile_spec
+    assert len(manifest["git_commits"]) >= 15
+E   assert 0 >= 15
+E    +  where 0 = len({})
+____________ test_2_1_infra_healthcheck_envs_acados_and_checkpoints ____________
+tests/audit_carbon/test_team02_sim_infra.py:60: in test_2_1_infra_healthcheck_envs_acados_and_checkpoints
+    assert cp.is_file() and cp.stat().st_size > 1024, f"Missing or corrupt checkpoint: {cp}"
+E   AssertionError: Missing or corrupt checkpoint: /home/otonom/Desktop/FH/Academic/Thesis/urban_v2/archive_tests/outputs/n1_egostatus_mlp.pt
+E   assert (False)
+E    +  where False = is_file()
+E    +    where is_file = PosixPath('/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/archive_tests/outputs/n1_egostatus_mlp.pt').is_file
+_ test_2_4_tcp_ipc_latency_malformed_packet_resilience_and_gpu_device_isolation _
+tests/audit_carbon/test_team02_sim_infra.py:117: in test_2_4_tcp_ipc_latency_malformed_packet_resilience_and_gpu_device_isolation
+    with ReusableTCPServer(("127.0.0.1", 0), Handler) as srv:
+/usr/lib/python3.10/socketserver.py:448: in __init__
+    self.socket = socket.socket(self.address_family,
+/usr/lib/python3.10/socket.py:232: in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+E   PermissionError: [Errno 1] Operation not permitted
+___________ test_3_3_proposal_cache_schema_and_nan_input_resilience ____________
+tests/audit_carbon/test_team03_data_coord.py:109: in test_3_3_proposal_cache_schema_and_nan_input_resilience
+    q_prop = json.loads((ROOT / "outputs/navsim_real_camera_qwen_drive_proposals.json").read_text(encoding="utf-8"))
+/usr/lib/python3.10/pathlib.py:1134: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/usr/lib/python3.10/pathlib.py:1119: in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/archive_tests/outputs/navsim_real_camera_qwen_drive_proposals.json'
+_________ test_pipeline_manifest_records_git_commits_and_profile_spec __________
+tests/test_carbon_audit_regressions.py:60: in test_pipeline_manifest_records_git_commits_and_profile_spec
+    assert len(manifest["git_commits"]) >= 15
+E   assert 0 >= 15
+E    +  where 0 = len({})
+=========================== short test summary info ============================
+FAILED tests/audit_astra/test_gates.py::test_xai_export - FileNotFoundError: ...
+FAILED tests/audit_astra/test_resume.py::test_missing_actor_is_not_a_camera_experiment
+FAILED tests/audit_carbon/test_00_core_regressions.py::test_pipeline_manifest_records_git_commits_and_profile_spec
+FAILED tests/audit_carbon/test_team02_sim_infra.py::test_2_1_infra_healthcheck_envs_acados_and_checkpoints
+FAILED tests/audit_carbon/test_team02_sim_infra.py::test_2_4_tcp_ipc_latency_malformed_packet_resilience_and_gpu_device_isolation
+FAILED tests/audit_carbon/test_team03_data_coord.py::test_3_3_proposal_cache_schema_and_nan_input_resilience
+FAILED tests/test_carbon_audit_regressions.py::test_pipeline_manifest_records_git_commits_and_profile_spec
+7 failed, 344 passed, 189 warnings, 59 subtests passed in 111.00s (0:01:50)

@@ -1,0 +1,22 @@
+start Town04_107_307_156_50_occluded_ped_full 10:36:01
+end Town04_107_307_156_50_occluded_ped_full 383 96.9 peak 49.5 col 0 lane 0 p95 20.7
+start Town04_107_307_156_50_occluded_ped_full_learned 10:36:29
+end Town04_107_307_156_50_occluded_ped_full_learned 376 97.2 peak 50.0 col 0 lane 0 p95 13.48
+start Town04_107_307_156_50_occluded_ped_full_context 10:36:53
+end Town04_107_307_156_50_occluded_ped_full_context 372 97.0 peak 50.3 col 127 lane 0 p95 19.64
+start Town04_107_307_156_50_occluded_ped_full_mot 10:37:17
+end Town04_107_307_156_50_occluded_ped_full_mot 378 97.2 peak 49.5 col 32 lane 0 p95 19.41
+start Town04_107_307_156_50_occluded_ped_full_radar 10:37:42
+end Town04_107_307_156_50_occluded_ped_full_radar 369 97.1 peak 49.9 col 6 lane 0 p95 18.99
+start Town04_107_307_156_50_occluded_ped_full_adapt 10:38:05
+end Town04_107_307_156_50_occluded_ped_full_adapt 383 97.2 peak 50.2 col 0 lane 0 p95 18.9
+start Town04_107_307_156_50_occluded_ped_full_tactical 10:38:30
+end Town04_107_307_156_50_occluded_ped_full_tactical 400 97.2 peak 49.2 col 0 lane 0 p95 19.05
+start Town04_107_307_156_50_occluded_ped_full_lateral 10:38:56
+end Town04_107_307_156_50_occluded_ped_full_lateral 381 96.9 peak 49.5 col 0 lane 0 p95 18.31
+start Town04_107_307_156_50_occluded_ped_full_m05 10:39:20
+end Town04_107_307_156_50_occluded_ped_full_m05 386 97.1 peak 49.4 col 0 lane 0 p95 15.47
+start Town04_107_307_156_50_occluded_ped_full_prior 10:39:44
+end Town04_107_307_156_50_occluded_ped_full_prior 382 96.9 peak 49.6 col 0 lane 0 p95 19.35
+start Town04_107_307_156_50_occluded_ped_full_residual 10:40:08
+end Town04_107_307_156_50_occluded_ped_full_residual 389 97.2 peak 49.0 col 0 lane 0 p95 19.36

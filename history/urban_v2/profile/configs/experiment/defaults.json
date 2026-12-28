@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "primary_experiments": ["E2", "E3", "E5", "E6", "E8", "E10", "E18"],
+  "seeds": [0, 1, 2],
+  "bootstrap_resamples": 2000,
+  "cvar": {
+    "alpha_primary": 0.90,
+    "alpha_sensitivity": 0.95,
+    "cost_limit_d": 0.25,
+    "lr_eta": 0.05,
+    "lr_lambda": 0.05
+  },
+  "candidate_pool": {
+    "k_primary": 6,
+    "k_sensitivity": [2, 12],
+    "horizon_s": 4.0,
+    "dt_s": 0.1,
+    "steps": 40
+  },
+  "fault_injection_delays_ms": [0, 10, 30, 60, 100, 200, 500]
+}

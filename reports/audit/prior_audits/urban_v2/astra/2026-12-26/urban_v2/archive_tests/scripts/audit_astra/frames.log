@@ -1,0 +1,9 @@
+C13a n 200 DS 24.73 speed 3.318 vlm 0 M15-rejected 56 source {'primary_acados': 83, 'm22_alternative': 61, 'm22_none': 56} M14 {'candidate': 83, 'unaccepted_reference': 56, 'initial_constraint': 33, 'invalid_candidate': 15, 'solver_failure': 13}
+ms p50/95/99/max [61.3114565  76.5647526  80.21245827 82.052941  ] late 184 primary beyond 50ms 83 target quantiles [0.  8.5 8.5] max throttle 0.8399999737739563
+abs jerk 95, switches and non-switches 129.43599999999998 [(43, np.float64(160.78799999999995)), (156, np.float64(50.235))]
+C13b n 200 DS 25.84 speed 3.412 vlm 0 M15-rejected 51 source {'primary_acados': 109, 'm22_none': 51, 'm22_alternative': 40} M14 {'candidate': 109, 'unaccepted_reference': 51, 'initial_constraint': 27, 'solver_failure': 12, 'invalid_candidate': 1}
+ms p50/95/99/max [64.4216375  80.7575427  84.33668884 86.217475  ] late 197 primary beyond 50ms 109 target quantiles [0.  8.5 8.5] max throttle 0.8500000238418579
+abs jerk 95, switches and non-switches 88.56399999999998 [(39, np.float64(114.28400000000002)), (160, np.float64(64.93599999999995))]
+C4 n 44 DS 0.0 speed 0.001 vlm 10 M15-rejected 0 source {'primary_acados': 44} M14 {'candidate': 44}
+ms p50/95/99/max [  37.9081465  1363.6628315  2882.42963135 4019.875416  ] late 10 primary beyond 50ms 10 target quantiles [0.02272642 0.0680139  8.5       ] max throttle 0.5339999794960022
+abs jerk 95, switches and non-switches 0.5679999999999996 [(0, None), (43, np.float64(0.5679999999999996))]

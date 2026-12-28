@@ -1,0 +1,644 @@
+{
+  "command": [
+    "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/Bench2Drive/bin/python",
+    "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57",
+    "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57",
+    "outputs/g0_prepare_verified.json"
+  ],
+  "cwd": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive",
+  "utc": "2026-12-25T07:30:41.714487+00:00",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.2.5",
+  "python": "3.8.20 (default, Oct  2 2024, 16:34:12) \n[Clang 18.1.8 ]",
+  "scope": "preparation_only",
+  "baselines": {
+    "navsim_v1.1": {
+      "path": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v1.1/baseline.json",
+      "sha256": "71bf3a10fa1b07f137e2e1f016735bf67c3f37807ed68acd315f60f2dfdcd752",
+      "commit": "3e8291bfa89ff247231e0227778840cd0a036896",
+      "records": 62
+    },
+    "navsim_v2.1.2": {
+      "path": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v2.1.2/baseline.json",
+      "sha256": "20c12b6761179361a7ff29b71cf4107798643047b6ccea84db357bf94d05c14f",
+      "commit": "937cefc1b116f930990abea1c54185308a96029f",
+      "records": 62
+    },
+    "Bench2Drive": {
+      "path": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/baseline.json",
+      "sha256": "ece6c53b6442f0eaac990fb7fa1c5ed85106572cbc50b1616e487f2255741dfe",
+      "commit": "7ec25d1c9f7522d923ce5f3420986cef1cb2d956",
+      "records": null
+    }
+  },
+  "imports": {
+    "navsim_v1.1": {
+      "command": [
+        "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/navsim_v1.1/bin/python",
+        "-B",
+        "-c",
+        "import navsim.planning.script.run_pdm_score"
+      ],
+      "environment": {
+        "PYTHONPATH": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v1.1",
+        "PYTHONNOUSERSITE": "1",
+        "CARLA_ROOT": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15",
+        "SCENARIO_RUNNER_ROOT": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/scenario_runner",
+        "MPLCONFIGDIR": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/experiments/mpl"
+      },
+      "exit": 0,
+      "error": []
+    },
+    "navsim_v2.1.2": {
+      "command": [
+        "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/navsim_v2.1.2/bin/python",
+        "-B",
+        "-c",
+        "import navsim.planning.script.run_pdm_score"
+      ],
+      "environment": {
+        "PYTHONPATH": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v2.1.2",
+        "PYTHONNOUSERSITE": "1",
+        "CARLA_ROOT": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15",
+        "SCENARIO_RUNNER_ROOT": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/scenario_runner",
+        "MPLCONFIGDIR": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/experiments/mpl"
+      },
+      "exit": 0,
+      "error": []
+    },
+    "Bench2Drive": {
+      "command": [
+        "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/Bench2Drive/bin/python",
+        "-B",
+        "-c",
+        "import leaderboard.leaderboard_evaluator"
+      ],
+      "environment": {
+        "PYTHONPATH": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/leaderboard:/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/scenario_runner:/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/PythonAPI/carla",
+        "PYTHONNOUSERSITE": "1",
+        "CARLA_ROOT": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15",
+        "SCENARIO_RUNNER_ROOT": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/scenario_runner",
+        "MPLCONFIGDIR": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/experiments/mpl"
+      },
+      "exit": 0,
+      "error": []
+    }
+  },
+  "evaluators": {
+    "navsim_v1.1": {
+      "path": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v1.1/navsim/planning/script/run_pdm_score.py",
+      "sha256": "7299fa4617e4d5116732e1c9fcf92a991775cc476bfd00eacd8f6394792191d1"
+    },
+    "navsim_v2.1.2": {
+      "path": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v2.1.2/navsim/planning/script/run_pdm_score.py",
+      "sha256": "c0a3a0648b72178203a8d6559a41e8993e81860d9e0367eac91dd94c26a06ecf"
+    },
+    "Bench2Drive": {
+      "path": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py",
+      "sha256": "40f7404b97cd2570e1d4cee733a232787f366fb7763510286d04c114dceb8bbd"
+    }
+  },
+  "dataset": {
+    "root": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset",
+    "entries": [
+      "maps",
+      "navsim_logs"
+    ],
+    "mini_logs": 62,
+    "metric_files": 0,
+    "map_files": 4
+  },
+  "routes": {
+    "path": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/Bench2Drive/leaderboard/data/bench2drive_0.0.4_val.xml",
+    "sha256": "885debbc3d87f14351b521d8da0dc9d25fcee1f0d926ed1c92cc9ff62504ca45"
+  },
+  "missing": {
+    "Town15": [
+      "26537",
+      "26828",
+      "469",
+      "25215",
+      "26723",
+      "27043",
+      "27823",
+      "26370",
+      "26153",
+      "24693"
+    ],
+    "Town12": [
+      "22535",
+      "2667",
+      "19832",
+      "22983",
+      "23470",
+      "21992",
+      "11658",
+      "17749",
+      "19753",
+      "18073",
+      "21037",
+      "10364",
+      "16390",
+      "7616",
+      "2520",
+      "18344",
+      "2608",
+      "11177",
+      "5423",
+      "4721",
+      "13674",
+      "36360",
+      "2797",
+      "17564",
+      "4104",
+      "9196",
+      "10255",
+      "19324",
+      "16529",
+      "22651",
+      "6999",
+      "18174",
+      "17615",
+      "23842",
+      "12791",
+      "19186",
+      "7841",
+      "12933",
+      "19681",
+      "18868",
+      "22531",
+      "16508",
+      "2299",
+      "35418",
+      "8859",
+      "15102",
+      "2787",
+      "11333",
+      "16486",
+      "7157",
+      "15612",
+      "18512",
+      "13231",
+      "19359",
+      "22590",
+      "21188",
+      "2724",
+      "9646",
+      "4183",
+      "22606",
+      "6673",
+      "23697",
+      "17921",
+      "17892",
+      "21546",
+      "18777",
+      "14955",
+      "23299",
+      "11215",
+      "24162",
+      "9102",
+      "19486",
+      "15071",
+      "17280",
+      "22331",
+      "14382",
+      "21009",
+      "4",
+      "12",
+      "24",
+      "28",
+      "2614",
+      "10791",
+      "22622",
+      "4734",
+      "18647",
+      "16502",
+      "9218",
+      "10552",
+      "21994",
+      "18551",
+      "18543",
+      "6951",
+      "21496",
+      "17965",
+      "18160",
+      "16522",
+      "18907",
+      "18857",
+      "21411",
+      "23199",
+      "21102",
+      "18490",
+      "7165",
+      "4027",
+      "15483",
+      "22584",
+      "23469",
+      "37447",
+      "21503",
+      "4582",
+      "20999",
+      "18027",
+      "7230",
+      "35907",
+      "7456",
+      "2460",
+      "10089",
+      "19207",
+      "9395",
+      "11738",
+      "16542",
+      "35623",
+      "4621",
+      "10793",
+      "17853",
+      "4619",
+      "23604",
+      "11010",
+      "10220"
+    ],
+    "Town13": [
+      "34183",
+      "3483",
+      "37969",
+      "3475",
+      "32221",
+      "29893",
+      "28387",
+      "31045",
+      "36792",
+      "29770",
+      "3816",
+      "34391",
+      "29183",
+      "33202",
+      "30202",
+      "29538",
+      "35243",
+      "31938",
+      "3740",
+      "31100",
+      "35330",
+      "30939",
+      "32517",
+      "29073",
+      "24151",
+      "34436",
+      "3502",
+      "30691",
+      "30596",
+      "30313",
+      "34867",
+      "37223",
+      "29629",
+      "24099",
+      "30283",
+      "29856",
+      "30008",
+      "37391",
+      "31736",
+      "31654",
+      "31124"
+    ],
+    "Town11": [
+      "26872",
+      "27392",
+      "25613",
+      "28180",
+      "25753",
+      "24622",
+      "25774",
+      "27787",
+      "27994",
+      "27297"
+    ],
+    "Town06": [
+      "24497",
+      "26023",
+      "24207"
+    ],
+    "Town07": [
+      "334",
+      "24948",
+      "24758"
+    ]
+  },
+  "routes_subset": "25783,24416,24721,25538,24944,25612,27005,27907,25051,27870,25169,24519,24679,28147,26365,27916,25134,26990,25727,24906,24955,28008,25986",
+  "maps": {
+    "Town01": {
+      "path": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Content/Carla/Maps/OpenDrive/Town01.xodr",
+      "sha256": "97a7f6ac67812567e5c8ee0599cd823b23f80f30f3f97c502212e38b72e2b709"
+    },
+    "Town02": {
+      "path": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Content/Carla/Maps/OpenDrive/Town02.xodr",
+      "sha256": "953c05f17def231239ffcadba3307628a82d0d335b67b4e29c3098f7aed1dd7d"
+    },
+    "Town03": {
+      "path": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Content/Carla/Maps/OpenDrive/Town03.xodr",
+      "sha256": "abf177bcd9b66cfefb7ac4919f6456815f1384f4229f1343c8a6a90bbb7713c9"
+    },
+    "Town04": {
+      "path": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Content/Carla/Maps/OpenDrive/Town04.xodr",
+      "sha256": "4dddd1560ab7812b0e89cd4a523d8b6f2b93947eafb496d9eeb83cc772116c85"
+    },
+    "Town05": {
+      "path": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Content/Carla/Maps/OpenDrive/Town05.xodr",
+      "sha256": "7edc53b0be840e177598da7a4ed9571146d7b2595ce280d154c90f92e8a48851"
+    },
+    "Town10HD": {
+      "path": "/home/otonom/research/vlm-driving-thesis/third_party/CARLA_0.9.15/CarlaUE4/Content/Carla/Maps/OpenDrive/Town10HD.xodr",
+      "sha256": "5d883b799f634030af92be1e9d79d107845540ba04338e8c60e095be1aef7be7"
+    }
+  },
+  "prepared": [
+    {
+      "id": "24721",
+      "town": "Town01",
+      "scenarios": [
+        "HardBreakRoute"
+      ],
+      "keypoints": 68,
+      "projected": 68,
+      "roads": [
+        6
+      ]
+    },
+    {
+      "id": "25051",
+      "town": "Town01",
+      "scenarios": [
+        "T_Junction"
+      ],
+      "keypoints": 27,
+      "projected": 27,
+      "roads": [
+        25,
+        9
+      ]
+    },
+    {
+      "id": "24944",
+      "town": "Town02",
+      "scenarios": [
+        "T_Junction"
+      ],
+      "keypoints": 28,
+      "projected": 28,
+      "roads": [
+        19,
+        17,
+        10
+      ]
+    },
+    {
+      "id": "24416",
+      "town": "Town03",
+      "scenarios": [
+        "ParkingCutIn"
+      ],
+      "keypoints": 68,
+      "projected": 68,
+      "roads": [
+        76
+      ]
+    },
+    {
+      "id": "27005",
+      "town": "Town03",
+      "scenarios": [
+        "NonSignalizedJunctionLeftTurn"
+      ],
+      "keypoints": 27,
+      "projected": 27,
+      "roads": [
+        42,
+        18
+      ]
+    },
+    {
+      "id": "27907",
+      "town": "Town03",
+      "scenarios": [
+        "T_Junction"
+      ],
+      "keypoints": 28,
+      "projected": 28,
+      "roads": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "26365",
+      "town": "Town03",
+      "scenarios": [
+        "ParkingExit"
+      ],
+      "keypoints": 66,
+      "projected": 66,
+      "roads": [
+        20
+      ]
+    },
+    {
+      "id": "26990",
+      "town": "Town03",
+      "scenarios": [
+        "NonSignalizedJunctionLeftTurn"
+      ],
+      "keypoints": 27,
+      "projected": 27,
+      "roads": [
+        42,
+        18
+      ]
+    },
+    {
+      "id": "24906",
+      "town": "Town03",
+      "scenarios": [
+        "Accident"
+      ],
+      "keypoints": 68,
+      "projected": 68,
+      "roads": [
+        65
+      ]
+    },
+    {
+      "id": "25783",
+      "town": "Town04",
+      "scenarios": [
+        "AccidentTwoWays"
+      ],
+      "keypoints": 55,
+      "projected": 55,
+      "roads": [
+        39
+      ]
+    },
+    {
+      "id": "25538",
+      "town": "Town04",
+      "scenarios": [
+        "YieldToEmergencyVehicle"
+      ],
+      "keypoints": 53,
+      "projected": 53,
+      "roads": [
+        35
+      ]
+    },
+    {
+      "id": "27870",
+      "town": "Town04",
+      "scenarios": [
+        "VanillaNonSignalizedTurn"
+      ],
+      "keypoints": 18,
+      "projected": 18,
+      "roads": [
+        5,
+        20,
+        32
+      ]
+    },
+    {
+      "id": "25727",
+      "town": "Town04",
+      "scenarios": [
+        "AccidentTwoWays"
+      ],
+      "keypoints": 58,
+      "projected": 58,
+      "roads": [
+        46
+      ]
+    },
+    {
+      "id": "24955",
+      "town": "Town04",
+      "scenarios": [
+        "ConstructionObstacle"
+      ],
+      "keypoints": 68,
+      "projected": 68,
+      "roads": [
+        45
+      ]
+    },
+    {
+      "id": "25986",
+      "town": "Town04",
+      "scenarios": [
+        "ParkedObstacleTwoWays"
+      ],
+      "keypoints": 55,
+      "projected": 55,
+      "roads": [
+        39
+      ]
+    },
+    {
+      "id": "25612",
+      "town": "Town05",
+      "scenarios": [
+        "YieldToEmergencyVehicle"
+      ],
+      "keypoints": 53,
+      "projected": 53,
+      "roads": [
+        37
+      ]
+    },
+    {
+      "id": "25169",
+      "town": "Town05",
+      "scenarios": [
+        "Accident"
+      ],
+      "keypoints": 68,
+      "projected": 68,
+      "roads": [
+        37
+      ]
+    },
+    {
+      "id": "24519",
+      "town": "Town05",
+      "scenarios": [
+        "ParkingCrossingPedestrian"
+      ],
+      "keypoints": 68,
+      "projected": 68,
+      "roads": [
+        20
+      ]
+    },
+    {
+      "id": "24679",
+      "town": "Town05",
+      "scenarios": [
+        "ParkingCutIn"
+      ],
+      "keypoints": 68,
+      "projected": 68,
+      "roads": [
+        19
+      ]
+    },
+    {
+      "id": "27916",
+      "town": "Town05",
+      "scenarios": [
+        "VanillaNonSignalizedTurn"
+      ],
+      "keypoints": 17,
+      "projected": 17,
+      "roads": [
+        28,
+        30
+      ]
+    },
+    {
+      "id": "28008",
+      "town": "Town05",
+      "scenarios": [
+        "T_Junction"
+      ],
+      "keypoints": 26,
+      "projected": 26,
+      "roads": [
+        9,
+        3
+      ]
+    },
+    {
+      "id": "28147",
+      "town": "Town10HD",
+      "scenarios": [
+        "SignalizedJunctionLeftTurnEnterFlow"
+      ],
+      "keypoints": 26,
+      "projected": 26,
+      "roads": [
+        22,
+        16,
+        20
+      ]
+    },
+    {
+      "id": "25134",
+      "town": "Town10HD",
+      "scenarios": [
+        "T_Junction"
+      ],
+      "keypoints": 27,
+      "projected": 27,
+      "roads": [
+        10,
+        22,
+        16
+      ]
+    }
+  ]
+}

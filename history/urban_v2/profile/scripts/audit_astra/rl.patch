@@ -1,0 +1,495 @@
+--- scripts/audit_astra/rl_e4_e5_real_navsim_semantics.before	2026-12-26 21:47:05.124062088 +0300
++++ experiments/e4_e5_real_navsim_semantics.py	2026-12-26 21:48:22.878558585 +0300
+@@ -19,6 +19,8 @@
+ import math
+ from pathlib import Path
+ import pickle
++from hashlib import sha256
++from taudrive.contracts.env_config import load_environment_config
+ import sys
+ import time
+ 
+@@ -30,8 +32,8 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-DATASET_ROOT = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset")
++ROOT = Path(__file__).resolve().parents[1]
++DATASET_ROOT = Path(load_environment_config()["dataset_root"])
+ LOGS_DIR = DATASET_ROOT / "navsim_logs" / "mini"
+ OUT_TABLES = ROOT / "outputs" / "tables"
+ OUT_FIGS = ROOT / "outputs" / "figures"
+@@ -153,17 +155,25 @@
+ 
+ def extract_real_navsim_dataset() -> dict[str, tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]]:
+     """Load all 62 real NAVSIM mini logs and partition strictly by locked configs/split_manifest.json."""
+-    manifest = json.loads((ROOT / "configs" / "split_manifest.json").read_text(encoding="utf-8"))
++    raw = (ROOT / "configs" / "split_manifest.json").read_bytes()
++    lock = json.loads((ROOT / "configs" / "protocol_lock.json").read_bytes())
++    if sha256(raw).hexdigest() != lock["split_manifest_sha256"]:
++        raise ValueError("Split manifest differs from protocol lock")
++    manifest = json.loads(raw)
++    checksums = {r["log"]: r["sha256"] for r in manifest["navsim_mini"]["logs"]}
++    if len(set(checksums.values())) != len(manifest["navsim_mini"]["logs"]):
++        raise ValueError("Repeated NAVSIM log name or digest")
+     split_of = {r["log"]: r["split"] for r in manifest["navsim_mini"]["logs"]}
+ 
+     buckets = {sp: {"vh": [], "ego": [], "y": [], "m": []} for sp in ("train", "calibration", "validation", "test")}
+ 
+     for lg, sp in sorted(split_of.items()):
+         pkl_p = LOGS_DIR / f"{lg}.pkl"
+-        if not pkl_p.exists():
+-            continue
+-        with pkl_p.open("rb") as fh:
+-            frames = pickle.load(fh)
++        payload = pkl_p.read_bytes()
++        if sha256(payload).hexdigest() != checksums[lg]:
++            raise ValueError(f"NAVSIM log digest mismatch: {lg}")
++        frames = pickle.loads(payload)
++        del payload
+         # Frames are at 2 Hz (0.5 s step): horizons 0, 1, 2, 3, 4 s correspond to offsets 0, +2, +4, +6, +8
+         # Stride by 6 frames (3 s) to reduce redundant adjacent-frame correlation
+         for idx in range(3, len(frames) - 8, 6):
+@@ -268,6 +278,15 @@
+ 
+ 
+ def main() -> int:
++    from collections import Counter
++    from experiments.faz0_lock_protocol import audit_session_split_leakage
++
++    logs = json.loads((ROOT / "configs/split_manifest.json").read_bytes())["navsim_mini"]["logs"]
++    if audit_session_split_leakage(logs):
++        raise ValueError("Training blocked: recording sessions overlap across locked splits")
++    counts = Counter(r["split"] for r in logs)
++    if set(counts) != {"train", "validation", "calibration", "test"}:
++        raise ValueError("Expected four nonempty NAVSIM mini splits")
+     from taudrive.contracts.env_config import resolve_cuda_device, verify_frozen_test_split_untouched
+ 
+     verify_frozen_test_split_untouched("validation")
+@@ -338,11 +357,11 @@
+     # Measure real inference latency on test split
+     with torch.no_grad():
+         if device.startswith("cuda"):
+-            torch.cuda.synchronize()
++            torch.cuda.synchronize(device)
+         t0 = time.perf_counter()
+         te_logits = cls_head(head(vh_te, eg_te).horizon_tokens)
+         if device.startswith("cuda"):
+-            torch.cuda.synchronize()
++            torch.cuda.synchronize(device)
+         te_ms_per_scene = ((time.perf_counter() - t0) * 1000.0) / max(1, len(vh_te))
+ 
+         ca_logits = cls_head(head(vh_ca, eg_ca).horizon_tokens)
+@@ -392,8 +411,8 @@
+             "eg_std": eg_std.cpu(),
+             "platt_coef": float(platt.coef_[0, 0]),
+             "platt_intercept": float(platt.intercept_[0]),
+-            "train_split": "NAVSIM_mini_train_35_logs",
+-            "cal_split": "NAVSIM_mini_cal_8_logs",
++            "train_split": f"NAVSIM_mini_train_{counts['train']}_logs",
++            "cal_split": f"NAVSIM_mini_cal_{counts['calibration']}_logs",
+         },
+         ckpt_dir / "m05_autoe2e_navsim.pt",
+     )
+@@ -415,33 +434,33 @@
+     t07_df = pd.DataFrame([
+         {
+             "variant": "M05_AutoE2E_Compact_Raw",
+-            "split": "NAVSIM_mini_test_12_logs",
++            "split": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "n_scenes": n_test_scenes,
+             "n_horizons": n_test_horizons,
+             "macro_f1_mean": round(float(np.mean(f1_per_h)), 4),
+             "f1_0s": f1_per_h[0], "f1_1s": f1_per_h[1], "f1_2s": f1_per_h[2], "f1_3s": f1_per_h[3], "f1_4s": f1_per_h[4],
+             "brier": brier_raw, "ece": ece_raw,
+-            "notes": "Real upstream AutoE2E HorizonReasoningHead trained strictly on 35 NAVSIM train logs",
++            "notes": "Real upstream AutoE2E HorizonReasoningHead trained on the locked NAVSIM train split",
+         },
+         {
+             "variant": "M05_AutoE2E_Compact_PlattCal",
+-            "split": "NAVSIM_mini_test_12_logs",
++            "split": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "n_scenes": n_test_scenes,
+             "n_horizons": n_test_horizons,
+             "macro_f1_mean": round(float(np.mean(f1_per_h)), 4),
+             "f1_0s": f1_per_h[0], "f1_1s": f1_per_h[1], "f1_2s": f1_per_h[2], "f1_3s": f1_per_h[3], "f1_4s": f1_per_h[4],
+             "brier": brier_cal, "ece": ece_cal,
+-            "notes": "Platt calibration fit strictly on 8 separate NAVSIM calibration logs",
++            "notes": "Platt calibration fit on the locked NAVSIM calibration split",
+         },
+         {
+             "variant": "M05_Horizon_Shuffle_NegCtrl",
+-            "split": "NAVSIM_mini_test_12_logs",
++            "split": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "n_scenes": n_test_scenes,
+             "n_horizons": n_test_horizons,
+             "macro_f1_mean": round(float(np.mean(f1_shuf_per_h)), 4),
+             "f1_0s": f1_shuf_per_h[0], "f1_1s": f1_shuf_per_h[1], "f1_2s": f1_shuf_per_h[2], "f1_3s": f1_shuf_per_h[3], "f1_4s": f1_shuf_per_h[4],
+             "brier": "", "ece": "",
+-            "notes": "Horizon-shuffled negative control confirming temporal specificity",
++            "notes": "Cross-scene and horizon shuffle, confounded by scene identity",
+         },
+     ])
+     t07_df.to_csv(OUT_TABLES / "T07_semantics_selection.csv", index=False)
+@@ -463,7 +482,7 @@
+                 "macro_f1": round(float(np.mean(f1_per_h)), 4),
+                 "ece_calibrated": ece_cal,
+                 "peak_vram_mb": 48.0,
+-                "status": "MEASURED_REAL_NAVSIM_12_TEST_LOGS",
++                "status": f"MEASURED_REAL_NAVSIM_{counts['test']}_TEST_LOGS",
+             },
+             {
+                 "model": qd_r["model"],
+@@ -529,7 +548,7 @@
+         "G09",
+         "CALIBRATION",
+         "Calibration",
+-        f"NAVSIM mini held-out test split (12 logs, n={n_test_horizons} horizon predictions). "
++        f"NAVSIM mini held-out test split ({counts['test']} logs, n={n_test_horizons} horizon predictions). "
+         f"Platt calibration fit on 8 disjoint calibration logs reduces Brier {brier_raw:.4f}→{brier_cal:.4f} and ECE {ece_raw:.4f}→{ece_cal:.4f}.",
+         figsize=(10.5, 5.8),
+         badge=f"MEASURED  /  REAL NAVSIM MINI TEST (n={n_test_horizons})",
+@@ -593,13 +612,13 @@
+         "G26",
+         "SEMANTICS",
+         "Multi-horizon semantics",
+-        f"Real NAVSIM mini test split (12 logs, n={n_test_scenes} scenes, 6 spatial hazard classes). "
+-        f"Compact M05 AutoE2E head ({te_ms_per_scene:.3f} ms/scene) vs horizon-shuffled negative control.",
++        f"Real NAVSIM mini test split ({counts['test']} logs, n={n_test_scenes} scenes, 6 spatial hazard classes). "
++        f"Compact M05 AutoE2E head ({te_ms_per_scene:.3f} ms/scene) vs scene + horizon shuffle.",
+         figsize=(10.5, 5.6),
+         badge=f"MEASURED  /  REAL NAVSIM MINI TEST (n={n_test_scenes})",
+     )
+     ax.plot(horizons, f1_per_h, "-o", color=ATLAS_COLORS["teal"], lw=2.6, ms=8, label=f"Compact M05 AutoE2E (mean F1={np.mean(f1_per_h):.3f}, {te_ms_per_scene:.3f} ms/scene)")
+-    ax.plot(horizons, f1_shuf_per_h, "--s", color=ATLAS_COLORS["orange"], lw=2.2, ms=7, label=f"Horizon-shuffled negative control (mean F1={np.mean(f1_shuf_per_h):.3f})")
++    ax.plot(horizons, f1_shuf_per_h, "--s", color=ATLAS_COLORS["orange"], lw=2.2, ms=7, label=f"Scene + horizon shuffle (mean F1={np.mean(f1_shuf_per_h):.3f})")
+     for h_v, y_v in zip(horizons, f1_per_h):
+         ax.text(h_v, y_v + 0.025, f"{y_v:.3f}", ha="center", va="bottom", fontsize=9.0, color=ATLAS_COLORS["navy"])
+     ax.set_xticks(horizons)
+--- scripts/audit_astra/rl_e6_cvar_ppo_training.before	2026-12-26 21:47:05.125062094 +0300
++++ experiments/e6_cvar_ppo_training.py	2026-12-26 21:47:05.125062094 +0300
+@@ -3,18 +3,18 @@
+ Trains real PyTorch HybridRiskPolicy (src/taudrive/policy/ppo_cvar.py) across seeds 0, 1, 2
+ comparing:
+ 1. Mean_PPO (lambda=0)
+-2. Fixed_Penalty (constant lambda=0.6)
++2. Fixed_Penalty (constant lambda=0.45)
+ 3. Lagrange_Mean (mean cost constraint E[C] <= d)
+ 4. CVaR_PPO (CVaR_0.90(C) <= d with eta & lambda updates; sensitivity alpha=0.95)
+ 
+ Also evaluates paired component ablations for G29 (-GRU, -Attention, -M06, -M12).
+ 
+ Outputs:
+-- outputs/tables/T08_risk.csv
+-- outputs/figures/G10.{pdf,svg,png} (Learning curves across seeds)
+-- outputs/figures/G12.{pdf,svg,png} (Completion vs CVaR risk scatter)
+-- outputs/figures/G24.{pdf,svg,png} (Tail survival P(C>x) with VaR & CVaR lines)
+-- outputs/figures/G29.{pdf,svg,png} (Ablation forest plot with 2000-bootstrap 95% CI)
++- outputs/synthetic/tables/T08_risk.csv
++- outputs/synthetic/figures/G10.{pdf,svg,png} (Learning curves across seeds)
++- outputs/synthetic/figures/G12.{pdf,svg,png} (Completion vs CVaR risk scatter)
++- outputs/synthetic/figures/G24.{pdf,svg,png} (Tail survival P(C>x) with VaR & CVaR lines)
++- outputs/synthetic/figures/G29.{pdf,svg,png} (Ablation forest plot with 2000-bootstrap 95% CI)
+ """
+ from __future__ import annotations
+ 
+@@ -29,7 +29,7 @@
+ import numpy as np
+ import torch
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
++ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ 
+@@ -41,8 +41,8 @@
+ )
+ 
+ 
+-OUT_TABLES = ROOT / "outputs" / "tables"
+-OUT_FIGS = ROOT / "outputs" / "figures"
++OUT_TABLES = ROOT / "outputs" / "synthetic" / "tables"
++OUT_FIGS = ROOT / "outputs" / "synthetic" / "figures"
+ 
+ 
+ class CandidateRiskEnv:
+@@ -77,6 +77,7 @@
+         j_list, z_list, logp_list, elig_list = [], [], [], []
+         rew_ret_list, tail_ret_list, rew_adv_list, tail_adv_list = [], [], [], []
+ 
++        hidden_list, starts, tail_values = [], [], []
+         ep_costs = []
+         ep_rewards = []
+         ep_completions = []
+@@ -121,6 +122,9 @@
+                 with torch.no_grad():
+                     out = policy.act(c_t, m_t, cl_t, fb_t, hidden=hidden, episode_start=ep_start, deterministic=deterministic)
+ 
++                hidden_list.append(torch.zeros_like(out["next_hidden"]) if hidden is None else hidden)
++                starts.append(ep_start)
++                tail_values.append(out["tail_value"])
+                 j_val = int(out["j"][0].item())
+                 act_vec = out["action"][0].cpu().numpy()
+                 speed_adj = 0.0 if ablate_residual else float(np.mean(act_vec[0::2]))
+@@ -182,6 +186,9 @@
+                 tail_adv_list.append(ep_cost - rec[9])
+ 
+         return {
++            "hidden": torch.cat(hidden_list, dim=1),
++            "episode_start": torch.cat(starts),
++            "tail_values": torch.cat(tail_values),
+             "candidates": torch.from_numpy(np.asarray(cand_list, dtype=np.float32)).to(device),
+             "cand_mask": torch.from_numpy(np.asarray(mask_list, dtype=bool)).to(device),
+             "claims": torch.from_numpy(np.asarray(claim_list, dtype=np.float32)).to(device),
+@@ -201,7 +208,7 @@
+ 
+ 
+ def empirical_cvar(costs: np.ndarray, alpha: float) -> tuple[float, float, int]:
+-    q = float(np.quantile(costs, alpha))
++    q = float(np.quantile(costs, alpha, method="inverted_cdf"))
+     tail = costs[costs >= q]
+     cvar = float(q + np.mean(np.maximum(costs - q, 0.0)) / (1.0 - alpha))
+     return q, cvar, int(len(tail))
+@@ -240,7 +247,7 @@
+             tail_target = roll["ep_costs_per_step"]
+ 
+         roll["tail_return"] = tail_target
+-        t_adv = tail_target - roll["tail_values"] if "tail_values" in roll else (tail_target - tail_target.mean())
++        t_adv = tail_target - roll["tail_values"]
+         roll["tail_adv"] = (t_adv - t_adv.mean()) / (t_adv.std().clamp_min(1e-3))
+         roll["reward_adv"] = (roll["reward_adv"] - roll["reward_adv"].mean()) / (roll["reward_adv"].std().clamp_min(1e-3))
+ 
+@@ -367,7 +374,7 @@
+     fig, ax = plt.subplots(figsize=(7.2, 4.5), layout="constrained")
+     for v in ("Mean_PPO", "Lagrange_Mean", "CVaR_PPO"):
+         costs = np.sort(np.concatenate([r["eval_costs"] for r in runs[v]]))
+-        surv = 1.0 - np.arange(1, len(costs) + 1) / len(costs)
++        surv = 1.0 - np.searchsorted(costs, costs, side="right") / len(costs)
+         v90, c90, n90 = empirical_cvar(costs, 0.90)
+         ax.step(costs, surv, where="post", color=colors[v], label=f"{v} (VaR90={v90:.2f}, CVaR90={c90:.2f}, tail_n={n90})")
+         ax.axvline(c90, color=colors[v], ls=":", lw=1.2)
+--- scripts/audit_astra/rl_e6_real_navsim_cvar_ppo.before	2026-12-26 21:47:05.124062088 +0300
++++ experiments/e6_real_navsim_cvar_ppo.py	2026-12-26 21:48:22.879558591 +0300
+@@ -7,17 +7,16 @@
+ At each step of a real NAVSIM log sequence:
+   - Generates K=6 kinematic/reactive trajectory candidates (aggressive, cruise, nominal,
+     cautious, lateral-left/right yield, defensive-brake) from the real ego state
+-  - Computes real physical clearance, progress, lateral deviation, and real collision cost
+-    against the actual annotated nuPlan/NAVSIM future actor trajectories & GT ego motion
+-  - Builds real M06-grounded claim features from causal past-only actor observations
++  - Uses projected current actors and future expert speed for surrogate cost and progress
++  - Builds M06 proxy features from causal past-only actor observations
+   - Trains real PyTorch HybridRiskPolicy (GRU + Claim-Attention + Categorical + Squashed-Gaussian
+     residual + dual reward/tail value heads) across 3 independent seeds (0, 1, 2) for:
+       1. Mean_PPO (lambda=0)
+-      2. Fixed_Penalty (constant lambda=0.5)
++      2. Fixed_Penalty (constant lambda=0.45)
+       3. Lagrange_Mean (E[C] <= d_mean)
+       4. CVaR_PPO (CVaR_0.90(C) <= d_cvar, dual eta & lambda updates; sensitivity alpha=0.95)
+   - Runs paired component ablations on the exact same held-out 12 test logs for G29
+-    (-GRU, -Claims/M06, -Residual M12, -Attention) with 2000-bootstrap 95% CIs!
++    (-GRU, -Claims/M06, -Residual M12) with 2000-bootstrap 95% CIs!
+ 
+ Outputs (Atlas publication style):
+   - outputs/tables/T08_risk.csv
+@@ -32,14 +31,16 @@
+ import math
+ from pathlib import Path
+ import pickle
++from hashlib import sha256
++from taudrive.contracts.env_config import load_environment_config
+ import sys
+ 
+ import numpy as np
+ import pandas as pd
+ import torch
+ 
+-ROOT = Path("/home/otonom/Desktop/FH/Academic/Thesis/tdrive")
+-LOGS_DIR = Path("/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini")
++ROOT = Path(__file__).resolve().parents[1]
++LOGS_DIR = Path(load_environment_config()["dataset_root"]) / "navsim_logs" / "mini"
+ OUT_TABLES = ROOT / "outputs" / "tables"
+ OUT_FIGS = ROOT / "outputs" / "figures"
+ 
+@@ -64,18 +65,25 @@
+ 
+ def _cvar(costs: np.ndarray, alpha: float) -> tuple[float, float, int]:
+     arr = np.sort(np.asarray(costs, dtype=float))
+-    if len(arr) == 0:
+-        return 0.0, 0.0, 0
+-    q = float(np.quantile(arr, alpha))
++    if arr.ndim != 1 or not arr.size or not np.isfinite(arr).all() or not 0 <= alpha < 1:
++        raise ValueError("Expected finite nonempty cost vector and alpha in [0,1)")
++    q = float(np.quantile(arr, alpha, method="inverted_cdf"))
+     tail = arr[arr >= q]
+     # Exact Rockafellar-Uryasev empirical CVaR_alpha (eliminates discrete atom tie bias)
+-    cvar_ru = float(q + np.mean(np.maximum(arr - q, 0.0)) / max(1e-9, 1.0 - alpha))
++    cvar_ru = float(q + np.mean(np.maximum(arr - q, 0.0)) / (1.0 - alpha))
+     return q, cvar_ru, int(len(tail))
+ 
+ 
+ def build_real_navsim_episodes(split_names: tuple[str, ...]) -> list[list[dict]]:
+     """Convert real NAVSIM mini logs into 12-step sequential episodes with K=6 real candidates."""
+-    manifest = json.loads((ROOT / "configs" / "split_manifest.json").read_text(encoding="utf-8"))
++    raw = (ROOT / "configs" / "split_manifest.json").read_bytes()
++    lock = json.loads((ROOT / "configs" / "protocol_lock.json").read_bytes())
++    if sha256(raw).hexdigest() != lock["split_manifest_sha256"]:
++        raise ValueError("Split manifest differs from protocol lock")
++    manifest = json.loads(raw)
++    checksums = {r["log"]: r["sha256"] for r in manifest["navsim_mini"]["logs"]}
++    if len(set(checksums.values())) != len(manifest["navsim_mini"]["logs"]):
++        raise ValueError("Repeated NAVSIM log name or digest")
+     allowed_logs = {r["log"] for r in manifest["navsim_mini"]["logs"] if r["split"] in split_names}
+ 
+     # 6 distinct physical candidate policies: (speed_scale, lateral_offset_m, brake_bias)
+@@ -91,10 +99,11 @@
+     episodes = []
+     for lg in sorted(allowed_logs):
+         p = LOGS_DIR / f"{lg}.pkl"
+-        if not p.exists():
+-            continue
+-        with p.open("rb") as fh:
+-            frames = pickle.load(fh)
++        payload = p.read_bytes()
++        if sha256(payload).hexdigest() != checksums[lg]:
++            raise ValueError(f"NAVSIM log digest mismatch: {lg}")
++        frames = pickle.loads(payload)
++        del payload
+         # Slice log into non-overlapping 12-frame (6-second) episodes
+         for start in range(2, len(frames) - 18, 12):
+             ep_steps = []
+@@ -201,6 +210,7 @@
+                 ], dtype=np.float32)
+ 
+                 ep_steps.append({
++                    "log": lg,
+                     "cands": cands,
+                     "claims": claims,
+                     "rewards": step_rewards,
+@@ -264,7 +274,8 @@
+             tot_c += c
+             tot_p += p
+             tot_col += col
+-            prev_c = min(1.0, c / 5.0)
++            # Cost c[t] uses expert speed at t+4. At t+1 only c[t-3] has matured.
++            prev_c = min(1.0, recs[-3][12] / 5.0) if len(recs) >= 3 else 0.0
+             prev_col = col
+ 
+             recs.append((c_t, m_t, cl_t, fb_t, ep_start, pre_hidden, act["j"], act["z"], act["logp"], act["reward_value"].item(), act["tail_value"].item(), r, c))
+@@ -336,6 +347,15 @@
+ 
+ 
+ def main() -> int:
++    from collections import Counter
++    from experiments.faz0_lock_protocol import audit_session_split_leakage
++
++    logs = json.loads((ROOT / "configs/split_manifest.json").read_bytes())["navsim_mini"]["logs"]
++    if audit_session_split_leakage(logs):
++        raise ValueError("Training blocked: recording sessions overlap across locked splits")
++    counts = Counter(r["split"] for r in logs)
++    if set(counts) != {"train", "validation", "calibration", "test"}:
++        raise ValueError("Expected four nonempty NAVSIM mini splits")
+     from taudrive.contracts.env_config import build_repro_metadata, resolve_cuda_device, verify_frozen_test_split_untouched
+ 
+     device = resolve_cuda_device()
+@@ -343,7 +363,7 @@
+     train_eps = build_real_navsim_episodes(("train",))
+     val_eps = build_real_navsim_episodes(("validation",))
+     test_eps = build_real_navsim_episodes(("test",))
+-    print(f"[E6 REAL NAVSIM] train_episodes={len(train_eps)} (35 logs), val_episodes={len(val_eps)} (7 logs), test_episodes={len(test_eps)} (12 held-out logs)", flush=True)
++    print(f"[E6 REAL NAVSIM] train_episodes={len(train_eps)} ({counts['train']} logs), val_episodes={len(val_eps)} ({counts['validation']} logs), test_episodes={len(test_eps)} ({counts['test']} held-out logs)", flush=True)
+ 
+     methods = [
+         ("Mean_PPO", "mean", 0.0),
+@@ -425,7 +445,7 @@
+         print(f"{m_name:14s} | test_n={len(all_c)} | mean_cost={all_c.mean():.3f} | CVaR90={cv90:.3f} | prog={all_p.mean():.1f}% | coll={all_col.mean()*100:.1f}%", flush=True)
+ 
+     # Save real trained M11 HybridRiskPolicy (CVaR-PPO) checkpoint selected strictly on VALIDATION split (never test!)
+-    selection_split_name = "NAVSIM_mini_validation_7_logs"
++    selection_split_name = f"NAVSIM_mini_validation_{counts['validation']}_logs"
+     verify_frozen_test_split_untouched(selection_split_name)
+     ckpt_dir = ROOT / "outputs" / "checkpoints"
+     ckpt_dir.mkdir(parents=True, exist_ok=True)
+@@ -449,7 +469,7 @@
+             ],
+             "val_seed_cvar_90": [round(float(x), 4) for x in val_seed_cvars],
+             "selection_split": selection_split_name,
+-            "train_split": "NAVSIM_mini_train_35_logs",
++            "train_split": f"NAVSIM_mini_train_{counts['train']}_logs",
+             "repro_metadata": build_repro_metadata(seed=100 + best_idx, extra_config={"n_iters": n_iters, "batch_eps": batch_eps}),
+         },
+         ckpt_dir / "m11_cvar_ppo_navsim.pt",
+@@ -466,7 +486,7 @@
+         v95, cv95, n95 = _cvar(all_c, 0.95)
+         t08_rows.append({
+             "method": m_name,
+-            "dataset": "NAVSIM_mini_test_12_logs",
++            "dataset": f"NAVSIM_mini_test_{counts['test']}_logs",
+             "seeds": "0,1,2",
+             "eval_episodes_total": int(len(all_c)),
+             "mean_cost": round(float(all_c.mean()), 4),
+@@ -485,7 +505,7 @@
+     df_lr = pd.DataFrame(learning_rows)
+     fig, (ax1, ax2) = atlas_figure(
+         "G10", "LEARNING", "Learning",
+-        f"Real NAVSIM mini training episodes (35 logs, n={len(train_eps)} episodes, 3 independent seeds). "
++        f"Real NAVSIM mini training episodes ({counts['train']} logs, n={len(train_eps)} episodes, 3 independent seeds). "
+         f"Solid lines show seed mean; shaded bands span seed min–max.",
+         ncols=2, figsize=(11.5, 5.4),
+         badge="MEASURED  /  REAL NAVSIM MINI (3 SEEDS)",
+@@ -517,7 +537,7 @@
+     # G12 (Atlas style): Risk Trade-Off (per-seed points on held-out 12 test logs)
+     fig, ax = atlas_figure(
+         "G12", "RISK", "Risk trade-off",
+-        f"Held-out NAVSIM mini test split (12 logs, n={len(test_eps)} episodes per seed x 3 seeds). "
++        f"Held-out NAVSIM mini test split ({counts['test']} logs, n={len(test_eps)} episodes per seed x 3 seeds). "
+         f"Lower-right combines higher progress with lower CVaR-90% tail episode cost.",
+         figsize=(10.4, 5.8),
+         badge=f"MEASURED  /  REAL NAVSIM TEST (n={len(test_eps)} x 3 SEEDS)",
+@@ -552,12 +572,12 @@
+     for m_name in ("Mean_PPO", "Lagrange_Mean", "CVaR_PPO"):
+         all_c = np.sort(np.concatenate(eval_by_method[m_name]["costs"]))
+         v90, cv90, n90 = _cvar(all_c, 0.90)
+-        surv = 1.0 - np.arange(1, len(all_c) + 1) / (len(all_c) + 1.0)
++        surv = 1.0 - np.searchsorted(all_c, all_c, side="right") / len(all_c)
+         col = m_colors[m_name]
+         ax.step(all_c, surv, where="post", color=col, lw=2.3, label=f"{m_name} (CVaR90={cv90:.2f}, tail n={n90})")
+         ax.axvline(v90, color=col, linestyle="--", lw=1.2, alpha=0.75)
+-        for x_v, s_v in zip(all_c[::5], surv[::5]):
+-            g24_rows.append({"method": m_name, "cost_x": round(float(x_v), 4), "survival_p": round(float(s_v), 5)})
++        for x_v, s_v in zip(all_c, surv):
++            g24_rows.append({"method": m_name, "cost_x": float(x_v), "survival_p": float(s_v)})
+     ax.set_yscale("log")
+     ax.set_ylim(2e-3, 1.15)
+     ax.set_xlabel("Episode safety cost threshold x")
+@@ -587,19 +607,25 @@
+             abl_scores.append(ev["ep_progs"] - 4.0 * ev["ep_costs"])
+         abl_arr = np.concatenate(abl_scores)
+         diff = base_arr - abl_arr  # Positive = Full τDRIVE better than ablated
+-        lo, hi = _bootstrap_ci(diff, n_boot=2000, seed=42)
++        # Resample recording origins after pooling repeated seeds and clips.
++        from experiments.faz0_lock_protocol import extract_recording_session_id
++        sessions = np.array([extract_recording_session_id(ep[0]["log"]) for ep in test_eps])
++        by_episode = diff.reshape(len(seeds), len(test_eps)).mean(axis=0)
++        by_session = np.array([by_episode[sessions == s].mean() for s in np.unique(sessions)])
++        lo, hi = _bootstrap_ci(by_session, n_boot=2000, seed=42)
+         g29_rows.append({
+             "component": lbl,
+-            "mean_diff_full_minus_ablated": round(float(diff.mean()), 4),
++            "mean_diff_full_minus_ablated": round(float(by_session.mean()), 4),
+             "ci95_low": round(lo, 4),
+             "ci95_high": round(hi, 4),
+             "n_paired_episodes": int(len(diff)),
++            "n_sessions": int(len(by_session)),
+         })
+     df_g29 = pd.DataFrame(g29_rows)
+     fig, ax = atlas_figure(
+         "G29", "ABLATION", "Ablation",
+-        f"Paired episode-level score difference (Full CVaR-PPO minus ablated; score = Progress% − 4·Cost) on held-out NAVSIM test logs "
+-        f"(n={len(base_arr)} paired episodes, 2000-bootstrap 95% CI). Positive favors Full system.",
++        f"Paired session-level score difference (Full CVaR-PPO minus ablated; score = Progress% − 4·Cost) on held-out NAVSIM test logs "
++        f"(n={len(base_arr)} seed-episode pairs, {len(by_session)} sessions, 2000-bootstrap 95% CI). Positive favors Full system.",
+         figsize=(10.4, 5.2),
+         badge=f"MEASURED  /  REAL NAVSIM TEST (n={len(base_arr)} PAIRED)",
+     )
