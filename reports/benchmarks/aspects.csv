@@ -1,0 +1,73 @@
+frame,fold,truth,baseline,rgb,ok,old_ok,distance,pixel
+10_Green,signals,green,unknown,green,1,0,,"(np.int32(498), np.int32(183))"
+10_Red,signals,red,unknown,red,1,0,9.929334,"(np.int32(497), np.int32(171))"
+10_Yellow,signals,yellow,unknown,yellow,1,0,9.951224,"(np.int32(498), np.int32(177))"
+20_Green,signals,green,unknown,green,1,0,,"(np.int32(493), np.int32(203))"
+20_Red,signals,red,unknown,red,1,0,20.197423,"(np.int32(494), np.int32(194))"
+20_Yellow,signals,yellow,unknown,yellow,1,0,19.853665,"(np.int32(493), np.int32(198))"
+30_Green,signals,green,unknown,green,1,0,,"(np.int32(491), np.int32(221))"
+30_Red,signals,red,unknown,red,1,0,30.177486,"(np.int32(491), np.int32(208))"
+30_Yellow,signals,yellow,unknown,yellow,1,0,37.911056,"(np.int32(491), np.int32(219))"
+40_Green,signals,green,unknown,green,1,0,,"(np.int32(489), np.int32(222))"
+40_Red,signals,red,unknown,red,1,0,37.072802,"(np.int32(489), np.int32(215))"
+40_Yellow,signals,yellow,unknown,yellow,1,0,37.911056,"(np.int32(489), np.int32(219))"
+50_Green,signals,green,unknown,green,1,0,,"(np.int32(487), np.int32(231))"
+50_Red,signals,red,unknown,red,1,0,50.644536,"(np.int32(488), np.int32(225))"
+50_Yellow,signals,yellow,unknown,yellow,1,0,51.177711,"(np.int32(488), np.int32(228))"
+60_Green,signals,green,unknown,green,1,0,,"(np.int32(487), np.int32(235))"
+60_Red,signals,red,unknown,red,1,0,62.128311,"(np.int32(487), np.int32(231))"
+60_Yellow,signals,yellow,unknown,yellow,1,0,61.336861,"(np.int32(487), np.int32(233))"
+6_Green,signals,green,unknown,green,1,0,,"(np.int32(500), np.int32(171))"
+6_Red,signals,red,unknown,red,1,0,5.7257,"(np.int32(500), np.int32(157))"
+6_Yellow,signals,yellow,unknown,yellow,1,0,5.509008,"(np.int32(500), np.int32(163))"
+70_Green,signals,green,unknown,green,1,0,,"(np.int32(486), np.int32(239))"
+70_Red,signals,red,unknown,red,1,0,69.30567,"(np.int32(486), np.int32(234))"
+70_Yellow,signals,yellow,unknown,yellow,1,0,71.680723,"(np.int32(486), np.int32(237))"
+101_clear_0,photos,unknown,unknown,unknown,1,1,,
+101_clear_112,photos,unknown,unknown,unknown,1,1,,
+101_clear_126,photos,unknown,unknown,unknown,1,1,,
+101_clear_14,photos,unknown,unknown,unknown,1,1,,
+101_clear_28,photos,unknown,unknown,unknown,1,1,,
+101_clear_42,photos,unknown,unknown,unknown,1,1,,
+101_clear_56,photos,unknown,unknown,unknown,1,1,,
+101_clear_70,photos,unknown,unknown,unknown,1,1,,
+101_clear_84,photos,unknown,unknown,unknown,1,1,,
+101_clear_98,photos,unknown,unknown,unknown,1,1,,
+107_van_only_36,photos,unknown,unknown,unknown,1,1,,
+107_van_only_48,photos,unknown,unknown,unknown,1,1,,
+107_van_only_60,photos,unknown,unknown,unknown,1,1,,
+107_van_only_68,photos,unknown,unknown,unknown,1,1,,
+107_van_only_76,photos,unknown,unknown,unknown,1,1,,
+107_van_only_82,photos,unknown,unknown,unknown,1,1,,
+15_clear_0,photos,unknown,unknown,unknown,1,1,,
+15_clear_112,photos,unknown,unknown,unknown,1,1,,
+15_clear_126,photos,unknown,unknown,unknown,1,1,,
+15_clear_14,photos,unknown,unknown,unknown,1,1,,
+15_clear_28,photos,unknown,unknown,unknown,1,1,,
+15_clear_42,photos,unknown,unknown,unknown,1,1,,
+15_clear_56,photos,unknown,unknown,green,0,1,,"(np.int32(498), np.int32(229))"
+15_clear_70,photos,unknown,unknown,unknown,1,1,,
+15_clear_84,photos,unknown,unknown,unknown,1,1,,
+15_clear_98,photos,unknown,unknown,unknown,1,1,,
+18_clear_0,photos,unknown,unknown,unknown,1,1,,
+18_clear_112,photos,unknown,unknown,unknown,1,1,,
+18_clear_126,photos,unknown,unknown,unknown,1,1,,
+18_clear_14,photos,unknown,unknown,unknown,1,1,,
+18_clear_28,photos,unknown,unknown,unknown,1,1,,
+18_clear_42,photos,unknown,unknown,unknown,1,1,,
+18_clear_56,photos,unknown,unknown,unknown,1,1,,
+18_clear_70,photos,unknown,unknown,unknown,1,1,,
+18_clear_84,photos,unknown,unknown,unknown,1,1,,
+18_clear_98,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_36,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_48,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_60,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_68,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_76,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_82,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_36,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_48,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_60,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_68,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_76,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_82,photos,unknown,unknown,unknown,1,1,,

@@ -63,7 +63,7 @@ class Traffic:
             if self.sc in ('lead_resume','low_grip'):
                 r=max(0,t-17)
                 x+=min(r,4)**2+8*max(0,r-4)
-            self.move(x,0.,6.-rate*u+(min(8.,2*max(0,t-17)) if self.sc=='lead_resume' else 0.))
+            self.move(x,0.,6.-rate*u+(min(8.,2*max(0,t-17)) if self.sc in ('lead_resume','low_grip') else 0.))
         if self.sc=='cut_in':
             u=max(0,min(1,(t-6.)/2.5))
             self.move(49+5*t,3.45*(1-u*u*(3-2*u)),5.,-3.45*6*u*(1-u)/2.5)

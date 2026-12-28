@@ -1,0 +1,73 @@
+frame,fold,truth,baseline,rgb,ok,old_ok,distance,pixel
+10_Green,signals,green,unknown,green,1,0,,"(np.int32(484), np.int32(238))"
+10_Red,signals,red,unknown,green,0,0,,"(np.int32(484), np.int32(238))"
+10_Yellow,signals,yellow,unknown,green,0,0,,"(np.int32(484), np.int32(238))"
+20_Green,signals,green,unknown,green,1,0,,"(np.int32(476), np.int32(234))"
+20_Red,signals,red,unknown,green,0,0,,"(np.int32(476), np.int32(234))"
+20_Yellow,signals,yellow,unknown,yellow,1,0,22.853665,"(np.int32(493), np.int32(198))"
+30_Green,signals,green,unknown,green,1,0,,"(np.int32(491), np.int32(221))"
+30_Red,signals,red,unknown,green,0,0,,"(np.int32(476), np.int32(237))"
+30_Yellow,signals,yellow,unknown,yellow,1,0,40.911056,"(np.int32(491), np.int32(219))"
+40_Green,signals,green,unknown,green,1,0,,"(np.int32(476), np.int32(237))"
+40_Red,signals,red,unknown,green,0,0,,"(np.int32(476), np.int32(236))"
+40_Yellow,signals,yellow,unknown,green,0,0,,"(np.int32(477), np.int32(237))"
+50_Green,signals,green,unknown,green,1,0,,"(np.int32(487), np.int32(231))"
+50_Red,signals,red,unknown,red,1,0,53.644536,"(np.int32(488), np.int32(225))"
+50_Yellow,signals,yellow,unknown,yellow,1,0,54.177711,"(np.int32(488), np.int32(228))"
+60_Green,signals,green,unknown,green,1,0,,"(np.int32(476), np.int32(239))"
+60_Red,signals,red,unknown,red,1,0,65.128311,"(np.int32(487), np.int32(231))"
+60_Yellow,signals,yellow,unknown,yellow,1,0,64.336861,"(np.int32(487), np.int32(233))"
+6_Green,signals,green,unknown,green,1,0,,"(np.int32(484), np.int32(236))"
+6_Red,signals,red,unknown,green,0,0,,"(np.int32(484), np.int32(236))"
+6_Yellow,signals,yellow,unknown,green,0,0,,"(np.int32(484), np.int32(236))"
+70_Green,signals,green,unknown,green,1,0,,"(np.int32(477), np.int32(239))"
+70_Red,signals,red,unknown,red,1,0,72.30567,"(np.int32(486), np.int32(234))"
+70_Yellow,signals,yellow,unknown,green,0,0,,"(np.int32(477), np.int32(239))"
+101_clear_0,photos,unknown,unknown,yellow,0,1,10.893574,"(np.int32(433), np.int32(171))"
+101_clear_112,photos,unknown,unknown,yellow,0,1,22.25293,"(np.int32(477), np.int32(197))"
+101_clear_126,photos,unknown,unknown,yellow,0,1,20.545577,"(np.int32(478), np.int32(194))"
+101_clear_14,photos,unknown,unknown,yellow,0,1,29.926837,"(np.int32(505), np.int32(208))"
+101_clear_28,photos,unknown,unknown,yellow,0,1,9.360229,"(np.int32(432), np.int32(166))"
+101_clear_42,photos,unknown,unknown,yellow,0,1,19.480306,"(np.int32(506), np.int32(192))"
+101_clear_56,photos,unknown,unknown,yellow,0,1,26.126326,"(np.int32(506), np.int32(203))"
+101_clear_70,photos,unknown,unknown,yellow,0,1,24.760346,"(np.int32(507), np.int32(201))"
+101_clear_84,photos,unknown,unknown,yellow,0,1,26.126326,"(np.int32(476), np.int32(203))"
+101_clear_98,photos,unknown,unknown,yellow,0,1,23.471322,"(np.int32(478), np.int32(199))"
+107_van_only_36,photos,unknown,unknown,yellow,0,1,17.981035,"(np.int32(448), np.int32(189))"
+107_van_only_48,photos,unknown,unknown,yellow,0,1,21.099518,"(np.int32(423), np.int32(195))"
+107_van_only_60,photos,unknown,unknown,yellow,0,1,16.146634,"(np.int32(441), np.int32(185))"
+107_van_only_68,photos,unknown,unknown,yellow,0,1,15.714696,"(np.int32(441), np.int32(184))"
+107_van_only_76,photos,unknown,unknown,unknown,1,1,,
+107_van_only_82,photos,unknown,unknown,yellow,0,1,18.967897,"(np.int32(421), np.int32(191))"
+15_clear_0,photos,unknown,unknown,unknown,1,1,,
+15_clear_112,photos,unknown,unknown,green,0,1,,"(np.int32(493), np.int32(221))"
+15_clear_126,photos,unknown,unknown,green,0,1,,"(np.int32(486), np.int32(230))"
+15_clear_14,photos,unknown,unknown,unknown,1,1,,
+15_clear_28,photos,unknown,unknown,unknown,1,1,,
+15_clear_42,photos,unknown,unknown,unknown,1,1,,
+15_clear_56,photos,unknown,unknown,green,0,1,,"(np.int32(493), np.int32(231))"
+15_clear_70,photos,unknown,unknown,green,0,1,,"(np.int32(499), np.int32(232))"
+15_clear_84,photos,unknown,unknown,green,0,1,,"(np.int32(496), np.int32(224))"
+15_clear_98,photos,unknown,unknown,green,0,1,,"(np.int32(498), np.int32(220))"
+18_clear_0,photos,unknown,unknown,unknown,1,1,,
+18_clear_112,photos,unknown,unknown,green,0,1,,"(np.int32(495), np.int32(227))"
+18_clear_126,photos,unknown,unknown,green,0,1,,"(np.int32(497), np.int32(223))"
+18_clear_14,photos,unknown,unknown,unknown,1,1,,
+18_clear_28,photos,unknown,unknown,unknown,1,1,,
+18_clear_42,photos,unknown,unknown,unknown,1,1,,
+18_clear_56,photos,unknown,unknown,unknown,1,1,,
+18_clear_70,photos,unknown,unknown,unknown,1,1,,
+18_clear_84,photos,unknown,unknown,unknown,1,1,,
+18_clear_98,photos,unknown,unknown,green,0,1,,"(np.int32(493), np.int32(231))"
+18_occluded_ped_36,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_48,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_60,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_68,photos,unknown,unknown,unknown,1,1,,
+18_occluded_ped_76,photos,unknown,unknown,green,0,1,,"(np.int32(492), np.int32(235))"
+18_occluded_ped_82,photos,unknown,unknown,green,0,1,,"(np.int32(492), np.int32(234))"
+18_visible_ped_36,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_48,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_60,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_68,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_76,photos,unknown,unknown,unknown,1,1,,
+18_visible_ped_82,photos,unknown,unknown,unknown,1,1,,

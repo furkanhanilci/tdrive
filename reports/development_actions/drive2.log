@@ -1,1 +1,9 @@
 ready
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/thesis_v3/src/drive_service.py", line 100, in handle
+    self.wfile.write(json.dumps(obj,default=value,allow_nan=False).encode()+b'\n')
+  File "/home/otonom/Desktop/FH/Academic/Thesis/thesis_v3/src/drive_service.py", line 77, in step
+    # Consume current-frame trajectories only. Retain beliefs with explicit simulation age.
+  File "/home/otonom/Desktop/FH/Academic/Thesis/thesis_v3/src/legacy.py", line 35, in step
+    if not q.get('m15_accepted'):raise RuntimeError(('legacy_authority',q.get('m14_reason'),q.get('error')))
+RuntimeError: ('legacy_authority', 'unaccepted_reference', None)

@@ -1,0 +1,12 @@
+#!/bin/bash
+source "$(dirname "$0")/env"
+group="$1"
+shift
+[[ "$group" =~ ^[A-Za-z0-9_]+$ ]]
+export REQUIRED_DRIVE="$("$PY" -c 'import drive_service;print(drive_service.REVISION)')"
+stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+name="hardware_${group}_$stamp"
+python3 scripts/telemetry.py "$name" &
+observer=$!
+trap 'touch ".local/stop_$name"; wait "$observer"' EXIT
+"$CPY" -u scripts/matrix.py "$group" "$@" 2>&1 | tee "reports/development_actions/${group}_$stamp.log"

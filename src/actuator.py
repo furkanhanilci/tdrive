@@ -2,6 +2,22 @@
 import math
 from dynamics import sat, inverse
 
+def reference(previous,want,v,a):
+    """Analytic scalar projection. Initial violation is measured, future reference stays bounded."""
+    target=sat(want,-6.5,3.5)
+    low=previous-(.5 if target<-2 else .25)
+    high=previous+.25
+    # Minimise distance to target in the admissible interval. For a bad a0, minimise
+    # necessary jerk slack first, with a hard bound on the next requested acceleration.
+    if a>3.5 or a< -6.5:
+        low,high=a-.5,a+.5
+    # Unwind negative torque before running out of velocity (integral of a linear release).
+    # M13 bypasses the function for collision brake. Reserve .45 m/s for the final rollout.
+    terminal=-math.sqrt(.04+2*4.2*max(0.,v-.45))
+    if v<.45:terminal=-.2
+    if v<5.6 and target<0:target=max(terminal,target)
+    return sat(sat(target,low,high),-6.5,3.5)
+
 class Servo:
     def __init__(self):
         self.ref=self.u=self.i=self.ema=0.
@@ -40,13 +56,7 @@ class Servo:
         elif adaptive and abs(self.u)<.8 and abs(err)<.8 and not self.slack:
             self.i=sat(self.i+.0025*self.ema,-.035,.035)
         if not adaptive:self.i=0.
-        # The measured state is unaltered. A slack on a0 costs slack² and never relaxes future limits.
-        req=sat(want,-6.5,3.5)
-        # Unload torque ahead of the static-friction transition. Emergency returned above.
-        if smooth and 0<=v<1.1 and req<0:
-            req=max(req,-.7*v*v-.10)
-        rate=.05*(5 if req>=self.ref else (10 if req<-2 else 5))
-        if smooth:req=self.ref+sat(req-self.ref,-rate,rate)
+        req=reference(self.ref,want,v,a) if smooth else sat(want,-6.5,3.5)
         self.ref=req
         req+=9.81*math.sin(math.radians(pitch))
         if adaptive and not self.mask:req+=.08*self.ema

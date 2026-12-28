@@ -10,7 +10,7 @@ def call(f,data,inputs=()):
     return json.loads(f.readline())
 def check():
     print('brain',infer({}))
-    addr=os.environ.get('DRIVE_SOCKET','.local/drive2.sock')
+    addr=os.environ.get('DRIVE_SOCKET','.local/drive3.sock')
     p=Path('.local/photos/18_occluded_ped_68')
     if p.with_suffix('.json').is_file():
         image=cv2.imread(str(p)+'.png',-1)

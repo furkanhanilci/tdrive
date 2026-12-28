@@ -38,7 +38,8 @@ def measure(m,rows,group,viol,profiles):
     j=m['job']
     sc=j['sc']
     key=dict(group=group,id=m['id'],town=j['town'],idx=j['index'],seed=j['seed'],event=sc,arm=j['arm'],off='+'.join(j['off']),target=j['k'])
-    if m.get('error'):return dict(key,error=m['error'],frames=len(rows),valid=False)
+    key.update(length_m=j['length'],version=m.get('controller') or {'pilot1':'be26abe','pilot2':'be26abe','loo1':'be26abe','trial2':'ed2dd5b'}.get(group,'unknown'),error=m.get('error',''))
+    if m.get('error') and len(rows)<11:return dict(key,frames=len(rows),valid=False,event_status='interrupted')
     n=len(rows)
     s=np.asarray([x['state'] for x in rows])
     v=s[:,0]
@@ -59,6 +60,15 @@ def measure(m,rows,group,viol,profiles):
     if sc=='signal':
         validity.update(valid=bool(m.get('signal_valid')),event_status='signal' if m.get('signal_valid') else 'missing_signal')
     if sc in ('parked','queue'):validity.update(valid=bool(rows[0]['truth']),event_status='actor')
+    if m.get('error'):
+        validity.update(valid=False,event_status='interrupted')
+    ages=[x['age'] for x in q if x.get('age') is not None]
+    validity.update(age50=pct(ages,50),age95=pct(ages),age_max=max(ages,default=None),
+        light_red_frames=sum(x.get('red') is not None for x in q),
+        lane_fit_pct=100*np.mean([x['lane_fit'] for x in q]) if 'lane_fit' in q[0] else None,
+        target_contact_frames=sum(1 for x in rows if x.get('truth') and x['info']['frame'] in m['contacts']),
+        cte_max=max(x['cte'] for x in rows),start_bounds=int(((a[:21]>3.5)|(a[:21]< -6.5)).sum()),
+        gear_changes=int((np.diff(gear)!=0).sum()),extreme_braking=int((a < -15).sum()))
     wall=np.array([r['wall'] for r in rows])
     h=defaultdict(list)
     for r in q:
@@ -79,7 +89,7 @@ def measure(m,rows,group,viol,profiles):
         primary_pct=100*np.mean([r['source'] in ('primary','primary_acados') for r in q]),shield=sum(r['emergency'] for r in q),
         duplicates=n-len(set(r['token'] for r in q)),simultaneous=sum(r['cmd'][0]*r['cmd'][2]>0 for r in q),
         order=sum(r['seq']!=i or r['frame']!=q[0]['frame']+i for i,r in enumerate(q)),
-        rtf=.05*n/m['elapsed'],core95=pct([r['core_ms'] for r in q]),wall_over50=int((wall>50).sum()),
+        rtf=.05*n/m['elapsed'] if m.get('elapsed') else None,core95=pct([r['core_ms'] for r in q]),wall_over50=int((wall>50).sum()),
         dit=sum(r['action']=='dit' for r in q),contingency=sum(r['action']=='contingency' for r in q),
         conflict=sum(r['ep'][0]=='CONFLICT' for r in q),**times(wall),**comfort(s),**validity)
 def read(f):
@@ -90,10 +100,12 @@ def main():
         if f.parent.name=='bench':continue
         try:m,z=read(f)
         except (EOFError,gzip.BadGzipFile) as exc:
-            episodes.append(dict(group=f.parent.name,id=f.stem,error=str(exc),valid=False))
+            episodes.append(dict(group=f.parent.name,id=f.name[:-8],error=repr(exc),valid=False,event_status='unreadable'))
             continue
         episodes.append(measure(m,z,f.parent.name,viol,profiles))
     for k,rows in [('episodes',episodes),('06_force',viol),('profile',profiles)]:
         table(ROOT/(k+'.csv'),rows)
+    fail=[x for x in episodes if x.get('error') or not x['valid'] or not x.get('finish') or x.get('lanes') or x.get('contacts') or x.get('bounds') or x.get('red_line')]
+    table(ROOT/'exceptions.csv',fail)
     print('attempts, violations, timings',len(episodes),len(viol),len(profiles))
 if __name__=='__main__':main()

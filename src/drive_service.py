@@ -1,6 +1,16 @@
 """Isolated Unix socket. Only sensor inputs, ego telemetry and sparse local navigation."""
 import os,time,socketserver,json,sys,traceback,math
 import numpy as np
+from pathlib import Path
+import hashlib
+
+def revision():
+    base=Path(__file__).resolve().parents[1]
+    h=hashlib.sha256()
+    for f in sorted((base/'src').glob('*.py'))+[base/'configs/map.json']:
+        h.update(f.name.encode()+b'\0'+f.read_bytes())
+    return h.hexdigest()
+REVISION=revision()
 import cv2
 from mapfree import Corridor,Lamps,occupancy
 from decision import Decision
@@ -13,6 +23,9 @@ class Driver:
     def __init__(self,setup):
         if set(setup)!={'arm','kmh','off','goals'}:raise ValueError('input boundary')
         arm,self.speed,self.off=setup['arm'],setup['kmh'],set(setup['off'])
+        available=set("vlm epistemic dit selector branch risk bev lane signal context lateral tactical adapt smooth radar mot detr".split())
+        if self.off-available or (self.off and arm!='full'):raise ValueError('ablation')
+        if self.speed not in (40,50):raise ValueError('target')
         if arm not in ('classic','core','full','v1'):raise ValueError(arm)
         self.goals=np.asarray(setup['goals'],float)
         if self.goals.ndim!=2 or self.goals.shape[1]!=2 or not 1<=len(self.goals)<=6 or not np.isfinite(self.goals).all() or np.any(np.linalg.norm(np.diff(np.vstack([[0.,0.],self.goals]),axis=0),axis=1)<35):raise ValueError('invalid navigation')
@@ -22,7 +35,8 @@ class Driver:
         self.tracker=Tracker()
         self.ctl=Decision(os.urandom(12).hex(),arm,self.off)
         self.road=Corridor()
-        self.lamps=Lamps()
+        from heads import LampTracker
+        self.lamps=LampTracker()
         self.history=[]
         self.last=None
         self.ix=0
@@ -55,7 +69,6 @@ class Driver:
         red,lamp=timed('signal',self.lamps.step,images[0],road,v) if 'signal' not in off else (None,'off')
         boxes,_=timed('camera',self.cam.infer,images)
         times['ssd' if 'detr' in off else 'detr']=self.cam.profile
-        if 'crops' in off:boxes=self.cam.single
         if 'radar' in off:raw=b''
         rp=timed('radar',radar_points,raw)
         timed('mot',self.tracker.step,frame,self.pose,v,boxes,rp,'radar' not in off,'mot' not in off)
@@ -88,11 +101,11 @@ class Handler(socketserver.StreamRequestHandler):
     def handle(self):
         setup=json.loads(self.rfile.readline(2048))
         if not setup:
-            self.send(dict(ok=True,pid=os.getpid(),brain=infer({})))
+            self.send(dict(ok=True,pid=os.getpid(),revision=REVISION,brain=infer({})))
             return
         d=Driver(setup)
         try:
-            self.send(dict(ok=True))
+            self.send(dict(ok=True,revision=REVISION))
             for line in self.rfile:
                 q=json.loads(line)
                 imgs=[np.frombuffer(self.rfile.read(w*h*4),np.uint8).reshape(h,w,4) for w,h in [(960,540)]+[(384,216)]*5]
@@ -105,7 +118,7 @@ class Handler(socketserver.StreamRequestHandler):
             d.cam.close()
             if d.legacy:d.legacy.close()
 if __name__=='__main__':
-    addr=os.environ.get('DRIVE_SOCKET','.local/drive2.sock')
+    addr=os.environ.get('DRIVE_SOCKET','.local/drive3.sock')
     with socketserver.UnixStreamServer(addr,Handler) as server:
         os.chmod(addr,0o600)
         print('ready',flush=True)

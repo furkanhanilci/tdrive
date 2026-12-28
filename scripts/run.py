@@ -55,9 +55,13 @@ def episode(w,j,items,rows,m):
     goals=sparse(start,path)
     m.update(goals=goals,path=coords.tolist(),finish=False,progress=0.)
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as sock:
-        sock.connect(os.environ.get('DRIVE_SOCKET','.local/drive2.sock'))
+        sock.connect(os.environ.get('DRIVE_SOCKET','.local/drive3.sock'))
         with sock.makefile('rwb') as f:
-            assert call(f,dict(arm=j['arm'],kmh=j['k'],off=j['off'],goals=goals))['ok']
+            hello=call(f,dict(arm=j['arm'],kmh=j['k'],off=j['off'],goals=goals))
+            assert hello['ok']
+            m['controller']=hello['revision']
+            if os.environ.get('REQUIRED_DRIVE') and hello['revision']!=os.environ['REQUIRED_DRIVE']:
+                raise RuntimeError('stale controller')
             for _ in range(12):frame=w.tick()
             starttime=time.perf_counter()
             for n in range(620):
@@ -91,7 +95,7 @@ def episode(w,j,items,rows,m):
                     lamps.append([actor.id,state_name,value])
                     if last.get(actor.id,value)<0<=value and state_name=='Red':m['red_line']+=1
                     last[actor.id]=value
-                    if actor==light and state_name=='Red' and -60<=value<=-20 and (mask[:,:,2]==7).sum()>0:m['signal_valid']=True
+                    if light is not None and actor.id==light.id and state_name=='Red' and -60<=value<=-20 and (mask==7).sum()>0:m['signal_valid']=True
                 rows.append(dict(lights=lamps,state=state,pose=pos,wall=wall,truth=traffic.truth(),info=info,
                                  cte=float(dist[ix]),ped_px=int((mask==12).sum()),van_px=int((mask==15).sum()),lamp_px=int((mask==7).sum())))
                 frame=w.tick()
@@ -115,8 +119,12 @@ def campaign(group,jobs):
             m['error']=repr(e)
         finally:
             if items:
-                if j['sc']=='signal':w.freeze_all_traffic_lights(False)
-                discard(w,items)
+                try:
+                    if j['sc']=='signal':w.freeze_all_traffic_lights(False)
+                    discard(w,items)
+                except Exception as e:
+                    traceback.print_exc()
+                    m['error']=m.get('error','')+' cleanup '+repr(e)
             with gzip.open(file,'xt',compresslevel=2) as f:json.dump([m,rows],f,allow_nan=False)
         print(name,len(rows),m.get('progress'),len(m.get('contacts',[])),len(m.get('lanes',[])),flush=True)
         if 'error' in m:break
