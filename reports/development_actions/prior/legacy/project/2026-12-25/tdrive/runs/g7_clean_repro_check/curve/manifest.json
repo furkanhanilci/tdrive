@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "e2e_curve_P0_acados",
+  "utc": "2026-12-25T08:22:29.742700+00:00",
+  "profile": "P0",
+  "split": "validation",
+  "seed": 0,
+  "source_version": "taudrive-v0.1",
+  "solver_backend": "acados",
+  "policy_mode": "heuristic",
+  "config_hash": "4fd8719b9c956ed723031b753f7522aa30698422a30da4d2380c44968c71fc8d",
+  "environment": {
+    "zero_residual": true,
+    "k_flow": 3,
+    "k_diffusion": 3
+  },
+  "git_commits": {}
+}

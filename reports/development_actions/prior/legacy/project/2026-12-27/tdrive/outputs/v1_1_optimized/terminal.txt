@@ -1,0 +1,79 @@
+ASTRA V1.1 / REJECT / geliştirme terfisi reddedildi / final açılmadı
+                    TEYİT   REVİZE  GÜNCEL DEĞİL  ÇÜRÜTÜLDÜ
+Neon                  34      95        32           8
+Carbon                40      82        36           5
+Toplam                74     177        68          13
+O1–O3 üç görünüm, DDIM ve harita sıralama. O4–O7 negatif kontrol, BPTT, madencilik, alan aktarımı.
+O8–O10 53 çözücü yapılandırması. O11–O14 histerezis, segment eleme, tek saat ve bellek.
+O15–O16 yol eşliği ve 54 müdahale. Altı sütun kaynakta korundu, ortak kapı geçilmedi.
+metric,original,audited_matched,optimized_final,gate,development_only,decision
+NAVSIM_v1.1_PDMS,87.68,,,89-91,90.3537 to 90.8745 (4 validation clips),OPEN
+NAVSIM_v2.1.2_stage1,87.82,,,89-90,94.0780 to 94.1308 (4 validation clips),OPEN
+CARLA_DS,69.63,,,73-76,one development route,OPEN
+CARLA_RC_pct,74.84,,,>=85,one development route,OPEN
+CARLA_common46_DS,52.42,,,>=52.42,,OPEN
+CARLA_contact_frames,8,,,<=5,0 in 553.13 m,OPEN
+CARLA_freezing,11,,,<=5,,OPEN
+max_abs_ay,16.27,,,<=4,7.349 across isolated development branches,FAIL_DEV
+jerk95,83.13,,,<=50,94.076 pooled w0,FAIL_DEV
+CVaR90,138.70,,,<=130.1,47.59 to 42.25 different pool,OPEN
+RL_progress_pct,85.78,,,>=90,73.50 to 73.23,FAIL_DEV
+P3_ms_proxy,96.36,,,<=50,,OPEN
+CARLA_ms_server,46.15,,,<=25,40.147 to 35.077 pooled host clock,FAIL_DEV
+software_tests,243,287/293,,100%,314/314,PASS_DEV
+         seed      rc      ds  distance  duration     p95     ay   jerk95  contacts  lanes  m17  emergency   late
+arm                                                                                                              
+checked  43.0  45.983  45.983    44.587      10.0  42.363  6.725  112.130       0.0  0.000  1.0      0.667  0.333
+route    43.0  48.070  48.070    46.577      10.0  35.013  6.111  106.476       0.0  0.000  1.0      0.333  0.000
+w0       43.0  48.797  48.797    47.270      10.0  39.746  5.740   84.613       0.0  0.000  1.0      0.667  0.000
+wired    43.0  47.407  46.460    45.943      10.0  39.575  5.909  102.745       0.0  1.333  1.0      0.000  0.000
+      metric  blocks  before    after  iqm_before  iqm_after   delta     low    high  paired_pi    p  holm
+jerk95 route       3 84.6133 106.4765     84.6133   106.4765 21.8632  1.0507 57.9716        0.0 0.25   1.0
+    ay route       3  5.7399   6.1114      5.7399     6.1114  0.3715  0.0275  0.6514        0.0 0.25   1.0
+    ay wired       3  6.7250   5.9087      6.7250     5.9087 -0.8162 -1.0527 -0.6479        1.0 0.25   1.0
+     f1 late       3  0.3220   0.3005      0.3220     0.3005 -0.0216 -0.0572 -0.0032        0.0 0.25   1.0
+   p95 route       3 39.7464  35.0131     39.7464    35.0131 -4.7333 -6.1421 -2.7412        1.0 0.25   1.0
+scores 1944
+checkpoints 72
+dev_solver.png (3194, 1302) (299.9994, 299.9994)
+dev_navsim.png (3527, 1242) (299.9994, 299.9994)
+dev_runtime.png (3527, 1272) (299.9994, 299.9994)
+dev_learning.png (3228, 1304) (299.9994, 299.9994)
+neon 173 Counter({'REVİZE': 95, 'TEYİT': 34, 'GÜNCEL DEĞİL': 32, 'ÇÜRÜTÜLDÜ': 8})
+carbon 165 Counter({'REVİZE': 82, 'TEYİT': 40, 'GÜNCEL DEĞİL': 36, 'ÇÜRÜTÜLDÜ': 5})
+test loader never requested by devdata: explicit role allowlist train/validation
+====== 314 passed, 189 warnings, 59 subtests passed in 108.50s (0:01:48) =======
+=== src ===
+ /dev/null => src/taudrive/baselines/__init__.py                           |  1 +
+ /dev/null => src/taudrive/control/__init__.py                             |  1 +
+ /dev/null => src/taudrive/data/__init__.py                                |  1 +
+ /dev/null => src/taudrive/evaluation/__init__.py                          |  1 +
+ /dev/null => src/taudrive/explain/__init__.py                             |  1 +
+ /dev/null => src/taudrive/grounding/__init__.py                           |  1 +
+ {backups/v1_1_audited_snapshot/src => src}/taudrive/grounding/verify.py   |  8 ++++++--
+ /dev/null => src/taudrive/io/__init__.py                                  |  1 +
+ /dev/null => src/taudrive/perception/__init__.py                          |  1 +
+ /dev/null => src/taudrive/planners/__init__.py                            |  1 +
+ /dev/null => src/taudrive/planning/__init__.py                            |  1 +
+ {backups/v1_1_audited_snapshot/src => src}/taudrive/planning/canonical.py |  3 +++
+ /dev/null => src/taudrive/policy/__init__.py                              |  1 +
+ /dev/null => src/taudrive/runtime/__init__.py                             |  1 +
+ {backups/v1_1_audited_snapshot/src => src}/taudrive/runtime/pipeline.py   |  1 +
+ /dev/null => src/taudrive/semantics/__init__.py                           |  1 +
+ /dev/null => src/taudrive/trace/__init__.py                               |  1 +
+ {backups/v1_1_audited_snapshot/src => src}/taudrive/trace/events.py       | 11 ++++++++++-
+ /dev/null => src/taudrive/vehicle/__init__.py                             |  1 +
+ 19 files changed, 35 insertions(+), 3 deletions(-)
+=== workers ===
+ {backups/v1_1_audited_snapshot/workers => workers}/taudrive_carla_server.py | 43 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 32 insertions(+), 11 deletions(-)
+=== experiments ===
+ {backups/v1_1_audited_snapshot/experiments => experiments}/carla_complete_c01_c24_and_c4.py | 30 ++++++++++++++++++++----------
+ {backups/v1_1_audited_snapshot/experiments => experiments}/carla_extended_campaign.py       | 58 ++++++++++++++++++++++++++++++++++++++++++----------------
+ 2 files changed, 62 insertions(+), 26 deletions(-)
+=== configs ===
+=== tests ===
+ /dev/null => tests/opt_astra/test_bridge.py   | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ /dev/null => tests/opt_astra/test_recovery.py | 22 ++++++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+24 files 197 insertions 40 deletions

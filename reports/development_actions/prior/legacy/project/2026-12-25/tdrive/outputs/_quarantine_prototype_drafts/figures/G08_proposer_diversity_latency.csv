@@ -1,0 +1,17 @@
+planner,mode,scenario,num_samples,horizon_steps,load_time_s,latency_s,determinism_k1_max_diff,pairwise_ade_m,endpoint_std_m,mean_endpoint_x_m,mean_endpoint_y_m,max_speed_mps,max_accel_mps2,feasible_rate,reasoning_len_chars
+planner-rl,DIRECT_PLANNING,straight_cruise,6,50,11.887,0.929,0.0,0.233,0.3145,37.651,-0.151,10.474,64.454,0.0,0
+planner-rl,REASONING_PLANNING,straight_cruise,6,50,11.887,2.212,0.0,0.1924,0.2499,36.04,-0.097,9.869,64.452,0.0,77
+planner-rl,DIRECT_PLANNING,left_turn,6,50,11.887,1.008,0.0,0.2031,0.31,23.149,6.283,8.85,52.054,0.0,0
+planner-rl,REASONING_PLANNING,left_turn,6,50,11.887,1.994,0.0,0.1906,0.2831,22.371,6.368,8.355,64.941,0.0,57
+planner-rl,DIRECT_PLANNING,right_turn,6,50,11.887,0.99,0.0,0.1593,0.2151,23.149,-8.146,6.638,22.858,0.0,0
+planner-rl,REASONING_PLANNING,right_turn,6,50,11.887,2.11,0.0,0.1485,0.2225,22.908,-7.666,6.533,23.914,0.0,52
+planner-rl,DIRECT_PLANNING,red_light_approach,6,50,11.887,0.959,0.0,0.1242,0.1652,20.813,-0.209,6.042,24.167,0.0,0
+planner-rl,REASONING_PLANNING,red_light_approach,6,50,11.887,2.219,0.0,0.0878,0.1319,20.692,-0.175,6.042,24.171,0.0,68
+planner-sft,DIRECT_PLANNING,straight_cruise,6,50,11.13,1.013,0.0,0.2213,0.337,39.316,-0.078,9.668,64.455,0.0,0
+planner-sft,REASONING_PLANNING,straight_cruise,6,50,11.13,2.312,0.0,0.1793,0.249,36.792,-0.017,9.668,64.453,0.0,77
+planner-sft,DIRECT_PLANNING,left_turn,6,50,11.13,0.945,0.0,0.1977,0.3192,24.331,6.254,10.427,36.177,0.0,0
+planner-sft,REASONING_PLANNING,left_turn,6,50,11.13,1.967,0.0,0.1813,0.246,23.364,6.278,9.063,52.021,0.0,57
+planner-sft,DIRECT_PLANNING,right_turn,6,50,11.13,0.971,0.0,0.1598,0.2353,23.713,-8.333,7.537,24.334,0.0,0
+planner-sft,REASONING_PLANNING,right_turn,6,50,11.13,1.917,0.0,0.1493,0.2321,23.445,-7.812,7.801,31.429,0.0,52
+planner-sft,DIRECT_PLANNING,red_light_approach,6,50,11.13,0.957,0.0,0.1207,0.188,21.699,-0.224,5.64,32.226,0.0,0
+planner-sft,REASONING_PLANNING,red_light_approach,6,50,11.13,2.197,0.0,0.0825,0.1465,21.189,-0.181,5.438,32.226,0.0,68

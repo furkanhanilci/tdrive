@@ -1,0 +1,111 @@
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M05 AutoE2E checkpoint!
+[TAUDRIVE SERVER] Loaded real NAVSIM-trained M11 CVaR-PPO checkpoint!
+TAUDRIVE_FULL_M00_M23_SERVER_LISTENING port=9105 m05=True m11=True
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 11.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 9.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 6.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 9.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 7.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 10.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 9.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 11.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 9.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 9.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_RTI: QP solver returned error status 3 (ACADOS_MINSTEP) QP iteration 8.
+
+SQP_R

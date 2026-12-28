@@ -1,0 +1,7 @@
+experiment,variant,n_scenes,mean_latency_s,mean_pairwise_ade_m,determinism_k1_max_diff,status
+E13_representation_mode,QwenDrive_planner-rl_DIRECT_PLANNING,4,0.972,0.1799,0.0,MEASURED_GPU1
+E13_representation_mode,QwenDrive_planner-rl_REASONING_PLANNING,4,2.134,0.1548,0.0,MEASURED_GPU1
+E13_representation_mode,QwenDrive_planner-sft_DIRECT_PLANNING,4,0.971,0.1749,0.0,MEASURED_GPU1
+E13_representation_mode,QwenDrive_planner-sft_REASONING_PLANNING,4,2.098,0.1481,0.0,MEASURED_GPU1
+E14_M21_data_iteration_B2000,M21_Targeted_vs_Uniform (rareF1=0.4401 vs 0.4025),1610,,,,MEASURED_REAL_NAVSIM_MINI_M21_3SEEDS
+E15_alpasim_nurec,AlpaSim_NuRec_Transfer,0,,,,NOT_MEASURED_MISSING_ALPASIM_NUREC_ASSETS

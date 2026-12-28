@@ -1,0 +1,6 @@
+method,cycle_p50_ms,cycle_p95_ms,m14_solve_p50_ms
+C0_BasicAgent,0.604,0.736,
+C1_BehaviorAgent,1.115,1.467,
+C3_Classical_NMPC,45.014,51.977,5.37
+C6_Dual_Heuristic,37.844,48.297,5.295
+C8_tauDRIVE_Full,39.943,46.154,5.338

@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-25T08:03:49.925641+00:00",
+  "checks": {
+    "recogdrive_2b_rl": {
+      "path": "/media/otonom/DATADRIVE1/taudrive_models/recogdrive_2b_rl/ReCogDrive_Diffusion_Planner_2B_RL.ckpt",
+      "size_mb": 549.81,
+      "tensor_count": 694,
+      "sample_keys": [
+        "agent.action_head.ddpm_betas",
+        "agent.action_head.ddpm_alphas",
+        "agent.action_head.ddpm_alphas_cumprod",
+        "agent.action_head.ddpm_alphas_cumprod_prev",
+        "agent.action_head.ddpm_sqrt_alphas_cumprod",
+        "agent.action_head.ddpm_sqrt_one_minus_alphas_cumprod",
+        "agent.action_head.ddpm_sqrt_recip_alphas_cumprod",
+        "agent.action_head.ddpm_sqrt_recipm1_alphas_cumprod"
+      ],
+      "status": "loaded_ok"
+    },
+    "recogdrive_vlm_2b": {
+      "path": "/media/otonom/DATADRIVE1/taudrive_models/recogdrive_vlm_2b",
+      "architectures": [
+        "InternVLChatModel"
+      ],
+      "model_type": "internvl_chat",
+      "safetensors_files": [
+        "model.safetensors"
+      ],
+      "status": "config_and_weights_ok"
+    },
+    "uniad_tiny_b2d": {
+      "path": "/media/otonom/DATADRIVE1/taudrive_models/bench2drive_zoo/uniad_tiny_b2d.pth",
+      "size_mb": 872.55,
+      "tensor_count": 2021,
+      "has_track_head": true,
+      "has_motion_head": true,
+      "has_occ_head": true,
+      "has_planning_head": true,
+      "status": "loaded_ok"
+    },
+    "traffic_light_classifier": {
+      "path": "/media/otonom/DATADRIVE1/taudrive_models/traffic_light_classifier",
+      "onnx_files": [
+        "ped_traffic_light_classifier_mobilenetv2_batch_1.onnx",
+        "ped_traffic_light_classifier_mobilenetv2_batch_4.onnx",
+        "ped_traffic_light_classifier_mobilenetv2_batch_6.onnx",
+        "traffic_light_classifier_mobilenetv2_batch_1.onnx",
+        "traffic_light_classifier_mobilenetv2_batch_4.onnx",
+        "traffic_light_classifier_mobilenetv2_batch_6.onnx",
+        "traffic_light_lamp_recognizer_comlops.onnx"
+      ],
+      "labels": [
+        "green",
+        "left,red",
+        "left,red,straight",
+        "red",
+        "red,right",
+        "red,straight",
+        "unknown",
+        "yellow",
+        "red,up_left",
+        "red,right,straight",
+        "red,up_right"
+      ],
+      "status": "onnx_ready"
+    },
+    "auto_e2e": {
+      "path": "/media/otonom/DATADRIVE1/taudrive_models/auto_e2e",
+      "checkpoint_count": 2,
+      "sample_checkpoints": [
+        "models/kitscenes-epoch-5/checkpoint.pt",
+        "models/nuplan-epoch-5/checkpoint.pt"
+      ],
+      "status": "weights_present"
+    }
+  }
+}

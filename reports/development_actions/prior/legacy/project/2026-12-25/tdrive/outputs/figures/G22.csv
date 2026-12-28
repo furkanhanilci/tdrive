@@ -1,0 +1,8 @@
+injected_delay_ms,total_solve_ms,budget_ms,primary_authorized,late_unauthorized_accept,wrong_gen_accept,m15_writes_normal,m15_writes_wrong_gen
+0,5,50,1,0,0,1,0
+10,15,50,1,0,0,1,0
+30,35,50,1,0,0,1,0
+60,65,50,0,0,0,0,0
+100,105,50,0,0,0,0,0
+200,205,50,0,0,0,0,0
+500,505,50,0,0,0,0,0

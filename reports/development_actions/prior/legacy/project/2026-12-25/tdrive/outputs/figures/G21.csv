@@ -1,0 +1,17 @@
+agent,perturbation,ds_loss_vs_clear,n
+C1_BehaviorAgent,HeavyRain,20.64,2
+C1_BehaviorAgent,Fog,20.64,2
+C1_BehaviorAgent,Night,20.64,2
+C1_BehaviorAgent,Unseen Towns,15.14,6
+C3_Classical_NMPC,HeavyRain,18.36,2
+C3_Classical_NMPC,Fog,15.13,2
+C3_Classical_NMPC,Night,18.57,2
+C3_Classical_NMPC,Unseen Towns,13.85,6
+C6_Dual_Heuristic,HeavyRain,17.26,2
+C6_Dual_Heuristic,Fog,17.36,2
+C6_Dual_Heuristic,Night,17.21,2
+C6_Dual_Heuristic,Unseen Towns,3.74,6
+C8_tauDRIVE_Full,HeavyRain,17.99,2
+C8_tauDRIVE_Full,Fog,16.29,2
+C8_tauDRIVE_Full,Night,18.73,2
+C8_tauDRIVE_Full,Unseen Towns,3.93,6

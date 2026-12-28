@@ -1,0 +1,5 @@
+method,seeds,eval_episodes_total,mean_cost,var_90,cvar_90,tail_n_90,cvar_95,tail_n_95,completion_pct,collision_episode_pct
+Mean_PPO,"0,1,2",360,13.0255,29.3781,35.9752,36,41.0408,18,100.0,73.33
+Fixed_Penalty,"0,1,2",360,12.5228,28.6016,36.2155,36,41.4723,18,100.0,70.28
+Lagrange_Mean,"0,1,2",360,1.358,8.6125,10.7585,36,12.0403,18,96.01,12.5
+CVaR_PPO,"0,1,2",360,0.5913,0.24,3.7531,360,7.2661,360,22.76,3.33

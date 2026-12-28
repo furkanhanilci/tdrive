@@ -1,0 +1,5 @@
+variant,min_clearance_m,max_jerk_mps3,max_curvature_1pm,m12_feasible,m13_intervention_pct
+off,1.35,0.0,0.0,1,100.0
+speed_only,1.3585,6.1224,0.0,1,100.0
+lateral_only,1.7081,0.0,0.047,1,0.0
+joint,1.6962,5.2681,0.0576,1,0.0

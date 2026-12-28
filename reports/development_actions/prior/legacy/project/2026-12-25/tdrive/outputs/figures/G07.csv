@@ -1,0 +1,8 @@
+pool,K,oracle_pdms,selection_gap_pt
+A_Flow_QwenDrive,1,80.98,
+A_Flow_QwenDrive,6,82.65,1.67
+B_Diff_ReCogDrive,1,79.71,
+B_Diff_ReCogDrive,6,83.73,5.49
+Hetero_A_plus_B,2,93.42,
+Hetero_A_plus_B,6,93.66,
+Hetero_A_plus_B,12,93.76,6.09

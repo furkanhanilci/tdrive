@@ -1,0 +1,4 @@
+component,mean_diff_full_minus_ablated,ci95_low,ci95_high,n_paired_episodes
+− GRU temporal memory,-0.1794,-0.2105,-0.1509,2391
+− M06 grounded claims,1.1393,0.717,1.5386,2391
+− M12 bounded residual,8.434,7.1004,9.9092,2391

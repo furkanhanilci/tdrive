@@ -1,0 +1,482 @@
+controller,case,i,status,reason,bad,error,seed
+acados,C01_straight_10mps,0,0,invalid_candidate,"{'ay': 8.012677399175113, 'accel': 0.34634122614339197, 'steer': 0.25925251056818, 'v': 10.183655283816094}",[],False
+acados,C01_straight_10mps,1,0,invalid_candidate,"{'ay': 8.080263745782798, 'accel': 0.4077793497827483, 'steer': 0.26239891304595403, 'v': 10.151462845535443}",[],False
+acados,C01_straight_10mps,2,0,candidate,,[],False
+acados,C01_straight_10mps,3,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C01_straight_10mps,4,0,invalid_candidate,"{'ay': -1.4964885888221533, 'accel': 4.000000000000003, 'steer': -0.038163040766199405, 'v': 9.552704395457253}",[],False
+acados,C01_straight_10mps,5,0,invalid_candidate,"{'ay': -8.020879389515688, 'accel': 1.1728782978907488, 'steer': -0.25604290690474824, 'v': 10.35237854006294}",[],False
+acados,C01_straight_10mps,6,0,invalid_candidate,"{'ay': -8.040029440359282, 'accel': 1.3455628093157563, 'steer': -0.2554318179657079, 'v': 10.410282878667974}",[],False
+acados,C01_straight_10mps,7,0,candidate,,[],False
+acados,C01_straight_10mps,8,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C01_straight_10mps,9,0,candidate,,[],False
+acados,C01_straight_10mps,10,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C01_straight_10mps,11,0,invalid_candidate,"{'ay': 8.090448765830532, 'accel': 1.1600000112014395, 'steer': 0.2498875829314126, 'v': 10.694323812158807}",[],False
+acados,C01_straight_10mps,12,0,invalid_candidate,"{'ay': 1.0285719024996813, 'accel': 4.0000000000000036, 'steer': 0.022619239880789347, 'v': 9.929968464905935}",[],False
+acados,C01_straight_10mps,13,0,invalid_candidate,"{'ay': 8.046466467302036, 'accel': 1.1716296585188897, 'steer': 0.24643366144898848, 'v': 10.798144017069404}",[],False
+acados,C01_straight_10mps,14,0,invalid_candidate,"{'ay': 8.005191746789226, 'accel': 1.3019002865159601, 'steer': 0.24395282528666473, 'v': 10.865200205528588}",[],False
+acados,C01_straight_10mps,15,0,invalid_candidate,"{'ay': 8.018095748631014, 'accel': 1.1200000001421622, 'steer': 0.24387913980909054, 'v': 10.880594368315458}",[],False
+acados,C01_straight_10mps,16,0,candidate,,[],False
+acados,C01_straight_10mps,17,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C01_straight_10mps,18,0,invalid_candidate,"{'ay': 1.1908543905168372, 'accel': 4.000000000000003, 'steer': 0.031761819136771535, 'v': 9.969215942880448}",[],False
+acados,C01_straight_10mps,19,0,invalid_candidate,"{'ay': -0.21230104708987052, 'accel': 4.000000000000002, 'steer': -0.018660496914476826, 'v': 9.892264184453813}",[],False
+acados,C01_straight_10mps,20,0,invalid_candidate,"{'ay': 8.036511816915962, 'accel': 1.2800000000039669, 'steer': 0.24342390596873828, 'v': 10.940376512598293}",[],False
+acados,C01_straight_10mps,21,0,candidate,,[],False
+acados,C01_straight_10mps,22,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C01_straight_10mps,23,0,invalid_candidate,"{'ay': -8.045422125969122, 'accel': 2.6400000064052844, 'steer': -0.24577349247494823, 'v': 10.875963714994755}",[],False
+acados,C01_straight_10mps,24,0,invalid_candidate,"{'ay': -2.370297812188548, 'accel': 4.000000000000002, 'steer': -0.07039967289762505, 'v': 10.01199743280876}",[],False
+acados,C01_straight_10mps,25,0,invalid_candidate,"{'ay': -8.009145247927858, 'accel': 2.345700522710972, 'steer': -0.24512655830062693, 'v': 10.849676879623916}",[],False
+acados,C01_straight_10mps,26,0,invalid_candidate,"{'ay': -3.2478637802884167, 'accel': 4.000000000000002, 'steer': -0.10251957353919475, 'v': 10.190333421429067}",[],False
+acados,C01_straight_10mps,27,0,candidate,,[],False
+acados,C01_straight_10mps,28,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C01_straight_10mps,29,0,invalid_candidate,"{'ay': 3.02059865184116, 'accel': 4.000000000000002, 'steer': 0.09581327726856259, 'v': 9.991618912142632}",[],False
+acados,C01_straight_10mps,30,0,invalid_candidate,"{'ay': 8.007199778587434, 'accel': 2.5600000000122693, 'steer': 0.2478940927365567, 'v': 10.73901500484671}",[],False
+acados,C01_straight_10mps,31,0,invalid_candidate,"{'ay': 4.475572110580906, 'accel': 4.000000000000002, 'steer': 0.14522793285051713, 'v': 10.160507745897277}",[],False
+acados,C01_straight_10mps,32,0,invalid_candidate,"{'ay': 4.723122378561327, 'accel': 4.000000000000002, 'steer': 0.15501988564726807, 'v': 10.016341438163842}",[],False
+acados,C01_straight_10mps,33,0,invalid_candidate,"{'ay': 8.05672096496482, 'accel': 3.076556298675491, 'steer': 0.2601502785330445, 'v': 10.317028751107644}",[],False
+acados,C01_straight_10mps,34,0,candidate,,[],False
+acados,C01_straight_10mps,35,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C01_straight_10mps,36,0,invalid_candidate,"{'ay': 3.3339911661928223, 'accel': 4.000000000000003, 'steer': 0.10631641347550747, 'v': 9.977948248841754}",[],False
+acados,C01_straight_10mps,37,0,invalid_candidate,"{'ay': 3.0171050318274197, 'accel': 4.000000000000003, 'steer': 0.09581966380793877, 'v': 9.837472062193866}",[],False
+acados,C01_straight_10mps,38,0,invalid_candidate,"{'ay': 1.923638109420981, 'accel': 4.000000000000002, 'steer': 0.05680037634738981, 'v': 9.674363902377479}",[],False
+acados,C01_straight_10mps,39,0,invalid_candidate,,[],False
+acados,C01_straight_10mps,40,0,invalid_candidate,,[],False
+acados,C01_straight_10mps,41,0,invalid_candidate,,[],False
+acados,C01_straight_10mps,42,0,invalid_candidate,,[],False
+acados,C01_straight_10mps,43,0,invalid_candidate,,[],False
+acados,C01_straight_10mps,44,0,invalid_candidate,,[],False
+acados,C02_scurve,0,0,candidate,,[],False
+acados,C02_scurve,1,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C02_scurve,2,0,candidate,,[],False
+acados,C02_scurve,3,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C02_scurve,4,0,invalid_candidate,"{'ay': 8.011014963609684, 'accel': 0.44169087665789375, 'steer': 0.22682755274419644, 'v': 11.015873838368286}",[],False
+acados,C02_scurve,5,0,invalid_candidate,"{'ay': 8.057929209428943, 'accel': 0.5905527920725545, 'steer': 0.2286221113246681, 'v': 11.06185641075279}",[],False
+acados,C02_scurve,6,0,invalid_candidate,"{'ay': 8.021577702995344, 'accel': 0.6700204367629733, 'steer': 0.22854256744626425, 'v': 11.108300551686499}",[],False
+acados,C02_scurve,7,0,invalid_candidate,"{'ay': 8.012154824161167, 'accel': 0.7458239769966466, 'steer': 0.22415335231932884, 'v': 11.216106964561686}",[],False
+acados,C02_scurve,8,0,invalid_candidate,"{'ay': 8.057770259036225, 'accel': 1.1521501968136718, 'steer': 0.21949306076307679, 'v': 11.298481544516163}",[],False
+acados,C02_scurve,9,0,invalid_candidate,"{'ay': 8.088273591438066, 'accel': 1.2415218114000468, 'steer': 0.21753233087802878, 'v': 11.26361778589491}",[],False
+acados,C02_scurve,10,0,invalid_candidate,"{'ay': 8.05935357470081, 'accel': 2.813800377056316, 'steer': 0.21634633951542726, 'v': 11.151992815025432}",[],False
+acados,C02_scurve,11,0,invalid_candidate,"{'ay': 8.080685109254606, 'accel': 0.9812448553516473, 'steer': 0.2632741391938936, 'v': 9.982181489183505}",[],False
+acados,C02_scurve,12,0,invalid_candidate,"{'ay': 8.03452235831583, 'accel': 0.8612448554400631, 'steer': 0.26927413921008003, 'v': 9.74182590667965}",[],False
+acados,C02_scurve,13,0,invalid_candidate,"{'ay': 8.031165157255877, 'accel': 0.7812448554400344, 'steer': 0.2782741392099591, 'v': 9.477547724647746}",[],False
+acados,C02_scurve,14,0,invalid_candidate,"{'ay': 8.01105781493647, 'accel': 1.9412448554269852, 'steer': 0.280818301069394, 'v': 9.331693626772811}",[],False
+acados,C02_scurve,15,0,invalid_candidate,"{'ay': 8.031888031292153, 'accel': 1.2612448554400102, 'steer': 0.3044412092530695, 'v': 8.902053639383952}",[],False
+acados,C02_scurve,16,0,invalid_candidate,"{'ay': 8.058768310109842, 'accel': 0.7412448554400075, 'steer': 0.3202741392100655, 'v': 8.534516577961849}",[],False
+acados,C02_scurve,17,0,invalid_candidate,"{'ay': 8.010666681145825, 'accel': 0.7812448554400665, 'steer': 0.3382741392100833, 'v': 8.171088408779344}",[],False
+acados,C02_scurve,18,0,invalid_candidate,"{'ay': 8.041625180010755, 'accel': 0.9412448554400638, 'steer': 0.3652741392100831, 'v': 7.7793768915055725}",[],False
+acados,C02_scurve,19,0,invalid_candidate,"{'ay': 8.00978529118987, 'accel': 1.1412448554398773, 'steer': 0.3952741392100716, 'v': 7.367940968685335}",[],False
+acados,C02_scurve,20,0,invalid_candidate,"{'ay': 8.003735864559625, 'accel': 1.4612448554400732, 'steer': 0.4342741392100849, 'v': 6.940243202542671}",[],False
+acados,C02_scurve,21,0,invalid_candidate,,[],False
+acados,C02_scurve,22,0,invalid_candidate,,[],False
+acados,C02_scurve,23,0,invalid_candidate,,[],False
+acados,C02_scurve,24,0,invalid_candidate,,[],False
+acados,C02_scurve,25,0,invalid_candidate,,[],False
+acados,C02_scurve,26,0,invalid_candidate,,[],False
+acados,C02_scurve,27,0,invalid_candidate,,[],False
+acados,C02_scurve,28,0,invalid_candidate,,[],False
+acados,C02_scurve,29,0,invalid_candidate,,[],False
+acados,C02_scurve,30,0,invalid_candidate,,[],False
+acados,C02_scurve,31,0,invalid_candidate,,[],False
+acados,C02_scurve,32,0,invalid_candidate,,[],False
+acados,C02_scurve,33,4,solver_failure,,[],False
+acados,C02_scurve,34,4,solver_failure,,[],False
+acados,C02_scurve,35,4,solver_failure,,[],False
+acados,C02_scurve,36,4,solver_failure,,[],False
+acados,C02_scurve,37,4,solver_failure,,[],False
+acados,C02_scurve,38,4,solver_failure,,[],False
+acados,C02_scurve,39,4,solver_failure,,[],False
+acados,C02_scurve,40,4,solver_failure,,[],False
+acados,C02_scurve,41,4,solver_failure,,[],False
+acados,C02_scurve,42,4,solver_failure,,[],False
+acados,C02_scurve,43,4,solver_failure,,[],False
+acados,C02_scurve,44,4,solver_failure,,[],False
+acados,C03_stop_and_go,0,0,candidate,,[],False
+acados,C03_stop_and_go,1,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C03_stop_and_go,2,0,candidate,,[],False
+acados,C03_stop_and_go,3,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C03_stop_and_go,4,0,candidate,,[],False
+acados,C03_stop_and_go,5,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C03_stop_and_go,6,0,candidate,,[],False
+acados,C03_stop_and_go,7,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C03_stop_and_go,8,0,candidate,,[],False
+acados,C03_stop_and_go,9,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C03_stop_and_go,10,0,candidate,,[],False
+acados,C03_stop_and_go,11,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C03_stop_and_go,12,0,candidate,,[],False
+acados,C03_stop_and_go,13,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C03_stop_and_go,14,4,solver_failure,,[],False
+acados,C03_stop_and_go,15,4,solver_failure,,[],False
+acados,C03_stop_and_go,16,4,solver_failure,,[],False
+acados,C03_stop_and_go,17,4,solver_failure,,[],False
+acados,C03_stop_and_go,18,4,solver_failure,,[],False
+acados,C03_stop_and_go,19,4,solver_failure,,[],False
+acados,C03_stop_and_go,20,4,solver_failure,,[],False
+acados,C03_stop_and_go,21,4,solver_failure,,[],False
+acados,C03_stop_and_go,22,4,solver_failure,,[],False
+acados,C03_stop_and_go,23,4,solver_failure,,[],False
+acados,C03_stop_and_go,24,4,solver_failure,,[],False
+acados,C03_stop_and_go,25,4,solver_failure,,[],False
+acados,C03_stop_and_go,26,4,solver_failure,,[],False
+acados,C03_stop_and_go,27,4,solver_failure,,[],False
+acados,C03_stop_and_go,28,4,solver_failure,,[],False
+acados,C03_stop_and_go,29,4,solver_failure,,[],False
+acados,C03_stop_and_go,30,4,solver_failure,,[],False
+acados,C03_stop_and_go,31,4,solver_failure,,[],False
+acados,C03_stop_and_go,32,4,solver_failure,,[],False
+acados,C03_stop_and_go,33,4,solver_failure,,[],False
+acados,C03_stop_and_go,34,4,solver_failure,,[],False
+acados,C03_stop_and_go,35,4,solver_failure,,[],False
+acados,C03_stop_and_go,36,4,solver_failure,,[],False
+acados,C03_stop_and_go,37,4,solver_failure,,[],False
+acados,C03_stop_and_go,38,4,solver_failure,,[],False
+acados,C03_stop_and_go,39,4,solver_failure,,[],False
+acados,C03_stop_and_go,40,4,solver_failure,,[],False
+acados,C03_stop_and_go,41,4,solver_failure,,[],False
+acados,C03_stop_and_go,42,4,solver_failure,,[],False
+acados,C03_stop_and_go,43,4,solver_failure,,[],False
+acados,C03_stop_and_go,44,4,solver_failure,,[],False
+acados,C04_hard_brake,0,0,candidate,,[],False
+acados,C04_hard_brake,1,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,2,0,candidate,,[],False
+acados,C04_hard_brake,3,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,4,0,candidate,,[],False
+acados,C04_hard_brake,5,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,6,0,candidate,,[],False
+acados,C04_hard_brake,7,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,8,0,candidate,,[],False
+acados,C04_hard_brake,9,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,10,0,candidate,,[],False
+acados,C04_hard_brake,11,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,12,0,candidate,,[],False
+acados,C04_hard_brake,13,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,14,0,candidate,,[],False
+acados,C04_hard_brake,15,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,16,0,candidate,,[],False
+acados,C04_hard_brake,17,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,18,0,invalid_candidate,"{'ay': 0.0, 'accel': -7.000000000000006, 'steer': 0.0, 'v': 8.230230977365327}",[],False
+acados,C04_hard_brake,19,0,invalid_candidate,"{'ay': 0.0, 'accel': -7.000000000000002, 'steer': 0.0, 'v': 7.836105496145368}",[],False
+acados,C04_hard_brake,20,0,candidate,,[],False
+acados,C04_hard_brake,21,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,22,0,invalid_candidate,"{'ay': 0.0, 'accel': -7.000000000000003, 'steer': 0.0, 'v': 7.661980014925418}",[],False
+acados,C04_hard_brake,23,0,candidate,,[],False
+acados,C04_hard_brake,24,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,25,0,invalid_candidate,"{'ay': 0.0, 'accel': -7.000000000000003, 'steer': 0.0, 'v': 6.593729052485509}",[],False
+acados,C04_hard_brake,26,0,candidate,,[],False
+acados,C04_hard_brake,27,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,28,0,invalid_candidate,"{'ay': 0.0, 'accel': -7.000000000000003, 'steer': 0.0, 'v': 6.05960357126579}",[],False
+acados,C04_hard_brake,29,0,candidate,,[],False
+acados,C04_hard_brake,30,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C04_hard_brake,31,-1,initial_constraint,"{'ay': 0.0, 'accel': -7.199999999999874, 'steer': 0.0, 'v': 4.6754780900459725}",[],False
+acados,C04_hard_brake,32,-1,initial_constraint,"{'ay': 0.0, 'accel': -7.39999999999987, 'steer': 0.0, 'v': 3.945478090045986}",[],False
+acados,C04_hard_brake,33,-1,initial_constraint,"{'ay': 0.0, 'accel': -7.5999999999998655, 'steer': 0.0, 'v': 3.1954780900459996}",[],False
+acados,C04_hard_brake,34,-1,initial_constraint,"{'ay': 0.0, 'accel': -7.799999999999861, 'steer': 0.0, 'v': 2.4254780900460133}",[],False
+acados,C04_hard_brake,35,-1,initial_constraint,"{'ay': 0.0, 'accel': -7.999999999999857, 'steer': 0.0, 'v': 1.635478090046027}",[],False
+acados,C04_hard_brake,36,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.199999999999854, 'steer': 0.0, 'v': 0.8254780900460414}",[],False
+acados,C04_hard_brake,37,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C04_hard_brake,38,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C04_hard_brake,39,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C04_hard_brake,40,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C04_hard_brake,41,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C04_hard_brake,42,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C04_hard_brake,43,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C04_hard_brake,44,-1,initial_constraint,"{'ay': 0.0, 'accel': -8.39999999999985, 'steer': 0.0, 'v': 0.0}",[],False
+acados,C19_low_grip_scurve,0,0,candidate,,[],False
+acados,C19_low_grip_scurve,1,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C19_low_grip_scurve,2,0,candidate,,[],False
+acados,C19_low_grip_scurve,3,-1,"AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.
+ Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].",,"[""AcadosOcpSolver.get(stage=0, field=t): 't' is an invalid argument.\n Possible values are ['x', 'u', 'z', 'pi', 'lam', 'sl', 'su', 'p', 'sens_u', 'sens_x', 'sens_pi', 'sens_lam', 'sens_sl', 'sens_su', 'S_p', 'zoRO_Pk_mats'].""]",True
+acados,C19_low_grip_scurve,4,0,invalid_candidate,"{'ay': 8.082447145869821, 'accel': 0.4701916963064374, 'steer': 0.22946969242837156, 'v': 11.045578612769384}",[],False
+acados,C19_low_grip_scurve,5,0,invalid_candidate,"{'ay': 8.051207339460785, 'accel': 0.533048405663112, 'steer': 0.23079767830716608, 'v': 11.098301383080694}",[],False
+acados,C19_low_grip_scurve,6,0,invalid_candidate,"{'ay': 8.08196376986347, 'accel': 0.46425592146934325, 'steer': 0.22620015649712202, 'v': 11.176455465340101}",[],False
+acados,C19_low_grip_scurve,7,0,invalid_candidate,"{'ay': 8.06154855006563, 'accel': 0.7751156970831823, 'steer': 0.21292296332950486, 'v': 11.307664400123143}",[],False
+acados,C19_low_grip_scurve,8,0,invalid_candidate,"{'ay': 8.023658629674227, 'accel': 2.065595045445055, 'steer': 0.24504302693384516, 'v': 10.639807782043798}",[],False
+acados,C19_low_grip_scurve,9,0,invalid_candidate,"{'ay': 8.027714442600097, 'accel': 1.1455950454476456, 'steer': 0.24837447672192045, 'v': 10.37117926291766}",[],False
+acados,C19_low_grip_scurve,10,0,invalid_candidate,"{'ay': 8.039810532505127, 'accel': 1.02559504544765, 'steer': 0.25437447672192415, 'v': 10.171666964074435}",[],False
+acados,C19_low_grip_scurve,11,0,invalid_candidate,"{'ay': 8.018613324942487, 'accel': 0.90559504544765, 'steer': 0.26037447672192415, 'v': 9.950105917166326}",[],False
+acados,C19_low_grip_scurve,12,0,invalid_candidate,"{'ay': 8.042162891089953, 'accel': 0.8255950454463634, 'steer': 0.26937447672110826, 'v': 9.705033672723623}",[],False
+acados,C19_low_grip_scurve,13,0,invalid_candidate,"{'ay': 8.02429421006527, 'accel': 0.7455950454476313, 'steer': 0.27837447672191484, 'v': 9.437163920399529}",[],False
+acados,C19_low_grip_scurve,14,0,invalid_candidate,"{'ay': 8.034201494794203, 'accel': 0.7055950454476504, 'steer': 0.2903744767219242, 'v': 9.144408471965741}",[],False
+acados,C19_low_grip_scurve,15,0,invalid_candidate,"{'ay': 8.056822143833678, 'accel': 0.7055950454476453, 'steer': 0.30537447672192225, 'v': 8.826230809211646}",[],False
+acados,C19_low_grip_scurve,16,0,invalid_candidate,"{'ay': 8.011395085855737, 'accel': 0.7055950454476504, 'steer': 0.3203744767219242, 'v': 8.485231270920286}",[],False
+acados,C19_low_grip_scurve,17,0,invalid_candidate,"{'ay': 8.011566250756504, 'accel': 0.7855950454476502, 'steer': 0.3413744767219242, 'v': 8.116989597381735}",[],False
+acados,C19_low_grip_scurve,18,0,invalid_candidate,"{'ay': 8.026563052891785, 'accel': 0.9455950454473134, 'steer': 0.36837447672187035, 'v': 7.723541603046481}",[],False
+acados,C19_low_grip_scurve,19,0,invalid_candidate,"{'ay': 8.030712164955224, 'accel': 1.1855950454476503, 'steer': 0.4013744767219243, 'v': 7.309773269720609}",[],False
+acados,C19_low_grip_scurve,20,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,21,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,22,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,23,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,24,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,25,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,26,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,27,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,28,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,29,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,30,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,31,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,32,0,invalid_candidate,,[],False
+acados,C19_low_grip_scurve,33,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,34,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,35,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,36,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,37,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,38,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,39,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,40,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,41,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,42,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,43,4,solver_failure,,[],False
+acados,C19_low_grip_scurve,44,4,solver_failure,,[],False
+kinematic,C01_straight_10mps,0,0,candidate,,[],False
+kinematic,C01_straight_10mps,1,0,candidate,,[],True
+kinematic,C01_straight_10mps,2,0,candidate,,[],True
+kinematic,C01_straight_10mps,3,0,candidate,,[],True
+kinematic,C01_straight_10mps,4,0,candidate,,[],True
+kinematic,C01_straight_10mps,5,0,candidate,,[],True
+kinematic,C01_straight_10mps,6,0,candidate,,[],True
+kinematic,C01_straight_10mps,7,0,candidate,,[],True
+kinematic,C01_straight_10mps,8,0,candidate,,[],True
+kinematic,C01_straight_10mps,9,0,candidate,,[],True
+kinematic,C01_straight_10mps,10,0,candidate,,[],True
+kinematic,C01_straight_10mps,11,0,candidate,,[],True
+kinematic,C01_straight_10mps,12,0,candidate,,[],True
+kinematic,C01_straight_10mps,13,0,candidate,,[],True
+kinematic,C01_straight_10mps,14,0,candidate,,[],True
+kinematic,C01_straight_10mps,15,0,candidate,,[],True
+kinematic,C01_straight_10mps,16,0,candidate,,[],True
+kinematic,C01_straight_10mps,17,0,candidate,,[],True
+kinematic,C01_straight_10mps,18,0,candidate,,[],True
+kinematic,C01_straight_10mps,19,0,candidate,,[],True
+kinematic,C01_straight_10mps,20,0,candidate,,[],True
+kinematic,C01_straight_10mps,21,0,candidate,,[],True
+kinematic,C01_straight_10mps,22,0,candidate,,[],True
+kinematic,C01_straight_10mps,23,0,candidate,,[],True
+kinematic,C01_straight_10mps,24,0,candidate,,[],True
+kinematic,C01_straight_10mps,25,0,candidate,,[],True
+kinematic,C01_straight_10mps,26,0,candidate,,[],True
+kinematic,C01_straight_10mps,27,0,candidate,,[],True
+kinematic,C01_straight_10mps,28,0,candidate,,[],True
+kinematic,C01_straight_10mps,29,0,candidate,,[],True
+kinematic,C01_straight_10mps,30,0,candidate,,[],True
+kinematic,C01_straight_10mps,31,0,candidate,,[],True
+kinematic,C01_straight_10mps,32,0,candidate,,[],True
+kinematic,C01_straight_10mps,33,0,candidate,,[],True
+kinematic,C01_straight_10mps,34,0,candidate,,[],True
+kinematic,C01_straight_10mps,35,0,candidate,,[],True
+kinematic,C01_straight_10mps,36,0,candidate,,[],True
+kinematic,C01_straight_10mps,37,0,candidate,,[],True
+kinematic,C01_straight_10mps,38,0,candidate,,[],True
+kinematic,C01_straight_10mps,39,0,candidate,,[],True
+kinematic,C01_straight_10mps,40,0,candidate,,[],True
+kinematic,C01_straight_10mps,41,0,candidate,,[],True
+kinematic,C01_straight_10mps,42,0,candidate,,[],True
+kinematic,C01_straight_10mps,43,0,candidate,,[],True
+kinematic,C01_straight_10mps,44,0,candidate,,[],True
+kinematic,C02_scurve,0,0,candidate,,[],False
+kinematic,C02_scurve,1,0,candidate,,[],True
+kinematic,C02_scurve,2,0,candidate,,[],True
+kinematic,C02_scurve,3,0,candidate,,[],True
+kinematic,C02_scurve,4,0,candidate,,[],True
+kinematic,C02_scurve,5,0,candidate,,[],True
+kinematic,C02_scurve,6,0,candidate,,[],True
+kinematic,C02_scurve,7,0,candidate,,[],True
+kinematic,C02_scurve,8,0,candidate,,[],True
+kinematic,C02_scurve,9,0,candidate,,[],True
+kinematic,C02_scurve,10,0,candidate,,[],True
+kinematic,C02_scurve,11,0,candidate,,[],True
+kinematic,C02_scurve,12,0,candidate,,[],True
+kinematic,C02_scurve,13,0,candidate,,[],True
+kinematic,C02_scurve,14,0,candidate,,[],True
+kinematic,C02_scurve,15,0,candidate,,[],True
+kinematic,C02_scurve,16,0,candidate,,[],True
+kinematic,C02_scurve,17,0,candidate,,[],True
+kinematic,C02_scurve,18,0,candidate,,[],True
+kinematic,C02_scurve,19,0,candidate,,[],True
+kinematic,C02_scurve,20,0,candidate,,[],True
+kinematic,C02_scurve,21,0,candidate,,[],True
+kinematic,C02_scurve,22,0,candidate,,[],True
+kinematic,C02_scurve,23,0,candidate,,[],True
+kinematic,C02_scurve,24,0,candidate,,[],True
+kinematic,C02_scurve,25,0,candidate,,[],True
+kinematic,C02_scurve,26,0,candidate,,[],True
+kinematic,C02_scurve,27,0,candidate,,[],True
+kinematic,C02_scurve,28,0,candidate,,[],True
+kinematic,C02_scurve,29,0,candidate,,[],True
+kinematic,C02_scurve,30,0,candidate,,[],True
+kinematic,C02_scurve,31,0,candidate,,[],True
+kinematic,C02_scurve,32,0,candidate,,[],True
+kinematic,C02_scurve,33,0,candidate,,[],True
+kinematic,C02_scurve,34,0,candidate,,[],True
+kinematic,C02_scurve,35,0,candidate,,[],True
+kinematic,C02_scurve,36,0,candidate,,[],True
+kinematic,C02_scurve,37,0,candidate,,[],True
+kinematic,C02_scurve,38,0,candidate,,[],True
+kinematic,C02_scurve,39,0,candidate,,[],True
+kinematic,C02_scurve,40,0,candidate,,[],True
+kinematic,C02_scurve,41,0,candidate,,[],True
+kinematic,C02_scurve,42,0,candidate,,[],True
+kinematic,C02_scurve,43,0,candidate,,[],True
+kinematic,C02_scurve,44,0,candidate,,[],True
+kinematic,C03_stop_and_go,0,0,candidate,,[],False
+kinematic,C03_stop_and_go,1,0,candidate,,[],True
+kinematic,C03_stop_and_go,2,0,candidate,,[],True
+kinematic,C03_stop_and_go,3,0,candidate,,[],True
+kinematic,C03_stop_and_go,4,0,candidate,,[],True
+kinematic,C03_stop_and_go,5,0,candidate,,[],True
+kinematic,C03_stop_and_go,6,0,candidate,,[],True
+kinematic,C03_stop_and_go,7,0,candidate,,[],True
+kinematic,C03_stop_and_go,8,0,candidate,,[],True
+kinematic,C03_stop_and_go,9,0,candidate,,[],True
+kinematic,C03_stop_and_go,10,0,candidate,,[],True
+kinematic,C03_stop_and_go,11,0,candidate,,[],True
+kinematic,C03_stop_and_go,12,0,candidate,,[],True
+kinematic,C03_stop_and_go,13,0,candidate,,[],True
+kinematic,C03_stop_and_go,14,0,candidate,,[],True
+kinematic,C03_stop_and_go,15,0,candidate,,[],True
+kinematic,C03_stop_and_go,16,0,candidate,,[],True
+kinematic,C03_stop_and_go,17,0,candidate,,[],True
+kinematic,C03_stop_and_go,18,0,candidate,,[],True
+kinematic,C03_stop_and_go,19,0,candidate,,[],True
+kinematic,C03_stop_and_go,20,0,candidate,,[],True
+kinematic,C03_stop_and_go,21,0,candidate,,[],True
+kinematic,C03_stop_and_go,22,0,candidate,,[],True
+kinematic,C03_stop_and_go,23,0,candidate,,[],True
+kinematic,C03_stop_and_go,24,1,solver_failure,,[],True
+kinematic,C03_stop_and_go,25,0,candidate,,[],False
+kinematic,C03_stop_and_go,26,0,candidate,,[],True
+kinematic,C03_stop_and_go,27,0,candidate,,[],True
+kinematic,C03_stop_and_go,28,0,candidate,,[],True
+kinematic,C03_stop_and_go,29,0,candidate,,[],True
+kinematic,C03_stop_and_go,30,0,candidate,,[],True
+kinematic,C03_stop_and_go,31,0,candidate,"{'ay': 0.0, 'accel': 4.022117115885089, 'steer': 0.0, 'v': 1.466792359896874}",[],False
+kinematic,C03_stop_and_go,32,0,candidate,"{'ay': 0.0, 'accel': 4.0157108734827895, 'steer': 0.0, 'v': 1.6984517331012046}",[],False
+kinematic,C03_stop_and_go,33,0,candidate,"{'ay': 0.0, 'accel': 4.0088750179903965, 'steer': 0.0, 'v': 2.1094564864328627}",[],False
+kinematic,C03_stop_and_go,34,0,candidate,,[],True
+kinematic,C03_stop_and_go,35,0,candidate,,[],True
+kinematic,C03_stop_and_go,36,0,candidate,,[],True
+kinematic,C03_stop_and_go,37,0,candidate,,[],True
+kinematic,C03_stop_and_go,38,0,candidate,,[],True
+kinematic,C03_stop_and_go,39,0,candidate,,[],True
+kinematic,C03_stop_and_go,40,0,candidate,,[],True
+kinematic,C03_stop_and_go,41,0,candidate,,[],True
+kinematic,C03_stop_and_go,42,0,candidate,,[],True
+kinematic,C03_stop_and_go,43,0,candidate,,[],True
+kinematic,C03_stop_and_go,44,0,candidate,,[],True
+kinematic,C04_hard_brake,0,0,candidate,,[],False
+kinematic,C04_hard_brake,1,0,candidate,,[],True
+kinematic,C04_hard_brake,2,0,candidate,,[],True
+kinematic,C04_hard_brake,3,0,candidate,,[],True
+kinematic,C04_hard_brake,4,0,candidate,,[],True
+kinematic,C04_hard_brake,5,0,candidate,,[],True
+kinematic,C04_hard_brake,6,0,candidate,,[],True
+kinematic,C04_hard_brake,7,0,candidate,,[],True
+kinematic,C04_hard_brake,8,0,candidate,,[],True
+kinematic,C04_hard_brake,9,0,candidate,,[],True
+kinematic,C04_hard_brake,10,0,candidate,,[],True
+kinematic,C04_hard_brake,11,0,candidate,"{'ay': 0.0, 'accel': -7.012360923707228, 'steer': 0.0, 'v': 8.981630326079255}",[],False
+kinematic,C04_hard_brake,12,0,candidate,"{'ay': 0.0, 'accel': -7.006046216029829, 'steer': 0.0, 'v': 8.862256202749075}",[],False
+kinematic,C04_hard_brake,13,0,candidate,"{'ay': 0.0, 'accel': -7.026299801100631, 'steer': 0.0, 'v': 8.031263534473041}",[],False
+kinematic,C04_hard_brake,14,0,candidate,,[],True
+kinematic,C04_hard_brake,15,0,candidate,,[],True
+kinematic,C04_hard_brake,16,0,candidate,,[],True
+kinematic,C04_hard_brake,17,0,candidate,,[],True
+kinematic,C04_hard_brake,18,0,candidate,,[],True
+kinematic,C04_hard_brake,19,0,candidate,,[],True
+kinematic,C04_hard_brake,20,0,candidate,,[],True
+kinematic,C04_hard_brake,21,0,candidate,,[],True
+kinematic,C04_hard_brake,22,0,candidate,,[],True
+kinematic,C04_hard_brake,23,0,candidate,,[],True
+kinematic,C04_hard_brake,24,0,candidate,,[],True
+kinematic,C04_hard_brake,25,0,candidate,,[],True
+kinematic,C04_hard_brake,26,0,candidate,,[],True
+kinematic,C04_hard_brake,27,0,candidate,,[],True
+kinematic,C04_hard_brake,28,0,candidate,,[],True
+kinematic,C04_hard_brake,29,0,candidate,,[],True
+kinematic,C04_hard_brake,30,0,candidate,,[],True
+kinematic,C04_hard_brake,31,0,candidate,,[],True
+kinematic,C04_hard_brake,32,0,candidate,,[],True
+kinematic,C04_hard_brake,33,0,candidate,,[],True
+kinematic,C04_hard_brake,34,0,candidate,,[],True
+kinematic,C04_hard_brake,35,0,candidate,,[],True
+kinematic,C04_hard_brake,36,0,candidate,,[],True
+kinematic,C04_hard_brake,37,0,candidate,,[],True
+kinematic,C04_hard_brake,38,0,candidate,,[],True
+kinematic,C04_hard_brake,39,0,candidate,,[],True
+kinematic,C04_hard_brake,40,0,candidate,,[],True
+kinematic,C04_hard_brake,41,0,candidate,,[],True
+kinematic,C04_hard_brake,42,0,candidate,,[],True
+kinematic,C04_hard_brake,43,0,candidate,,[],True
+kinematic,C04_hard_brake,44,0,candidate,,[],True
+kinematic,C19_low_grip_scurve,0,0,candidate,,[],False
+kinematic,C19_low_grip_scurve,1,0,candidate,,[],True
+kinematic,C19_low_grip_scurve,2,0,candidate,,[],True
+kinematic,C19_low_grip_scurve,3,0,candidate,,[],True
+kinematic,C19_low_grip_scurve,4,0,candidate,,[],True
+kinematic,C19_low_grip_scurve,5,0,candidate,,[],True
+kinematic,C19_low_grip_scurve,6,0,candidate,,[],True
+kinematic,C19_low_grip_scurve,7,-1,initial_constraint,"{'ay': 8.1447911862271, 'accel': 0.09738743803427105, 'steer': 0.16833097158979263, 'v': 10.928773002008299}",[],False
+kinematic,C19_low_grip_scurve,8,-1,initial_constraint,"{'ay': 8.762851508991266, 'accel': -0.10261256196572897, 'steer': 0.16833097158979263, 'v': 10.886390505383554}",[],False
+kinematic,C19_low_grip_scurve,9,-1,initial_constraint,"{'ay': 9.480256952917841, 'accel': -0.30261256196572894, 'steer': 0.16833097158979263, 'v': 10.820952077901575}",[],False
+kinematic,C19_low_grip_scurve,10,-1,initial_constraint,"{'ay': 10.102344256282542, 'accel': -0.5026125619657291, 'steer': 0.16833097158979263, 'v': 10.730989491471549}",[],False
+kinematic,C19_low_grip_scurve,11,-1,initial_constraint,"{'ay': 10.555211136102606, 'accel': -0.7026125619657293, 'steer': 0.16833097158979263, 'v': 10.616983894959175}",[],False
+kinematic,C19_low_grip_scurve,12,-1,initial_constraint,"{'ay': 10.827820208011294, 'accel': -0.9026125619657295, 'steer': 0.16833097158979263, 'v': 10.48025414406885}",[],False
+kinematic,C19_low_grip_scurve,13,-1,initial_constraint,"{'ay': 10.938077488233445, 'accel': -1.1026125619657297, 'steer': 0.16833097158979263, 'v': 10.322285096186386}",[],False
+kinematic,C19_low_grip_scurve,14,-1,initial_constraint,"{'ay': 10.913895998272416, 'accel': -1.3026125619657298, 'steer': 0.16833097158979263, 'v': 10.144409091489196}",[],False
+kinematic,C19_low_grip_scurve,15,-1,initial_constraint,"{'ay': 10.783392473361168, 'accel': -1.50261256196573, 'steer': 0.16833097158979263, 'v': 9.947700100704512}",[],False
+kinematic,C19_low_grip_scurve,16,-1,initial_constraint,"{'ay': 10.570493452247073, 'accel': -1.7026125619657302, 'steer': 0.16833097158979263, 'v': 9.732973398589943}",[],False
+kinematic,C19_low_grip_scurve,17,-1,initial_constraint,"{'ay': 10.29359562598275, 'accel': -1.9026125619657304, 'steer': 0.16833097158979263, 'v': 9.500826536932106}",[],False
+kinematic,C19_low_grip_scurve,18,-1,initial_constraint,"{'ay': 9.965808204782231, 'accel': -2.1026125619657305, 'steer': 0.16833097158979263, 'v': 9.251688736607697}",[],False
+kinematic,C19_low_grip_scurve,19,-1,initial_constraint,"{'ay': 9.595884658742483, 'accel': -2.3026125619657307, 'steer': 0.16833097158979263, 'v': 8.985864478902228}",[],False
+kinematic,C19_low_grip_scurve,20,-1,initial_constraint,"{'ay': 9.189333838908174, 'accel': -2.502612561965731, 'steer': 0.16833097158979263, 'v': 8.703566844317441}",[],False
+kinematic,C19_low_grip_scurve,21,-1,initial_constraint,"{'ay': 8.749448688287838, 'accel': -2.702612561965731, 'steer': 0.16833097158979263, 'v': 8.404940681651214}",[],False
+kinematic,C19_low_grip_scurve,22,-1,initial_constraint,"{'ay': 8.278144866570083, 'accel': -2.9026125619657313, 'steer': 0.16833097158979263, 'v': 8.090077446294742}",[],False
+kinematic,C19_low_grip_scurve,23,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,24,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,25,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,26,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,27,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,28,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,29,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,30,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,31,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,32,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,33,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,34,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,35,0,invalid_candidate,,[],False
+kinematic,C19_low_grip_scurve,36,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,37,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,38,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,39,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,40,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,41,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,42,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,43,1,solver_failure,,[],False
+kinematic,C19_low_grip_scurve,44,1,solver_failure,,[],False

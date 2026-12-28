@@ -1,0 +1,10 @@
+dataset,split,valid_count,missing_count,frames
+NAVSIM_mini_logs,train,35,0,28479
+Bench2Drive_0.0.4_routes,train,9,0,0
+NAVSIM_mini_logs,calibration,8,0,7263
+Bench2Drive_0.0.4_routes,calibration,6,0,0
+NAVSIM_mini_logs,validation,7,0,5402
+Bench2Drive_0.0.4_routes,validation,6,0,0
+NAVSIM_mini_logs,test,12,0,9751
+Bench2Drive_0.0.4_routes,test,2,0,0
+Bench2Drive_0.0.4_routes,missing_maps,0,197,0

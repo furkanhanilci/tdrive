@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "locked_utc": "2026-12-25T08:09:20.825161+00:00",
+  "protocol_sha256": "f8eed4f8b5bf787e12be3b29a2852da4a678bc44fb1636628e200677a07799fb",
+  "split_manifest_sha256": "c42264917104349b45217d83fe7bca963a4858b13bdec85833a311794f8d9ac5",
+  "primary_experiments": [
+    "E2",
+    "E3",
+    "E5",
+    "E6",
+    "E8",
+    "E10",
+    "E18"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "bootstrap_resamples": 2000,
+  "pilot_repeat_diffs_acados_cost": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "repeat_tolerance_p95": 1e-09,
+  "failure_definition": "timeout, crash, NaN, empty feasible candidate pool, or unauthorized control cycle",
+  "risk_cost_units": {
+    "collision": 10.0,
+    "infraction": 2.0,
+    "near_miss": 1.0,
+    "control_failure": 3.0
+  }
+}

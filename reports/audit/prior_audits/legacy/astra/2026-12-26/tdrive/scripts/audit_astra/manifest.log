@@ -1,0 +1,24 @@
+Qwen-Drive-1.0 28091c1532e869bc7aee91fc0aef6b3e6fd0b2e0 True
+recogdrive 5831ee83c7a6a40bf6919715b96b0e9ba2b48335 True
+auto_e2e bc7e27cdfaa961cbc6aabab8c75ea0304479e795 True
+Bench2Drive 7ec25d1c9f7522d923ce5f3420986cef1cb2d956 True
+Bench2Drive-Robust ae1b5867324710bf0574cba797062280d9d97105 True
+UniAD 609ee083ea51c3521c323f1279dfc4cee0e60467 True
+acados 7d43f571d8ea7488821bfa78b6110eba575d005e True
+Bench2DriveZoo d9caa0af805ec3c435533aa268e2723d80c20017 True
+simlingo 743b243afd6cf5ff51b9fa1f8cac86f22d569684 True
+autoware_universe 5f8fccaaf85d7aed68c723a7d6b566dff6d49c99 True
+rl a711ef99d29f31ce6bc49ce5da499ddd87b4b1f8 True
+tensordict 4a877a258392dcf12aa45ebbe3819070c7daa83e True
+Safe-Policy-Optimization 8d0fa763b5e9091db8bed502b7efe76f81b1d263 True
+stable-baselines3 0cdcd200deef06b9ad0af72f6ddfb07c06c6df39 True
+stable-baselines3-contrib a8af63682070df0bda9707400b2e971055600910 True
+kitscenes 7765cdec5490894266070ab46e23724b58b3da42 True
+alpasim affc2eab209fa43bdfa2f26c0f8d437922d78a68 True
+navsim_v1.1 3e8291bfa89ff247231e0227778840cd0a036896 True
+navsim_v2.1.2 937cefc1b116f930990abea1c54185308a96029f True
+maps ['Town01.umap', 'Town01_Opt.umap', 'Town02.umap', 'Town02_Opt.umap', 'Town03.umap', 'Town03_Opt.umap', 'Town04.umap', 'Town04_Opt.umap', 'Town05.umap', 'Town05_Opt.umap', 'Town06.umap', 'Town07.umap', 'Town10HD.umap', 'Town10HD_Opt.umap']
+model files Counter({'size_ok': 463, 'hash_ok': 61})
+protocol f8eed4f8b5bf787e12be3b29a2852da4a678bc44fb1636628e200677a07799fb
+split_manifest c42264917104349b45217d83fe7bca963a4858b13bdec85833a311794f8d9ac5
+candidate only Counter({'train': 28, 'test': 12, 'calibration': 8, 'validation': 7}) excluded 7

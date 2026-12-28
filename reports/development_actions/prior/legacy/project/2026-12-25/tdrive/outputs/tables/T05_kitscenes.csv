@@ -1,0 +1,3 @@
+dataset,checkpoint,verified_tensors,reasoning_head_keys,status
+KITScenes_AutoE2E,models/auto_e2e/models/kitscenes-epoch-5/checkpoint.pt,639,0,CHECKPOINT_VERIFIED_AWAITING_RAW_KITSCENES_DATASET
+nuPlan_AutoE2E,models/auto_e2e/models/nuplan-epoch-5/checkpoint.pt,639,0,CHECKPOINT_VERIFIED_AWAITING_FULL_NUPLAN_SENSORS

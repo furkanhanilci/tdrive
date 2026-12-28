@@ -1,0 +1,46 @@
+﻿ID,Başlık,Tür ve X,Y veya renk,Karşılaştırma,Yer
+G01,Karar mimarisi,"Akış, gözlemden komuta",Üç dal,M06 ve M10 birleşimi,Yöntem T02
+G02,Kapsam,"Çubuk, split",Kayıt sayısı,"Geçerli, eksik ve başarısız",Veri T01
+G03,NAVSIM v1.1,"Nokta, yöntem",PDMS,N0–N8 aynı split,Ana T03
+G04,NAVSIM v2.1.2,"Isı haritası, alt skor",Yöntem ve skor,EPDMS ve bileşenler,Ana T04
+G05,Ufuk hatası,"Çizgi, 1–4 s",ADE ve FDE m,"A, B, seçilen ve oracle",Ek T05
+G06,Durma yanlılığı,"Nokta, ilk hız m/s",İlerleme m,Duran ve kalkan ego,Ek T03
+G07,Üretici katkısı,"Çizgi, K=2/6/12",Oracle ve seçim farkı,"A, B, karışık, eşit hesap ayrı",Ana T07
+G08,Çeşitlilik,"Dağılım, yol uzaklığı m",Benzersiz aday sayısı,Tekrar eşiğini belirt,Ek T07
+G09,Kalibrasyon,"Eğri, güven",Gerçekleşen oran,Köşegen ve kalibrasyon öncesi sonrası,Ana T07
+G10,Öğrenme,"Çizgi, çevre adımı",Ödül ve maliyet,Seed bantları ve ham eğri,Ek T08
+G11,Kapalı çevrim,"Nokta, yöntem",Başarı % ve Driving Score,C3–C8 ayrı paneller,Ana T06
+G12,Risk dengesi,"Saçılım, tamamlama %",CVaR maliyet,"PPO, Lagrange, CVaR",Ana T08
+G13,Takip,Zaman s,"Hız m/s, hata m",Hedef ve gözlem,Ek T10
+G14,Dinamik kontrol,Yay uzunluğu m,"Yanal hata m, direksiyon rad",MPC ve NMPC,Ana T10
+G15,Fren olayı,Olaya göre zaman s,"İvme m/s², jerk m/s³, açıklık m",Algı ve müdahale anlarını işaretle,Ana T10
+G16,Aday yollar,"BEV, x m",y m,"Eşit ölçek, altı aday ve kabul edilen",Ana T07
+G17,Örtülü yaya,"Kamera ve BEV, dört an",Görüş ve iddia,"Önce, görünüm, seçim ve sonrası",Ana T09
+G18,Kanıt,"Matris, tahmin",Referans sınıf,"Beş durum, ham n ve satır %",Ek T07
+G19,Düzeltme,"Eşli nokta, tür","Açıklık m, müdahale %","Ham, hız, yanal, ortak",Ek T10
+G20,Bilgi yaşı,"Çizgi, yaş ms",Geçerli aday %,M23 açık ve kapalı,Ek T11
+G21,Dayanıklılık,"Isı haritası, bozulma",Yöntem ve skor farkı,"Temiz referans, OOD ayrı",Ana T06
+G22,Yetki,"Basamak, gecikme ms",Geç kabul sayısı,Yanlış nesil ve alternatif,Ek T11
+G23,Profiller,"Saçılım, p95 ms",Risk,"P0–P3, çağrı sayısı",Ana T11
+G24,Kuyruk,"Sağkalım, maliyet",P(C>x),"VaR çizgisi, CVaR ve n",Ana T08
+G25,Karşıolgusal etki,"Eşli fark, müdahale",Seçim olasılığı farkı,Etkisiz ve ilgisiz kontrol,Ana T09
+G26,Kaynak model,"Çizgi, 0–4 s",Makro F1,Kompakt model ve VLM sürümleri,Ek T12
+G27,Veri döngüsü,"Çizgi, eğitim örneği",Yeni rota başarısı,Tek geçiş ve hata toplama,Ek T13
+G28,Anlama,"Nokta, açıklama türü",Doğru anlama %,Katılımcı ve vaka kümeleri,Ek T14
+G29,Ablasyon,"Orman, eşli fark",Kaldırılan bileşen,"GRU, attention, M06, M12",Ana T07
+G30,Maliyet,"Çubuk, profil",Süre ms,"Kuyruk, işlem ve bekleme",Ek T11
+G31,Genel mimari performansı,Sistem bazlı çubuk,Sürüş skoru,"Doğal sistem, eşlenmiş rota",Ana T15
+G32,"Modüler, uçtan uca ve hibrit",Gruplu çubuk,"Skor, tamamlama ve başarı","Autoware Classic, UniAD, τDRIVE",Ana T15
+G33,Autoware Classic ve τDRIVE,Senaryo bazlı fark,Başarı farkı (yüzde puan),G45 üzerinden τDRIVE eksi Autoware,Ana T15
+G34,Planlayıcı karşılaştırması,Yöntem bazlı çubuk,Sürüş skoru,Ortak NMPC ve aynı araç,Ana T15
+G35,Çarpışma sıklığı,Yöntem bazlı çubuk,100 km başına olay,Toplam çarpışma ve mesafe,Ana T16
+G36,Rota tamamlama,Yöntem bazlı çubuk,Ortalama tamamlama (%),Erken durma ve başarısızlıklar dahil,Ana T16
+G37,Sürüş konforu,Üç panel,İvme ve jerk RMS,Aynı hız aralıklarında boyuna ve yanal ivme ile jerk,Ana T16
+G38,Kritik olaylar,Gruplu çubuk,Başarı (%),"Örtülme, önüne geçme, sola dönüş ve acil fren",Ana T16
+G39,Çevresel dayanıklılık,Koşul ısı haritası,Başarı (%),"Açık hava, yağmur, sis, gece ve sensör kaybı",Ana T16
+G40,Hesaplama verimliliği,Gruplu çubuk,Gecikme (ms),"Gözlemden komuta p50, p95 ve p99",Ana T17
+G41,Güvenlik ve ilerleme sınırı,Tamamlamaya göre dağılım,100 km başına çarpışma,Yüksek tamamlama ve az çarpışma,Ana T17
+G42,Yeni haritalara genelleme,Gruplu çubuk,Başarı (%),Aynı trafikte bilinen ve yeni haritalar,Ana T17
+G43,Hata türleri,Yığılmış çubuk,Başarısız koşulardaki pay (%),Her başarısız koşuya tek ana neden,Ana T18
+G44,Açıklama ve izlenebilirlik,Gruplu çubuk,Denetlenen kararlar (%),"Karar izi, kanıt bağı ve tekrar",Ana T18
+G45,Senaryo bazında başarı,Senaryo ve yöntem matrisi,Başarı (%),"Eşlenmiş olaylar, sayılar ve aralıklar",Ana T18

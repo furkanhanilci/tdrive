@@ -1,0 +1,45 @@
+{
+  "run_id": "e2e_occluded_crosswalk_P0_acados",
+  "fixture": "occluded_crosswalk",
+  "profile": "P0",
+  "selector_mode": "heuristic",
+  "solver_backend": "acados",
+  "m00_accepted": true,
+  "m01_round_trip_error": 2.2887833992611187e-16,
+  "m02_equivalent": true,
+  "m06_statuses": [
+    "UNKNOWN"
+  ],
+  "m08_parity_passed": true,
+  "m09_k": 6,
+  "m09_actual_k": 6,
+  "m10_feasible": 6,
+  "m11_selected_index": 2,
+  "m12_feasible": true,
+  "m13_accepted": true,
+  "m13_source": "corrected",
+  "m14_status": 0,
+  "m14_reason": "candidate",
+  "m14_cost": 1.3098294620966657,
+  "m22_source": "primary",
+  "m22_reason": "accepted",
+  "m22_authorized": true,
+  "m15_accepted": true,
+  "m15_reason": "sent",
+  "m15_sent": [
+    0.1294568954604277,
+    -0.0,
+    0.0
+  ],
+  "m15_dispatch_count": 1,
+  "m17_ok": true,
+  "m17_event_count": 11,
+  "m17_write_cameras": {
+    "write:1": [
+      "cam:front:1",
+      "cam:front_left:1",
+      "cam:front_right:1"
+    ]
+  },
+  "m16_wait_wall_s": 0.0014894839841872454
+}

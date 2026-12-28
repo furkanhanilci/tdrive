@@ -1,0 +1,6 @@
+method,total_collisions,total_distance_km,collisions_per_100km
+C0_BasicAgent,9.0,2.8729,313.27
+C1_BehaviorAgent,11.0,2.8097,391.5
+C3_Classical_NMPC,15.0,2.5121,597.1
+C6_Dual_Heuristic,5.0,2.4524,203.89
+C8_tauDRIVE_Full,8.0,2.4788,322.74

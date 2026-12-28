@@ -1,0 +1,4 @@
+[QwenDriveCarlaWorker] Loading planner-rl from /home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/qwen_drive_1_0_4b on cuda:0...
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 598/723 [00:00<00:00, 5977.64it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 6179.95it/s]
+[QwenDriveCarlaWorker] Ready (n_hist=16, views=['<FRONT VIEW>', '<FRONT LEFT VIEW>', '<FRONT RIGHT VIEW>'])
+QWEN_DRIVE_CARLA_WORKER_LISTENING port=29206

@@ -1,0 +1,8 @@
+method,n_logs,score,no_at_fault_collisions,drivable_area_compliance,driving_direction_compliance,traffic_light_compliance,ego_progress,time_to_collision_within_bound,lane_keeping,history_comfort,ci95_low,ci95_high
+N0 ConstVel (n=62),62,0.8462,0.9597,0.9032,0.9677,0.9839,0.9232,0.9516,0.9355,1.0,0.7666,0.9181
+N1 EgoMLP (n=62),62,0.8751,0.9758,0.9194,0.9435,0.9839,0.911,0.9839,0.9194,1.0,0.8033,0.9362
+N3 Flow A · QwenDrive (n=62),62,0.819,0.9919,0.9194,0.9516,0.9516,0.9224,1.0,0.871,1.0,0.7274,0.8995
+N4 Diff B · ReCogDrive (n=62),62,0.8309,0.9516,0.9839,0.9919,0.9194,0.9499,0.9516,0.9194,1.0,0.7422,0.9071
+N5 Hetero Heuristic (n=62),62,0.8526,0.9919,0.9516,0.9758,0.9516,0.9269,1.0,0.9355,1.0,0.7697,0.9271
+N8 τDRIVE Hetero (n=62),62,0.8782,1.0,0.9677,0.9919,0.9516,0.9256,1.0,0.9355,1.0,0.8071,0.9396
+Oracle Hetero K=12 (n=62),62,0.9174,1.0,0.9839,0.9919,0.9677,0.9577,1.0,0.9516,1.0,0.8538,0.9666

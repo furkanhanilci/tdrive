@@ -1,0 +1,10 @@
+method,n_matched_episodes,n_episodes_total,n_routes_urban,n_towns_urban,mean_horizon_s,urban_driving_score_mean,ds_ci95_low,ds_ci95_high,matched_all_ds_mean,urban_completion_pct,urban_success_pct,matched_safe_stop_pct,matched_success_pct,total_distance_km,total_collisions,collisions_per_100km,lat_rmse_m,max_lat_accel_mps2,p95_jerk_mps3,cycle_p50_ms,cycle_p95_ms,m14_solve_p50_ms,m17_trace_ok_pct,m22_wrong_accepts,status
+C0_BasicAgent,46.0,46,24.0,8.0,13.27,68.9,54.31,81.4,61.45,73.46,66.67,95.65,56.52,2.8729,9.0,313.27,0.646,3.842,68.073,0.604,0.736,,0.0,0.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
+C1_BehaviorAgent,46.0,46,24.0,8.0,13.5,71.49,58.63,82.76,60.55,76.08,70.83,95.65,56.52,2.8097,11.0,391.5,0.637,3.104,49.045,1.115,1.467,,0.0,0.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
+C3_Classical_NMPC,46.0,53,24.0,8.0,14.0,66.88,57.55,73.76,51.99,75.11,91.67,95.65,60.87,2.5121,15.0,597.1,0.735,6.858,79.915,45.014,51.977,5.37,100.0,0.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
+C6_Dual_Heuristic,46.0,53,24.0,8.0,14.0,68.34,61.37,72.89,51.96,73.96,95.83,97.83,56.52,2.4524,5.0,203.89,0.727,6.521,87.173,37.844,48.297,5.295,100.0,0.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
+C8_tauDRIVE_Full,46.0,53,24.0,8.0,14.0,69.63,62.35,74.48,52.42,74.84,95.83,95.65,60.87,2.4788,8.0,322.74,0.729,6.575,83.127,39.943,46.154,5.338,100.0,0.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
+C4_QwenDrive_acados_NMPC,7.0,7,5.0,5.0,8.0,0.56,0.37,0.71,0.61,0.56,0.0,,,0.0071,0.0,0.0,0.696,1.538,53.414,37.873,46.683,5.156,100.0,0.0,MEASURED_LIVE_3CAM_QWEN_DRIVE_MATCHED_7EPS
+C9_SimLingo,,0,,,,,,,,,,,,,,,,,,,,,,,NOT_MEASURED_MISSING_SIMLINGO_WEIGHTS
+C10_UniAD_B2D,,0,,,,,,,,,,,,,,,,,,,,,,,NOT_MEASURED_NEEDS_MMCV_BEV_RUNTIME
+AW_Autoware_Classic,,0,,,,,,,,,,,,,,,,,,,,,,,NOT_MEASURED_MISSING_ROS2_AUTOWARE_BRIDGE

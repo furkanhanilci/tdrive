@@ -1,0 +1,5 @@
+profile,mode,n_cycles,queue_ms_mean,execution_ms_mean,consumption_wait_ms_mean,e2e_p50_ms,e2e_p95_ms,e2e_p99_ms,semantic_age_p95_ms,missing_semantics,source_mode,planner_calls,semantic_calls,dropped_requests,mean_tracking_plus_age_cost,real_compact_m05_ms,real_vlm_4b_ms
+P0,sync_source,8,0.002,2219.548,0.0,2210.825,2252.752,2255.176,2252.75,0,replayed_latency,8,8,0,1.5183,2.2586,2153.5
+P1,async_source,8,0.0,60.054,0.51,53.189,86.001,86.091,,8,replayed_latency,8,1,7,,2.2586,2153.5
+P2,async_compact,24,0.0,60.318,2.544,55.561,93.383,94.443,207.54,4,random_features,24,16,8,1.2053,2.2586,2153.5
+P3,conditional_compact,24,0.0,61.189,1.533,54.608,96.359,98.537,414.99,2,random_features,24,9,7,1.1998,2.2586,2153.5

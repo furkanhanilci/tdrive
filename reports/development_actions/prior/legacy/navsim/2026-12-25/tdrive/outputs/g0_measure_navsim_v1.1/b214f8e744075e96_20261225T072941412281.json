@@ -1,0 +1,129 @@
+{
+  "utc": "2026-12-25T07:29:41.412281+00:00",
+  "command": [
+    "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/envs/navsim_v1.1/bin/python",
+    "experiments/g0_navsim_measure.py",
+    "navsim_v1.1"
+  ],
+  "cwd": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive",
+  "python": "3.9.25 (main, Oct 31 2025, 23:00:23) \n[Clang 21.1.4 ]",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "version": "navsim_v1.1",
+  "commit": "3e8291bfa89ff247231e0227778840cd0a036896",
+  "token": "b214f8e744075e96",
+  "log": "2021.05.12.22.00.38_veh-35_01008_01518",
+  "split": "mini",
+  "agent": "ConstantVelocityAgent",
+  "environment": {
+    "NUPLAN_MAPS_ROOT": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/experiments/g0_maps",
+    "NAVSIM_EXP_ROOT": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/outputs/g0_measure_navsim_v1.1",
+    "NAVSIM_DEVKIT_ROOT": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v1.1",
+    "OPENSCENE_DATA_ROOT": "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset",
+    "MPLCONFIGDIR": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/experiments/mpl"
+  },
+  "scope": "single_scene_official_evaluator",
+  "status": "single_scene_pdms_completed",
+  "inputs": {
+    "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/setup/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v1.1/baseline.json": "71bf3a10fa1b07f137e2e1f016735bf67c3f37807ed68acd315f60f2dfdcd752",
+    "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/dataset/navsim_logs/mini/2021.05.12.22.00.38_veh-35_01008_01518.pkl": "0ed544e68158393ea8917b0b29fe5f5856e4418744dafa66ec9712101a21955e",
+    "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/experiments/g0_maps/nuplan-maps-v1.0.json": "b9c0a62335dded8b25e634bc63e3f271908b6f4f803398f0250ef7769facc504",
+    "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/vendor/13dcd7b1280daf08ccd3a85c608a9ffca7697b321bc3c215adb8a36370071b57/navsim_v1.1/navsim/evaluate/pdm_score.py": "07c3fdf737388f4ee219bba4de5187a2140d8e6411151d686302666be5f063c8",
+    "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/experiments/g0_navsim_measure.py": "46a593f5ceff456ac379a8b953143ef69bee189d1fecebe11db1a8d9ff80878e"
+  },
+  "scoring_config": {
+    "simulator": {
+      "_target_": "navsim.planning.simulation.planner.pdm_planner.simulation.pdm_simulator.PDMSimulator",
+      "_convert_": "all",
+      "proposal_sampling": {
+        "_target_": "nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling",
+        "_convert_": "all",
+        "num_poses": 40,
+        "interval_length": 0.1
+      }
+    },
+    "scorer": {
+      "_target_": "navsim.planning.simulation.planner.pdm_planner.scoring.pdm_scorer.PDMScorer",
+      "_convert_": "all",
+      "proposal_sampling": {
+        "_target_": "nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling",
+        "_convert_": "all",
+        "num_poses": 40,
+        "interval_length": 0.1
+      },
+      "config": {
+        "_target_": "navsim.planning.simulation.planner.pdm_planner.scoring.pdm_scorer.PDMScorerConfig",
+        "_convert_": "all",
+        "progress_weight": 5.0,
+        "ttc_weight": 5.0,
+        "comfortable_weight": 2.0,
+        "driving_direction_weight": 0.0,
+        "driving_direction_horizon": 1.0,
+        "driving_direction_compliance_threshold": 2.0,
+        "driving_direction_violation_threshold": 6.0,
+        "stopped_speed_threshold": 0.005,
+        "progress_distance_threshold": 5.0
+      }
+    },
+    "agent": {
+      "_target_": "navsim.agents.constant_velocity_agent.ConstantVelocityAgent",
+      "_convert_": "all"
+    }
+  },
+  "map_name": "us-nv-las-vegas-strip",
+  "metric_cache": {
+    "path": "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/outputs/g0_measure_navsim_v1.1/metric_cache/2021.05.12.22.00.38_veh-35_01008_01518/unknown/b214f8e744075e96/metric_cache.pkl",
+    "sha256": "0873541c20315b060426f89a2ded528087c148f53ed8f74998a85e536a68269a"
+  },
+  "poses": [
+    [
+      1.3200503587722778,
+      0.0,
+      0.0
+    ],
+    [
+      2.6401007175445557,
+      0.0,
+      0.0
+    ],
+    [
+      3.960151195526123,
+      0.0,
+      0.0
+    ],
+    [
+      5.280201435089111,
+      0.0,
+      0.0
+    ],
+    [
+      6.600252151489258,
+      0.0,
+      0.0
+    ],
+    [
+      7.920302391052246,
+      0.0,
+      0.0
+    ],
+    [
+      9.240352630615234,
+      0.0,
+      0.0
+    ],
+    [
+      10.560402870178223,
+      0.0,
+      0.0
+    ]
+  ],
+  "pdms": {
+    "no_at_fault_collisions": 0.0,
+    "drivable_area_compliance": 1.0,
+    "ego_progress": 0.0,
+    "time_to_collision_within_bound": 0.0,
+    "comfort": 1.0,
+    "driving_direction_compliance": 1.0,
+    "score": 0.0
+  },
+  "exit_code": 0
+}

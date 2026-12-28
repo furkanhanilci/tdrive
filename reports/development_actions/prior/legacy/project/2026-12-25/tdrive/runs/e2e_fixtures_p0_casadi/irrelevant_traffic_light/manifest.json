@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "e2e_irrelevant_traffic_light_P0_casadi",
+  "utc": "2026-12-25T07:44:27.586828+00:00",
+  "profile": "P0",
+  "split": "validation",
+  "seed": 0,
+  "source_version": "taudrive-v0.1",
+  "solver_backend": "casadi",
+  "policy_mode": "heuristic",
+  "config_hash": "2f00231f2750d689655cc9af44595887d9db1236e5dfefa18529462711744bdb",
+  "environment": {
+    "zero_residual": true,
+    "k_flow": 3,
+    "k_diffusion": 3
+  },
+  "git_commits": {}
+}

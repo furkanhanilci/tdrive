@@ -1,0 +1,28 @@
+1.1 {'repeat_front': 94.5777142857143, 'three_views': 80.92314285714285, 'delta': -13.654571428571428, 'leave_out': -13.654571428571428} p 1.0 LOO -16.474166666666665 0.7363333333333344
+2.1.2 {'repeat_front': 97.90271428571428, 'three_views': 98.30228571428572, 'delta': 0.3995714285714302, 'leave_out': 0.3995714285714302} p 1.0 LOO 0.0 0.46616666666666856
+C13a {'n': 200, 'rejected': 56, 'brake_only': 56, 'primary': 83, 'late_primary': 83, 'over50': 184, 'p95': np.float64(76.5647526)}
+C13b {'n': 200, 'rejected': 51, 'brake_only': 51, 'primary': 109, 'late_primary': 109, 'over50': 197, 'p95': np.float64(80.75754269999999)}
+C4 {'n': 44, 'rejected': 0, 'brake_only': 0, 'primary': 44, 'late_primary': 10, 'over50': 10, 'p95': np.float64(1363.6628315)}
+interaction M15 0.4
+C8 {'none': 28, 'yield_recovery_stall': 10, 'incomplete_route_timeout': 5, 'collision': 2, 'freezing_standstill': 1} 0.7547999999999999 0 24
+urban full 0
+C4 0.08757142857142856
+changed 42
+positional 50 22264 20599
+source
+outputs/figures/G03.csv                               1
+outputs/figures/G11.csv                             108
+outputs/figures/G13.csv                             401
+outputs/figures/G14.csv                             607
+outputs/figures/G15.csv                             295
+outputs/figures/G23.csv                              66
+outputs/figures/G30.csv                              66
+outputs/figures/G37.csv                               5
+outputs/figures/G44.csv                               3
+outputs/tables/T03_navsim_v1_1.csv                    1
+outputs/tables/T06_carla.csv                         23
+outputs/tables/T11_compute_cost.csv                  66
+outputs/tables/T15_system_scores.csv                  5
+outputs/tables/T16_safety_comfort.csv                10
+outputs/tables/T17_efficiency_generalization.csv      5
+outputs/tables/T18_errors_traceability.csv            3

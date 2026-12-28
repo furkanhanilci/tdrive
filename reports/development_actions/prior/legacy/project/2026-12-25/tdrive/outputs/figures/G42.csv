@@ -1,0 +1,11 @@
+agent,town_group,driving_score,n
+C0_BasicAgent,Familiar (6 towns),65.77,18
+C0_BasicAgent,Unseen AddMaps (2 towns),78.29,6
+C1_BehaviorAgent,Familiar (6 towns),68.75,18
+C1_BehaviorAgent,Unseen AddMaps (2 towns),79.73,6
+C3_Classical_NMPC,Familiar (6 towns),67.89,18
+C3_Classical_NMPC,Unseen AddMaps (2 towns),63.84,6
+C6_Dual_Heuristic,Familiar (6 towns),67.06,18
+C6_Dual_Heuristic,Unseen AddMaps (2 towns),72.2,6
+C8_tauDRIVE_Full,Familiar (6 towns),68.35,18
+C8_tauDRIVE_Full,Unseen AddMaps (2 towns),73.47,6

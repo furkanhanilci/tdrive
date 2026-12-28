@@ -1,0 +1,18 @@
+method_id,name,domain,perception,planner,controller,privileges,status
+N0,ConstantVelocityAgent,NAVSIM,none,kinematic CV,PDMS simulator,ego_velocity_only,MEASURED_62_LOGS
+N1,EgoStatusMLP,NAVSIM,none,MLP,PDMS simulator,ego_status_only,TRAINED_AND_MEASURED_62_LOGS
+N2,TransFuser,NAVSIM,cam+lidar,TransFuser,PDMS simulator,lidar_and_camera_blobs,NOT_MEASURED_NO_LIDAR_BLOBS_OR_CKPT
+N3,Qwen-Drive only (A),NAVSIM,3-cam history,M07 flow (Qwen-Drive-1.0-4B),PDMS simulator,3_cam_sensor_blobs,MEASURED_REAL_3CAM_62_LOGS
+N4,ReCogDrive only (B),NAVSIM,1-cam front,M08 diffusion (ReCogDrive-2B-RL),PDMS simulator,front_cam_sensor_blobs,MEASURED_REAL_CAM_62_LOGS
+N5,Dual Heuristic (A+B),NAVSIM,common rig,M07+M08 kinematic heuristic,PDMS simulator,3_cam_sensor_blobs,MEASURED_HETERO_62_LOGS
+N8,tauDRIVE Hetero RiskSelect,NAVSIM,3-cam (M02/M06/M11 bypassed in offline scorer),M07+M08 risk-weighted heuristic,PDMS simulator,3_cam_sensor_blobs,MEASURED_HETERO_HEURISTIC_62_LOGS
+C0,CARLA BasicAgent,CARLA,privileged_gt,rule_based,PID,simulator_gt_map_actors,MEASURED_LIVE_CARLA_46_EPS
+C1,CARLA BehaviorAgent,CARLA,privileged_gt,rule_based,PID,simulator_gt_map_actors,MEASURED_LIVE_CARLA_46_EPS
+C3,Classical Route + NMPC,CARLA/Sim,GT-bridged M02/M23,route_ref,M13+M14(acados)+M22+M15,route_and_simulator_gt_actors,MEASURED_LIVE_CARLA_53_EPS_AND_E8
+C4,Qwen-Drive + NMPC,CARLA/Sim,live 3-cam RGB + GT safety,real Qwen-Drive-1.0-4B (5 Hz),M13+M14(acados)+M22+M15,camera_rig_plus_gt_actors,MEASURED_LIVE_3CAM_CARLA_7_EPS
+C5,ReCogDrive + NMPC,CARLA/Sim,1-cam,M08,M13+M14(acados)+M22+M15,front_camera,NOT_RUN_LIVE_CARLA_FIXTURES_ONLY
+C6,Dual Heuristic + NMPC,CARLA/Sim,GT-bridged M02+M23,kinematic surrogate M07+M08+M10,M13+M14(acados)+M22+M15,route_and_simulator_gt_actors,MEASURED_LIVE_CARLA_53_EPS_SURROGATE_PLANNERS
+C8,tauDRIVE Full,CARLA/Sim,GT-bridged M02+M23+M05(GPU),surrogate M07+M08+M06+M11(GPU)+M12,M13+M14(acados)+M22+M15,route_and_simulator_gt_actors,MEASURED_LIVE_CARLA_53_EPS_HYBRID_GT
+C9,SimLingo,CARLA,camera,SimLingo,native,vendor_cloned_no_weights,NOT_MEASURED_NO_WEIGHTS
+C10,UniAD-Tiny,CARLA,6-cam BEV,UniAD native,native,uniad_tiny_ckpt_ready,CKPT_VERIFIED_NEEDS_MMCV_ENV
+AW,Autoware Classic,CARLA,ROS2 stack,Autoware,Autoware,requires_ros2_bridge,NOT_MEASURED_NO_ROS2

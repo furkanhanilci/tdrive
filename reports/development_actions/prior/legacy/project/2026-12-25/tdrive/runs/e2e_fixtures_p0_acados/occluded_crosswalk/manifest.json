@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "e2e_occluded_crosswalk_P0_acados",
+  "utc": "2026-12-25T07:52:15.790396+00:00",
+  "profile": "P0",
+  "split": "validation",
+  "seed": 0,
+  "source_version": "taudrive-v0.1",
+  "solver_backend": "acados",
+  "policy_mode": "heuristic",
+  "config_hash": "28c9072ee63f097b59d32367b9c4220eb0034d96459451ea7e7a045dff9cd183",
+  "environment": {
+    "zero_residual": true,
+    "k_flow": 3,
+    "k_diffusion": 3
+  },
+  "git_commits": {}
+}
