@@ -118,7 +118,11 @@ def probe(args):
     pose,route=prepare_route(world,spec)
     weather={'glare':carla.WeatherParameters.ClearSunset,'dry':carla.WeatherParameters.ClearNoon,
              'rain':carla.WeatherParameters.HardRainNoon}
-    world.set_weather(weather[spec['weather']])
+    setting=weather[spec['weather']]
+    if spec['weather']=='glare':
+        setting.sun_azimuth_angle=pose.rotation.yaw%360
+        setting.sun_altitude_angle=8.
+    world.set_weather(setting)
     items=[]
     try:
         ego=world.spawn_actor(world.get_blueprint_library().find('vehicle.lincoln.mkz_2020'),pose)

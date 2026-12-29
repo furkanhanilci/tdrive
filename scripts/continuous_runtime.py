@@ -13,7 +13,8 @@ from residency import environment, exclusive
 
 
 class Memory(ct.Structure):
-    _fields_=[(k,ct.c_ulonglong) for k in ('total','free','used')]
+    # NVML v2 separates driver reservations from live usage, matching nvidia-smi.
+    _fields_=[('version',ct.c_uint)]+[(k,ct.c_ulonglong) for k in ('total','reserved','free','used')]
 
 
 class Monitor:
@@ -37,8 +38,8 @@ class Monitor:
     def memory(self):
         vals=[]
         for h in self.devices:
-            mem=Memory()
-            self.call('nvmlDeviceGetMemoryInfo',h,ct.byref(mem))
+            mem=Memory(version=ct.sizeof(Memory) | 2<<24)
+            self.call('nvmlDeviceGetMemoryInfo_v2',h,ct.byref(mem))
             vals.append(mem.used/2**20)
         return vals
 
