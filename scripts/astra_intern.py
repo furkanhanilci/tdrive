@@ -78,8 +78,27 @@ def run(planning,resident=None,nav=None):
     with torch.cuda.device(1),torch.autocast('cuda',dtype=dtype,cache_enabled=False):
         pred=measure('M08',lambda:head.get_action(embedded,a,init_actions=latents.clone(),deterministic=True)['pred_traj'],12,1)
     if pred.shape!=(6,8,3):raise ValueError('DiT shape')
+    native=pred
     pred=pred.float().cpu().numpy()
     pred[:,:,1:]*=-1
     log(frame=frame,dit=pred.tolist())
+    # Diagnostic echo of the real native prediction only after the CPU packet
+    # is published. Never used to select, approve or deliver a command.
+    if resident is not None and os.getenv('ASTRA_ECHO')=='1':
+        if 'echo' not in resident:
+            resident['echo']=(torch.empty_like(native,device='cuda:0'),
+                              torch.empty_like(native,device='cpu',pin_memory=True))
+        dst,host=resident['echo']
+        for staged in (bool(frame%2),not bool(frame%2)):
+            start=time.monotonic_ns()
+            if staged:
+                host.copy_(native,non_blocking=True)
+                torch.cuda.synchronize(1)
+            dst.copy_(host if staged else native,non_blocking=True)
+            torch.cuda.synchronize(0)
+            end=time.monotonic_ns()
+            if not torch.equal(dst.cpu(),native.cpu()):raise ValueError('echo mismatch')
+            log(frame=frame,copy_start_ns=start,copy_end_ns=end,direction='1->0',
+                pinned=staged,diagnostic=True,context_bytes=native.numel()*native.element_size())
     finish('heads')
 if __name__=='__main__':run(sys.argv[1]=='heads')

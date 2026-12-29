@@ -99,7 +99,14 @@ def summarize_probe(out):
             result['warm_rtf']=.05*(len(records)-1)*1e9/(records[-1]['wall_ns']-records[0]['wall_ns'])
         heads=[json.loads(line) for line in (out/'heads.log').read_text().splitlines() if line.startswith('{')]
         result['copy01_ms']=stats([(r['copy_end_ns']-r['copy_start_ns'])/1e6 for r in heads if r.get('direction')=='0->1'])
-        result['copy10_ms']=None
+        for pinned in [True,False]:
+            result['echo10_'+('pinned' if pinned else 'direct')+'_ms']=stats([
+                (r['copy_end_ns']-r['copy_start_ns'])/1e6 for r in heads
+                if r.get('direction')=='1->0' and r['pinned']==pinned])
+        result['capture_apply_ms']=stats([(r['apply_ts']-r['input']['capture_ns'])/1e6 for r in records])
+        result['speed_peak_kmh']=max((r['decision']['speed']*3.6 for r in records if 'speed' in r['decision']),default=None)
+        result['picks']=dict(collections.Counter('BRK' if r['decision']['emergency'] else
+                r['decision']['attempts'][-1]['source'] for r in records))
         result['M03_ms']=stats([r['ms'] for r in heads if r.get('module')=='M03'])
         result['ttft_ms']=stats([r['ttft_ms'][0] for r in heads if 'ttft_ms' in r])
     return result
