@@ -3,7 +3,7 @@ import csv,hashlib,json,math,os,random,sys
 from pathlib import Path
 
 
-def pick_route(m,starts,s,trace=None):
+def pick_route(m,starts,s,trace=None,points=None):
     import carla
     rng=random.Random(s['seed'])
     best=None
@@ -15,6 +15,7 @@ def pick_route(m,starts,s,trace=None):
         step=5
         keys=set()
         ids=[]
+        coords=[]
         dist=curve=grade=turns=0.
         conditions=[]
         spawn=None
@@ -22,6 +23,7 @@ def pick_route(m,starts,s,trace=None):
         for _ in range(2*math.ceil(s['length_m']/step)):
             xyz=p.transform.location
             key=(p.road_id,p.lane_id,int(p.s/5))
+            if points is not None:coords.append((xyz.x,xyz.y))
             keys.add(key)
             ids.append(key)
             if spawn is None and dist>=s['spawn_gap_m']:
@@ -59,6 +61,7 @@ def pick_route(m,starts,s,trace=None):
         if best is None or len(failures)<best[0]:
             best=len(failures),row
         if not failures:
+            if points is not None:points.extend(coords)
             if trace is not None:trace.extend(ids)
             break
     if best is None:raise ValueError(s['id'])

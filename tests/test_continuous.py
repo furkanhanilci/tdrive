@@ -73,3 +73,46 @@ def test_publication_exclusive_and_bound_to_capture(tmp_path):
     for f,c in [(5,12),(4,13)]:
         with pytest.raises(ValueError):validate_packet(row,f,c)
     with pytest.raises(TimeoutError):receive(tmp_path/'absent',time.monotonic())
+
+
+def test_evaluator_footprints_and_line_crossing():
+    import event_judge as j
+    box=j.footprint(0,0,0,2,1)
+    turn=j.footprint(0,0,np.pi/2,2,1)
+    assert j.intersection(box,turn)==pytest.approx(4)
+    assert j.initial_overlaps({1:(box,0,2),2:(turn,0,2),3:(turn,5,7)})==[(1,2)]
+    earlier=j.footprint(0,5,0,2,1)
+    assert j.cut_in(box,[earlier,box],[5,0])['valid']
+    assert not j.cut_in(box,[box,earlier],[0,5])['valid']
+    line=([0,-2],[0,2],[1,0],True)
+    assert j.bumper_crossing([-1,0],[1,0],*line)
+    assert not j.bumper_crossing([-1,3],[1,3],*line)
+    assert not j.bumper_crossing([1,0],[-1,0],*line)
+    assert j.lead_resume([5,0,0,1],[2,1,1,2],0)==dict(valid=True,stop=1,resume=3,ego_stopped=False)
+
+
+def test_factorial_uses_paired_target_pixels():
+    from event_judge import visibility
+    r={(v,p):('pose',np.zeros((4,4),bool)) for v in (0,1) for p in (0,1)}
+    assert visibility(r)['ratio'] is None
+    r[0,1][1][:]=True
+    r[1,1][1][0]=True
+    assert visibility(r)['ratio']==.25
+    r[1,1]=('wrong pose',r[1,1][1])
+    with pytest.raises(ValueError): visibility(r)
+
+
+def test_driver_modules_do_not_import_privileged_simulator_or_judge():
+    import ast
+    root=Path(__file__).parents[1]
+    paths=['scripts/continuous_worker.py','scripts/continuous_policy.py','src/generation.py',
+           'src/stream_audit.py','src/astra_policy.py','src/evidence.py','scripts/astra_flow.py',
+           'scripts/astra_intern.py','src/mapfree.py','src/control.py','src/future_world.py']
+    for file in paths:
+        for n in ast.walk(ast.parse((root/file).read_text())):
+            if isinstance(n,ast.ImportFrom):
+                assert n.module not in {'carla','event_judge','continuous_smoke','benchmark_routes'}
+            if isinstance(n,ast.Import):
+                assert not any(alias.name in {'carla','event_judge','continuous_smoke','benchmark_routes'} for alias in n.names)
+            if isinstance(n,ast.Attribute):
+                assert n.attr not in {'get_map','get_actors','get_traffic_light','get_traffic_light_state','apply_control'}
