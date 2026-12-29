@@ -6,11 +6,15 @@ import torch
 from PIL import Image
 
 base=Path('../tdrive/outputs/v2/vision')
-def build(tag,imgs,dtype,prompts=None):
+def build(tag,imgs,dtype,prompts=None,resident=None):
+    cached=resident is not None and tag in resident
+    if cached:model,proc=resident[tag]
+    else:proc=None
     if tag.startswith('ssd'):
         import torchvision
-        model=torchvision.models.detection.ssdlite320_mobilenet_v3_large(weights=None,weights_backbone=None,score_thresh=.12,topk_candidates=100)
-        model.load_state_dict(torch.load(base/'ssd.pth',map_location='cpu',weights_only=True))
+        if not cached:
+            model=torchvision.models.detection.ssdlite320_mobilenet_v3_large(weights=None,weights_backbone=None,score_thresh=.12,topk_candidates=100)
+            model.load_state_dict(torch.load(base/'ssd.pth',map_location='cpu',weights_only=True))
         data=torch.stack([torchvision.transforms.functional.to_tensor(imgs[0].crop(b).resize((320,320))) for b in ((0,0,960,540),(160,90,800,450),(320,180,640,360))])
         def forward(x):
             out=model(list(x['pixel_values']))
@@ -18,28 +22,33 @@ def build(tag,imgs,dtype,prompts=None):
         inputs={'pixel_values':data}
     elif tag=='sam2':
         from transformers import Sam2Model, Sam2Processor
-        model=Sam2Model.from_pretrained('.local/sam',dtype=dtype)
-        proc=Sam2Processor.from_pretrained('.local/sam')
+        if not cached:
+            model=Sam2Model.from_pretrained('.local/sam',dtype=dtype)
+            proc=Sam2Processor.from_pretrained('.local/sam')
         inputs=proc(images=imgs,input_boxes=prompts,return_tensors='pt')
         inputs={k:v for k,v in inputs.items() if k in ('pixel_values','input_boxes')}
         def forward(x):return model(**x,multimask_output=False).pred_masks
     elif tag=='dino':
         from transformers import AutoProcessor,AutoModelForZeroShotObjectDetection
-        model=AutoModelForZeroShotObjectDetection.from_pretrained('.local/dino',dtype=dtype)
-        proc=AutoProcessor.from_pretrained('.local/dino')
+        if not cached:
+            model=AutoModelForZeroShotObjectDetection.from_pretrained('.local/dino',dtype=dtype)
+            proc=AutoProcessor.from_pretrained('.local/dino')
         inputs=proc(images=imgs,text=['a pedestrian. a vehicle. a traffic light.']*len(imgs),return_tensors='pt')
         def forward(x):return model(**x).logits[...,:6]
     else:
         from transformers import AutoImageProcessor,AutoModelForObjectDetection,AutoModelForDepthEstimation
-        model=(AutoModelForObjectDetection if tag=='rtdetr' else AutoModelForDepthEstimation).from_pretrained(base/tag,dtype=dtype)
-        proc=AutoImageProcessor.from_pretrained(base/tag)
+        if not cached:
+            model=(AutoModelForObjectDetection if tag=='rtdetr' else AutoModelForDepthEstimation).from_pretrained(base/tag,dtype=dtype)
+            proc=AutoImageProcessor.from_pretrained(base/tag)
         if tag=='depth':imgs=[im.resize((960,540)) for im in imgs]
         inputs=proc(images=imgs,return_tensors='pt')
         def forward(x):
             out=model(**x)
             return out.logits if tag=='rtdetr' else out.predicted_depth
-    model.eval().to('cuda',dtype)
+    if not cached:
+        model.eval().to('cuda',dtype)
     if any(p.dtype!=dtype for p in model.parameters()):raise ValueError('precision')
+    if resident is not None:resident[tag]=(model,proc)
     x={k:v.pin_memory().to(device='cuda',dtype=dtype if v.is_floating_point() else v.dtype,non_blocking=True) for k,v in inputs.items()}
     def evaluate(prompts=None):
         if prompts is not None:
@@ -95,24 +104,39 @@ def build(tag,imgs,dtype,prompts=None):
         evaluate.detect=detect
     return evaluate
 
-def semantic(dtype,stack):
-    sys.path.insert(0,str(Path('../tdrive').resolve()))
-    from workers.auto_e2e_bridge import build_upstream_horizon_head
-    ck=torch.load('../tdrive/outputs/checkpoints/m05_autoe2e_navsim.pt',map_location='cpu',weights_only=True)
-    head,_=build_upstream_horizon_head()
-    cls=torch.nn.Linear(ck['out_dim'],len(ck['class_names']))
-    head.load_state_dict(ck['head_state'])
-    cls.load_state_dict(ck['cls_head_state'])
-    head.eval().to('cuda',dtype)
-    cls.eval().to('cuda',dtype)
+def semantic(dtype,stack,resident=None):
+    if resident is not None and 'm05' in resident:
+        head,cls,ck=resident['m05']
+    else:
+        sys.path.insert(0,str(Path('../tdrive').resolve()))
+        from workers.auto_e2e_bridge import build_upstream_horizon_head
+        ck=torch.load('../tdrive/outputs/checkpoints/m05_autoe2e_navsim.pt',map_location='cpu',weights_only=True)
+        head,_=build_upstream_horizon_head()
+        cls=torch.nn.Linear(ck['out_dim'],len(ck['class_names']))
+        head.load_state_dict(ck['head_state'])
+        cls.load_state_dict(ck['cls_head_state'])
+        head.eval().to('cuda',dtype)
+        cls.eval().to('cuda',dtype)
+        if resident is not None:resident['m05']=(head,cls,ck)
     from evidence import from_capture
     with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
-        (v,e),tracks,links=from_capture(stack['rtdetr'].detect,stack['ssd'].detect,stack['sam2'].segment)
+        (v,e),tracks,links=from_capture(stack['rtdetr'].detect,stack['ssd'].detect,stack['sam2'].segment,navigation=resident is not None)
     a,b=[((torch.from_numpy(x)-ck[k+'_mean'])/ck[k+'_std']).to('cuda',dtype) for x,k in ((v,'vh'),(e,'eg'))]
     log(tracks=tracks,mask_history=links,frame=int(np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')['frame']))
     return lambda:cls(head(a,b).horizon_tokens)
 
 def log(**info):
+    if 'ASTRA_TICK' in os.environ:
+        from generation import publish
+        if 'frame' in info:
+            frame=int(info['frame'])
+            if frame!=int(os.environ['ASTRA_TICK']):raise ValueError('STALE_DROP')
+            info.update(frame=frame,gen_id=frame,source_ms=frame*50,ttl_ms=50,
+                        capture_ns=int(os.environ['ASTRA_CAPTURE']),ready_ns=time.monotonic_ns())
+            for key in ('flow','dit','scores','tracks','horizons','world'):
+                if key in info:publish(Path(os.environ['ASTRA_INPUT_DIR'])/(key+'.json'),info)
+        print(json.dumps(dict(pid=os.getpid(),**info),allow_nan=False),flush=True)
+        return
     if 'frame' in info:
         frame=int(info['frame'])
         info.update(frame=frame,gen_id=frame,source_ms=frame*50,ttl_ms=50,ready_ns=time.monotonic_ns())
@@ -127,6 +151,14 @@ def log(**info):
 
 def measure(tag,fn,iterations=12,device=0):
     torch.cuda.current_stream(device).synchronize()
+    if 'ASTRA_TICK' in os.environ:
+        t=time.monotonic_ns()
+        out=fn()
+        torch.cuda.synchronize(device)
+        end=time.monotonic_ns()
+        if not torch.isfinite(out).all():raise ValueError(tag+' nonfinite')
+        log(module=tag,frame=int(os.environ['ASTRA_TICK']),start_ns=t,infer_end_ns=end,ms=(end-t)/1e6)
+        return out
     torch.cuda.reset_peak_memory_stats(device)
     times=[]
     for i in range(iterations+2):

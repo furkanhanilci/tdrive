@@ -6,10 +6,14 @@ from PIL import Image
 import os
 
 @torch.inference_mode()
-def run(planning):
+def run(planning,resident=None,nav=None):
     torch.manual_seed(42)
     if os.environ['CUDA_VISIBLE_DEVICES']!=('0,1' if planning else '0'):raise ValueError('GPU placement')
-    model,tok,head,dtype=load('cuda:1' if planning else None)
+    if resident is not None and 'model' in resident:
+        model,tok,head,dtype=resident['model']
+    else:
+        model,tok,head,dtype=load('cuda:1' if planning else None)
+        if resident is not None:resident['model']=(model,tok,head,dtype)
     for obj in (model,head):
         if obj is not None and any(p.dtype!=torch.bfloat16 for p in obj.parameters()):raise ValueError('dtype')
     data=np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')
@@ -33,7 +37,7 @@ def run(planning):
     tpl.append_message(tpl.roles[1],None)
     barrier('heads')
     timings=[]
-    for i in range(3):
+    for i in range(3 if resident is None else 1):
         torch.cuda.synchronize()
         t=time.perf_counter()
         embed=hidden(tpl.get_prompt(),model.extract_feature(images[:1]),True)
@@ -50,9 +54,22 @@ def run(planning):
     c,s=np.cos(h[-1,2]),np.sin(h[-1,2])
     rot=np.array([[c,s],[s,-c]])
     hist=np.c_[(h[:,:2]-h[-1,:2])@rot,np.unwrap(h[:,2])[-1]-np.unwrap(h[:,2])]
-    status=np.r_[0.,1.,0.,0.,h[-1,3:5]@rot,h[-1,5:7]@rot]
-    ctx=measure('context',lambda:hidden(prompt(1,hist,3),model.extract_feature(images)),6)
-    embedded=ctx.to('cuda:1',dtype).expand(6,-1,-1).contiguous()
+    cmd,vector=(1,(0.,1.,0.,0.)) if nav is None else nav[1:3]
+    status=np.r_[list(vector),h[-1,3:5]@rot,h[-1,5:7]@rot]
+    ctx=measure('context',lambda:hidden(prompt(cmd,hist,3),model.extract_feature(images)),6)
+    if resident is not None:
+        from generation import padded_context,exact_context
+        batch,mask,lengths=padded_context([ctx[0]])
+        ctx=exact_context(batch,mask,0)
+        torch.cuda.synchronize(0)
+        start=time.monotonic_ns()
+        copied=ctx.to('cuda:1',dtype)
+        torch.cuda.synchronize(1)
+        log(frame=frame,copy_start_ns=start,copy_end_ns=time.monotonic_ns(),direction='0->1',
+            context_tokens=lengths[0],context_bytes=ctx.numel()*ctx.element_size())
+        embedded=copied.expand(6,-1,-1).contiguous()
+    else:
+        embedded=ctx.to('cuda:1',dtype).expand(6,-1,-1).contiguous()
     ht=torch.tensor(hist.flatten(),device='cuda:1',dtype=dtype).repeat(6,1)
     st=torch.tensor(status,device='cuda:1',dtype=dtype).repeat(6,1)
     a=BatchFeature(dict(state=torch.cat([st,ht],dim=1),his_traj=ht,status_feature=st))

@@ -28,7 +28,7 @@ def encode(history):
         egos.append(e)
     return np.concatenate(grids),np.concatenate(egos)
 
-def from_capture(detector,auxiliary,segment):
+def from_capture(detector,auxiliary,segment,*,navigation=False):
     from mask_link import evidence
     links=[]
     from vision import Tracker,radar_points
@@ -46,7 +46,8 @@ def from_capture(detector,auxiliary,segment):
             boxes.sort(key=lambda b:-b[5])
             pose=tuple(h[:3])
             tracker.step(frame,pose,np.hypot(*dyn[:2]),boxes,radar_points(raw))
-            history.append((frame,dyn,[0.,1.,0.,0.],tracker.predict(frame,pose)))
+            cmd=snap["command"] if navigation else [0.,1.,0.,0.]
+            history.append((frame,dyn,cmd,tracker.predict(frame,pose)))
             prompts=[[2.5*x for x in b[:4]] for b in boxes[:6]]
             masks=segment(snap['arr_0'],prompts)
             links.append((frame,history[-1][-1],masks))
