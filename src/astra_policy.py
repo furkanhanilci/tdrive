@@ -113,7 +113,7 @@ class Selector:
         self.step=0
 
     @torch.inference_mode()
-    def select(self,packets,generation,now_ms,v,tracks,feedback,valid,guardian):
+    def select(self,packets,generation,now_ms,v,tracks,feedback,valid,guardian,world=None):
         if generation<=self.last:raise ValueError('duplicate decision')
         if set(packets)!={'flow','dit','geo'}:raise ValueError('incomplete producers')
         rows=[]
@@ -129,6 +129,12 @@ class Selector:
         fb=torch.tensor([feedback],dtype=torch.float32)
         if fb.shape!=(1,2) or not all(torch.isfinite(k).all() for k in (x,claims,fb)):raise ValueError('M11 input')
         mask=torch.tensor([[bool(valid(p)) for _,_,p in rows]],dtype=torch.bool)
+        self.world_veto=[]
+        if world is not None:
+            for j,(tag,i,_) in enumerate(rows):
+                if max(world[tag,i])>=.5:
+                    mask[0,j]=False
+                    self.world_veto.append([tag,i])
         events=[]
         self.last=generation
         while mask.any():

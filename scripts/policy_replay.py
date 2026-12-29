@@ -33,31 +33,43 @@ def exercise(folder,live=False):
         return np.min(np.diff(np.r_[0,p[:,0]]))>=-.05 and max(abs(p[:4,1]-np.interp(p[:4,0],*road.T)))<1.
     def guard(before,after):
         return screen(after) and max(abs(before[:,1]-after[:,1]))<.4
-    agent=Selector()
-    t=time.monotonic_ns()
-    path,events=agent.select(packets,frame,frame*50,speed,tracks,[0.,0.],screen,guard)
-    payload=dict(scope='replay_geometry_only',frame=frame,v=speed,tracks=len(tracks),occ=occ,
-                          lane=bool(detected),state=state,risk=risk,attempts=events,
-                          elapsed_ms=(time.monotonic_ns()-t)/1e6,path=path.tolist() if path is not None else None)
+    world=None
+    if live or (folder/'finished.json').exists() and 'world' in json.loads((folder/'finished.json').read_text())['roles']:
+        from future_world import validate_response
+        result=extract(folder,'world')
+        for row in [*by.values(),result]:
+            Evidence(row['gen_id'],row['source_ms'],row['ttl_ms']).check(frame,frame*50)
+        world=validate_response(result['world'],frame,{k:p[1] for k,p in packets.items()},tracks)
     if live:
-        if path is None:raise RuntimeError('M11 abstained')
         from dynamics import Lateral,local_path
         from release import Transfer
         from control import hazards
         roadpath=local_path(road,[0.,0.,0.])
-        lane=local_path(np.vstack(([0.,0.],path[:,:2])),[0.,0.,0.])
-        lateral=Lateral()
+        gap,lead,_,_,_=hazards(tracks,roadpath,speed,True)
+        emergency=bool(gap<max(.8,.25*speed+(speed**2-lead**2)/11.+.65))
         servo=Transfer()
         servo.u=float(obs['last_u'])
         servo.ref=float(obs['a'])
-        gate_start=time.monotonic_ns()
-        gap,lead,_,_,_=hazards(tracks,roadpath,speed,True)
-        want=2*(path[1,0]-speed)
-        steer,delta=lateral.command(lane,speed,float(obs['vy']),float(obs['r']),0.,want,False)
-        emergency=bool(gap<max(.8,.25*speed+(speed**2-lead**2)/11.+.65))
-        ay=speed**2*np.tan(delta)/2.86
-        if not emergency and ((ay/3.2)**2+(want/(3.5 if want>=0 else 6.5))**2>1 or not detected):
-            raise RuntimeError(('physical or road veto',float(ay),want,detected))
+        accepted={}
+        def guard(before,after):
+            if not screen(after) or max(abs(before[:,1]-after[:,1]))>=.4:return False
+            lane=local_path(np.vstack(([0.,0.],after[:,:2])),[0.,0.,0.])
+            want=2*(after[1,0]-speed)
+            steer,delta=Lateral().command(lane,speed,float(obs['vy']),float(obs['r']),0.,want,False)
+            ay=speed**2*np.tan(delta)/2.86
+            if not emergency and ((ay/3.2)**2+(want/(3.5 if want>=0 else 6.5))**2>1 or not detected):return False
+            accepted.update(steer=steer,want=want)
+            return True
+    agent=Selector()
+    t=time.monotonic_ns()
+    path,events=agent.select(packets,frame,frame*50,speed,tracks,[0.,0.],screen,guard,world)
+    payload=dict(scope='pool_replay',m26=world is not None,m26_veto=agent.world_veto,frame=frame,v=speed,tracks=len(tracks),occ=occ,
+                          lane=bool(detected),state=state,risk=risk,attempts=events,
+                          elapsed_ms=(time.monotonic_ns()-t)/1e6,path=path.tolist() if path is not None else None)
+    if live:
+        if path is None:raise RuntimeError('M11 abstained')
+        gate_start=t
+        steer,want=accepted['steer'],accepted['want']
         u=servo.handoff(speed,float(obs['a']),int(obs['gear']),want,float(obs['pitch']),emergency)
         payload.update(scope='single_sim_tick',want=want,ax_measured=float(obs['a']),ax_ref=servo.ref,gate_start=gate_start,emergency=emergency,
                        reference=events[-1]['receipt'],cmd=[max(u,0.),steer,max(-u,0.)])

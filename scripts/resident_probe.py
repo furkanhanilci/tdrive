@@ -9,7 +9,7 @@ def query(table,fields):
     return [row.split(', ') for row in output.splitlines()]
 
 def run(world,out):
-    roles={'carla','flow','internvl','dit','ssd','rtdetr','depth','m05','sam2','dino'}
+    roles={'carla','flow','internvl','dit','ssd','rtdetr','depth','m05','sam2','dino','world','surround'}
     Profile(roles)
     out.mkdir()
     ids={uuid:int(i) for uuid,i in query('gpu','uuid,index')}

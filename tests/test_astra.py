@@ -13,7 +13,7 @@ from release_metrics import metrics
 def test_assign():
     plan=Profile(FULL|CPU).workers()
     assert plan['vlm',0]==['internvl'] and plan['flow',0]==['flow']
-    assert plan['diffusion',1]==['dit'] and len(plan['perception',1])==7
+    assert plan['diffusion',1]==['dit'] and len(plan['perception',1])==8
     assert set(plan['control',None])==CPU and not environment(None)['CUDA_VISIBLE_DEVICES']
     assert environment(1)['PYTORCH_CUDA_ALLOC_CONF']=='expandable_segments:True'
 
@@ -200,3 +200,17 @@ def test_sensor_module_cannot_import_carla():
                 assert (node.module or '').split('.')[0]!='carla'
             if isinstance(node,ast.Attribute):
                 assert node.attr not in {'get_map','get_waypoint','get_traffic_light','get_traffic_light_state','get_actors'}
+
+def test_world_binding_and_no_geometry_bypass():
+    from future_world import validate_response,fingerprint
+    pool=geometry(5.,np.array([[0.,0.],[50.,0.]]),.5)
+    pools=dict.fromkeys(('geo','flow','dit'),pool)
+    row=dict(fingerprint=fingerprint(8,pools,[]),risk=np.ones((18,8)))
+    with pytest.raises(ValueError):validate_response(row,9,pools,[])
+    risk=validate_response(row,8,pools,[])
+    agent=Selector()
+    replay={tag:(Evidence(8,100,50),pool) for tag in pools}
+    assert agent.select(replay,8,100,5.,[],[0.,0.],lambda p:True,lambda p,q:True,risk)==(None,[])
+    assert agent.hidden is None and len(agent.world_veto)==18
+    pool[0][0,0]+=.00001
+    with pytest.raises(ValueError):validate_response(row,8,pools,[])

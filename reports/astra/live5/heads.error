@@ -1,0 +1,7 @@
+/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/recogdrive/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+Loading weights:   0%|          | 0/685 [00:00<?, ?it/s]
+Loading weights:  91%|█████████ | 621/685 [00:00<00:00, 6189.70it/s]
+Loading weights: 100%|██████████| 685/685 [00:00<00:00, 6262.09it/s]
+[transformers] The tokenizer you are loading from '/home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_vlm_2b' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.

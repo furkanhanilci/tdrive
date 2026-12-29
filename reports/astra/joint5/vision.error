@@ -1,0 +1,15 @@
+
+Loading weights:   0%|          | 0/526 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 526/526 [00:00<00:00, 5661.48it/s]
+
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 287/287 [00:00<00:00, 5128.38it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  49%|████▉     | 484/978 [00:00<00:00, 4820.80it/s]
+Loading weights:  99%|█████████▉| 967/978 [00:00<00:00, 4180.13it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 4251.82it/s]
+[transformers] You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+
+Loading weights:   0%|          | 0/309 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 309/309 [00:00<00:00, 5290.95it/s]

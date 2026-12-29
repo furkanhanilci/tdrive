@@ -41,7 +41,10 @@ def build(tag,imgs,dtype,prompts=None):
     model.eval().to('cuda',dtype)
     if any(p.dtype!=dtype for p in model.parameters()):raise ValueError('precision')
     x={k:v.pin_memory().to(device='cuda',dtype=dtype if v.is_floating_point() else v.dtype,non_blocking=True) for k,v in inputs.items()}
-    def evaluate():
+    def evaluate(prompts=None):
+        if prompts is not None:
+            b=proc(images=imgs,input_boxes=prompts,return_tensors='pt')['input_boxes'].to('cuda',dtype)
+            return forward(dict(x,input_boxes=b))
         return forward(x)
     if tag=='dino':
         def boxes():
@@ -88,16 +91,26 @@ def semantic(dtype,detector):
     return lambda:cls(head(a,b).horizon_tokens)
 
 def log(**info):
+    if 'frame' in info:
+        frame=int(info['frame'])
+        info.update(gen_id=frame,source_ms=frame*50,ttl_ms=50,ready_ns=time.monotonic_ns())
+        if 'ASTRA_BARRIER' in os.environ:
+            for key in ('flow','dit','scores','tracks','horizons'):
+                if key in info:
+                    path=Path(os.environ['ASTRA_BARRIER'])/(key+'.json')
+                    tmp=path.with_suffix('.partial')
+                    tmp.write_text(json.dumps(info,allow_nan=False))
+                    tmp.replace(path)
     print(json.dumps(dict(pid=os.getpid(),**info),allow_nan=False),flush=True)
 
 def measure(tag,fn,iterations=12,device=0):
-    torch.cuda.synchronize(device)
+    torch.cuda.current_stream(device).synchronize()
     torch.cuda.reset_peak_memory_stats(device)
     times=[]
     for i in range(iterations+2):
         t=time.perf_counter_ns()
         out=fn()
-        torch.cuda.synchronize(device)
+        torch.cuda.current_stream(device).synchronize()
         if i>=2:times.append((time.perf_counter_ns()-t)/1e6)
     if not torch.isfinite(out).all():raise ValueError(tag+' nonfinite')
     log(module=tag,ms=np.percentile(times,[50,95,99,100]).tolist(),n=len(times),shape=list(out.shape),
@@ -140,9 +153,38 @@ def vision():
             failed.append(tag)
     if failed:raise RuntimeError(failed)
     if 'ASTRA_BARRIER' in os.environ:
+        from concurrent.futures import ThreadPoolExecutor
+        from future_world import Response
+        from response_probe import collect
+        model=Response()
+        slow=torch.cuda.Stream()
+        torch.cuda.synchronize()
+        # Release unused warm-up temporaries before the keyframe stream allocates.
+        torch.cuda.empty_cache()
+        log(warmup_reserved_mib=torch.cuda.memory_reserved()/2**20)
         barrier('vision')
-        with torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):
-            for tag,fn in stack.items():measure(tag,fn)
+        @torch.inference_mode()
+        def keyframe():
+            with torch.cuda.stream(slow),torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):
+                t=time.monotonic_ns()
+                prompts,labels=stack['dino'].boxes()
+                slow.synchronize()
+                middle=time.monotonic_ns()
+                masks=stack['sam2'](prompts)
+                slow.synchronize()
+                log(frame=int(data['frame']),keyframe_ms=[(middle-t)/1e6,(time.monotonic_ns()-middle)/1e6],trigger='first_frame')
+                return labels,masks[:,:,0].float().cpu().numpy()
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            future=worker.submit(keyframe)
+            with torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):
+                for tag in ('rtdetr','depth','ssd','m05'):
+                    out=measure(tag,stack[tag])
+                    if tag=='depth':depths=out.float().cpu().numpy()
+            labels,masks=future.result()
+            valid={name:(masks[i,:len(labels[i])]>0).any(0) for i,name in enumerate(MOUNTS)}
+            support,inst,stats=fuse(dict(zip(MOUNTS,depths)),valid,cal['scale'] or 1.)
+            log(frame=int(data['frame']),keyframe_bev=stats)
+        collect(data,model,measure,log)
     finish('vision')
     return stack
 

@@ -24,11 +24,17 @@ def summarize(path):
         w=csv.writer(f)
         w.writerow('module,gpu,n,p50_ms,p95_ms,p99_ms,max_ms,torch_process_peak_allocated_mib,torch_process_peak_reserved_mib'.split(','))
         result={}
+        keyframe=None
         for name in ('vision','heads','flow'):
             for line in (path/(name+'.log')).read_text().splitlines():
                 if not line.startswith('{'):continue
                 row=json.loads(line)
+                if 'keyframe_ms' in row:keyframe=row['keyframe_ms']
                 if 'module' in row:result[row['module']]=row
+        if keyframe is not None:
+            for name,ms in zip(('dino','sam2'),keyframe):
+                result.pop(name)
+                w.writerow([name+'_keyframe',1,1,ms,ms,ms,ms,None,None])
         for tag,row in result.items():
             w.writerow([tag,0 if tag in ('context','M03','M07') else 1,row['n'],*np.round(row['ms'],3),
                         round(row['allocated_peak_mib'],2),row['reserved_peak_mib']])

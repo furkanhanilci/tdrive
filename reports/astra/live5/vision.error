@@ -1,0 +1,22 @@
+978 [00:00<00:00, 4207.56it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 4269.11it/s]
+[transformers] You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+
+Loading weights:   0%|          | 0/309 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 309/309 [00:00<00:00, 6390.10it/s]
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/astra_bench.py", line 211, in <module>
+    if __name__=='__main__':vision()
+  File "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/recogdrive/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/astra_bench.py", line 187, in vision
+    collect(data,model,measure,log)
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/response_probe.py", line 18, in collect
+    row=json.loads(path.read_text())
+  File "/usr/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

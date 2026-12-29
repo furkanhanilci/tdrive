@@ -1,0 +1,15 @@
+initialized 17830 162 11.813717256134872 automatic gear 3
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/resident_probe.py", line 49, in <module>
+    if __name__=='__main__':run(int(sys.argv[1]),Path(sys.argv[2]))
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/resident_probe.py", line 31, in run
+    if any(p.poll() not in (0,None) for p in proc.values()):raise RuntimeError('worker failed')
+RuntimeError: worker failed
+Traceback (most recent call last):
+  File "scripts/live_tick.py", line 85, in <module>
+    try:intervention(client,w,items,sys.argv[1],Path(sys.argv[2]))
+  File "scripts/live_tick.py", line 50, in intervention
+    subprocess.run([env['PY'],'scripts/resident_probe.py',world,out],env=env,check=True)
+  File "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/subprocess.py", line 516, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/../tdrive/.venv/bin/python', 'scripts/resident_probe.py', '3707406', PosixPath('reports/astra/live5')]' returned non-zero exit status 1.

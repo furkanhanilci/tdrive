@@ -1,0 +1,17 @@
+/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/recogdrive/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+
+Loading weights:   0%|          | 0/685 [00:00<?, ?it/s]
+Loading weights:  79%|███████▊  | 539/685 [00:00<00:00, 5387.49it/s]
+Loading weights: 100%|██████████| 685/685 [00:00<00:00, 5669.92it/s]
+[transformers] The tokenizer you are loading from '/home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_vlm_2b' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/astra_intern.py", line 60, in <module>
+    if __name__=='__main__':run(sys.argv[1]=='heads')
+  File "/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/recogdrive/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/astra_intern.py", line 40, in run
+    log(schedule=head.ddim_alphas.tolist(),rounded=head.ddim_alphas.bfloat16().tolist())
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+

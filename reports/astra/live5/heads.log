@@ -1,0 +1,8 @@
+[ReCogDrive-2B-RL] Loading InternVL-2B backbone from /home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_vlm_2b on cuda:0...
+FlashAttention2 is not installed.
+[ReCogDrive-2B-RL] Loading Diffusion Planner DiT from /home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_2b_rl/ReCogDrive_Diffusion_Planner_2B_RL.ckpt...
+[ReCogDrive-2B-RL] Loaded 347/347 DiT tensors (missing=0, unexpected=0)
+{"pid": 3721770, "module": "M03", "ms": [51.145762000000005, 55.340560249999996, 56.02471845, 56.195758], "n": 12, "shape": [6], "allocated_peak_mib": 4072.12646484375, "reserved_peak_mib": 4094.0}
+{"pid": 3721770, "frame": 17830, "scores": [0.7763810753822327, 0.07221468538045883, 0.02656629867851734, 0.003595357993617654, 0.1190618947148323, 0.0021806948352605104], "gen_id": 17830, "source_ms": 891500, "ttl_ms": 50, "ready_ns": 603545716623725}
+{"pid": 3721770, "schedule": [0.47826457023620605, 0.9993687272071838], "rounded": [0.478515625, 1.0]}
+{"pid": 3721770, "module": "context", "ms": [160.00579199999999, 160.3124765, 160.3335081, 160.338766], "n": 6, "shape": [1, 1263, 1536], "allocated_peak_mib": 4228.10009765625, "reserved_peak_mib": 4274.0}

@@ -9,7 +9,7 @@ GPU1=VISION | {'fastsam','efficienttam','dit','world','carla'}
 GPU0=M03 | {'flow'}
 FULL=VISION | {'flow','dit','world','carla','internvl'}
 CPU={'m11','m12','m13','m14','m15','m22','m25','m27','m28','m29','m31','m34','geo','mot','fusion'}
-WORKERS={'carla':'simulator','dit':'diffusion','world':'world','flow':'flow'}
+WORKERS={'carla':'simulator','dit':'diffusion','world':'perception','flow':'flow'}
 DTYPES={'fp16','bf16'}
 
 @dataclass(frozen=True)

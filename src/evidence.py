@@ -37,11 +37,11 @@ def from_capture(detector):
             frame=int(snap['frame'])
             raw=snap['radar'].tobytes()
             h=snap['hist'][-1]
-            # Use only ego kinematics in this stationary-frame association probe.
+            # Associate at each capture pose before projecting to the latest body frame.
             c,s=np.cos(h[2]),np.sin(h[2])
             dyn=(h[3:7].reshape(2,2)@np.array([[c,s],[s,-c]])).ravel()
             boxes=detector(snap['arr_0'])
-            pose=(0.,0.,0.)
+            pose=tuple(h[:3])
             tracker.step(frame,pose,np.hypot(*dyn[:2]),boxes,radar_points(raw))
             history.append((frame,dyn,[0.,1.,0.,0.],tracker.predict(frame,pose)))
     return encode(history),history[-1][-1]

@@ -2,15 +2,16 @@
 import json,math,os,subprocess,sys,time,tempfile,fcntl
 import numpy as np
 from pathlib import Path
-from stimulus import road
+from stimulus import road,Traffic
 from sensors import Sensors,discard
 from world_setup import connect,prepare,carla
 from control import Writer
 
 def intervention(client,w,items,world,out):
-    spawn,_=road(w,107,156)
+    spawn,route=road(w,107,156)
     ego=w.spawn_actor(w.get_blueprint_library().find('vehicle.lincoln.mkz_2020'),spawn)
     items.append(ego)
+    traffic=Traffic(w,items,"queue",route,307)
     rig=Sensors(w,ego,items)
     writer=Writer('astra-intervention')
     for _ in range(12):frame=w.tick()
@@ -18,6 +19,7 @@ def intervention(client,w,items,world,out):
     history=[]
     u=0.
     for n in range(240):
+        traffic.tick(n,ego)
         imgs,raw,_=rig.read(frame)
         pos=ego.get_location()
         rot=ego.get_transform().rotation
@@ -64,7 +66,9 @@ def intervention(client,w,items,world,out):
     actual=ego.get_control()
     matched=nxt==frame+1 and np.allclose([actual.throttle,actual.steer,actual.brake],auth['cmd'],atol=1e-5,rtol=0)
     print('CARLA readback',nxt,frame,auth['cmd'],actual.throttle,actual.steer,actual.brake,flush=True)
-    result=dict(decision=val,writer=auth,frame_after=nxt,actual=[actual.throttle,actual.steer,actual.brake],
+    post=ego.get_acceleration()
+    realized=post.x*math.cos(yaw)+post.y*math.sin(yaw)
+    result=dict(stimulus="queue",ax_after=realized,jerk=(realized-a)/.05,decision=val,writer=auth,frame_after=nxt,actual=[actual.throttle,actual.steer,actual.brake],
                 speed_after=ego.get_velocity().length(),writer_apply_ms=(sent-opened)/1e6,
                 controller_to_apply_ms=(sent-val['gate_start'])/1e6,wall_ms=(sent-start)/1e6)
     (out/'intervention.json').write_text(json.dumps(result,allow_nan=False,indent=2))

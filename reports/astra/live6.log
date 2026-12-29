@@ -1,0 +1,19 @@
+initialized 18008 162 11.813717256134872 automatic gear 3
+Traceback (most recent call last):
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/policy_replay.py", line 72, in <module>
+    if __name__=='__main__':exercise(Path(sys.argv[1]),live="--live" in sys.argv)
+  File "/home/otonom/Desktop/FH/Academic/Thesis/V4-Astra/scripts/policy_replay.py", line 67, in exercise
+    raise RuntimeError(('physical or road veto',float(ay),want,detected))
+RuntimeError: ('physical or road veto', 0.046100645994721245, np.float64(-6.5), True)
+Traceback (most recent call last):
+  File "scripts/live_tick.py", line 85, in <module>
+    try:intervention(client,w,items,sys.argv[1],Path(sys.argv[2]))
+  File "scripts/live_tick.py", line 52, in intervention
+    val=json.loads(policy.stdout.readline())
+  File "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/json/__init__.py", line 357, in loads
+    return _default_decoder.decode(s)
+  File "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/home/otonom/Desktop/FH/Academic/ResearchLab/researchlab/.state/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
