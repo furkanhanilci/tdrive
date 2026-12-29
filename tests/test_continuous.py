@@ -39,3 +39,37 @@ def test_wait_for_map_and_physics():
     assert setup.ready(client,'Town06') is world
     settings.no_rendering_mode=True
     with pytest.raises(TimeoutError): setup.ready(client,'Town06',timeout=0)
+
+
+def test_nav_schema_and_producer_conventions():
+    from generation import nav
+    p=dict(frame=7,forward_m=20.,right_m=-10.,maneuver='left')
+    assert nav(p,7)==((20.,-10.),0,(1.,0.,0.,0.),1)
+    assert nav(dict(p,maneuver='straight'),7)[3]==0
+    assert nav(dict(p,maneuver='right'),7)[3]==2
+    for update in [dict(frame='7'),dict(frame=8),dict(lane_id=2),dict(light='red'),
+                   dict(truth=[]),dict(right_m=float('nan')),dict(forward_m=[10,15])]:
+        with pytest.raises(ValueError):nav(dict(p,**update),7)
+
+
+def test_context_no_valid_token_is_truncated():
+    from generation import padded_context,exact_context
+    import torch
+    seq=[torch.arange(n*8).reshape(n,8).bfloat16() for n in [1258,1263,1264]]
+    x,m,l=padded_context(seq)
+    assert l==m.sum(1).tolist()==[1258,1263,1264]
+    for i,t in enumerate(seq):
+        assert torch.equal(t,exact_context(x,m,i)[0])
+
+
+def test_publication_exclusive_and_bound_to_capture(tmp_path):
+    from generation import publish,receive,validate_packet
+    import time
+    p=tmp_path/'head'
+    row=dict(frame=4,gen_id=4,source_ms=200,ttl_ms=50,capture_ns=12,ready_ns=16)
+    publish(p,row)
+    with pytest.raises(FileExistsError):publish(p,dict(row,gen_id=7))
+    assert validate_packet(receive(p,time.monotonic()+1),4,12)==row
+    for f,c in [(5,12),(4,13)]:
+        with pytest.raises(ValueError):validate_packet(row,f,c)
+    with pytest.raises(TimeoutError):receive(tmp_path/'absent',time.monotonic())
