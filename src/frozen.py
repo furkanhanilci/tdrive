@@ -4,7 +4,6 @@ import math
 from pathlib import Path
 import sys
 import time
-import types
 
 import numpy as np
 import torch
@@ -15,65 +14,31 @@ ROOT = Path(__file__).resolve().parents[2] / "tdrive"
 VENDOR_RECOG = ROOT / "vendor" / "recogdrive"
 VLM_DIR = ROOT / "models" / "recogdrive_vlm_2b"
 CKPT_PATH = ROOT / "models" / "recogdrive_2b_rl" / "ReCogDrive_Diffusion_Planner_2B_RL.ckpt"
-# Stub unused GRPO-training-only navsim/nuplan imports before importing ReCogDriveDiffusionPlanner
-class _Stub:
-    def __init__(self, *args, **kwargs):
-        pass
+# Load only the upstream inference components. No synthetic imports or scorer.
+import ast
+import importlib.util
+sys.path.insert(0,str(VENDOR_RECOG))
 
-for mod_name in (
-    "navsim",
-    "navsim.common",
-    "navsim.common.dataclasses",
-    "navsim.common.dataloader",
-    "navsim.evaluate",
-    "navsim.evaluate.pdm_score",
-    "navsim.planning",
-    "navsim.planning.simulation",
-    "navsim.planning.simulation.planner",
-    "navsim.planning.simulation.planner.pdm_planner",
-    "navsim.planning.simulation.planner.pdm_planner.scoring",
-    "navsim.planning.simulation.planner.pdm_planner.scoring.pdm_scorer",
-    "navsim.planning.simulation.planner.pdm_planner.simulation",
-    "navsim.planning.simulation.planner.pdm_planner.simulation.pdm_simulator",
-    "nuplan",
-    "nuplan.planning",
-    "nuplan.planning.simulation",
-    "nuplan.planning.simulation.trajectory",
-    "nuplan.planning.simulation.trajectory.trajectory_sampling",
-    "decord",
-):
-    if mod_name not in sys.modules:
-        m = types.ModuleType(mod_name)
-        for attr in ("Trajectory", "MetricCacheLoader", "pdm_score", "PDMScorer", "PDMScorerConfig", "PDMSimulator", "TrajectorySampling", "VideoReader", "cpu"):
-            setattr(m, attr, _Stub)
-        sys.modules[mod_name] = m
+def inference_module(suffix):
+    name='navsim.agents.recogdrive.'+suffix
+    path=VENDOR_RECOG/(name.replace('.','/')+'.py')
+    tree=ast.parse(path.read_text())
+    tree.body=[n for n in tree.body if not (isinstance(n,ast.ImportFrom) and
+        (n.module or '').split('.')[0] in {'navsim','nuplan','decord'})]
+    for n in tree.body:
+        if isinstance(n,ast.ClassDef) and n.name=='ReCogDriveDiffusionPlannerConfig':
+            n.decorator_list=[ast.parse('dataclass(kw_only=True)',mode='eval').body]
+    mod=importlib.util.module_from_spec(importlib.util.spec_from_file_location(name,path))
+    sys.modules[name]=mod
+    exec(compile(ast.fix_missing_locations(tree),str(path),'exec',flags=__import__('__future__').annotations.compiler_flag),mod.__dict__)
+    return mod
 
-# Load vendor/recogdrive modules cleanly
-sys.path.insert(0, str(VENDOR_RECOG))
-# Point navsim.agents to vendor/recogdrive/navsim/agents
-sys.modules["navsim"].__path__ = [str(VENDOR_RECOG / "navsim")]
-
-# transformers 5.x compatibility: PretrainedConfig has dataclass defaults; use kw_only=True for subclass
-import dataclasses as _dc
-_orig_dataclass = _dc.dataclass
-def _compat_dataclass(cls=None, /, **kwargs):
-    if cls is not None and getattr(cls, "__name__", "") == "ReCogDriveDiffusionPlannerConfig":
-        return _orig_dataclass(cls, kw_only=True)
-    return _orig_dataclass(cls, **kwargs) if cls is not None else _orig_dataclass(**kwargs)
-_dc.dataclass = _compat_dataclass
-try:
-    from navsim.agents.recogdrive.recogdrive_diffusion_planner import (
-        DDIMConfig,
-        DDPMConfig,
-        FlowConfig,
-        GRPOConfig,
-        ReCogDriveDiffusionPlanner,
-        ReCogDriveDiffusionPlannerConfig,
-    )
-finally:
-    _dc.dataclass = _orig_dataclass
+dit=inference_module('recogdrive_diffusion_planner')
+DDIMConfig,DDPMConfig,FlowConfig=dit.DDIMConfig,dit.DDPMConfig,dit.FlowConfig
+ReCogDriveDiffusionPlanner=dit.ReCogDriveDiffusionPlanner
+ReCogDriveDiffusionPlannerConfig=dit.ReCogDriveDiffusionPlannerConfig
+build_transform=inference_module('utils.internvl_preprocess').build_transform
 from navsim.agents.recogdrive.utils.conversation import get_conv_template
-from navsim.agents.recogdrive.utils.internvl_preprocess import load_image
 
 IMG_CONTEXT_TOKEN = "<IMG_CONTEXT>"
 IMG_START_TOKEN = "<img>"
@@ -168,7 +133,7 @@ def load(dit_device='cuda:0'):
         flow_cfg=FlowConfig(),
         ddpm_cfg=DDPMConfig(),
         ddim_cfg=DDIMConfig(),
-        grpo_cfg=GRPOConfig(),
+        grpo_cfg=None,
     )
     action_head = ReCogDriveDiffusionPlanner(dit_cfg).eval()
     ckpt = torch.load(str(CKPT_PATH), map_location="cpu", weights_only=False)

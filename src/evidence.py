@@ -15,7 +15,7 @@ def encode(history):
             j=int(np.floor((-obj['y']+12)/3))
             if 0<=i<14 and 0<=j<8:
                 w=2 if obj['kind']=='pedestrian' or obj.get('label')==2 else 1
-                grid[i,j,0]=min(3.,grid[i,j,0]+w)
+                grid[i,j,0]=min(3.,grid[i,j,0]+w*(1 if obj.get("mask_run",True) else obj.get("conf",1)))
                 grid[i,j,1]=max(grid[i,j,1],min(2.,np.hypot(obj['vx'],obj['vy'])/10))
         e=np.zeros(64,np.float32)
         b=np.asarray([*dyn,*cmd,np.hypot(*dyn[:2]),len(tracks)/30],np.float32)
@@ -28,9 +28,11 @@ def encode(history):
         egos.append(e)
     return np.concatenate(grids),np.concatenate(egos)
 
-def from_capture(detector):
+def from_capture(detector,auxiliary,segment):
+    from mask_link import evidence
+    links=[]
     from vision import Tracker,radar_points
-    tracker=Tracker()
+    tracker=Tracker(association_frames=10)
     history=[]
     for age in (30,20,10,0):
         with np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/f'scene_occluded_ped_{age}.npz') as snap:
@@ -40,8 +42,15 @@ def from_capture(detector):
             # Associate at each capture pose before projecting to the latest body frame.
             c,s=np.cos(h[2]),np.sin(h[2])
             dyn=(h[3:7].reshape(2,2)@np.array([[c,s],[s,-c]])).ravel()
-            boxes=detector(snap['arr_0'])
+            boxes=detector(snap['arr_0'])+auxiliary(snap['arr_0'])
+            boxes.sort(key=lambda b:-b[5])
             pose=tuple(h[:3])
             tracker.step(frame,pose,np.hypot(*dyn[:2]),boxes,radar_points(raw))
             history.append((frame,dyn,[0.,1.,0.,0.],tracker.predict(frame,pose)))
-    return encode(history),history[-1][-1]
+            prompts=[[2.5*x for x in b[:4]] for b in boxes[:6]]
+            masks=segment(snap['arr_0'],prompts)
+            links.append((frame,history[-1][-1],masks))
+    matches=evidence(links)
+    for (_,_,_,tracks),e in zip(history,matches):
+        for t in tracks:t['mask_run']=t['id'] in e['continued']
+    return encode(history),history[-1][-1],matches

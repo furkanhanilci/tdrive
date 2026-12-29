@@ -16,26 +16,34 @@ def run(planning):
     frame=int(data['frame'])
     transform=build_transform(448)
     images=torch.stack([transform(Image.fromarray(data[f'arr_{i}'][:,:,2::-1].copy())) for i in (0,1,2)]).to('cuda:0',torch.bfloat16)
-    def hidden(q,features):
+    def hidden(q,features,embed=False):
         ids=tok(q,return_tensors='pt').input_ids.to('cuda:0')
         embeddings=model.language_model.get_input_embeddings()(ids)
         where=ids==model.img_context_token_id
         if where.sum().item()!=features.shape[0]*256:raise ValueError('patch count')
         embeddings[where]=features.flatten(0,1)
+        if embed:return embeddings
         return model.language_model.model(inputs_embeds=embeddings,use_cache=False,return_dict=True).last_hidden_state
     tpl=get_conv_template('internvl2_5')
     tpl.system_message='You analyze urban driving scenes.'
+    from intent_json import SCHEMA,decode
     tpl.append_message(tpl.roles[0],IMG_START_TOKEN+IMG_CONTEXT_TOKEN*256+IMG_END_TOKEN+
-        '\nWhich event should the driver anticipate? A clear road, B parked van masking a pedestrian, C traffic queue, D pedestrian crossing, E merging car, F relevant signal. Answer one letter.')
+        '\nAssess the driving scene and possible occlusion. Answer as JSON. For each field select one of its values. '+
+        json.dumps(SCHEMA))
     tpl.append_message(tpl.roles[1],None)
-    ids=[tok.encode(c,add_special_tokens=False)[0] for c in 'ABCDEF']
-    def m03():
-        feats=model.extract_feature(images[:1])
-        h=hidden(tpl.get_prompt(),feats)
-        return model.language_model.lm_head(h[0,-1])[ids].float().softmax(0)
     barrier('heads')
-    scores=measure('M03',m03)
-    log(frame=frame,scores=scores.tolist())
+    timings=[]
+    for i in range(3):
+        torch.cuda.synchronize()
+        t=time.perf_counter()
+        embed=hidden(tpl.get_prompt(),model.extract_feature(images[:1]),True)
+        prefix_ms=(time.perf_counter()-t)*1000
+        text,fields,scores,first_ms=decode(model,tok,embed)
+        torch.cuda.synchronize()
+        timings.append([(time.perf_counter()-t)*1000,first_ms+prefix_ms])
+    log(module='M03',ms=np.percentile(np.array(timings)[:,0],[50,95,99,100]).tolist(),n=len(timings),
+        allocated_peak_mib=torch.cuda.max_memory_allocated()/2**20,reserved_peak_mib=torch.cuda.max_memory_reserved()/2**20)
+    log(frame=frame,scores=scores,semantic_json=text,ttft_ms=[r[1] for r in timings])
     if not planning:return
     log(schedule=head.ddim_alphas.tolist(),rounded=head.ddim_alphas.bfloat16().tolist())
     h=data['hist'][::5]

@@ -1,0 +1,32 @@
+{
+  "protocol": "session_v1",
+  "sessions": 50,
+  "original": {
+    "train": 35,
+    "test": 12,
+    "validation": 7,
+    "calibration": 8
+  },
+  "retained": {
+    "train": 28,
+    "test": 12,
+    "validation": 7,
+    "calibration": 8
+  },
+  "cross_before": {
+    "test+train": 3,
+    "train+validation": 2,
+    "calibration+train": 1
+  },
+  "cross_after": 0,
+  "excluded": [
+    "2021.05.12.23.36.44_veh-35_02035_02387",
+    "2021.06.09.14.58.55_veh-35_01095_01484",
+    "2021.06.09.17.23.18_veh-38_02526_03027",
+    "2021.06.28.16.29.11_veh-38_01415_01821",
+    "2021.07.16.18.06.21_veh-38_03231_03712",
+    "2021.07.16.18.06.21_veh-38_04471_04922",
+    "2021.10.11.02.57.41_veh-50_00352_00535"
+  ],
+  "fingerprint": "69ffc7f932c4d3e08a6f7d6ae4f2efd3d165fe4e0e6ab8ba9afb33ce5c6aab23"
+}

@@ -26,6 +26,7 @@ def trial(w,items,sc,arm,output):
     for _ in range(12):frame=w.tick()
     driver=Writer('plant-'+sc+'-'+arm)
     servo=Transfer()
+    engaged=False
     with output.open('x') as f:
         log=csv.writer(f)
         log.writerow('n,frame,v,a,gear,gas,brake,brk,want,ref,needed_jerk,us'.split(','))
@@ -40,14 +41,20 @@ def trial(w,items,sc,arm,output):
             a=acc.x*math.cos(h)+acc.y*math.sin(h)
             pos=ego.get_location()
             hist.append([pos.x,pos.y,h,vel.x,vel.y,acc.x,acc.y])
-            if n-min(brk) in (-30,-20,-10,0) and arm=='recorded':
+            if n-min(brk) in (-30,-20,-10,0) and arm=='recorded' and os.getenv('ASTRA_CAPTURE')=='1':
                 np.savez(f'.local/scene_{sc}_{min(brk)-n}.npz',*imgs,radar=np.frombuffer(raw,dtype=np.float32),hist=np.array(hist[-31::2]),frame=frame)
             gear=ego.get_control().gear
             info=sample['info']
             gas,steer,brake=info['cmd']
             emergency=info['emergency']
             t=time.monotonic_ns()
-            if arm=='transfer' and n>=min(brk):
+            if arm=='slew' and not engaged and (emergency or (v<1. and info['want']<-.4 and n>0)):
+                engaged=True
+                prev=ego.get_control()
+                servo.u=prev.throttle-prev.brake
+                servo.ref=a
+                print(sc,'engagement',n,v,a,servo.u,flush=True)
+            if (arm=='transfer' and n>=min(brk)) or (arm=='slew' and engaged):
                 u=servo.step(v,a,gear,info['want'],rot.pitch,emergency,info['reason']=='shield' and not emergency)
                 gas,brake=max(u,0.),max(-u,0.)
             if emergency and (gas or brake!=.95):raise RuntimeError('BRK')
@@ -65,7 +72,8 @@ def trial(w,items,sc,arm,output):
 if __name__=='__main__':
     assert os.environ['CARLA_PORT']=='28940' and os.environ.get('ASTRA_GEAR')=='pilot3'
     for sc in ['occluded_ped','lead_resume']:
-        for arm in ('recorded','transfer'):
+        for arm in (sys.argv[2:] or ('recorded','transfer')):
+            if arm not in ('slew','recorded','transfer'):raise ValueError(arm)
             dst=Path('reports/astra')/f'{sys.argv[1]}_{sc}_{arm}.csv'
             if dst.exists():raise FileExistsError(dst)
             w=prepare(connect(),'Town04',307,False)

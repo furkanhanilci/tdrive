@@ -182,12 +182,12 @@ def test_observed_actuator_chain(tmp_path):
     from audit_tick import verify
     archive=Path('reports/astra/live3')
     shutil.copytree(archive,tmp_path/'copy')
-    assert verify(tmp_path/'copy')['readback']
+    assert verify(tmp_path/'copy',strict=False)['readback']
     file=tmp_path/'copy'/'intervention.json'
     r=json.loads(file.read_text())
     r['actual'][0]=.55
     file.write_text(json.dumps(r))
-    with pytest.raises(AssertionError):verify(tmp_path/'copy')
+    with pytest.raises(ValueError,match='invalid intervention'):verify(tmp_path/'copy',strict=False)
 
 def test_sensor_module_cannot_import_carla():
     import ast
@@ -234,3 +234,55 @@ def test_profile_scale_and_audit():
     s=Selector()
     p,ev=call(s)
     assert ev[-1]['delta_mse']>0 and ev[-1]['dy_max']<=.35+1e-8
+
+def test_intent_json_conflict_and_schema():
+    from intent_json import parse
+    import json
+    msg=dict(event='occlusion',lead='unknown',pedestrian='approaching',signal='unknown',intent='pass',risk='low')
+    p=np.eye(6)[1]
+    assert semantic_risk(p,np.eye(6)[:5],True,[],json.dumps(msg))==('CONFLICT',1.)
+    for bad in ('{}',json.dumps(dict(msg,lead='OK')),json.dumps(msg)[:-1]+',"lead":"parked"}'):
+        with pytest.raises(ValueError):parse(bad)
+
+def test_mask_assignment_unique_and_bev():
+    from mask_link import evidence,corridor_support
+    m=np.zeros((1,100,100),bool)
+    m[:,45:62,42:58]=True
+    tracks=[dict(kind='vehicle',x=10.8,y=0.,id=k) for k in ('a','b')]
+    pair=evidence([(10,tracks,m),(20,tracks,m)])
+    assert pair[-1]['continued']==['a']
+    support=np.zeros((400,400),np.uint8)
+    support[235:244,197:205]=3
+    assert corridor_support(support,support*0,[[[10,0,0],[25,0,0]]])[0][0]>0
+
+def test_reference_projection_and_brk():
+    for a in np.linspace(-6.5,3.5,41):
+        for target in [-25.,25.]:
+            y=Transfer.project(a,target)
+            assert -6.5<=y<=3.5 and abs(y-a)<=.200001
+    for grade in (-9.,0.,9.):
+        s=Transfer()
+        s.u=.6
+        assert s.handoff(.34,-.1,2,2.,grade,True)==-.95
+        assert s.step(0.,0.,1,0.,grade,True)==-.95
+
+def test_recurrent_interaction_is_not_uniform():
+    import torch
+    from options_head import Options
+    torch.manual_seed(307)
+    layer=Options(4)
+    x=torch.randn(1,18,8)
+    fam=torch.arange(3).repeat_interleave(6)[None]
+    y=x.clone()
+    y[:,:,4:]+=1.
+    assert torch.std(layer(x,fam)[0]-layer(y,fam)[0])>1e-5
+
+def test_tracking_qp_and_rejection():
+    from longitudinal import Longitudinal
+    q=Longitudinal()
+    v=11.8
+    path=np.c_[np.arange(1,9)*4,np.zeros((8,2))]
+    u,g=q.track(path,v,2.8,35.,0.)
+    assert abs(u-2.6)<1e-6 and 20<g<25
+    with pytest.raises(ValueError,match='predicted overlap'):q.track(path,v,2.8,4.,0.)
+    with pytest.raises(ValueError):q.track(path,v,float('nan'),30.,0.)

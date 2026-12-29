@@ -1,0 +1,4 @@
+[ReCogDrive-2B-RL] Loading InternVL-2B backbone from /home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_vlm_2b on cuda:0...
+FlashAttention2 is not installed.
+{"pid": 491428, "module": "M03", "ms": [401.60057600587606, 962.4411235679872, 1012.2936166846193, 1024.7567399637774], "n": 3, "allocated_peak_mib": 4073.34765625, "reserved_peak_mib": 4098.0}
+{"pid": 491428, "frame": 3194, "scores": [0.2013954222202301, 0.7029390931129456, 0.00026720750611275434, 0.09513246268033981, 0.00023580979905091226, 2.9979848477523774e-05], "semantic_json": "{\"event\":\"occlusion\",\"lead\":\"unknown\",\"pedestrian\":\"approaching\",\"signal\":\"unknown\",\"intent\":\"pass\",\"risk\":\"low\"}", "ttft_ms": [713.2264438550919, 83.31847307272255, 82.7285519335419], "gen_id": 3194, "source_ms": 159700, "ttl_ms": 50, "ready_ns": 620301480800067}

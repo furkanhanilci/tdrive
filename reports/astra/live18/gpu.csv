@@ -1,0 +1,3 @@
+index,max_used_mib,min_free_mib,gpu_util_p50,gpu_util_max,simultaneous_samples,worker_max_mib
+0,16769,7345,100.0,100,80,"{""heads"": 4534, ""flow"": 12020}"
+1,18800,5305,20.0,100,80,"{""carla"": 6266, ""vision"": 10490, ""heads"": 414}"

@@ -37,6 +37,8 @@ def main():
     cfg=Path('../tdrive/configs')
     root=Path(json.loads((cfg/'environment.json').read_text())['dataset_root'])/'navsim_logs/mini'
     index=json.loads((cfg/'split_manifest.json').read_text())['navsim_mini']['logs']
+    from session_split import partition
+    index, _ = partition(index)
     bank={}
     for split in ['train','calibration','validation']:
         rows=[]
@@ -49,7 +51,7 @@ def main():
         print(split,len(bank[split]),flush=True)
     mem=bank['train']
     tree=cKDTree(mem[:,:8]/SCALE)
-    report={'train':len(mem),'neighbors':K}
+    report={'protocol':'session_v1','train':len(mem),'neighbors':K}
     for split in ['calibration','validation']:
         a=bank[split]
         near=tree.query(a[:,:8]/SCALE,k=K)[1]

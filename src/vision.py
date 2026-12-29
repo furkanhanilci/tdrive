@@ -40,7 +40,8 @@ def radar_points(raw):
     return np.stack((x[ok],y[ok],v[ok]),axis=1).astype(float)
 
 class Tracker:
-    def __init__(self):
+    def __init__(self,association_frames=6):
+        self.association_frames=association_frames
         self.tracks={}
         self.uid=0
         self.samples={}
@@ -50,7 +51,8 @@ class Tracker:
         if f==self.last:return
         self.last=f
         points=suppress(p for b in boxes if (p:=project(b)))
-        self.tracks={k:t for k,t in self.tracks.items() if 0<=f-t['frame']<=6}
+        self.tracks={k:t for k,t in self.tracks.items() if 0<=f-t['frame']<=self.association_frames}
+        self.samples={k:v for k,v in self.samples.items() if k in self.tracks}
         used=set()
         for x,y,kind,conf,width,label in points:
             if abs(y)>6 or conf<.23:continue
@@ -67,7 +69,7 @@ class Tracker:
             wx,wy=to_world(pose,x,y)
             candidates=[]
             for idx,t in self.tracks.items():
-                if idx==0:continue
+                if idx==0 or idx in used:continue
                 dt=(f-t['frame'])*.05
                 dx,dy=wx-t['wx']-dt*t['vx'],wy-t['wy']-dt*t['vy']
                 if abs(dx)<max(1.7,.18*x)+5*dt and abs(dy)<1.8+dt*2:
@@ -76,7 +78,7 @@ class Tracker:
             if key in used:continue
             if key is not None:
                 t=self.tracks[key]
-                if kind!=t['kind'] and f-t['frame']<=3:continue
+                if kind!=t['kind']:continue
                 dt=(f-t['frame'])*.05
                 vx=t['vx']+.18*((wx-t['wx'])/dt-t['vx'])
                 vy=t['vy']+.18*((wy-t['wy'])/dt-t['vy'])

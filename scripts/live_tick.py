@@ -6,6 +6,7 @@ from stimulus import road,Traffic
 from sensors import Sensors,discard
 from world_setup import connect,prepare,carla
 from control import Writer
+from release import identify_pedal
 
 def intervention(client,w,items,world,out):
     spawn,route=road(w,107,156)
@@ -18,6 +19,8 @@ def intervention(client,w,items,world,out):
     snapshots=[]
     history=[]
     u=0.
+    bench=out.with_suffix('.approach.csv')
+    bench.write_text('n,frame,v,a,gear,actual_pedal\n')
     for n in range(240):
         traffic.tick(n,ego)
         imgs,raw,_=rig.read(frame)
@@ -29,40 +32,47 @@ def intervention(client,w,items,world,out):
         v=math.hypot(vel.x,vel.y)
         history.append([pos.x,pos.y,yaw,vel.x,vel.y,acc.x,acc.y])
         a=acc.x*math.cos(yaw)+acc.y*math.sin(yaw)
+        u=ego.get_control().throttle-ego.get_control().brake
+        with bench.open('a') as f:
+            print(n,frame,v,a,ego.get_control().gear,u,sep=',',file=f)
         snapshots.append(dict(frame=frame,radar=np.frombuffer(raw,dtype=np.float32),hist=np.array(history[-31::2]),
                          last_u=u,a=a,pitch=rot.pitch,gear=ego.get_control().gear,r=math.radians(ego.get_angular_velocity().z),
                          vy=vel.y*math.cos(yaw)-vel.x*math.sin(yaw),**{f'arr_{k}':im for k,im in enumerate(imgs)}))
         if len(snapshots)>31:snapshots.pop(0)
         if n>=60 and 11.8<=v<=50/3.6:
             break
-        # Fixed open-loop test bench stimulus only, no planning or score.
-        u=.55
-        auth=writer.send(n,time.monotonic_ns(),(u,0.,0.),True)
+        # Bench stimulus only. All physical approach samples are reported.
+        u=identify_pedal(v,a,ego.get_control().gear,u)
+        auth=writer.send(n,time.monotonic_ns(),(max(0.,u),0.,max(0.,-u)),True)
         if not auth['accepted']:raise RuntimeError(auth)
-        ego.apply_control(carla.VehicleControl(throttle=auth['cmd'][0]))
+        reply=client.apply_batch_sync([carla.command.ApplyVehicleControl(ego.id,carla.VehicleControl(throttle=auth['cmd'][0],brake=auth['cmd'][2]))],False)
+        if reply[0].error:raise RuntimeError(reply[0].error)
         frame=w.tick()
     else:raise RuntimeError('speed precondition')
     print('initialized',frame,n,v,'automatic gear',ego.get_control().gear,flush=True)
+    if '--approach-only' in sys.argv:return
     with tempfile.TemporaryDirectory(dir='.local') as tmp:
         for i in (30,20,10,0):np.savez(Path(tmp)/f'scene_occluded_ped_{i}.npz',**snapshots[-1-i])
         env=dict(os.environ,ASTRA_INPUT_DIR=str(Path(tmp).resolve()),CUDA_VISIBLE_DEVICES='')
         start=time.monotonic_ns()
         subprocess.run([env['PY'],'scripts/resident_probe.py',world,out],env=env,check=True)
-        policy=subprocess.Popen(['taskset','-c','12-15',env['PY'],'-u','scripts/policy_replay.py',out,'--live','--audit'],env=env,stdout=subprocess.PIPE)
-        val=json.loads(policy.stdout.readline())
-    if w.get_snapshot().frame!=frame or val['frame']!=frame:raise RuntimeError('STALE_DROP')
-    # M22/M15 runs on the simulator client. Preserve separate clocks for IPC and worker exit.
-    opened=time.monotonic_ns()
-    auth=writer.send(n,opened,val['cmd'],not val['emergency'],receipt=val['reference'],gen_id=frame)
-    if not auth['accepted'] or auth['ratio'] is not None:raise RuntimeError(auth)
-    gas,steer,brake=auth['cmd']
-    cmd=carla.VehicleControl(throttle=gas,steer=steer,brake=brake)
-    reply=client.apply_batch_sync([carla.command.ApplyVehicleControl(ego.id,cmd)],False)
-    if reply[0].error:raise RuntimeError(reply[0].error)
-    sent=time.monotonic_ns()
-    nxt=w.tick()
-    rig.read(nxt)
-    if policy.wait()!=0:raise RuntimeError('controller exit')
+        with subprocess.Popen(['taskset','-c','12-15',env['PY'],'-u','scripts/policy_replay.py',out,'--live','--audit'],env=env,stdout=subprocess.PIPE) as policy:
+            result=policy.stdout.readline()
+            if not result:raise RuntimeError(('no authorized command',policy.wait()))
+            val=json.loads(result)
+            if w.get_snapshot().frame!=frame or val['frame']!=frame:raise RuntimeError('STALE_DROP')
+            # M22/M15 runs on the simulator client. Preserve separate clocks for IPC and worker exit.
+            opened=time.monotonic_ns()
+            auth=writer.send(n,opened,val['cmd'],not val['emergency'],receipt=val['reference'],gen_id=frame)
+            if not auth['accepted'] or auth['ratio'] is not None:raise RuntimeError(auth)
+            gas,steer,brake=auth['cmd']
+            cmd=carla.VehicleControl(throttle=gas,steer=steer,brake=brake)
+            reply=client.apply_batch_sync([carla.command.ApplyVehicleControl(ego.id,cmd)],False)
+            if reply[0].error:raise RuntimeError(reply[0].error)
+            sent=time.monotonic_ns()
+            nxt=w.tick()
+            rig.read(nxt)
+            if policy.wait()!=0:raise RuntimeError('controller exit')
     actual=ego.get_control()
     matched=nxt==frame+1 and np.allclose([actual.throttle,actual.steer,actual.brake],auth['cmd'],atol=1e-5,rtol=0)
     print('CARLA readback',nxt,frame,auth['cmd'],actual.throttle,actual.steer,actual.brake,flush=True)
@@ -77,6 +87,7 @@ def intervention(client,w,items,world,out):
 
 if __name__=='__main__':
     if os.getenv('ASTRA_GEAR')=='pilot3' or os.getenv('CARLA_PORT')!='28940':raise RuntimeError('isolation')
+    if Path(sys.argv[2]).exists() or Path(sys.argv[2]).with_suffix('.approach.csv').exists():raise FileExistsError(sys.argv[2])
     with open('.local/tick.lock','a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         client=connect()

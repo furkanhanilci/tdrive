@@ -21,7 +21,9 @@ class Evidence:
         if self.gen_id!=generation or not 0<=now_ms-self.source_ms<self.ttl_ms:
             raise ValueError('STALE_DROP')
 
-def semantic_risk(scores,horizons,blind,tracks):
+def semantic_risk(scores,horizons,blind,tracks,semantic_json=None):
+    from intent_json import parse,combine
+    extra=combine(scores,parse(semantic_json)) if semantic_json is not None else None
     """Distinct M03 and M05 vocabularies. This is an uncalibrated hypothesis."""
     p=np.asarray(scores,float)
     h=np.asarray(horizons,float)
@@ -30,11 +32,17 @@ def semantic_risk(scores,horizons,blind,tracks):
         if not np.isfinite(a).all() or (a<0).any() or not np.allclose(a.sum(-1),1):raise ValueError('probabilities')
     ped=any(o['kind']=='pedestrian' and 0<o['x']<22 and abs(o['y'])<5.5 for o in tracks)
     claim=int(p.argmax())
+    if semantic_json is not None:
+        fields=parse(semantic_json)
+        if claim!=('clear','occlusion','queue','crossing','merge','signal').index(fields['event']):raise ValueError('semantic disagreement')
+        stationary=any(0<o['x']<50 and abs(o['y'])<1.8 and o.get('radial') is not None and abs(o['vx'])<.5 for o in tracks)
+        if stationary and (claim==0 or fields['lead'] in ('moving','absent')):return 'CONFLICT',1.
+    if extra is not None and (blind or ped) and (parse(semantic_json)['risk']=='low' or parse(semantic_json)['intent']=='pass'):return 'CONFLICT',1.
     if claim==0 and (blind or ped):return 'CONFLICT',1.
     matched=(claim==1 and blind) or (claim==3 and ped)
     # M05 rows 0..4 are ordered semantic horizons, not M03 prompts.
-    return ('VERIFIED' if matched else 'HIGH_UNCERTAINTY',
-            float(.5*(p[1]+p[3]+p[4])+.5*np.mean(h[:,2:].sum(1))))
+    risk=float(.5*(p[1]+p[3]+p[4])+.5*np.mean(h[:,2:].sum(1)))
+    return ('VERIFIED' if matched else 'HIGH_UNCERTAINTY',risk if extra is None else (2*risk+extra)/3)
 
 def geometry(v,road,risk):
     # Independent geometric family for pool testing. Longitudinal motion along
@@ -107,16 +115,20 @@ def refine(selected):
     return p
 
 class Selector:
-    def __init__(self):
+    def __init__(self,adapted=False):
         ck=torch.load(ROOT.parent/'tdrive/outputs/checkpoints/m11_cvar_ppo_navsim.pt',map_location='cpu',weights_only=True)
         self.net=HybridRiskPolicy(HybridPPOConfig(**ck['cfg'])).cpu().float().eval()
         self.net.load_state_dict(ck['best_state_dict'],strict=True)
+        self.adapted=adapted
+        if adapted:
+            from options_head import ContextualLogit
+            self.net.logit_head=ContextualLogit(self.net.logit_head)
         self.hidden=None
         self.last=-1
         self.step=0
 
     @torch.inference_mode()
-    def select(self,packets,generation,now_ms,v,tracks,feedback,valid,guardian,world=None,diagnose=False,legacy=False):
+    def select(self,packets,generation,now_ms,v,tracks,feedback,valid,guardian,world=None,diagnose=False,legacy=False,bev=None):
         if generation<=self.last:raise ValueError('duplicate decision')
         if set(packets)!={'flow','dit','geo'}:raise ValueError('incomplete producers')
         rows=[]
@@ -132,6 +144,8 @@ class Selector:
         fb=torch.tensor([feedback],dtype=torch.float32)
         if fb.shape!=(1,2) or not all(torch.isfinite(k).all() for k in (x,claims,fb)):raise ValueError('M11 input')
         mask=torch.tensor([[bool(valid(p)) for _,_,p in rows]],dtype=torch.bool)
+        if self.adapted:
+            self.net.logit_head.family=torch.tensor([[('flow','dit','geo').index(r[0]) for r in rows]])
         base=mask.clone()
         original=x.clone()
         self.diagnostics=None
@@ -140,6 +154,8 @@ class Selector:
             for j,(tag,i,_) in enumerate(rows):
                 # Expected unobstructed fraction of projected 2s clearance.
                 if not legacy:x[0,j,2]*=float(1.-max(world[tag,i][:4]))
+                if bev is not None:
+                    x[0,j,5]*=1.-max(bev[6*('flow','dit','geo').index(tag)+i][:4])
                 if max(world[tag,i])>=.5:
                     mask[0,j]=False
                     self.world_veto.append([tag,i])
@@ -170,6 +186,7 @@ class Selector:
             events.append(dict(source=tag,index=i,remaining=int(mask.sum()),accepted=accept,
                                receipt=receipt.digest,delta_mse=mse,peak_m=peak,residual_scale=scale,refined=refined,raw_rechecked=not refined,
                                dy_max=float(np.max(abs(after[:,1]-original[:,1])))))
+            if self.adapted:events[-1].update(self.net.logit_head.last)
             if diagnose:
                 from scoring import evaluate
                 events[-1]['residual']=evaluate(receipt,refine)

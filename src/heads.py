@@ -38,10 +38,10 @@ class LampTracker:
         self.votes=deque(maxlen=3)
         self.distance=None
         self.last=None
-    def step(self,im,path,v):
+    def step(self,im,path,v,dt=.05):
         options=aspects(im,path)
         if self.distance is not None:
-            self.distance=max(0.,self.distance-.05*v)
+            self.distance=max(0.,self.distance-dt*v)
             options=[o for o in options if abs(o[1]-24.-self.distance)<max(11.,.35*self.distance)]
         if not options:
             self.votes.append('unknown')

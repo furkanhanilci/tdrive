@@ -46,6 +46,28 @@ def build(tag,imgs,dtype,prompts=None):
             b=proc(images=imgs,input_boxes=prompts,return_tensors='pt')['input_boxes'].to('cuda',dtype)
             return forward(dict(x,input_boxes=b))
         return forward(x)
+    if tag.startswith('ssd'):
+        def auxiliary(img):
+            from torchvision.transforms.functional import to_tensor
+            im=Image.fromarray(img[:,:,2::-1].copy())
+            rects=((0,0,960,540),(160,90,800,450),(320,180,640,360))
+            batch=torch.stack([to_tensor(im.crop(b).resize((320,320))) for b in rects]).to('cuda',dtype)
+            results=[]
+            for rect,out in zip(rects,model(list(batch))):
+                left,top,right,bottom=rect
+                for box,k,score in zip(out['boxes'].tolist(),out['labels'].tolist(),out['scores'].tolist()):
+                    if k not in (1,2,3,4,6,8) or score<.45:continue
+                    b=np.array(box)*np.tile([(right-left)/320,(bottom-top)/320],2)
+                    results.append([*((b+[left,top,left,top])*.4).tolist(),k,score])
+            return results
+        evaluate.detect=auxiliary
+    if tag=='sam2':
+        def segment(img,boxes):
+            im=Image.fromarray(img[:,:,2::-1].copy())
+            if not boxes:return np.zeros((0,256,256),dtype=bool)
+            args=proc(images=[im],input_boxes=[boxes],return_tensors='pt')
+            return (forward({k:args[k].to('cuda',dtype) for k in ('pixel_values','input_boxes')})[0,:,0]>0).cpu().numpy()
+        evaluate.segment=segment
     if tag=='dino':
         def boxes():
             output=model(**x)
@@ -73,7 +95,7 @@ def build(tag,imgs,dtype,prompts=None):
         evaluate.detect=detect
     return evaluate
 
-def semantic(dtype,detector):
+def semantic(dtype,stack):
     sys.path.insert(0,str(Path('../tdrive').resolve()))
     from workers.auto_e2e_bridge import build_upstream_horizon_head
     ck=torch.load('../tdrive/outputs/checkpoints/m05_autoe2e_navsim.pt',map_location='cpu',weights_only=True)
@@ -85,15 +107,15 @@ def semantic(dtype,detector):
     cls.eval().to('cuda',dtype)
     from evidence import from_capture
     with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
-        (v,e),tracks=from_capture(detector)
+        (v,e),tracks,links=from_capture(stack['rtdetr'].detect,stack['ssd'].detect,stack['sam2'].segment)
     a,b=[((torch.from_numpy(x)-ck[k+'_mean'])/ck[k+'_std']).to('cuda',dtype) for x,k in ((v,'vh'),(e,'eg'))]
-    log(tracks=tracks,frame=int(np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')['frame']))
+    log(tracks=tracks,mask_history=links,frame=int(np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')['frame']))
     return lambda:cls(head(a,b).horizon_tokens)
 
 def log(**info):
     if 'frame' in info:
         frame=int(info['frame'])
-        info.update(gen_id=frame,source_ms=frame*50,ttl_ms=50,ready_ns=time.monotonic_ns())
+        info.update(frame=frame,gen_id=frame,source_ms=frame*50,ttl_ms=50,ready_ns=time.monotonic_ns())
         if 'ASTRA_BARRIER' in os.environ:
             for key in ('flow','dit','scores','tracks','horizons'):
                 if key in info:
@@ -134,7 +156,7 @@ def vision():
                 with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
                     prompts,labels=stack['dino'].boxes()
                 log(frame=int(data['frame']),grounding=labels)
-            stack[tag]=semantic(dtype,stack["rtdetr"].detect) if tag=='m05' else build(tag,imgs,dtype,prompts)
+            stack[tag]=semantic(dtype,stack) if tag=='m05' else build(tag,imgs,dtype,prompts)
             with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
                 res=measure(tag,stack[tag])
                 if tag=='depth':depths=res.float().cpu().numpy()
@@ -184,7 +206,7 @@ def vision():
             valid={name:(masks[i,:len(labels[i])]>0).any(0) for i,name in enumerate(MOUNTS)}
             support,inst,stats=fuse(dict(zip(MOUNTS,depths)),valid,cal['scale'] or 1.)
             log(frame=int(data['frame']),keyframe_bev=stats)
-        collect(data,model,measure,log)
+        collect(data,model,measure,log,support,inst)
     finish('vision')
     return stack
 

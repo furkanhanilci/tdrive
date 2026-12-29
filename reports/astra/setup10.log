@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "scripts/live_tick.py", line 96, in <module>
+    try:intervention(client,w,items,sys.argv[1],Path(sys.argv[2]))
+  File "scripts/live_tick.py", line 51, in intervention
+    else:raise RuntimeError('speed precondition')
+RuntimeError: speed precondition

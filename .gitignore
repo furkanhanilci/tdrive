@@ -37,3 +37,17 @@
 /history/urban_v2/profile/experiments/g0_maps/us-ma-boston/9.12.1817/map.gpkg
 /history/urban_v2/profile/experiments/g0_maps/us-nv-las-vegas-strip/9.15.1915/map.gpkg
 /history/urban_v2/profile/experiments/g0_maps/us-pa-pittsburgh-hazelwood/9.17.1937/map.gpkg
+**/.mypy_cache/
+**/.ruff_cache/
+**/.cache/
+**/build/
+**/.ipynb_checkpoints/
+*.tmp
+*.partial
+*.part
+*.swp
+*.trt
+*.plan
+*.onnx.data
+*.log
+!reports/**/*.log

@@ -1,6 +1,6 @@
 {
   "branch": "V4-Astra",
-  "stage": "phase1-development",
+  "stage": "v4-integration-preaudit",
   "frozen": false,
   "deployment": false,
   "gates": {
@@ -20,20 +20,59 @@
     "reports/astra/live3/intervention.json",
     "reports/astra/live4/intervention.json",
     "reports/astra/tests_v6.log",
-    "reports/astra/INTEGRATION.md"
+    "reports/astra/INTEGRATION.md",
+    "reports/astra/STATUS.md",
+    "reports/astra/live17/intervention.json",
+    "reports/astra/live17/gpu.csv",
+    "reports/astra/live17/timing.csv",
+    "reports/astra/live17/audit.json",
+    "reports/astra/physics.csv",
+    "reports/astra/options_fit.json",
+    "reports/astra/world_fit.json",
+    "reports/astra/session_split.json",
+    "reports/astra/live18/intervention.json",
+    "reports/astra/live19/intervention.json",
+    "reports/astra/live19/audit.json",
+    "reports/astra/live19/gpu.csv",
+    "reports/astra/live19/timing.csv",
+    "reports/astra/regression_final.log",
+    "reports/astra/tests_final.log",
+    "reports/astra/cleanup_final.log",
+    "reports/astra/source_audit.csv",
+    "docs/audit/FULL_MODULE_AUDIT.md"
   ],
   "missing": [
-    "M26",
-    "surround risk integration and mask identity",
-    "closed-loop authority and LOO",
-    "full-system residency",
-    "fast core timing",
-    "held-out evaluation"
+    "continuous asynchronous control and per-module closed loop ablations",
+    "complete options termination and hierarchical RL",
+    "calibration, OOD and recovery",
+    "gear and terminal braking physics",
+    "held-out maps and fast-core P95"
   ],
   "single_tick": {
-    "total_attempts": 4,
-    "readback_matched": 2,
-    "isolated_after_fix": 2,
-    "measurement": "one actuator command per attempt, no driving score"
+    "total_attempts": 11,
+    "readback_matched": 7,
+    "matching": [
+      "live3",
+      "live4",
+      "live7",
+      "live16",
+      "live17",
+      "live18",
+      "live19"
+    ],
+    "failed": [
+      "live1",
+      "live2",
+      "live5",
+      "live6"
+    ],
+    "measurement": "one command per successful trial, no continuous loop"
+  },
+  "validation_scope": {
+    "inventory_nodes": 68,
+    "all_six_proven": 0,
+    "continuous_run": false,
+    "last_tick": "live19",
+    "training_protocol": "session_v1"
   }
 }

@@ -1,0 +1,11 @@
+.......................................F......................           [100%]
+=================================== FAILURES ===================================
+________________________ test_tracking_qp_and_rejection ________________________
+tests/test_astra.py:287: in test_tracking_qp_and_rejection
+    with pytest.raises(ValueError,match='predicted overlap'):q.track(path,v,2.8,4.,0.)
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'predicted overlap'
+E     Actual message: 'infeasible tracking QP'
+=========================== short test summary info ============================
+FAILED tests/test_astra.py::test_tracking_qp_and_rejection - AssertionError: ...
+1 failed, 61 passed in 2.47s

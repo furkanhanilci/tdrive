@@ -33,9 +33,9 @@ def hazards(actors,path,v,semantic):
 
 class Writer:
     def __init__(self,rid):
-        self.g=m22.Guardian('v3',rid)
+        self.g=m22.Guardian('V4-Astra',rid)
         self.w=m15.Writer(guardian=self.g,calibration=m15.Calibration(.55,3.5,6.5),clock_ns=time.monotonic_ns,
-                    current_cycle=lambda:self.c,split='carla',source_version='v3',mode='return')
+                    current_cycle=lambda:self.c,split='carla',source_version='V4-Astra',mode='return')
         self.number=0
     def send(self,n,t,cmd,primary,*,receipt=None,gen_id=None):
         if n!=self.number:raise ValueError('out-of-order command')
