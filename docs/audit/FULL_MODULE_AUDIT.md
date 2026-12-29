@@ -1,3 +1,5 @@
+Version: v1_pre_antigravity | Commit: d280f8bd7c40f93fb483775c8996b4dd1e676bc6 | Date: 2026-12-29
+
 # τDRIVE V4-Astra • bütünlük denetimi
 
 **Karar açık.** [Kabul kaydı](../../records/qualification.json) · [Fizik ve model kıyasları](../../reports/astra/STATUS.md) · [Onaylı 68 düğüm](../research/current_phase/v4_onay/baglantilar.csv)

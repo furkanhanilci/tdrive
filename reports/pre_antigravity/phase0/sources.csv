@@ -1,0 +1,65 @@
+key,url,date,http,venue_type,title_match,author_match,year_match,resolved_title
+arXiv250307465,https://arxiv.org/abs/2503.07465,2026-12-30,200,arXiv,1,1,1,YOLOE: Real-Time Seeing Anything
+arXiv220314360,https://arxiv.org/abs/2203.14360,2026-12-30,200,arXiv,1,1,1,Observation-Centric SORT: Rethinking SORT for Robust Multi-Object Tracking
+arXiv240117270,https://arxiv.org/abs/2401.17270,2026-12-30,200,arXiv,1,1,1,YOLO-World: Real-Time Open-Vocabulary Object Detection
+arXiv230311926,https://arxiv.org/abs/2303.11926,2026-12-30,200,arXiv,1,1,1,Exploring Object-Centric Temporal Modeling for Efficient Multi-View 3D Object Detection
+arXiv240519620,https://arxiv.org/abs/2405.19620,2026-12-30,200,arXiv,1,1,1,SparseDrive: End-to-End Autonomous Driving via Sparse Scene Representation
+arXiv250608052,https://arxiv.org/abs/2506.08052,2026-12-30,200,arXiv,1,1,1,ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving
+arXiv260900111,https://arxiv.org/abs/2609.00111,2026-12-30,200,arXiv,1,1,1,Qwen-Drive-1.0: An Initial Step towards a Vision-Language Foundation Model for Autonomous Driving
+arXiv241115139,https://arxiv.org/abs/2411.15139,2026-12-30,200,arXiv,1,1,1,DiffusionDrive: Truncated Diffusion Model for End-to-End Autonomous Driving
+arXiv250309594,https://arxiv.org/abs/2503.09594,2026-12-30,200,arXiv,1,1,1,SimLingo: Vision-Only Closed-Loop Autonomous Driving with Language-Action Alignment
+arXiv240212289,https://arxiv.org/abs/2402.12289,2026-12-30,200,arXiv,1,1,1,DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models
+arXiv251207745,https://arxiv.org/abs/2512.07745,2026-12-30,200,arXiv,1,1,1,DiffusionDriveV2: Reinforcement Learning-Constrained Truncated Diffusion Modeling in End-to-End Autonomous Driving
+arXiv240606978,https://arxiv.org/abs/2406.06978,2026-12-30,200,arXiv,1,1,1,Hydra-MDP: End-to-end Multimodal Planning with Multi-target Hydra-Distillation
+arXiv220600927,https://arxiv.org/abs/2206.00927,2026-12-30,200,arXiv,1,1,1,DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps
+arXiv260923488,https://arxiv.org/abs/2609.23488,2026-12-30,200,arXiv,1,1,1,FeasibleFlow: One-Step Joint Transport of Configuration Feasibility and Trajectories for End-to-End Driving
+arXiv250917080,https://arxiv.org/abs/2509.17080,2026-12-30,200,arXiv,1,1,1,CoPlanner: An Interactive Motion Planner with Contingency-Aware Diffusion for Autonomous Driving
+arXiv240306323,https://arxiv.org/abs/2403.06323,2026-12-30,200,arXiv,1,1,1,A Reductions Approach to Risk-Sensitive Reinforcement Learning with Optimized Certainty Equivalents
+arXiv210504830,https://arxiv.org/abs/2105.04830,2026-12-30,200,arXiv,1,1,1,Jerk-limited Real-time Trajectory Generation with Arbitrary Target States
+arXiv260729031,https://arxiv.org/abs/2607.29031,2026-12-30,200,arXiv,1,1,1,Auto-JEPA: A Latent World Model of Continuous Intent for End-to-End Autonomous Driving
+arXiv240803601,https://arxiv.org/abs/2408.03601,2026-12-30,200,arXiv,1,1,1,DRAMA: An Efficient End-to-end Motion Planner for Autonomous Driving with Mamba
+arXiv250623771,https://arxiv.org/abs/2506.23771,2026-12-30,200,arXiv,1,1,1,Multi-Timescale Hierarchical Reinforcement Learning for Unified Behavior and Control of Autonomous Driving
+arXiv240304133,https://arxiv.org/abs/2403.04133,2026-12-30,200,arXiv,1,1,1,Towards learning-based planning:The nuPlan benchmark for real-world autonomous driving
+arXiv240603877,https://arxiv.org/abs/2406.03877,2026-12-30,200,arXiv,1,1,1,Bench2Drive: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving
+arXiv210303677,https://arxiv.org/abs/2103.03677,2026-12-30,200,arXiv,1,1,1,Control Barrier Functions in Sampled-Data Systems
+arXiv241119258,https://arxiv.org/abs/2411.19258,2026-12-30,200,arXiv,1,1,1,"L4acados: Learning-based models for acados, applied to Gaussian process-based predictive control"
+arXiv210102074,https://arxiv.org/abs/2101.02074,2026-12-30,200,arXiv,1,1,1,Latency Analysis of ROS2 Multi-Node Systems
+arXiv261021741,https://arxiv.org/abs/2610.21741,2026-12-30,200,arXiv,1,1,1,Comfortably Stuck: Evaluation Pitfalls in Bench2Drive's Closed-Loop Protocol
+arXiv210813796,https://arxiv.org/abs/2108.13796,2026-12-30,200,arXiv,1,1,1,Addressing the IEEE AV Test Challenge with Scenic and VerifAI
+arXiv240800714,https://arxiv.org/abs/2408.00714,2026-12-30,200,arXiv,1,1,1,SAM 2: Segment Anything in Images and Videos
+arXiv250213923,https://arxiv.org/abs/2502.13923,2026-12-30,200,arXiv,1,1,1,Qwen2.5-VL Technical Report
+arXiv250109898,https://arxiv.org/abs/2501.09898,2026-12-30,200,arXiv,1,1,1,FoundationStereo: Zero-Shot Stereo Matching
+arXiv200907736,https://arxiv.org/abs/2009.07736,2026-12-30,200,arXiv,1,1,1,HOTA: A Higher Order Metric for Evaluating Multi-Object Tracking
+arXiv241203874,https://arxiv.org/abs/2412.03874,2026-12-30,200,arXiv,1,1,1,Learning Based MPC for Autonomous Driving Using a Low Dimensional Residual Model
+arXiv250604218,https://arxiv.org/abs/2506.04218,2026-12-30,200,arXiv,1,1,1,Pseudo-Simulation for Autonomous Driving
+arXiv240609414,https://arxiv.org/abs/2406.09414,2026-12-30,200,arXiv,1,1,1,Depth Anything V2
+arXiv230305499,https://arxiv.org/abs/2303.05499,2026-12-30,200,arXiv,1,1,1,Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection
+arXiv241118933,https://arxiv.org/abs/2411.18933,2026-12-30,200,arXiv,1,1,1,Efficient Track Anything
+arXiv221010254,https://arxiv.org/abs/2210.10254,2026-12-30,200,arXiv,1,1,1,Safe Planning in Dynamic Environments using Conformal Prediction
+arXiv250401941,https://arxiv.org/abs/2504.01941,2026-12-30,200,arXiv,1,1,1,End-to-End Driving with Online Trajectory Evaluation via BEV World Model
+arXiv240803326,https://arxiv.org/abs/2408.03326,2026-12-30,200,arXiv,1,1,1,LLaVA-OneVision: Easy Visual Task Transfer
+arXiv230408069,https://arxiv.org/abs/2304.08069,2026-12-30,200,arXiv,1,1,1,DETRs Beat YOLOs on Real-time Object Detection
+arXiv240414327,https://arxiv.org/abs/2404.14327,2026-12-30,200,arXiv,1,1,1,PLUTO: Pushing the Limit of Imitation Learning-based Planning for Autonomous Driving
+arXiv180104381,https://arxiv.org/abs/1801.04381,2026-12-30,200,arXiv,1,1,1,MobileNetV2: Inverted Residuals and Linear Bottlenecks
+NHTSA,https://rosap.ntl.bts.gov/view/dot/6281,2026-12-30,200,publisher,1,0,,Pre-crash scenario typology for crash avoidance research
+ISO34502,https://www.iso.org/standard/78951.html,2026-12-30,403,publisher,,,,
+SOTIF,https://www.iso.org/standard/77490.html,2026-12-30,403,publisher,,,,
+ASAM,https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_XML/v1.3.1/09_reuse_mechanisms/09_03_parameter_distribution.html,2026-12-30,200,publisher,,,,
+CARLA,https://leaderboard.carla.org/evaluation_v2_0/,2026-12-30,200,publisher,1,,,Evaluation Criteria for the Leaderboard 2.0
+Clock,https://carla.readthedocs.io/en/0.9.15/adv_synchrony_timestep/,2026-12-30,200,publisher,,,,
+Kim,https://www.mdpi.com/2075-1702/12/4/239,2026-12-30,403,publisher,,,,
+Taco,https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_TacoDepth_Towards_Efficient_Radar-Camera_Depth_Estimation_with_One-stage_Fusion_CVPR_2025_paper.pdf,2026-12-30,403,publisher,,,,
+CUDA,https://docs.nvidia.com/cuda/cuda-runtime-api/cuda_runtime_api/group__CUDART__PEER.html,2026-12-30,200,publisher,,,,
+Topo,https://docs.nvidia.com/deploy/nvidia-smi/index.html,2026-12-30,200,publisher,,,,
+DDS,https://cyclonedds.io/docs/cyclonedds/latest/shared_memory/shared_mem_config.html,2026-12-30,200,publisher,,,,
+Group,https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html,2026-12-30,200,publisher,1,,,GroupKFold
+Paired,https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html,2026-12-30,200,publisher,,,,
+G4,https://ai.google.dev/gemma/docs/core/model_card_4,2026-12-30,200,publisher,0,,,Gemma 4 model card - Gemma Docs
+G4RAM,https://ai.google.dev/gemma/docs/core,2026-12-30,200,publisher,0,,,Gemma 4 model overview - Gemma Docs
+G2,https://huggingface.co/google/gemma-2-2b-it,2026-12-30,200,publisher,0,,,google/gemma-2-2b-it · Hugging Face
+G3,https://huggingface.co/google/gemma-3-4b-it,2026-12-30,200,publisher,0,,,google/gemma-3-4b-it · Hugging Face
+PG,https://huggingface.co/google/paligemma2-3b-pt-224,2026-12-30,200,publisher,0,,,google/paligemma2-3b-pt-224 · Hugging Face
+Q3,https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct,2026-12-30,200,publisher,0,,,Qwen/Qwen3-VL-2B-Instruct · Hugging Face
+Q25,https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct,2026-12-30,200,publisher,0,,,Qwen/Qwen2.5-VL-3B-Instruct · Hugging Face
+FAST,https://github.com/CASIA-LMC-Lab/FastSAM,2026-12-30,200,publisher,0,,,GitHub - CASIA-LMC-Lab/FastSAM: Fast Segment Anything
+Vaswani2017Attention,https://arxiv.org/abs/1706.03762,2026-12-30,200,arXiv,1,1,1,Attention Is All You Need

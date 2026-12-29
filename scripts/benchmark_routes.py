@@ -3,7 +3,7 @@ import csv,hashlib,json,math,os,random,sys
 from pathlib import Path
 
 
-def pick_route(m,starts,s):
+def pick_route(m,starts,s,trace=None):
     import carla
     rng=random.Random(s['seed'])
     best=None
@@ -58,7 +58,9 @@ def pick_route(m,starts,s):
                  status='|'.join(failures) or 'geometry_only')
         if best is None or len(failures)<best[0]:
             best=len(failures),row
-        if not failures:break
+        if not failures:
+            if trace is not None:trace.extend(ids)
+            break
     if best is None:raise ValueError(s['id'])
     return best[1]
 

@@ -85,14 +85,42 @@ def audit(out):
                  benchmark_freeze=False,release_v2b=False)
     out.mkdir()
     (out/"status.json").write_text(json.dumps(summary,indent=2)+"\n")
-    with (out/"branch_map.csv").open("x") as f:
-        writer=csv.writer(f,lineterminator="\n")
-        writer.writerow(["planned_branch","base_tag","base_commit","layer","module","level",
-                         "status","gpu0_peak_mib","gpu1_peak_mib","p95_ms","delta_ms","raw_path","reason"])
-        for name,layer,label,level in profiles:
-            writer.writerow([name,TAG,BASE,layer,label,level,"Koşulamadı","","","","","",
-                             "Plan 2 tam eşli sürüş ve ablasyon bekliyor"])
+    write_map(out/"branch_map.csv")
     print(json.dumps(summary))
+
+
+def write_map(path):
+    cards={}
+    for line in Path("docs/audit/ALTERNATIVE_MODELS_PLAN.md").read_text().splitlines():
+        parts=line.split("|")
+        if len(parts)==11 and re.match("^ L[12] ",parts[4]):
+            cards[parts[1].strip()]=parts[9].strip()
+    require(len(cards)==44 and Counter(cards.values())=={"P0":18,"P1":13,"P2":13},"card mapping")
+    rows=list(proposals())
+    require(len(set(p[0] for p in rows))==51,"plan51")
+    fixes=[
+        (1,"side-mot","RT-DETR side/rear to MOT","P0"),
+        (1,"sam-memory","SAM 2.1 temporal memory","P0"),
+        (1,"depth-extrinsics","DEP side/rear metric scale","P1"),
+        (2,"conflict-rest","M06 at rest","P0"),
+        (2,"semantic-saturation","M05 conflict masking","P0"),
+        (4,"family-collapse","M11 source collapse","P0"),
+        (4,"ood","M33 OOD","P1"),
+        (4,"recovery","M34 recovery","P1"),
+        (4,"pareto","M37 offline optimisation","P2"),
+        (4,"gtrs","GTRS teacher","P2"),
+    ]
+    fields="planned_branch origin_tag origin_commit runner_base_tag runner_base_commit layer module source level priority stage status gpu0_peak_mib gpu1_peak_mib gpu0_allocated_mib gpu1_allocated_mib gpu0_reserved_mib gpu1_reserved_mib p95_ms delta_ms primary delta_primary ci95 holm residue0_mib residue1_mib rtf wall_s raw_path reason".split()
+    with path.open("x") as f:
+        writer=csv.DictWriter(f,fields,lineterminator="\n")
+        writer.writeheader()
+        for i,(name,layer,label,level) in enumerate(rows+[
+            ("exp/self-fix-"+slug,layer,label,2) for layer,slug,label,_ in fixes]):
+            priority=cards.get(label,"P0") if i<51 else fixes[i-51][3]
+            writer.writerow(dict(planned_branch=name,origin_tag=TAG,origin_commit=BASE,
+                runner_base_tag="v4-astra-continuous-base",layer=layer,module=label,
+                source="Plan51" if i<51 else "Self-Fix",level="L"+str(level),priority=priority,
+                stage="N/A",status="Koşulamadı",reason="Sürekli taban etiketi ve Faz 2 kanıtı bekliyor"))
 
 
 if __name__=="__main__":
