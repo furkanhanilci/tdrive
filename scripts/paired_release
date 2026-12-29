@@ -1,0 +1,39 @@
+#!/bin/bash
+# Matched actuator experiments on the prior planning stack. Never label this as full Astra.
+source "$(dirname "$0")/env"
+group=$1
+mode=$2
+export ASTRA_GEAR=$3
+shift 3
+[[ $group =~ ^[a-zA-Z0-9_]+$ && $mode =~ ^[01]$ && $ASTRA_GEAR =~ ^(pilot3|auto)$ ]]
+export ASTRA_TRANSFER=$mode DRIVE_SOCKET=".local/$group.sock" ASTRA_SHM="/dev/shm/tdrive-$UID-$group-$$"
+if [[ ${REUSE_PILOT:-0} = 1 ]]; then
+    exec 8<../thesis_v3/.local/tick.lock
+    flock -n 8
+    if ss -ntH state established | grep -Eq ':2884[01] '; then echo 'simulation busy'; exit 2; fi
+    export CARLA_PORT=28840
+fi
+mkdir -p reports/astra
+[[ ! -e $DRIVE_SOCKET && ! -e records/$group ]]
+taskset -c 14-17 "$PY" -u src/drive_service.py > ".local/$group.log" 2>&1 &
+server=$!
+cleanup() {
+    kill "$server" 2>/dev/null || true
+    wait "$server" 2>/dev/null || true
+    unlink "$DRIVE_SOCKET" 2>/dev/null || true
+    unlink "$ASTRA_SHM" 2>/dev/null || true
+}
+trap cleanup EXIT
+for _ in {1..60}; do [[ -S $DRIVE_SOCKET ]] && break; sleep .25; done
+test -S "$DRIVE_SOCKET"
+export REQUIRED_DRIVE="$("$PY" -c 'import drive_service;print(drive_service.REVISION)')"
+echo "$group port=$CARLA_PORT transfer=$mode gear=$ASTRA_GEAR rev=$REQUIRED_DRIVE"
+taskset -c 18-21 "$CPY" -u scripts/run.py "$group" "$@"
+"$PY" - "$group" <<'PY'
+from pathlib import Path
+from score import read
+import sys
+for file in Path('records',sys.argv[1]).glob('*.gz'):
+    m,r=read(file)
+    if m.get('error') or not r:raise RuntimeError(m.get('error','empty run'))
+PY

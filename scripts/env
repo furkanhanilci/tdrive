@@ -7,6 +7,6 @@ E="$ROOT/../tdrive/configs/environment.json"
 export CPY=$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))["benchmark_envs"]["Bench2Drive"])' "$E")
 export CARLA=$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))["carla_root"])' "$E")
 export PYTHONPATH="$PWD/src:$PWD/scripts:$CARLA/PythonAPI/carla"
-export CARLA_PORT=28840
+export CARLA_PORT=28940
 export BASE="$ROOT" TMPDIR="$ROOT/.local"
 mkdir -p .local records/bench reports/{tests,benchmarks,development_actions}

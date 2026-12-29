@@ -124,7 +124,7 @@ def _extract_ego_inputs(frames: list[dict], frame_idx: int):
     return hist, cmd, status
 
 
-def load():
+def load(dit_device='cuda:0'):
     device = torch.device('cuda:0')
     print(f"[ReCogDrive-2B-RL] Loading InternVL-2B backbone from {VLM_DIR} on {device}...", flush=True)
     # transformers 5.x compat for InternVLChatModel remote code
@@ -143,6 +143,8 @@ def load():
     vlm.img_context_token_id = tokenizer.convert_tokens_to_ids(IMG_CONTEXT_TOKEN)
     num_image_token = 256
 
+    if dit_device is None:return vlm,tokenizer,None,None
+    device=torch.device(dit_device)
     print(f"[ReCogDrive-2B-RL] Loading Diffusion Planner DiT from {CKPT_PATH}...", flush=True)
     dit_cfg = ReCogDriveDiffusionPlannerConfig(
         diffusion_model_cfg={
@@ -168,7 +170,7 @@ def load():
         ddim_cfg=DDIMConfig(),
         grpo_cfg=GRPOConfig(),
     )
-    action_head = ReCogDriveDiffusionPlanner(dit_cfg).to(device).eval()
+    action_head = ReCogDriveDiffusionPlanner(dit_cfg).eval()
     ckpt = torch.load(str(CKPT_PATH), map_location="cpu", weights_only=False)
     sd = ckpt["state_dict"] if "state_dict" in ckpt else ckpt
     model_dict = action_head.state_dict()
@@ -179,12 +181,16 @@ def load():
             filtered[k2] = v
     missing, unexpected = action_head.load_state_dict(filtered, strict=False)
     print(f"[ReCogDrive-2B-RL] Loaded {len(filtered)}/{len(model_dict)} DiT tensors (missing={len(missing)}, unexpected={len(unexpected)})", flush=True)
-    head_dtype = next(action_head.parameters()).dtype
+    head_dtype = torch.bfloat16
 
     if missing or unexpected:raise ValueError(missing)
-    action_head.cpu()
+    action_head.to("cpu",head_dtype)
     dit_cfg.num_inference_steps=2
     action_head._init_ddim_sampler(dit_cfg.ddim_cfg)
+    # Preserve the original non-neural DDIM time coefficients. Casting alpha
+    # near one to BF16 gives 0/0 in the scheduler, even when eta is zero.
+    action_head.eta.to(head_dtype)
+    if not torch.all(action_head.ddim_alphas<1.):raise ValueError('singular DDIM schedule')
     action_head.to(device).eval()
     nav_cmds = ["turn left", "go straight", "turn right"]
     return vlm,tokenizer,action_head,head_dtype

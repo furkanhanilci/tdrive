@@ -1,0 +1,152 @@
+"""CPU planning integration. Explicit simulation clock, no motor or simulator handle."""
+from pathlib import Path
+import sys,hashlib,struct
+from dataclasses import dataclass
+import numpy as np
+import torch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'history/urban_v2/profile/src'))
+from taudrive.policy.ppo_cvar import HybridRiskPolicy,HybridPPOConfig
+from taudrive.policy.residual import Profile as Residual
+
+@dataclass(frozen=True)
+class Evidence:
+    gen_id:int
+    source_ms:int
+    ttl_ms:int
+    def check(self,generation,now_ms):
+        if any(type(k)!=int or k<0 for k in (generation,now_ms,self.gen_id,self.source_ms,self.ttl_ms)):
+            raise ValueError('bad clock')
+        if self.gen_id!=generation or not 0<=now_ms-self.source_ms<self.ttl_ms:
+            raise ValueError('STALE_DROP')
+
+def semantic_risk(scores,horizons,blind,tracks):
+    """Distinct M03 and M05 vocabularies. This is an uncalibrated hypothesis."""
+    p=np.asarray(scores,float)
+    h=np.asarray(horizons,float)
+    if p.shape!=(6,) or h.shape!=(5,6):raise ValueError('semantic shape')
+    for a in [p,h]:
+        if not np.isfinite(a).all() or (a<0).any() or not np.allclose(a.sum(-1),1):raise ValueError('probabilities')
+    ped=any(o['kind']=='pedestrian' and 0<o['x']<22 and abs(o['y'])<5.5 for o in tracks)
+    claim=int(p.argmax())
+    if claim==0 and (blind or ped):return 'CONFLICT',1.
+    matched=(claim==1 and blind) or (claim==3 and ped)
+    # M05 rows 0..4 are ordered semantic horizons, not M03 prompts.
+    return ('VERIFIED' if matched else 'HIGH_UNCERTAINTY',
+            float(.5*(p[1]+p[3]+p[4])+.5*np.mean(h[:,2:].sum(1))))
+
+def geometry(v,road,risk):
+    # Independent geometric family for pool testing. Longitudinal motion along
+    # the currently observed lane, full stop integration without reversing.
+    t=.5*np.arange(1,9)
+    result=[]
+    for a in (2.,0.,-1.,-2.-risk,-4.-risk,-6.5):
+        ts=np.minimum(t,v/-a) if a<0 else t
+        x=v*ts+.5*a*ts**2
+        y=np.interp(x,*road.T)
+        yaw=np.interp(x,road[:,0],np.arctan(np.gradient(road[:,1],road[:,0])))
+        result.append(np.c_[x,y,yaw])
+    return result
+
+def features(paths,v,actors,step):
+    # Preserve the checkpoint's original 10 + 2x6 input order. No truth features.
+    front,left,right,near,vru=40.,20.,20.,0,0.
+    for actor in actors:
+        x,y=actor['x'],-actor['y']
+        d=np.hypot(x,y)
+        near+=int(d<18)
+        if actor['kind']=='pedestrian' or actor.get('label')==2:
+            if -2<=x<=20 and abs(y)<=5:vru=max(vru,1-d/20)
+        if .5<=x<=40 and abs(y)<=2.3:front=min(front,x)
+        elif 0<=x<=25 and 2<y<=6:left=min(left,d)
+        elif 0<=x<=25 and -6<=y< -2:right=min(right,d)
+    speed=min(1.,v/15)
+    matrix=[]
+    for a in paths:
+        mean=max(0.,a[3,0]/2)
+        lat=-a[3,1]
+        side=left if lat>0 else (right if lat<0 else min(left,right))
+        matrix.append([mean/15,lat/2,np.clip((front-2*mean)/25,0,1),vru,float(mean<v-.5),
+                       min(1.,side/15),speed,min(1.,near/12),mean/(v if v>.5 else 2.5),float(front<15)])
+    claims=[[float(front<18),1-min(1.,front/30),vru,speed,(step%12)/12,1.],
+            [float(left<8),float(right<8),min(1.,near/10),0.,0.,.5]]
+    return [torch.as_tensor(np.array([x]),dtype=torch.float32) for x in (matrix,claims)]
+
+@dataclass(frozen=True)
+class Selection:
+    generation:int
+    producer:str
+    index:int
+    points:bytes
+    action:tuple
+    @property
+    def digest(self):
+        return hashlib.sha256(self.producer.encode()+struct.pack('<QQ8d',self.generation,self.index,*self.action)+self.points).hexdigest()
+    def raw(self):
+        return np.frombuffer(self.points,dtype='<f8').reshape(8,3)
+
+def refine(selected):
+    if not isinstance(selected,Selection):raise TypeError('M11 receipt required')
+    path,action=selected.raw(),selected.action
+    # Four native M12 knots. Integrate the longitudinal correction and invert
+    # NAVSIM left-positive lateral residuals before projecting to CARLA.
+    profile=Residual(tuple(action),0.,4.)
+    delta=np.array([profile.evaluate(i*.25)[:2] for i in range(17)])
+    arc=np.cumsum((delta[:-2:2,0]+4*delta[1::2,0]+delta[2::2,0])/12)
+    lateral=-delta[2::2,1]
+    p=path.copy()
+    c,s=np.cos(p[:,2]),np.sin(p[:,2])
+    p[:,0]+=arc*c-lateral*s
+    p[:,1]+=arc*s+lateral*c
+    d=np.diff(np.vstack(([0.,0.],p[:,:2])),axis=0)
+    p[:,2]=np.where(np.linalg.norm(d,axis=1)>1e-4,np.arctan2(d[:,1],d[:,0]),p[:,2])
+    return p
+
+class Selector:
+    def __init__(self):
+        ck=torch.load(ROOT.parent/'tdrive/outputs/checkpoints/m11_cvar_ppo_navsim.pt',map_location='cpu',weights_only=True)
+        self.net=HybridRiskPolicy(HybridPPOConfig(**ck['cfg'])).cpu().float().eval()
+        self.net.load_state_dict(ck['best_state_dict'],strict=True)
+        self.hidden=None
+        self.last=-1
+        self.step=0
+
+    @torch.inference_mode()
+    def select(self,packets,generation,now_ms,v,tracks,feedback,valid,guardian):
+        if generation<=self.last:raise ValueError('duplicate decision')
+        if set(packets)!={'flow','dit','geo'}:raise ValueError('incomplete producers')
+        rows=[]
+        for tag,(stamp,pool) in packets.items():
+            stamp.check(generation,now_ms)
+            pool=np.asarray(pool,float)
+            if pool.shape!=(6,8,3) or not np.isfinite(pool).all():raise ValueError('invalid pool')
+            rows.extend((tag,i,p) for i,p in enumerate(pool))
+        # Reduce fixed producer-order bias on equal logits.
+        order=np.random.default_rng(generation).permutation(len(rows))
+        rows=[rows[i] for i in order]
+        x,claims=features([r[2] for r in rows],v,tracks,self.step)
+        fb=torch.tensor([feedback],dtype=torch.float32)
+        if fb.shape!=(1,2) or not all(torch.isfinite(k).all() for k in (x,claims,fb)):raise ValueError('M11 input')
+        mask=torch.tensor([[bool(valid(p)) for _,_,p in rows]],dtype=torch.bool)
+        events=[]
+        self.last=generation
+        while mask.any():
+            out=self.net.act(x,mask,claims,fb,self.hidden,deterministic=True)
+            idx=int(out['j'].item())
+            if idx<0 or not mask[0,idx] or not all(torch.isfinite(k).all() for k in out.values()):raise RuntimeError('M11 output')
+            tag,i,path=rows[idx]
+            receipt=Selection(generation,tag,i,path.astype('<f8').tobytes(),tuple(out['action'][0].tolist()))
+            after=refine(receipt)
+            original=receipt.raw()
+            refined=bool(guardian(original,after.copy()))
+            accept=refined or bool(guardian(original,original))
+            events.append(dict(source=tag,index=i,remaining=int(mask.sum()),accepted=accept,
+                               receipt=receipt.digest,refined=refined,raw_rechecked=not refined,
+                               dy_max=float(np.max(abs(after[:,1]-original[:,1])))))
+            if accept:
+                self.hidden=out['next_hidden'].clone()
+                self.step+=1
+                return (after if refined else original),events
+            mask[0,idx]=False
+        return None,events

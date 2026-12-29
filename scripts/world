@@ -1,5 +1,5 @@
 #!/bin/bash
 source "$(dirname "$0")/env"
 export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
-"$PY" -c 'import socket;s=socket.socket(); s.bind(("127.0.0.1",28840))'
-exec "$CARLA/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping" /Game/Carla/Maps/Town04 -graphicsadapter=1 -RenderOffScreen -nosound -quality-level=Epic -carla-rpc-port=28840 -userdir=/tmp/tdrive_thesis_28840
+"$PY" -c 'import socket;s=socket.socket(); s.bind(("127.0.0.1",28940))'
+exec "$CARLA/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping" /Game/Carla/Maps/Town04 -graphicsadapter=0 -RenderOffScreen -nosound -quality-level=Epic -carla-rpc-port=28940 -userdir=/tmp/tdrive_thesis_28940

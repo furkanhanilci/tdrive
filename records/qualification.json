@@ -1,0 +1,4 @@
+{"branch":"V4-Astra","stage":"phase1-development","frozen":false,"deployment":false,
+"gates":{"speed_integrity":"unverified","map_free":"unverified","comfort":"failed","superiority":"unverified","causal_and_timing":"unverified"},
+"evidence":["reports/astra/joint2/gpu.csv","reports/astra/joint2/timing.csv","reports/astra/release.csv","reports/astra/policy.json","reports/astra/tests.log","reports/astra/regression_host.log"],
+"missing":["M26","surround fusion and mask identity","closed-loop authority and LOO","full-system residency","fast core timing","held-out evaluation"]}

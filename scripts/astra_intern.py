@@ -1,0 +1,60 @@
+"""Single M03 backbone on card 0, M08 head on card 1. Static replay for co-residency."""
+from astra_bench import measure,log,barrier,finish
+from frozen import *
+from navsim.agents.recogdrive.utils.internvl_preprocess import build_transform
+from PIL import Image
+import os
+
+@torch.inference_mode()
+def run(planning):
+    torch.manual_seed(42)
+    if os.environ['CUDA_VISIBLE_DEVICES']!=('0,1' if planning else '0'):raise ValueError('GPU placement')
+    model,tok,head,dtype=load('cuda:1' if planning else None)
+    for obj in (model,head):
+        if obj is not None and any(p.dtype!=torch.bfloat16 for p in obj.parameters()):raise ValueError('dtype')
+    data=np.load('.local/scene_occluded_ped_0.npz')
+    frame=int(data['frame'])
+    transform=build_transform(448)
+    images=torch.stack([transform(Image.fromarray(data[f'arr_{i}'][:,:,2::-1].copy())) for i in (0,1,2)]).to('cuda:0',torch.bfloat16)
+    def hidden(q,features):
+        ids=tok(q,return_tensors='pt').input_ids.to('cuda:0')
+        embeddings=model.language_model.get_input_embeddings()(ids)
+        where=ids==model.img_context_token_id
+        if where.sum().item()!=features.shape[0]*256:raise ValueError('patch count')
+        embeddings[where]=features.flatten(0,1)
+        return model.language_model.model(inputs_embeds=embeddings,use_cache=False,return_dict=True).last_hidden_state
+    tpl=get_conv_template('internvl2_5')
+    tpl.system_message='You analyze urban driving scenes.'
+    tpl.append_message(tpl.roles[0],IMG_START_TOKEN+IMG_CONTEXT_TOKEN*256+IMG_END_TOKEN+
+        '\nWhich event should the driver anticipate? A clear road, B parked van masking a pedestrian, C traffic queue, D pedestrian crossing, E merging car, F relevant signal. Answer one letter.')
+    tpl.append_message(tpl.roles[1],None)
+    ids=[tok.encode(c,add_special_tokens=False)[0] for c in 'ABCDEF']
+    def m03():
+        feats=model.extract_feature(images[:1])
+        h=hidden(tpl.get_prompt(),feats)
+        return model.language_model.lm_head(h[0,-1])[ids].float().softmax(0)
+    barrier('heads')
+    scores=measure('M03',m03)
+    log(frame=frame,scores=scores.tolist())
+    if not planning:return
+    log(schedule=head.ddim_alphas.tolist(),rounded=head.ddim_alphas.bfloat16().tolist())
+    h=data['hist'][::5]
+    c,s=np.cos(h[-1,2]),np.sin(h[-1,2])
+    rot=np.array([[c,s],[s,-c]])
+    hist=np.c_[(h[:,:2]-h[-1,:2])@rot,np.unwrap(h[:,2])[-1]-np.unwrap(h[:,2])]
+    status=np.r_[0.,1.,0.,0.,h[-1,3:5]@rot,h[-1,5:7]@rot]
+    ctx=measure('context',lambda:hidden(prompt(1,hist,3),model.extract_feature(images)),6)
+    embedded=ctx.to('cuda:1',dtype).expand(6,-1,-1).contiguous()
+    ht=torch.tensor(hist.flatten(),device='cuda:1',dtype=dtype).repeat(6,1)
+    st=torch.tensor(status,device='cuda:1',dtype=dtype).repeat(6,1)
+    a=BatchFeature(dict(state=torch.cat([st,ht],dim=1),his_traj=ht,status_feature=st))
+    latents=torch.randn((6,8,3),device='cuda:1',dtype=dtype)
+    latents[0].zero_()
+    with torch.cuda.device(1),torch.autocast('cuda',dtype=dtype,cache_enabled=False):
+        pred=measure('M08',lambda:head.get_action(embedded,a,init_actions=latents.clone(),deterministic=True)['pred_traj'],12,1)
+    if pred.shape!=(6,8,3):raise ValueError('DiT shape')
+    pred=pred.float().cpu().numpy()
+    pred[:,:,1:]*=-1
+    log(frame=frame,dit=pred.tolist())
+    finish('heads')
+if __name__=='__main__':run(sys.argv[1]=='heads')

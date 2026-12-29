@@ -1,10 +1,12 @@
 from control import *
 from planner import choose
+from release import Transfer
+import os
 from time import perf_counter
 class Decision:
     def __init__(self,rid,arm,off):
         self.lat=Lateral()
-        self.act=Servo()
+        self.act=Transfer() if os.getenv('ASTRA_TRANSFER')=='1' else Servo()
         self.writer=Writer(rid)
         self.delta=self.prev=0.
         self.arm,self.off=arm,set(off)
@@ -63,6 +65,6 @@ class Decision:
         cmd=(max(0.,pedal),steer,max(0.,-pedal))
         result=self.writer.send(n,(n+1)*50000000,cmd,reason=='primary')
         if not result['accepted']:raise RuntimeError(result)
-        result.update(core_ms=1e3*(perf_counter()-begin),reason=reason,slack=self.act.slack,delta=delta,
+        result.update(transfer=getattr(self.act,'diag',{}),core_ms=1e3*(perf_counter()-begin),reason=reason,slack=self.act.slack,delta=delta,
                       want=want,emergency=emergency,mode=mode,gap=gap,lead=lead,weight=weight,action=source,goal=goal)
         return result

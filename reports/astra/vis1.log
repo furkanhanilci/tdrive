@@ -1,0 +1,7 @@
+{"profile": "vision", "roles": ["carla", "depth", "dino", "m05", "rtdetr", "sam2", "ssd"], "dtype": "bf16"}
+{"pid": 2367435, "module": "rtdetr", "ms": [25.224674, 26.29090015, 26.34239203, 26.355265], "n": 12, "shape": [6, 300, 80], "allocated_peak_mib": 521.34228515625, "reserved_peak_mib": 628.0}
+{"pid": 2367435, "module": "depth", "error": "Unable to convert output 'pixel_values' (type: list) to tensor: stack expects each tensor to be equal size, but got [3, 518, 924] at entry 0 and [3, 294, 518] at entry 1\nYou can try:\n  1. Use padding=True to ensure all outputs have the same shape\n  2. Set return_tensors=None to return Python objects instead of tensors"}
+{"pid": 2367435, "module": "ssd", "ms": [44.5704815, 46.86749225, 47.10794565, 47.168059], "n": 12, "shape": [3], "allocated_peak_mib": 94.2451171875, "reserved_peak_mib": 628.0}
+{"pid": 2367435, "module": "dino", "ms": [489.743374, 493.61960469999997, 494.90582414, 495.227379], "n": 12, "shape": [6, 900, 6], "allocated_peak_mib": 8049.66650390625, "reserved_peak_mib": 8428.0}
+{"pid": 2367435, "module": "sam2", "ms": [90.944302, 91.87275165, 92.27081833, 92.370335], "n": 12, "shape": [6, 1, 1, 256, 256], "allocated_peak_mib": 2054.27685546875, "reserved_peak_mib": 8444.0}
+{"pid": 2367435, "module": "m05", "ms": [2.3875615000000003, 2.5370484999999996, 2.5733001, 2.582363], "n": 12, "shape": [1, 5, 6], "allocated_peak_mib": 963.20654296875, "reserved_peak_mib": 8444.0}

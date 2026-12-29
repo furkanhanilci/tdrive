@@ -1,0 +1,3 @@
+index, name, memory.used [MiB], memory.free [MiB]
+0, NVIDIA RTX A5000, 20568 MiB, 3545 MiB
+1, NVIDIA RTX A5000, 20000 MiB, 4105 MiB

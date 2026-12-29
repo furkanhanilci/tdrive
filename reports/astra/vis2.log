@@ -1,0 +1,8 @@
+{"profile": "vision", "roles": ["carla", "depth", "dino", "m05", "rtdetr", "sam2", "ssd"], "dtype": "bf16"}
+{"pid": 2381770, "module": "rtdetr", "ms": [25.6439905, 29.0365829, 29.35323418, 29.432397], "n": 12, "shape": [6, 300, 80], "allocated_peak_mib": 521.34228515625, "reserved_peak_mib": 628.0}
+{"pid": 2381770, "module": "depth", "ms": [48.665118, 49.81681855, 50.09877011, 50.169258], "n": 12, "shape": [6, 518, 924], "allocated_peak_mib": 1419.98583984375, "reserved_peak_mib": 1818.0}
+{"pid": 2381770, "module": "ssd", "ms": [48.0459655, 53.3765431, 53.59627822, 53.651212], "n": 12, "shape": [3], "allocated_peak_mib": 157.99609375, "reserved_peak_mib": 1824.0}
+{"pid": 2381770, "module": "dino", "ms": [485.259973, 491.8656178, 491.97663156, 492.004385], "n": 12, "shape": [6, 900, 6], "allocated_peak_mib": 8113.41748046875, "reserved_peak_mib": 8484.0}
+{"pid": 2381770, "module": "sam2", "ms": [90.8718255, 93.28604134999999, 94.33296987, 94.594702], "n": 12, "shape": [6, 1, 1, 256, 256], "allocated_peak_mib": 2118.02783203125, "reserved_peak_mib": 8502.0}
+{"pid": 2381770, "module": "m05", "ms": [2.326963, 2.48917555, 2.53363271, 2.544747], "n": 12, "shape": [1, 5, 6], "allocated_peak_mib": 1026.95751953125, "reserved_peak_mib": 8502.0}
+released

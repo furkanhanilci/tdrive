@@ -1,0 +1,45 @@
+"""Causal four-frame M05 feature interface. Body y is right, NAVSIM y is left."""
+import numpy as np
+
+def encode(history):
+    if len(history)!=4 or not np.all(np.diff([h[0] for h in history])==10):
+        raise ValueError('history alignment')
+    grids=[]
+    egos=[]
+    for frame,dyn,cmd,tracks in history:
+        grid=np.zeros((14,8,2),np.float32)
+        for obj in tracks:
+            i=int(np.floor((obj['x']+15)/4))
+            j=int(np.floor((-obj['y']+12)/3))
+            if 0<=i<14 and 0<=j<8:
+                w=2 if obj['kind']=='pedestrian' or obj.get('label')==2 else 1
+                grid[i,j,0]=min(3.,grid[i,j,0]+w)
+                grid[i,j,1]=max(grid[i,j,1],min(2.,np.hypot(obj['vx'],obj['vy'])/10))
+        e=np.zeros(64,np.float32)
+        b=np.asarray([*dyn,*cmd,np.hypot(*dyn[:2]),len(tracks)/30],np.float32)
+        e[:10]=b
+        e[16:26]=b**2
+        e[32:42]=np.tanh(b/5.)
+        e[48:52]=[grid[4:10,3:5,0].sum(),grid[3:9,5:7,0].sum(),
+                  grid[3:9,1:3,0].sum(),grid[4:10,2:6,1].max()]
+        grids.append(grid.ravel())
+        egos.append(e)
+    return np.concatenate(grids),np.concatenate(egos)
+
+def from_capture(detector):
+    from vision import Tracker,radar_points
+    tracker=Tracker()
+    history=[]
+    for age in (30,20,10,0):
+        with np.load(f'.local/scene_occluded_ped_{age}.npz') as snap:
+            frame=int(snap['frame'])
+            raw=snap['radar'].tobytes()
+            h=snap['hist'][-1]
+            # Use only ego kinematics in this stationary-frame association probe.
+            c,s=np.cos(h[2]),np.sin(h[2])
+            dyn=(h[3:7].reshape(2,2)@np.array([[c,s],[s,-c]])).ravel()
+            boxes=detector(snap['arr_0'])
+            pose=(0.,0.,0.)
+            tracker.step(frame,pose,np.hypot(*dyn[:2]),boxes,radar_points(raw))
+            history.append((frame,dyn,[0.,1.,0.,0.],tracker.predict(frame,pose)))
+    return encode(history),history[-1][-1]

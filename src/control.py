@@ -1,3 +1,4 @@
+import time,os
 import guardian as m22,writer as m15,math,numpy as np
 from dynamics import *
 from actuator import Servo
@@ -33,16 +34,18 @@ def hazards(actors,path,v,semantic):
 class Writer:
     def __init__(self,rid):
         self.g=m22.Guardian('v3',rid)
-        self.w=m15.Writer(guardian=self.g,calibration=m15.Calibration(.55,3.5,6.5),clock_ns=lambda:self.c.opened_ns,
+        self.w=m15.Writer(guardian=self.g,calibration=m15.Calibration(.55,3.5,6.5),clock_ns=time.monotonic_ns,
                     current_cycle=lambda:self.c,split='carla',source_version='v3',mode='return')
         self.number=0
     def send(self,n,t,cmd,primary):
         if n!=self.number:raise ValueError('out-of-order command')
         self.number+=1
-        ref=f'checked:{n}:ratio3'
+        t=time.monotonic_ns()
+        ratio=3 if os.getenv('ASTRA_GEAR')=='pilot3' else None
+        ref=f'checked:{n}:{ratio}'
         self.c=m22.Cycle(self.g,n,n,t,t+49_000_000,t+50_000_000,ref,ref)
         val=m22.ControlResult(n,ref,tuple(map(float,cmd)),t,True)
         auth=m22.authorize(self.c,val if primary else None,t,m22.Evidence(True,None if primary else val))
         w=self.w.write_once(auth,auth.command,self.c)
         return dict(cmd=w.sent,accepted=w.accepted,source=auth.source,token=w.token,issued=auth.issued_ns,
-                    written=w.time_ns,reason=w.reason,seq=n,ratio=3)
+                    written=w.time_ns,reason=w.reason,seq=n,ratio=ratio)

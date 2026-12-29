@@ -12,6 +12,7 @@ def revision():
     return h.hexdigest()
 REVISION=revision()
 import cv2
+from frame_bus import FrameBus
 from mapfree import Corridor,Lamps,occupancy
 from decision import Decision
 from legacy import Legacy
@@ -104,18 +105,27 @@ class Handler(socketserver.StreamRequestHandler):
             self.send(dict(ok=True,pid=os.getpid(),revision=REVISION,brain=infer({})))
             return
         d=Driver(setup)
+        bus=None
         try:
-            self.send(dict(ok=True,revision=REVISION))
+            self.send(dict(ok=True,revision=REVISION,profile=dict(transfer=os.getenv("ASTRA_TRANSFER"),gear=os.getenv("ASTRA_GEAR","auto"),shm=bool(os.getenv("ASTRA_SHM")),experiment="control-pilot")))
             for line in self.rfile:
                 q=json.loads(line)
-                imgs=[np.frombuffer(self.rfile.read(w*h*4),np.uint8).reshape(h,w,4) for w,h in [(960,540)]+[(384,216)]*5]
                 if not 0<=q['radar_bytes']<=256000:raise ValueError('radar bytes')
-                self.send(d.step(q,imgs,self.rfile.read(q['radar_bytes'])))
+                if os.getenv('ASTRA_SHM'):
+                    if bus is None:bus=FrameBus(os.environ['ASTRA_SHM'],False)
+                    imgs,raw=bus.consume(q['frame'],q['radar_bytes'])
+                else:
+                    imgs=[np.frombuffer(self.rfile.read(w*h*4),np.uint8).reshape(h,w,4) for w,h in [(960,540)]+[(384,216)]*5]
+                    raw=self.rfile.read(q['radar_bytes'])
+                result=d.step(q,imgs,raw)
+                del imgs,raw
+                self.send(result)
         except Exception as exc:
             traceback.print_exc()
             self.send(dict(error=str(exc)))
         finally:
             d.cam.close()
+            if bus:bus.close()
             if d.legacy:d.legacy.close()
 if __name__=='__main__':
     addr=os.environ.get('DRIVE_SOCKET','.local/drive3.sock')

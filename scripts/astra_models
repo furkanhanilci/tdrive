@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+source "$(dirname "$0")/env"
+get() {
+    local name=$1 repo=$2 rev=$3 f
+    shift 3
+    mkdir -p ".local/$name"
+    for f in "$@" model.safetensors; do
+        if ! test -s ".local/$name/$f"; then
+            curl -fLsS --retry 3 --max-time 300 "https://huggingface.co/$repo/resolve/$rev/$f" -o ".local/$name/$f.part"
+            mv ".local/$name/$f.part" ".local/$name/$f"
+        fi
+        sha256sum ".local/$name/$f"
+    done
+}
+get sam facebook/sam2.1-hiera-tiny de431c4043854a71d8101e17995dfe596bf101a5 config.json preprocessor_config.json processor_config.json video_preprocessor_config.json
+get dino IDEA-Research/grounding-dino-tiny a2bb814dd30d776dcf7e30523b00659f4f141c71 config.json preprocessor_config.json tokenizer.json tokenizer_config.json special_tokens_map.json added_tokens.json vocab.txt

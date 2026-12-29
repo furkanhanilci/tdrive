@@ -1,0 +1,61 @@
+# V2 performans envanterinden V4’e 53 madde
+
+[Özgün yerel kayıt](../../../../../TAUDRIVE_performans_envanteri.md) · [V4 mimarisi](README.md)
+
+İlk iki sütun ve son sütun geçmiş arşivden gelir. Üçüncü sütun V4 sorumluluğudur. Eski öneriler arasındaki alternatifler kendi deney rolleriyle korunur. V4 onayı öncesinde canlı katkı iddiası yoktur. Eski karar ile yeni talimat çakışırsa yeni yetki sözleşmesi geçerlidir.
+
+| No | Kaynak | V4 sorumluluğu | Tarihsel öneri |
+|---|---|---|---|
+| 01 | Üst katman, M24 | M24 · üst politika | Şerit takibi, takip, yol verme, durma, kontrollü ilerleme ve yasal şerit değişimi için durum ve çıkış koşulları tanımla. |
+| 02 | Orta katman, M10–M12 | M10–12 · gerçek zamanlı yörünge seçimi | Geçerli adayları sırala. Hedef hız ve takip aralığını ayrı profillerde karşılaştır. Mevcut M11 giriş ve çıkış anlamlarını koru. |
+| 03 | Alt katman, M14 | M14 · takip | Konfor, ilerleme ve takip ağırlıkları ile ufku sınırlı bir katalogdan seç. Başlangıçta her profili ayrı sabit koşuda dene. |
+| 04 | C1 davranış tercihi | M24 · seçenek tercihi sınavı | 2–3 sabit tercih profilini aynı izde karşılaştır. Gereksiz bekleme, yanlış kalkış, ilerleme ve kuyruk riskini ölç. |
+| 05 | C2 NMPC ayarı | M14 · sınırlı parametre önerisi | [TUM-CONTROL](https://github.com/bzarr/TUM-CONTROL) katalog mantığını al. Araç için profilleri önceden derle. Geçişte ilk komut sıçramasını ölç. |
+| 06 | C3 aday bütçesi | M09 · kaynak açlığına izin vermeyen tahsis | Sabit toplam bütçeyle Flow ve Diffusion kotasını geçerlilik ve tazeliğe göre kurallı değiştir. İki ailenin de katkısını ölç. |
+| 07 | C4 yardımcı eleştirmen | M11 · bağımsız eleştirmen | Mevcut değer çıktısının kapsamını incele. Aday başına maliyet yoksa kayıtlı sonuçlarla çevrimdışı kıyasla. Aynı riski iki kez cezalandırma. |
+| 08 | Yerel · M00–01, resmî okuyucular | Girdi ve zaman denetimi | Kamera geçmişi, kalibrasyon, odometri, ego dönüşümü ve zaman eşlemesi. Özgün çalıştırıcıyla giriş ve çıktı eşitliği. Gelecek etiketlerini ayır. |
+| 09 | Yerel · M02, ışık sınıflandırıcı ve Bench2DriveZoo | 6 RGB, radar, sinyal ve maske | Bağımsız nesne, ışık ve görünürlük kanıtı. UniAD’ın altı kamera gereksinimini üç görüntüyü çoğaltarak karşılama. |
+| 10 | Yerel · [Qwen-Drive](https://github.com/QwenLM/Qwen-Drive-1.0) M03 | VLM eşli sınav | Doğrudan planlama ve gerekçeli kipi aynı karede kıyasla. Niyet, öncelik, tehlike ve belirsizlik danışmanı olarak değerlendir. |
+| 11 | Yerel · AutoE2E taksonomisi M04 | İddia sözleşmesi | Sabit “yeşil/yol açık” iddialarını kaldır. Ham çıktı, kanıt kimliği, aktör, ilişki, ufuk, güven ve geçerlilik süresi taşı. Eksik gerekçe eksik kalsın. |
+| 12 | Yerel · M05 | Beş ufuklu model | Ufuk karıştırma, şimdiki zaman ve sabit tahmin kontrolleri. Durum değişimi ve erken uyarı başarısını ayrı ölç. AutoE2E Reactive ağırlıkları hazır dünya modeli sağlamıyor. |
+| 13 | Yerel · M06 | Geometri ile çapraz denetim | Kayıp, bayat ve çelişkili kanıtta UNKNOWN. Yeniden algılama, histerezis ve yanlış destek ölçümü. Paylaşılan görsel özellikleri iki bağımsız kanıt sayma. |
+| 14 | Yerel · M23 | Kareden karara kanıt | Kalman, sabit hız ve çoklu hareket varsayımlarıyla aktör izini karar anına taşı. Görüş kaybında belirsizliği büyüt. |
+| 15 | Donuk · [WoTE](https://github.com/liyingyanUCAS/WoTE) M26 | Koşullu gelecek puanı | Önce kendi 256 prototipiyle gölgede sınama. Harici adaylara aktarım için kapsama ve yakınlık ölç. |
+| 16 | Donuk · [FIERY](https://github.com/wayveai/fiery) M30 | Aktör geleceği | Gelecek doluluk haritasını M23 ile kıyasla. Kamera geometrisi ve alan değişimini denetle. Kimlikli iz ve ego eylemine tepki ayrı görevler. |
+| 17 | Tasarım · M26/30 | Ego eylemine duyarlılık | 2–5 s aday bazlı gelecek, zamansal BEV, çok modlu aktör hareketi, eyleme bağlı etkileşim ve modeller arası uyuşmazlık. Hazır uyumlu çıktı bulunursa ayrı deney. |
+| 18 | Hazır · M32–33, scikit-learn ve [PyTorch-OOD](https://github.com/kkirchheim/pytorch-ood) | Ayrı belirsizlik kalibrasyonu | Semantik doğruluk ile fiziksel temas riskini ayır. Brier, güvenilirlik, dağılım dışı örnek ve yanlış destek ölç. Eksik 2 s takibi negatif sayma. |
+| 19 | Yerel · M07 Qwen Flow | M07 canlı Flow | Gerçek görüntü kaynaklı adayları rota şablonlarından ayır. Geçmiş ve izinli haritadan farklı hedefler dene. Bir kolda ortalama tek mod, 0,0529 m ayrım görülmüş. |
+| 20 | Yerel · M08 [ReCogDrive](https://github.com/xiaomi-research/recogdrive) | M08 canlı DiT | VLM ve RL planlayıcı sürümlerini eşle. Özgün ön kamera ile yerel üç görüşü ayrı ölç. Görüntü değişince adayın değiştiğini doğrula. |
+| 21 | Tasarım · davranış çeşitliliği | Manevra ve kontingensi çeşitliliği | Takip, hızlanma, konforlu fren, mesafe koruma, yol verme, kontrollü ilerleme, yasal kaçınma ve duruş için kota dene. Desteklenmeyen koşulları sonradan sınıflandır. 8×4 eski deney fikridir. |
+| 22 | Yerel · M09 | M09 kaynak bütünlüğü | Ortak zaman ve koordinat, açı sarması, benzer adayları kümeleme, kaynak ve tohum takibi. CARLA 3+3 ile NAVSIM 6+6 ayrı. K artışını yeni geçerli davranış sayısıyla değerlendir. |
+| 23 | Donuk · [DiffusionDrive](https://github.com/hustvl/DiffusionDrive) | Alternatif üretici kıyası | Anchor ve truncated diffusion yaklaşımını ayrı M08 kolunda eşit aday sayısı ve süreyle kıyasla. |
+| 24 | Yerel · örnekleyici | Örnekleme süresi ve çeşitlilik | DDIM 2–5, uyumlu DPM-Solver ve çıkarımda risk/sürülebilir alan güdümü. Önceki 5→2 denemesinde başlık 171→70 ms, v2 Oracle 78,83→75,00. Otomatik kabul etme. |
+| 25 | Yerel · M10 | Ortak özelliklerin eğitim eşliği | İlerleme, TTC, şerit, konfor, kural, takip edilebilirlik, belirsizlik ve toparlanma maliyetlerini ayrı raporla. N1/N5/N8 ve mevcut çiftli seçiciyi hız dilimlerinde kıyasla. |
+| 26 | Donuk · [NVIDIA GTRS-Aug](https://github.com/NVlabs/GTRS) M10 | Harici aday skoru | M09 kopyasını 4 s × 10 Hz × x,y,yaw biçimine getir. Tam okuyucuyu doğrula. Sadece harici K adayın ilk aşama skorlarını kullan. Sözlükten aday seçme. Skorları temas olasılığı sayma. |
+| 27 | Yerel · M12 | M12 ham ve düzeltilmiş aday | Yanal düzeltme ile sınırlı zaman/hız düzeltmesini ayrı dene. Orijinal adayı sakla. Son zamanlı yolu tekrar denetle. |
+| 28 | Hazır · [Autoware](https://github.com/autowarefoundation/autoware_universe) M24/31 | Görünürlük, öncelik ve hakem ayrımı | Kavşak, kör nokta, görüş engeli, geçiş hakkı ve durma çizgisi mantığını al. Lanelet2, aktör geçmişi ve görüş alanını eşle. |
+| 29 | Tasarım · M34 | Bekleme nedeninin çözümü | CRUISE → APPROACH → YIELD → HOLD → OBSERVE → CREEP → RELEASE. Kırmızı kilidi ve güncel koridor kanıtı zorunlu. Zaman aşımı tek başına kalkış izni vermez. |
+| 30 | Yerel · M13/M22 | Fizik ve yetki ayrımı | Mesafe eşiği yanında TTC, zaman aralığı, göreli hız, fren mesafesi ve histerezis. Sensör kaybı, blokaj, yeniden planlama ve acil durumu ayrı izle. |
+| 31 | Hazır · [CommonRoad Drivability Checker](https://github.com/CommonRoad/commonroad-drivability-checker) M25 | Erken geçersizlik tespiti | İkinci çevrimdışı denetçi. Yol sınırı, araç boyutu, örnekler arası süpürülmüş alan, çarpışma ve dinamik uygunluk uyuşmazlıklarını kaydet. |
+| 32 | Tasarım · iki aşamalı M13 | Kontrol öncesi ve sonrası fizik | M09 sonrasında kesin geçersizleri ele. M12 ve hız profili sonrasında tam kontrol yap. Ön elemenin kaybettirdiği geçerli en iyi adayı ölç. |
+| 33 | Yerel · M13→14→22→15 | Referans kimliğinin komuta taşınması | Onaylı önekin zaman ve geometrisini karşılaştır. Çift dönüşüm ve rotadan yeniden üretimi yakala. M22 son yetki, M15 tek olağan yazıcı. Bağımsız acil fren ayrı kaydedilir. |
+| 34 | Yerel · M14 durum kestirimi | Durum ve işaret gözlemi | Sıfıra sabitlenen yanal hız yerine gövde hızını hesapla. Direksiyon birimi, ivme sınırı ve doygunlukları ham değerle birlikte izle. |
+| 35 | Tasarım · M29 sistem tanılama | Gerçek vites ve gecikme | Gaz, fren ve direksiyon basamağı, sabit yarıçap, sinüs, farklı hızda duruş ve düşük tutunma testleri. Kütle, atalet, aks, lastik rijitliği, direnç, direksiyon oranı ve gecikmeyi belirle. |
+| 36 | Tasarım · lastik modeli | Tutunma ve ortak elips | Doğrusal, Fiala ve Pacejka modellerini ayrı manevralarda 0,1/0,5/1 s öngörü, yaw ve iz hatasıyla karşılaştır. |
+| 37 | Hazır · Autoware Accel Brake Map Calibrator ve Raw Vehicle Cmd Converter M28 | Pedal ileri besleme | Hız–pedal–ivme tablosu, ölü bölge, doygunluk ve gecikme. Mevcut 0,22 ofseti ve %55 NMPC/%45 hız karışımını ayrı faktörler olarak sına. |
+| 38 | Yerel · M15 geri besleme | İstenen ve uygulanan komut | İstenen, gönderilen ve gerçekleşen komutları aynı karede izle. Gerçekleşen komutu sonraki kontrol durumuna taşı. Normal devirde süreklilik cezasını dene. |
+| 39 | Hazır · [CommonRoad Velocity Planner](https://github.com/CommonRoad/commonroad-velocity-planner) M27 | Zamanlı yol profili | Yay uzunluğu boyunca ileri–geri hız planı. Eğrilik ve değişimi, görüş, tutunma, kavşak, öndeki araç, fren, yanal ivme ve jerk bütçeleriyle viraj öncesi yavaşla. |
+| 40 | Hazır · [Autoware Velocity Smoother](https://github.com/autowarefoundation/autoware_core/tree/main/planning/autoware_velocity_smoother) ve [Ruckig](https://github.com/pantor/ruckig) | Normal konfor ve acil öncelik | Alternatif hız yumuşatma ve olağan komut geçişi. Acil freni geciktirme. Sonucu fiziksel denetimden geçir. |
+| 41 | Yerel · acados/CasADi | Kaynak ve derlenmiş çözüm eşliği | Başlangıç ihlali, sayısal hata, zaman aşımı ve gerçek uygunsuzluğu ayır. C03 sıfır hız başlangıcı, C19 tutunma ve C4 kalkışı ayrı testler. |
+| 42 | Yerel · NMPC ayarları | Geliştirme seti ayarları | Q/R ölçekleri, giriş değişim cezası, Hessian düzenleme, CONVEXIFY, Levenberg–Marquardt, HPIPM ve süreye bağlı SQP yedeği. Yumuşak iç hedeflerin dış fizik sınırını aşmasına izin verme. |
+| 43 | Tasarım · tahmin ufku | Kalan ufuk ve durabilme | İlk 1 s için 50 ms, sonraki 2 s için 100–200 ms adımlar. Primal/dual sıcak başlangıç, hazırlık ve geri besleme ayrımı. Çok oranlı kontrolü simülatör fizik adımıyla doğrula. |
+| 44 | Tasarım · toparlanma | Çözüm reddinde sınırlı toparlanma | Normal takip, başlangıç ihlalinden güvenli dönüş ve bağımsız acil kontrolü ayır. Başlangıç ihlalini gizleme. Dönüş süresi ile tekrar ihlali ölç. |
+| 45 | Yerel · M16 | Tazelik ve kaynak izleme | Mevcut ortamda olay tetiklemeli P3, tek saat, sonuç yaşı ve süre aşımı reddi. Gerçek kamera girişinden komuta kadar ölç. |
+| 46 | Yerel · M10/M13/M17 | Aday başına eleme ve neden | NumPy ile toplu geometri, çarpışma ön elemesi, sınırlı tampon ve diske yazma. Sayısal eşitlik, RAM eğimi ve P95 izle. |
+| 47 | Yerel · M17/M18 | Karşı olgu ve tekrar | Karar izi, karşıolgusal aday/niyet/ufuk/profil değişimi, ilgisiz değişiklik kontrolü. Son komuta etkisini ve engelleyen kapıyı kaydet. XAI kapsamını 30→150 genişletme önerisi. |
+| 48 | Donuk · [CaRL ve Think2Drive](https://github.com/autonomousvision/CaRL), [TransFuser++](https://github.com/autonomousvision/carla_garage) M20/M35 | Öğretmen ve karşılaştırma | Uzman karşılaştırması ve zor sahne keşfi. Ayrıcalıklı girdileri ayır. M11 yerine doğrudan takılamaz. M35’in damıtma kısmı bekliyor. |
+| 49 | Yerel · M20 | Adil rakip girdileri | AutoE2E, SimLingo, UniAD ve Zoo ajanlarını aynı giriş izinleri ve bütçeyle kıyasla. Kamera uyumsuzluğunu ve ayrıcalıkları raporla. |
+| 50 | Tasarım · M21/M36 | Nadir olay ve veri ayrımı | Aday üretilmedi, elendi, yanlış seçildi, takip edilemedi veya geç kaldı şeklinde hata sınıflandırması. C13 temasında aktör, tür, darbe ve olay karesini doğrula. |
+| 51 | Hazır · [Bench2Drive-Robust](https://github.com/Thinklab-SJTU/Bench2Drive-Robust), [AlpaSim](https://github.com/NVlabs/alpasim) M36/38 | Bozulma, kör nokta ve regresyon | Kamera bozulması, gecikme, örtülme, dinamik aktör ve düşük tutunma regresyonları. Simülatör sonuçlarını ayrı tut. |
+| 52 | Hazır · [Optuna](https://github.com/optuna/optuna) M37 | Geliştirme verisinde Pareto analizi | Geliştirme verisinde kısıtlı çok amaçlı parametre araması. İhlalli koşuları ele. Kalanlarda ilerleme, konfor, gecikme ve CVaR–verimlilik dengesini raporla. |
+| 53 | Yerel · M19 | Eşli güven aralığı ve olay oranı | Oturum, araç ve harita ayrımı. Durgun, dur-kalk ve hareketli dilimler. NAVSIM tam iki aşama ve CARLA rota kapsamını ayrı genişlet. Eşli güven aralığı, çoklu test düzeltmesi ve km başına olay. Tohumları bağımsız sahne sayma. |

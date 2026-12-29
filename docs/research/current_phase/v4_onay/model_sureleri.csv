@@ -1,0 +1,4 @@
+model,n,candidates,range,p50,p95,p99,max
+planner-rl,150,900,model.run,2355.787034,2394.136103,2418.535495,5057.78632
+ddim2,150,900,action_head.get_action + cpu numpy,66.214693,75.197365,79.759159,81.097037
+ddim5,150,900,action_head.get_action + cpu numpy,162.817654,181.129047,201.370811,3585.680707

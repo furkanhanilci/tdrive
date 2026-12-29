@@ -4,6 +4,7 @@ from pathlib import Path
 from stimulus import *
 from course import lights
 from sensors import *
+from frame_bus import FrameBus
 def call(f,msg,streams=()):
     f.write(json.dumps(msg,allow_nan=False).encode()+b'\n')
     for buf in streams:f.write(buf)
@@ -59,10 +60,12 @@ def episode(w,j,items,rows,m):
         with sock.makefile('rwb') as f:
             hello=call(f,dict(arm=j['arm'],kmh=j['k'],off=j['off'],goals=goals))
             assert hello['ok']
+            m['profile']=hello['profile']
             m['controller']=hello['revision']
             if os.environ.get('REQUIRED_DRIVE') and hello['revision']!=os.environ['REQUIRED_DRIVE']:
                 raise RuntimeError('stale controller')
             for _ in range(12):frame=w.tick()
+            bus=FrameBus(os.environ['ASTRA_SHM'],True) if os.getenv('ASTRA_SHM') else None
             starttime=time.perf_counter()
             for n in range(620):
                 if light is not None and n==260:light.set_state(carla.TrafficLightState.Green)
@@ -76,10 +79,12 @@ def episode(w,j,items,rows,m):
                 acc=ego.get_acceleration()
                 v=math.hypot(vel.x,vel.y)
                 state=[v,acc.x*c+acc.y*s,acc.y*c-acc.x*s,vel.y*c-vel.x*s,math.radians(ego.get_angular_velocity().z),ego.get_control().gear,tf.rotation.pitch]
-                info=call(f,dict(state=state,frame=frame,radar_bytes=len(raw)),[*(memoryview(a).cast('B') for a in imgs),raw])
+                if bus:bus.publish(frame,imgs,raw)
+                info=call(f,dict(state=state,frame=frame,radar_bytes=len(raw)),() if bus else [*(memoryview(a).cast('B') for a in imgs),raw])
                 if not (info['frame']==frame and info['accepted'] and info['seq']==n):raise ValueError('invalid writer')
                 gas,steer,brake=info['cmd']
                 ego.apply_control(carla.VehicleControl(throttle=gas,brake=brake,steer=steer,manual_gear_shift=info['ratio'] is not None,gear=info['ratio'] or 0))
+                info['applied_ns']=time.monotonic_ns()
                 wall=1000*(time.perf_counter()-t)
                 pos=position(ego)
                 dist=np.linalg.norm(coords-pos[:2],axis=1)
@@ -102,6 +107,7 @@ def episode(w,j,items,rows,m):
                 if dist[-1]<5:
                     m['finish']=True
                     break
+            if bus:bus.close()
             m.update(elapsed=time.perf_counter()-starttime,frames=len(sensors.frames),streams=7)
 def campaign(group,jobs):
     dest=Path('records')/group
