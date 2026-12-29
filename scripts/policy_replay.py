@@ -62,7 +62,8 @@ def exercise(folder,live=False):
             return True
     agent=Selector()
     t=time.monotonic_ns()
-    path,events=agent.select(packets,frame,frame*50,speed,tracks,[0.,0.],screen,guard,world)
+    args=(packets,frame,frame*50,speed,tracks,[0.,0.],screen,guard)
+    path,events=agent.select(*args,world)
     payload=dict(scope='pool_replay',m26=world is not None,m26_veto=agent.world_veto,frame=frame,v=speed,tracks=len(tracks),occ=occ,
                           lane=bool(detected),state=state,risk=risk,attempts=events,
                           elapsed_ms=(time.monotonic_ns()-t)/1e6,path=path.tolist() if path is not None else None)
@@ -73,5 +74,14 @@ def exercise(folder,live=False):
         u=servo.handoff(speed,float(obs['a']),int(obs['gear']),want,float(obs['pitch']),emergency)
         payload.update(scope='single_sim_tick',want=want,ax_measured=float(obs['a']),ax_ref=servo.ref,gate_start=gate_start,emergency=emergency,
                        reference=events[-1]['receipt'],cmd=[max(u,0.),steer,max(-u,0.)])
-    print(json.dumps(payload))
+    print(json.dumps(payload,allow_nan=False),flush=True)
+    # Off-path evaluation only, after flushing the sole authorised result.
+    if '--audit' in sys.argv:
+        rows={}
+        for label,forecast,legacy in [('legacy',None,True),('scale_only',None,False),('active',world,False)]:
+            probe=Selector()
+            p,ev=probe.select(*args,forecast,diagnose=True,legacy=legacy)
+            if label=='active' and not np.array_equal(p,path):raise ValueError('different action during audit')
+            rows[label]=dict(attempts=ev,**probe.diagnostics)
+        (folder/'audit.json').write_text(json.dumps(rows,allow_nan=False,indent=2))
 if __name__=='__main__':exercise(Path(sys.argv[1]),live="--live" in sys.argv)

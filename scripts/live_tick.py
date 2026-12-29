@@ -48,7 +48,7 @@ def intervention(client,w,items,world,out):
         env=dict(os.environ,ASTRA_INPUT_DIR=str(Path(tmp).resolve()),CUDA_VISIBLE_DEVICES='')
         start=time.monotonic_ns()
         subprocess.run([env['PY'],'scripts/resident_probe.py',world,out],env=env,check=True)
-        policy=subprocess.Popen(['taskset','-c','12-15',env['PY'],'-u','scripts/policy_replay.py',out,'--live'],env=env,stdout=subprocess.PIPE)
+        policy=subprocess.Popen(['taskset','-c','12-15',env['PY'],'-u','scripts/policy_replay.py',out,'--live','--audit'],env=env,stdout=subprocess.PIPE)
         val=json.loads(policy.stdout.readline())
     if w.get_snapshot().frame!=frame or val['frame']!=frame:raise RuntimeError('STALE_DROP')
     # M22/M15 runs on the simulator client. Preserve separate clocks for IPC and worker exit.

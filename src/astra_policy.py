@@ -49,7 +49,7 @@ def geometry(v,road,risk):
         result.append(np.c_[x,y,yaw])
     return result
 
-def features(paths,v,actors,step):
+def features(paths,v,actors,step,legacy=False):
     # Preserve the checkpoint's original 10 + 2x6 input order. No truth features.
     front,left,right,near,vru=40.,20.,20.,0,0.
     for actor in actors:
@@ -67,7 +67,10 @@ def features(paths,v,actors,step):
         mean=max(0.,a[3,0]/2)
         lat=-a[3,1]
         side=left if lat>0 else (right if lat<0 else min(left,right))
-        matrix.append([mean/15,lat/2,np.clip((front-2*mean)/25,0,1),vru,float(mean<v-.5),
+        ratio=mean/(v if v>.5 else 2.5)
+        # Interpolate the six brake labels from the original PPO training profiles.
+        brake=float(mean<v-.5) if legacy else np.interp(ratio,[.20,.55,.75,1.],[.8,.4,.2,0.])
+        matrix.append([mean/15,lat/2,np.clip((front-2*mean)/25,0,1),vru,brake,
                        min(1.,side/15),speed,min(1.,near/12),mean/(v if v>.5 else 2.5),float(front<15)])
     claims=[[float(front<18),1-min(1.,front/30),vru,speed,(step%12)/12,1.],
             [float(left<8),float(right<8),min(1.,near/10),0.,0.,.5]]
@@ -113,7 +116,7 @@ class Selector:
         self.step=0
 
     @torch.inference_mode()
-    def select(self,packets,generation,now_ms,v,tracks,feedback,valid,guardian,world=None):
+    def select(self,packets,generation,now_ms,v,tracks,feedback,valid,guardian,world=None,diagnose=False,legacy=False):
         if generation<=self.last:raise ValueError('duplicate decision')
         if set(packets)!={'flow','dit','geo'}:raise ValueError('incomplete producers')
         rows=[]
@@ -125,16 +128,24 @@ class Selector:
         # Reduce fixed producer-order bias on equal logits.
         order=np.random.default_rng(generation).permutation(len(rows))
         rows=[rows[i] for i in order]
-        x,claims=features([r[2] for r in rows],v,tracks,self.step)
+        x,claims=features([r[2] for r in rows],v,tracks,self.step,legacy)
         fb=torch.tensor([feedback],dtype=torch.float32)
         if fb.shape!=(1,2) or not all(torch.isfinite(k).all() for k in (x,claims,fb)):raise ValueError('M11 input')
         mask=torch.tensor([[bool(valid(p)) for _,_,p in rows]],dtype=torch.bool)
+        base=mask.clone()
+        original=x.clone()
+        self.diagnostics=None
         self.world_veto=[]
         if world is not None:
             for j,(tag,i,_) in enumerate(rows):
+                # Expected unobstructed fraction of projected 2s clearance.
+                if not legacy:x[0,j,2]*=float(1.-max(world[tag,i][:4]))
                 if max(world[tag,i])>=.5:
                     mask[0,j]=False
                     self.world_veto.append([tag,i])
+        if diagnose:
+            from scoring import audit
+            self.diagnostics=audit(self.net,rows,x,mask,claims,fb,self.hidden,world,base,original)
         events=[]
         self.last=generation
         while mask.any():
@@ -145,11 +156,23 @@ class Selector:
             receipt=Selection(generation,tag,i,path.astype('<f8').tobytes(),tuple(out['action'][0].tolist()))
             after=refine(receipt)
             original=receipt.raw()
+            # A single positive scale preserves relative knot signs and the selected manoeuvre.
+            # Evaluate displacement over the complete horizon, never just action[0].
+            offset=after[:,:2]-original[:,:2]
+            mse=float(np.square(offset).sum(1).mean())
+            peak=float(np.linalg.norm(offset,axis=1).max())
+            scale=min(1.,.35/max(peak,1e-9))
+            if scale<1.:
+                from dataclasses import replace
+                after=refine(replace(receipt,action=tuple(scale*d for d in receipt.action)))
             refined=bool(guardian(original,after.copy()))
             accept=refined or bool(guardian(original,original))
             events.append(dict(source=tag,index=i,remaining=int(mask.sum()),accepted=accept,
-                               receipt=receipt.digest,refined=refined,raw_rechecked=not refined,
+                               receipt=receipt.digest,delta_mse=mse,peak_m=peak,residual_scale=scale,refined=refined,raw_rechecked=not refined,
                                dy_max=float(np.max(abs(after[:,1]-original[:,1])))))
+            if diagnose:
+                from scoring import evaluate
+                events[-1]['residual']=evaluate(receipt,refine)
             if accept:
                 self.hidden=out['next_hidden'].clone()
                 self.step+=1

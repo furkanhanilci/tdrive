@@ -214,3 +214,23 @@ def test_world_binding_and_no_geometry_bypass():
     assert agent.hidden is None and len(agent.world_veto)==18
     pool[0][0,0]+=.00001
     with pytest.raises(ValueError):validate_response(row,8,pools,[])
+
+def test_eight_knot_scoring():
+    from scoring import evaluate
+    from astra_policy import Selection
+    raw=np.c_[np.arange(1,9)*5,np.zeros((8,2))].astype('<f8')
+    for j in range(8):
+        r=Selection(7,'flow',3,raw.tobytes(),tuple(.25 if i==j else 0. for i in range(8)))
+        result=evaluate(r,refine)
+        assert result['all_mse']>0 and result['removed_delta'][j]>0
+        if j:assert result['first_only_mse']==0
+
+def test_profile_scale_and_audit():
+    from astra_policy import features
+    v=10.
+    paths=[np.c_[np.arange(1,9)*5*r,np.zeros((8,2))] for r in [1.25,1.1,1.,.75,.55,.2]]
+    x,_=features(paths,v,[],0)
+    assert np.allclose(x[0,:,4],[0.,0.,0.,.2,.4,.8])
+    s=Selector()
+    p,ev=call(s)
+    assert ev[-1]['delta_mse']>0 and ev[-1]['dy_max']<=.35+1e-8
