@@ -1,5 +1,5 @@
 from __future__ import annotations
-import os,math,random
+import os,math,random,time
 import carla
 import numpy as np
 
@@ -22,6 +22,25 @@ def sync(w):
     w.apply_settings(s)
     return w
 
+def ready(c,town,timeout=20.):
+    deadline=time.monotonic()+timeout
+    seen=[]
+    while True:
+        w=c.get_world()
+        current=w.get_map().name.split("/")[-1]
+        s=w.get_settings()
+        if (current==town and s.synchronous_mode and not s.no_rendering_mode
+                and abs((s.fixed_delta_seconds or 0)-.05)<1e-6
+                and s.substepping and s.max_substeps*s.max_substep_delta_time>=.049999):
+            return w
+        if not seen or current!=seen[-1]:
+            seen.append(current)
+            print("map not ready",current,"expected",town,flush=True)
+        if time.monotonic()>=deadline:
+            raise TimeoutError(("map or physics settings",town,seen))
+        time.sleep(.1)
+
+
 def prepare(c,town,seed,reload=True):
     random.seed(seed)
     np.random.seed(seed)
@@ -29,10 +48,7 @@ def prepare(c,town,seed,reload=True):
     if w.get_map().name.split("/")[-1]!=town:
         w=c.load_world(town,False)
     elif reload:w=c.reload_world(False)
-    s=w.get_settings()
-    assert w.get_map().name.split("/")[-1]==town
-    assert s.synchronous_mode and not s.no_rendering_mode and abs(s.fixed_delta_seconds-.05)<1e-6
-    assert s.substepping and s.max_substeps*s.max_substep_delta_time>=.049999
+    w=ready(c,town)
     w.set_pedestrians_seed(seed)
     w.set_weather(carla.WeatherParameters.ClearNoon)
     w.reset_all_traffic_lights()
