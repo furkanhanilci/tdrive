@@ -1,6 +1,6 @@
 # τDRIVE V4-Astra · Deney dalı
 
-[Onaylı tasarım](docs/research/current_phase/v4_onay/README.md) · [Faz 1 ölçümleri ve açıklar](reports/astra/README.md) · [Yeniden çalıştırma](ASTRA_RUNBOOK.md)
+[Onaylı tasarım](docs/research/current_phase/v4_onay/README.md) · [Canlı tek karar sınaması](reports/astra/INTEGRATION.md) · [Faz 1 ölçümleri ve açıklar](reports/astra/README.md) · [Yeniden çalıştırma](ASTRA_RUNBOOK.md)
 
 Sürüm dondurulmadı. Önceki çalıştırma komutları tarihsel profillere aittir.
 

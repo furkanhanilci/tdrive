@@ -90,3 +90,17 @@ class Transfer(Servo):
                        needed_jerk=required,requested_limit=jerk,tracking=self.residual)
         self.left-=1
         return u
+
+    def handoff(self,v,a,gear,want,pitch,emergency):
+        """First tick after test-bench acceleration. Match realised torque at transfer."""
+        if emergency or self.u<=0 or self.recovery:
+            return self.step(v,a,gear,want,pitch,emergency)
+        from actuator import reference
+        coast=-.227*v-.04-9.81*math.sin(math.radians(pitch))
+        gain=(a-coast)/self.u
+        if not math.isfinite(gain) or gain<=0:raise ValueError('unobserved propulsion gain')
+        self.gear=gear
+        self.mask=3
+        self.ref=reference(a,want,v,a)
+        self.u=sat(self.u+(self.ref-a)/gain,0.,1.)
+        return self.u

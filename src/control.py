@@ -37,15 +37,17 @@ class Writer:
         self.w=m15.Writer(guardian=self.g,calibration=m15.Calibration(.55,3.5,6.5),clock_ns=time.monotonic_ns,
                     current_cycle=lambda:self.c,split='carla',source_version='v3',mode='return')
         self.number=0
-    def send(self,n,t,cmd,primary):
+    def send(self,n,t,cmd,primary,*,receipt=None,gen_id=None):
         if n!=self.number:raise ValueError('out-of-order command')
         self.number+=1
-        t=time.monotonic_ns()
+        now=time.monotonic_ns()
+        t=now if receipt is None else t
+        generation=n if gen_id is None else gen_id
         ratio=3 if os.getenv('ASTRA_GEAR')=='pilot3' else None
-        ref=f'checked:{n}:{ratio}'
-        self.c=m22.Cycle(self.g,n,n,t,t+49_000_000,t+50_000_000,ref,ref)
-        val=m22.ControlResult(n,ref,tuple(map(float,cmd)),t,True)
-        auth=m22.authorize(self.c,val if primary else None,t,m22.Evidence(True,None if primary else val))
+        ref=f'checked:{n}:{ratio}:{receipt}'
+        self.c=m22.Cycle(self.g,n,generation,t,t+49_000_000,t+50_000_000,ref,ref)
+        val=m22.ControlResult(generation,ref,tuple(map(float,cmd)),now,True)
+        auth=m22.authorize(self.c,val if primary else None,now,m22.Evidence(True,None if primary else val))
         w=self.w.write_once(auth,auth.command,self.c)
         return dict(cmd=w.sent,accepted=w.accepted,source=auth.source,token=w.token,issued=auth.issued_ns,
                     written=w.time_ns,reason=w.reason,seq=n,ratio=ratio)

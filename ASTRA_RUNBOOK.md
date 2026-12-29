@@ -32,3 +32,21 @@ CUDA_VISIBLE_DEVICES='' "$PY" scripts/policy_replay.py "reports/astra/$N"
 Ölçüm tamamlanınca GPU işçileri çıkar, işlem kimlikleri aygıt listesinden kaybolmadan sonraki model başlamaz. İlk terminalde V4 simülasyonunu kapatın. Çevrimdışı M03 kıyası ancak simülatör kapalıyken tekil olarak yapılır. `"$PY" scripts/astra_probe.py internvl` tek kontrol karesinde sınıflandırma maliyeti ölçer. Kontrolcü veya MAP_FREE sürüşü başlatmaz.
 
 Kaynak taraması için `python3 scripts/preflight.py HEAD` kullanılır. [Ölçüm sınırları](reports/astra/README.md) ve [mühendislik kararları](docs/research/current_phase/astra_phase1.md) sonuçlarla birlikte okunmalıdır.
+
+## Tek kare müdahalesi
+
+İş istasyonunda aynı 28940 süreci, boş profil kilidi ve diğer GPU işçilerinin çıkışı gerekir. Bu deneyi yukarıdaki CARLA terminali açıkken çalıştırın. Komut geometri veya fizik vetosunda başarısız olur. Başarısızlık halinde başka sürücüye geçmez.
+
+```bash
+source scripts/env
+gcc -O3 -fPIC -shared history/urban_v2/profile/outputs/v2/compiled/steer.c -lm -o .local/steer.so
+W=$(pgrep -f '^/.*CarlaUE4-Linux-Shipping .*carla-rpc-port=28940 ')
+test "$(wc -w <<< "$W")" = 1
+N="reports/astra/live_$(date +%s)"
+CUDA_VISIBLE_DEVICES="" "$CPY" -u scripts/live_tick.py "$W" "$N"
+"$PY" scripts/joint_summary.py "$N"
+```
+
+Başlangıçta tek yazıcıdan sabit 0,55 gazla otomatik viteste 11,8 m/s test başlangıcına ulaşılır. Bu bölüm planlama başarısı olarak ölçülmez. Son dört kamera anı, 16 geçmiş ego durumu ve radar kullanılır. Tek test komutu için simülasyon saati bekler. Başlatma, ısınma, aynı karede birden fazla süre ölçümü, işçi kapanışı, disk ve IPC zamanı toplam duvar süresinde bulunur. P0 profili için tazelik simülasyon zamanıdır. Gerçek zamanlı sürüş komutu veya P3 ölçümü değildir.
+
+Tek müdahalenin çıktı denetimi için aynı kabukta `CUDA_VISIBLE_DEVICES="" "$PY" scripts/audit_tick.py "$N"` çalıştırılır. Python assert denetimleri açık olmalıdır.

@@ -1,0 +1,8 @@
+initialized 4695 162 11.813717256134872 automatic gear 3
+CARLA readback 4696 4695 (0.6900000000000001, 0.0005241180584868943, 0.0) 0.550000011920929 0.0 0.0
+Traceback (most recent call last):
+  File "scripts/live_tick.py", line 77, in <module>
+    try:intervention(w,items,sys.argv[1],Path(sys.argv[2]))
+  File "scripts/live_tick.py", line 67, in intervention
+    if not matched:raise RuntimeError('actuator mismatch')
+RuntimeError: actuator mismatch

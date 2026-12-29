@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "scripts/command_lag.py", line 29, in <module>
+    reply=client.apply_batch_sync([carla.command.ApplyVehicleControl(ego.id,cmd)],mode=='batch_tick')
+RuntimeError: time-out of 40000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:28940

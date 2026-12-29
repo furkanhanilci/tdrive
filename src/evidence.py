@@ -1,5 +1,7 @@
 """Causal four-frame M05 feature interface. Body y is right, NAVSIM y is left."""
 import numpy as np
+import os
+from pathlib import Path
 
 def encode(history):
     if len(history)!=4 or not np.all(np.diff([h[0] for h in history])==10):
@@ -31,7 +33,7 @@ def from_capture(detector):
     tracker=Tracker()
     history=[]
     for age in (30,20,10,0):
-        with np.load(f'.local/scene_occluded_ped_{age}.npz') as snap:
+        with np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/f'scene_occluded_ped_{age}.npz') as snap:
             frame=int(snap['frame'])
             raw=snap['radar'].tobytes()
             h=snap['hist'][-1]

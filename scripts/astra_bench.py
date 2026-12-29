@@ -6,7 +6,7 @@ import torch
 from PIL import Image
 
 base=Path('../tdrive/outputs/v2/vision')
-def build(tag,imgs,dtype):
+def build(tag,imgs,dtype,prompts=None):
     if tag.startswith('ssd'):
         import torchvision
         model=torchvision.models.detection.ssdlite320_mobilenet_v3_large(weights=None,weights_backbone=None,score_thresh=.12,topk_candidates=100)
@@ -20,7 +20,7 @@ def build(tag,imgs,dtype):
         from transformers import Sam2Model, Sam2Processor
         model=Sam2Model.from_pretrained('.local/sam',dtype=dtype)
         proc=Sam2Processor.from_pretrained('.local/sam')
-        inputs=proc(images=imgs,input_boxes=[[[70.,40.,310.,190.]] for _ in imgs],return_tensors='pt')
+        inputs=proc(images=imgs,input_boxes=prompts,return_tensors='pt')
         inputs={k:v for k,v in inputs.items() if k in ('pixel_values','input_boxes')}
         def forward(x):return model(**x,multimask_output=False).pred_masks
     elif tag=='dino':
@@ -43,6 +43,22 @@ def build(tag,imgs,dtype):
     x={k:v.pin_memory().to(device='cuda',dtype=dtype if v.is_floating_point() else v.dtype,non_blocking=True) for k,v in inputs.items()}
     def evaluate():
         return forward(x)
+    if tag=='dino':
+        def boxes():
+            output=model(**x)
+            results=proc.post_process_grounded_object_detection(output,x['input_ids'],threshold=.25,text_threshold=.2,
+                target_sizes=[(img.height,img.width) for img in imgs])
+            prompts=[]
+            labels=[]
+            for result,im in zip(results,imgs):
+                order=result['scores'].argsort(descending=True)[:4].tolist()
+                b=[result['boxes'][i].float().tolist() for i in order]
+                labels.append([result['text_labels'][i] for i in order])
+                # Padding is excluded before any semantic projection.
+                b.extend([[0.,0.,1.,1.] for _ in range(4-len(order))])
+                prompts.append(b)
+            return prompts,labels
+        evaluate.boxes=boxes
     if tag=='rtdetr':
         def detect(img):
             im=Image.fromarray(img[:,:,2::-1].copy())
@@ -68,7 +84,7 @@ def semantic(dtype,detector):
     with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
         (v,e),tracks=from_capture(detector)
     a,b=[((torch.from_numpy(x)-ck[k+'_mean'])/ck[k+'_std']).to('cuda',dtype) for x,k in ((v,'vh'),(e,'eg'))]
-    log(tracks=tracks,frame=int(np.load('.local/scene_occluded_ped_0.npz')['frame']))
+    log(tracks=tracks,frame=int(np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')['frame']))
     return lambda:cls(head(a,b).horizon_tokens)
 
 def log(**info):
@@ -92,7 +108,7 @@ def measure(tag,fn,iterations=12,device=0):
 @torch.inference_mode()
 def vision():
     if os.environ['CUDA_VISIBLE_DEVICES']!='1':raise RuntimeError('GPU1 required')
-    data=np.load('.local/scene_occluded_ped_0.npz')
+    data=np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')
     imgs=[Image.fromarray(data[f'arr_{i}'][:,:,2::-1].copy()) for i in range(6)]
     stack={}
     failed=[]
@@ -100,10 +116,23 @@ def vision():
     for tag in ('rtdetr','depth','ssd','dino','sam2','m05'):
         dtype=torch.bfloat16
         try:
-            stack[tag]=semantic(dtype,stack["rtdetr"].detect) if tag=='m05' else build(tag,imgs,dtype)
+            prompts=None
+            if tag=='sam2':
+                with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
+                    prompts,labels=stack['dino'].boxes()
+                log(frame=int(data['frame']),grounding=labels)
+            stack[tag]=semantic(dtype,stack["rtdetr"].detect) if tag=='m05' else build(tag,imgs,dtype,prompts)
             with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
                 res=measure(tag,stack[tag])
-                if tag=='m05':log(horizons=res[0].float().softmax(-1).tolist())
+                if tag=='depth':depths=res.float().cpu().numpy()
+                if tag=='sam2':
+                    from surround import MOUNTS,align,fuse
+                    masks=res[:,:,0].float().cpu().numpy()
+                    valid={name:(masks[i,:len(labels[i])]>0).any(0) for i,name in enumerate(MOUNTS)}
+                    cal=align(depths[0],data['radar'].tobytes())
+                    support,inst,stats=fuse(dict(zip(MOUNTS,depths)),valid,cal['scale'] or 1.)
+                    log(frame=int(data['frame']),bev=stats,calibration=cal)
+                if tag=='m05':log(frame=int(data['frame']),horizons=res[0].float().softmax(-1).tolist())
         except Exception as exc:
             import traceback
             traceback.print_exc()

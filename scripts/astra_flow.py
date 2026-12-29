@@ -3,6 +3,8 @@ from pathlib import Path
 import sys
 import torch
 import numpy as np
+import os
+
 from PIL import Image
 from astra_bench import measure,log,barrier,finish
 root=Path('../tdrive').resolve()
@@ -11,7 +13,7 @@ from qwen_drive import InferenceMode,QwenDriveForPlanning
 from qwen_drive.scene import CAMERA_VIEWS,CameraFrame,DrivingScene
 
 def scene():
-    clips=[np.load(f'.local/scene_occluded_ped_{t}.npz') for t in (30,20,10,0)]
+    clips=[np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/f'scene_occluded_ped_{t}.npz') for t in (30,20,10,0)]
     h=clips[-1]['hist']
     if not np.array_equal(np.diff([x['frame'] for x in clips]),[10]*3) or h.shape!=(16,7):raise ValueError('time')
     c,s=np.cos(h[-1,2]),np.sin(h[-1,2])

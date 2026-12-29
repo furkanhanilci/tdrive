@@ -12,7 +12,7 @@ def run(planning):
     model,tok,head,dtype=load('cuda:1' if planning else None)
     for obj in (model,head):
         if obj is not None and any(p.dtype!=torch.bfloat16 for p in obj.parameters()):raise ValueError('dtype')
-    data=np.load('.local/scene_occluded_ped_0.npz')
+    data=np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')
     frame=int(data['frame'])
     transform=build_transform(448)
     images=torch.stack([transform(Image.fromarray(data[f'arr_{i}'][:,:,2::-1].copy())) for i in (0,1,2)]).to('cuda:0',torch.bfloat16)

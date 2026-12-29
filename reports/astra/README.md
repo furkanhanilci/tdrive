@@ -1,4 +1,5 @@
 # V4-Astra · Faz 1 deneyleri
+[Sonraki canlı tek karar denetimi ve modül kapsamı](INTEGRATION.md)
 
 **Durum 29 Aralık 2026 — Ara kesit, dondurma yok.** [Onaylı mimari](../../docs/research/current_phase/v4_onay/README.md) ve önceki urban_v2, V3 kanıtları tarihsel kaynaklar. Bu dizindeki deneyler önceki başarı iddialarını yeni sürüme taşımaz. CARLA simülasyonu dışında kullanım için doğrulanmadı.
 

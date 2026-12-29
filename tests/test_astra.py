@@ -30,7 +30,9 @@ def test_single():
     with pytest.raises(ValueError):Profile({'carla','flow'},True)
     with pytest.raises(ValueError):Profile({'flow','dit'},True)
 
-def test_process_cleanup():
+def test_process_cleanup(monkeypatch,tmp_path):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path/".local").mkdir()
     with patch('residency.inventory',side_effect=[{}, {42:'vlm'},{}]) as inv:
         with pytest.raises(ValueError):
             with exclusive():raise ValueError('failed')
@@ -124,3 +126,77 @@ def test_regimes():
     overall,nominal,brk,release=list(metrics(d))
     assert brk[1]==2 and release[1]==21 and overall[1]==26 and nominal[1]==3
     assert overall[2]==1.
+
+def test_surround_axes():
+    from surround import backproject
+    # optical centre and right displacement
+    x,y,z=backproject('rear',192,108,10,216,384)
+    assert np.allclose([x,y,z],[-12.,0,1.6])
+    assert backproject('front_left',192,108,10,216,384)[1]<0
+    assert backproject('front_right',192,108,10,216,384)[1]>0
+    assert backproject('front',250,120,10,216,384)[1]>0
+
+def test_six_view():
+    from surround import MOUNTS,fuse
+    inputs={name:np.ones((54,96))*5. for name in MOUNTS}
+    masks={name:np.full((54,96),name=='rear') for name in MOUNTS}
+    support,ground,stats=fuse(inputs,masks)
+    assert all(stats['views'].values()) and ground.any()
+    assert set(np.unique(ground))=={0,8}
+    del inputs['rear']
+    with pytest.raises(ValueError):fuse(inputs,masks)
+
+def test_depth_scale():
+    from surround import align
+    d=np.full((216,384),5.)
+    raw=np.array([[0,0,0,8.4]]*8,dtype='f').tobytes()
+    result=align(d,raw)
+    assert abs(result['scale']-2)<1e-5 and result['aligned_mae']<1e-5
+    assert align(d,b'')['scale'] is None
+
+def test_m15_receipt(monkeypatch):
+    import time
+    monkeypatch.delenv('ASTRA_GEAR',raising=False)
+    w=Writer('audit')
+    sent=w.send(0,time.monotonic_ns(),(.1,0.,0.),True,receipt='candidate',gen_id=1234)
+    auth=w.g.get_decision(0)
+    assert sent['accepted'] and auth.generation==1234 and auth.reference.endswith(':candidate')
+    assert sent['ratio'] is None
+
+def test_adversarial_mask():
+    agent=Selector()
+    def reject(*_):return False
+    _,events=call(agent,gate=reject)
+    assert len({row['receipt'] for row in events})==18 and all(row['raw_rechecked'] for row in events)
+    assert agent.step==0
+
+def test_identified_pedal_handoff():
+    for a in (1.,2.5,3.):
+        s=Transfer()
+        s.u=.55
+        assert 0<s.handoff(12.,a,3,-4.,0.,False)<.55
+        assert s.handoff(12.,a,3,3.,0.,True)==-.95
+
+def test_observed_actuator_chain(tmp_path):
+    import json,shutil
+    from audit_tick import verify
+    archive=Path('reports/astra/live3')
+    shutil.copytree(archive,tmp_path/'copy')
+    assert verify(tmp_path/'copy')['readback']
+    file=tmp_path/'copy'/'intervention.json'
+    r=json.loads(file.read_text())
+    r['actual'][0]=.55
+    file.write_text(json.dumps(r))
+    with pytest.raises(AssertionError):verify(tmp_path/'copy')
+
+def test_sensor_module_cannot_import_carla():
+    import ast
+    for stem in ('evidence','surround','astra_policy','release','frame_bus'):
+        tree=ast.parse(Path('src',stem+'.py').read_text())
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Import):
+                assert all(x.name.split('.')[0]!='carla' for x in node.names)
+            if isinstance(node,ast.ImportFrom):
+                assert (node.module or '').split('.')[0]!='carla'
+            if isinstance(node,ast.Attribute):
+                assert node.attr not in {'get_map','get_waypoint','get_traffic_light','get_traffic_light_state','get_actors'}

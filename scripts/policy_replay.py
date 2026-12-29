@@ -2,6 +2,8 @@
 import json,sys,time
 from pathlib import Path
 import numpy as np
+import os
+
 from astra_policy import Evidence,Selector,geometry,semantic_risk
 from mapfree import occupancy,Corridor
 
@@ -13,10 +15,11 @@ def extract(folder,field):
                 if field in row:return row
     raise ValueError('missing '+field)
 
-def exercise(folder):
-    obs=np.load('.local/scene_occluded_ped_0.npz')
+def exercise(folder,live=False):
+    obs=np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')
     frame=int(obs['frame'])
     by={k:extract(folder,k) for k in ('flow','dit','scores','tracks','horizons')}
+    if live and any('frame' not in row for row in by.values()):raise ValueError('unstamped output')
     if any(int(row['frame'])!=frame for row in by.values() if 'frame' in row):raise ValueError('misaligned')
     speed=float(np.linalg.norm(obs['hist'][-1,3:5]))
     tracks=by['tracks']['tracks']
@@ -33,7 +36,30 @@ def exercise(folder):
     agent=Selector()
     t=time.monotonic_ns()
     path,events=agent.select(packets,frame,frame*50,speed,tracks,[0.,0.],screen,guard)
-    print(json.dumps(dict(scope='replay_geometry_only',frame=frame,v=speed,tracks=len(tracks),occ=occ,
+    payload=dict(scope='replay_geometry_only',frame=frame,v=speed,tracks=len(tracks),occ=occ,
                           lane=bool(detected),state=state,risk=risk,attempts=events,
-                          elapsed_ms=(time.monotonic_ns()-t)/1e6,path=path.tolist() if path is not None else None)))
-if __name__=='__main__':exercise(Path(sys.argv[1]))
+                          elapsed_ms=(time.monotonic_ns()-t)/1e6,path=path.tolist() if path is not None else None)
+    if live:
+        if path is None:raise RuntimeError('M11 abstained')
+        from dynamics import Lateral,local_path
+        from release import Transfer
+        from control import hazards
+        roadpath=local_path(road,[0.,0.,0.])
+        lane=local_path(np.vstack(([0.,0.],path[:,:2])),[0.,0.,0.])
+        lateral=Lateral()
+        servo=Transfer()
+        servo.u=float(obs['last_u'])
+        servo.ref=float(obs['a'])
+        gate_start=time.monotonic_ns()
+        gap,lead,_,_,_=hazards(tracks,roadpath,speed,True)
+        want=2*(path[1,0]-speed)
+        steer,delta=lateral.command(lane,speed,float(obs['vy']),float(obs['r']),0.,want,False)
+        emergency=bool(gap<max(.8,.25*speed+(speed**2-lead**2)/11.+.65))
+        ay=speed**2*np.tan(delta)/2.86
+        if not emergency and ((ay/3.2)**2+(want/(3.5 if want>=0 else 6.5))**2>1 or not detected):
+            raise RuntimeError(('physical or road veto',float(ay),want,detected))
+        u=servo.handoff(speed,float(obs['a']),int(obs['gear']),want,float(obs['pitch']),emergency)
+        payload.update(scope='single_sim_tick',want=want,ax_measured=float(obs['a']),ax_ref=servo.ref,gate_start=gate_start,emergency=emergency,
+                       reference=events[-1]['receipt'],cmd=[max(u,0.),steer,max(-u,0.)])
+    print(json.dumps(payload))
+if __name__=='__main__':exercise(Path(sys.argv[1]),live="--live" in sys.argv)
