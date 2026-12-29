@@ -104,7 +104,7 @@ Tablodaki durum tek simülasyon müdahalesinde görülebilen en ileri aşamadır
 
 Her satırdaki ilk iki alan hedef ve kaynaktır. **R** eski kod veya tasarım, **A** bağımsız araştırma. Kaynak, parametre, lisans ve harici deneyler [dosyada](DEEP_RESEARCH_DOSSIER.md). L1 ana sözleşme korunabilirse konfigürasyonla değişimdir. Gösterilen adlar gelecekteki bayraklardır. L2, tam olarak `exp/<satırdaki-ad>` dalıdır. Hiçbir bayrak veya aday bu sürümde çalıştırılmadı.
 
-Bellek hücresindeki G0/G1 sayıları GiB cinsinden **planlama payı**, alt sınır yazıyorsa yalnız iki baytlık ağırlık hesabıdır. C, CPU üzerinde sıfır ek VRAM anlamına gelir. Hızlı yol ek maliyet hedefi tüm GPU adaylarında sıfır bloklama, C adaylarında belirtilen ms. Kart başına en yüksek kullanım, kullanım süresi, CPU çekişmesi ve uçtan uca yaş yeniden ölçülecek. Maliyet S bir dönüştürücü ve kalibrasyon, M iki veya üç arayüz ve hedefli uyarlama, L çoklu işçi/değişen temsil ve ayrıca eğitim doğrulamasıdır.
+Bellek hücresindeki G0/G1 sayıları MiB cinsinden **planlama payı**, alt sınır yazıyorsa yalnız iki baytlık ağırlık hesabıdır. C, CPU üzerinde sıfır ek VRAM anlamına gelir. Hızlı yol ek maliyet hedefi tüm GPU adaylarında sıfır bloklama, C adaylarında belirtilen ms. Kart başına en yüksek kullanım, kullanım süresi, CPU çekişmesi ve uçtan uca yaş yeniden ölçülecek. Maliyet S bir dönüştürücü ve kalibrasyon, M iki veya üç arayüz ve hedefli uyarlama, L çoklu işçi/değişen temsil ve ayrıca eğitim doğrulamasıdır.
 
 **Tüm satırlar için ek terfi şartı** aynı manifest ve eşli küme güven aralığında birincil farkın %95 aralığı yararlı yönde sıfırı dışlamalı, çoklu denemede Holm düzeltmesi geçmeli, güvenlik ve genel dağılım gerilememelidir. OOM, kuantizasyon, ikili M03, sızıntı, tek yazıcı ihlali, fizik ihlali, gereksiz pasiflik veya hızlı P95 >25 ms doğrudan ret. Eşleşmemiş örnekler eksik raporlanır. R1 önceki kayıtlı profil ve ağırlık özetine geri dönüp tek işçiyi temiz başlatır. R2 deneme ağacını ayırır, temel commit ve aynı girdide tekrar doğrular. Bellek veya veri eksikliği başarı hanesine yazılmaz.
 
@@ -114,16 +114,16 @@ Bellek hücresindeki G0/G1 sayıları GiB cinsinden **planlama payı**, alt sın
 
 | Hedef ve aday | Köken | Beklenen kazanç | Yol ve arayüz | Pay | Birincil A/B | Risk ve dönüş | İş | Öncelik |
 |---|---|---|---|---|---|---|---|---|
-| TXT YOLO-World | A | Metin önbelleğiyle daha erken ince nesne | L1 ov_backend, astra_bench.py sınıf→etiket ve özgün kutu | G1 2 | Eşit FP'de 35 m geri çağırma ↑ | Sözlük kayması R1 | M | P1 |
-| TXT YOLOE | A | Görsel ipucu ile sıra dışı engel | L2 perception-yoloe, referans maskesi yalnız geçmiş kareden | G1 3 | Yeni cisim ilk tespit süresi ↓ | Referans sızıntısı R2 | M | P2 |
-| SAM EfficientTAM | R | Maske yenileme ve süreklilik | L1 mask_backend, mask_link.py track→hafıza, süre aşımında sil | G1 2 | AssA ↑ ve olay P95 ↓ | Kimlik kirlenmesi R1 | M | P0 |
-| SAM FastSAM | R | Düşük gecikmeli kutu→maske | L1 mask_backend, görüntü ölçeğini tersle ve aynı ROI | G1 2 | Mask IoU ↑ veya aynı IoU'da yaş ↓ | İnce sınır kaybı R1 | S | P2 |
-| DET RT-DETR + SSDLite eşleme | R | Uzak küçük nesne ve yinelenen kutu kontrolü | L1 det_join, evidence.py aynı sınıfta ölçüm kovaryansı ile ağırlık öğren | G1 2 | 35–60 m yaya AP ↑ | Yanlış birleşme R1 | M | P0 |
-| FUS TacoDepth | A | Ölçek ötesinde piksel düzeltmesi | L2 depth-taco, surround.py radar zaman/kamera matrisi ve geçersiz dönüş maskesi | G1 3 | Ayrı kare medyan ve P95 MAE ↓ | Radar yoğunluğu kayması R2 | L | P1 |
-| PAIR FoundationStereo | R | Örtüşen görüşlerde bağımsız menzil | L2 depth-stereo, epipolar doğrultma ve ileri geri fark | G1 5 | 20–60 m menzil P95 ↓ | Ortak taban yoksa elenir R2 | L | P2 |
+| TXT YOLO-World | A | Metin önbelleğiyle daha erken ince nesne | L1 ov_backend, astra_bench.py sınıf→etiket ve özgün kutu | G1 2048 MiB | Eşit FP'de 35 m geri çağırma ↑ | Sözlük kayması R1 | M | P1 |
+| TXT YOLOE | A | Görsel ipucu ile sıra dışı engel | L2 perception-yoloe, referans maskesi yalnız geçmiş kareden | G1 3072 MiB | Yeni cisim ilk tespit süresi ↓ | Referans sızıntısı R2 | M | P2 |
+| SAM EfficientTAM | R | Maske yenileme ve süreklilik | L1 mask_backend, mask_link.py track→hafıza, süre aşımında sil | G1 2048 MiB | AssA ↑ ve olay P95 ↓ | Kimlik kirlenmesi R1 | M | P0 |
+| SAM FastSAM | R | Düşük gecikmeli kutu→maske | L1 mask_backend, görüntü ölçeğini tersle ve aynı ROI | G1 2048 MiB | Mask IoU ↑ veya aynı IoU'da yaş ↓ | İnce sınır kaybı R1 | S | P2 |
+| DET RT-DETR + SSDLite eşleme | R | Uzak küçük nesne ve yinelenen kutu kontrolü | L1 det_join, evidence.py aynı sınıfta ölçüm kovaryansı ile ağırlık öğren | G1 2048 MiB | 35–60 m yaya AP ↑ | Yanlış birleşme R1 | M | P0 |
+| FUS TacoDepth | A | Ölçek ötesinde piksel düzeltmesi | L2 depth-taco, surround.py radar zaman/kamera matrisi ve geçersiz dönüş maskesi | G1 3072 MiB | Ayrı kare medyan ve P95 MAE ↓ | Radar yoğunluğu kayması R2 | L | P1 |
+| PAIR FoundationStereo | R | Örtüşen görüşlerde bağımsız menzil | L2 depth-stereo, epipolar doğrultma ve ileri geri fark | G1 5120 MiB | 20–60 m menzil P95 ↓ | Ortak taban yoksa elenir R2 | L | P2 |
 | MOT OC-SORT + görünüm | A | Kayıp sonrası kimlik | L1 association, vision.py poz telafisinden sonra geçmiş gözlem, görünüm vektörü | C 1 ms | IDSW/km ↓, HOTA ↑ | Uzun kayıp R1 | M | P0 |
-| BEV StreamPETR | R | Zamanlar arası 3B hafıza | L2 bev-stream, ego SE(3), altı kamera K ve maskeler → iz sorguları | G1 5 | Kameralar arası IDF1 ↑ | Eğitim rig farkı R2 | L | P1 |
-| BEV SparseDrive | A | Seyrek sahne ve etkileşim | L2 bev-sparse, iz tokenlarını M10 için distile et, planlayıcıyı alma | G1 5 | Örtülü yaya ilk tespit mesafesi ↑ | Ortak eğitim bağımlılığı R2 | L | P2 |
+| BEV StreamPETR | R | Zamanlar arası 3B hafıza | L2 bev-stream, ego SE(3), altı kamera K ve maskeler → iz sorguları | G1 5120 MiB | Kameralar arası IDF1 ↑ | Eğitim rig farkı R2 | L | P1 |
+| BEV SparseDrive | A | Seyrek sahne ve etkileşim | L2 bev-sparse, iz tokenlarını M10 için distile et, planlayıcıyı alma | G1 5120 MiB | Örtülü yaya ilk tespit mesafesi ↑ | Ortak eğitim bağımlılığı R2 | L | P2 |
 
 ### 2 · Anlam ve çelişki
 
@@ -131,15 +131,15 @@ Mevcut M03 sorgusu tek ön görüntü ile kuyrukta yanıldı. M06'ya kaynak, yö
 
 | Hedef ve aday | Köken | Beklenen kazanç | Yol ve arayüz | Pay | Birincil A/B | Risk ve dönüş | İş | Öncelik |
 |---|---|---|---|---|---|---|---|---|
-| M03 InternVL zamanlı | R | Gözlenen hareketi kullan | L1 prompt_history, astra_intern.py t−0,5 ve t, aynı token sınırı | G0 5 | Yanlış açık ↓ | İstem sapması R1 | S | P0 |
-| M03 Gemma 4 E2B | R | Görsel muhakeme ve kısa çıktı | L2 vlm-e2b, tek kodlayıcıdan M08 gizli durumuna öğrenilmiş projeksiyon | G0 10,62 alt tahmin | Makro F1 ↑ | Flow ile alan az R2 | L | P1 |
-| M03 Gemma 4 E4B | R | Muhakeme tavanı | L2 vlm-e4b, önce yalnız çevrimdışı ölç | G0 16,67 tahmin | Kritik hata ↓ | Birlikte yerleşim hesabı geçmiyor R2 | L | P2 |
-| M03 Gemma 3 4B | A | Daha küçük görsel bağlam | L2 vlm-g3, çözünürlük→token ve M08 damıtma | G0 ≥7,45 nominal | Kategori dengeli isabet ↑ | İşlemci uyumsuzluğu R2 | L | P1 |
-| M03 PaliGemma 2 3B | A | Küçük uzman sınıflandırıcı | L2 vlm-pali, altı alan etiketli uyarlama | G0 ≥5,59 nominal | Park/kuyruk F1 ↑ | Sıfır atış sohbet beklenmez R2 | L | P2 |
-| M03 Qwen2.5-VL 3B | R | Görsel konum ve niyet | L2 vlm-q25, ROI→track ve resampler | G0 ≥5,59 nominal | Tehlikeli OPEN ↓ | Lisans ve token sayısı R2 | L | P1 |
-| M03 Qwen3-VL 2B | R | Bağlam maliyeti | L2 vlm-q3, aynı altı alan ve görsel projeksiyon | G0 ≥3,73 nominal | Aynı F1'de P95 ↓ | Küçük nesne kaybı R2 | M | P2 |
-| M03 LLaVA-OneVision 0.5B | A | Çoklu görüntü tabanı | L1 offline_vlm, intent_json.parse ve aynı alan maskesi | G0 ≥0,93 nominal | Şema geçerliliği ve TTFT | Küçük dil kapasitesi R1 | M | P2 |
-| M03 Qwen-Drive VQA | R | Flow ile kodlayıcı paylaşımı | L2 vlm-qdrive, tek hizmette ayrı sorgu başları, DiT temsil testi | G0 13 toplam hedef | F1 ↑ ve kart tepesi ↓ | M07 kuyruk çekişmesi R2 | L | P1 |
+| M03 InternVL zamanlı | R | Gözlenen hareketi kullan | L1 prompt_history, astra_intern.py t−0,5 ve t, aynı token sınırı | G0 5120 MiB | Yanlış açık ↓ | İstem sapması R1 | S | P0 |
+| M03 Gemma 4 E2B | R | Görsel muhakeme ve kısa çıktı | L2 vlm-e2b, tek kodlayıcıdan M08 gizli durumuna öğrenilmiş projeksiyon | G0 10872 MiB alt tahmin | Makro F1 ↑ | Flow ile alan az R2 | L | P1 |
+| M03 Gemma 4 E4B | R | Muhakeme tavanı | L2 vlm-e4b, önce yalnız çevrimdışı ölç | G0 17071 MiB tahmin | Kritik hata ↓ | Birlikte yerleşim hesabı geçmiyor R2 | L | P2 |
+| M03 Gemma 3 4B | A | Daha küçük görsel bağlam | L2 vlm-g3, çözünürlük→token ve M08 damıtma | G0 ≥7630 MiB nominal | Kategori dengeli isabet ↑ | İşlemci uyumsuzluğu R2 | L | P1 |
+| M03 PaliGemma 2 3B | A | Küçük uzman sınıflandırıcı | L2 vlm-pali, altı alan etiketli uyarlama | G0 ≥5722 MiB nominal | Park/kuyruk F1 ↑ | Sıfır atış sohbet beklenmez R2 | L | P2 |
+| M03 Qwen2.5-VL 3B | R | Görsel konum ve niyet | L2 vlm-q25, ROI→track ve resampler | G0 ≥5722 MiB nominal | Tehlikeli OPEN ↓ | Lisans ve token sayısı R2 | L | P1 |
+| M03 Qwen3-VL 2B | R | Bağlam maliyeti | L2 vlm-q3, aynı altı alan ve görsel projeksiyon | G0 ≥3815 MiB nominal | Aynı F1'de P95 ↓ | Küçük nesne kaybı R2 | M | P2 |
+| M03 LLaVA-OneVision 0.5B | A | Çoklu görüntü tabanı | L1 offline_vlm, intent_json.parse ve aynı alan maskesi | G0 ≥954 MiB nominal | Şema geçerliliği ve TTFT | Küçük dil kapasitesi R1 | M | P2 |
+| M03 Qwen-Drive VQA | R | Flow ile kodlayıcı paylaşımı | L2 vlm-qdrive, tek hizmette ayrı sorgu başları, DiT temsil testi | G0 13312 MiB toplam hedef | F1 ↑ ve kart tepesi ↓ | M07 kuyruk çekişmesi R2 | L | P1 |
 | M06 kalibre iddia doğrulama | A | Yanlış olumlu OPEN ve gereksiz veto ↓ | L1 grounding_head, astra_policy.py eş zamanlı iz, örtü ve sınıf skorlarından kalibre edilmiş çelişki | C 0,5 ms | Brier ve yanlış OPEN ↓ | Kaymış doğrulama R1 | M | P0 |
 
 ### 3 · Aday üretimi
@@ -148,12 +148,12 @@ Birinci ayrım adayın havuza hiç girmemesi, fiziksel olarak reddedilmesi ve ge
 
 | Hedef ve aday | Köken | Kazanç | Yol ve arayüz | Pay | Birincil A/B | Risk ve dönüş | İş | Öncelik |
 |---|---|---|---|---|---|---|---|---|
-| M07 sabit görsel önbellek | R | Ortak ön eki altı örnekte bir kez hesapla | L1 flow_cache, astra_flow.py kare, K ve istem özeti anahtarı | G0 13 | Aynı koordinatta P95 ↓ | Geçmiş karışırsa R1 | M | P0 |
-| M07 FeasibleFlow yaklaşımı | A | Tek geçiş ve fizibilite çeşitliliği | L2 planner-feasible, hız koşullu çapa ve altı başlangıç, 8 zaman düğümü | G0 10 | Geçerli farklı manevra ↑ | Hazır ağırlık yoksa beklet R2 | L | P2 |
-| M08 DDIM2/5 ve DPM-Solver | R+A | Az adımda daha dengeli örnekleme | L1 dit_sampler, frozen.py parametrelemesi ve FP32 zaman cetveli | G1 1 başlık | Sabit gürültüde ADE ↓ | Beta ve tahmin türü yanlışsa R1 | S | P0 |
-| M08 DiffusionDrive | R | Kısaltılmış gürültü ve mod çöküşü kontrolü | L2 planner-dd, çapaları M09 X,Y,yaw ve zamanına uyarla | G1 4 | 6 aday oracle ve P95 | Farklı omurga R2 | L | P1 |
-| M08 DiffusionDriveV2 | A | Ödül ile uç durum örnekleri | L2 planner-ddv2, koşullu çapa ve altı bağımsız örnek | G1 5 | En kötü %10 seçim kaybı ↓ | Ödül sızıntısı R2 | L | P2 |
-| M09/M10 Hydra-MDP + CoPlanner | A | Çeşitlilik ve ortak ön ekli iki gelecek | L2 planner-branches, öğretmen çıktılarını normalize et, her adayda iki devam aynı M11 indeksi | G1 3 | Geçerli dallanma ↑ | Sonradan seçim sızıntısı R2 | L | P1 |
+| M07 sabit görsel önbellek | R | Ortak ön eki altı örnekte bir kez hesapla | L1 flow_cache, astra_flow.py kare, K ve istem özeti anahtarı | G0 13312 MiB | Aynı koordinatta P95 ↓ | Geçmiş karışırsa R1 | M | P0 |
+| M07 FeasibleFlow yaklaşımı | A | Tek geçiş ve fizibilite çeşitliliği | L2 planner-feasible, hız koşullu çapa ve altı başlangıç, 8 zaman düğümü | G0 10240 MiB | Geçerli farklı manevra ↑ | Hazır ağırlık yoksa beklet R2 | L | P2 |
+| M08 DDIM2/5 ve DPM-Solver | R+A | Az adımda daha dengeli örnekleme | L1 dit_sampler, frozen.py parametrelemesi ve FP32 zaman cetveli | G1 1024 MiB başlık | Sabit gürültüde ADE ↓ | Beta ve tahmin türü yanlışsa R1 | S | P0 |
+| M08 DiffusionDrive | R | Kısaltılmış gürültü ve mod çöküşü kontrolü | L2 planner-dd, çapaları M09 X,Y,yaw ve zamanına uyarla | G1 4096 MiB | 6 aday oracle ve P95 | Farklı omurga R2 | L | P1 |
+| M08 DiffusionDriveV2 | A | Ödül ile uç durum örnekleri | L2 planner-ddv2, koşullu çapa ve altı bağımsız örnek | G1 5120 MiB | En kötü %10 seçim kaybı ↓ | Ödül sızıntısı R2 | L | P2 |
+| M09/M10 Hydra-MDP + CoPlanner | A | Çeşitlilik ve ortak ön ekli iki gelecek | L2 planner-branches, öğretmen çıktılarını normalize et, her adayda iki devam aynı M11 indeksi | G1 3072 MiB | Geçerli dallanma ↑ | Sonradan seçim sızıntısı R2 | L | P1 |
 | M10 ölçek hizalama | R | Aile farkını fiziksel kaliteye bağla | L1 feature_scale, astra_policy.features eğrilik ve hız farklarını SI cinsinde eğitim bölümüyle ölçekle | C 0,3 ms | Koşullu oracle pişmanlığı ↓ | Teste göre istatistik R1 | M | P0 |
 
 ### 4 · Dünya, hafıza ve risk
@@ -162,8 +162,8 @@ En büyük belirsizlik yönlendiricinin tek kaynağı ezberlemesidir. Aynı sür
 
 | Hedef ve aday | Köken | Kazanç | Yol ve arayüz | Pay | Birincil A/B | Risk ve dönüş | İş | Öncelik |
 |---|---|---|---|---|---|---|---|---|
-| M26 oturum ağırlıklı komşular | R | Ezberi ve yoğun log baskısını azalt | L1 world_knn, future_world.py komşuları oturum içinde grupla, hız ve yanal belirsizlik üret | G1 1,5 | FDE P95 ve Brier ↓ | Seyrek komşu R1 | M | P0 |
-| M26 WoTE / Auto-JEPA | R+A | Aktör kutuları ötesinde gelecek | L2 world-latent, donuk BEV'den aday koşullu latent sapma ve 8 zamanlı risk | G1 4 | Kuyruk çarpışması ↓ | Veri ihtiyacı R2 | L | P2 |
+| M26 oturum ağırlıklı komşular | R | Ezberi ve yoğun log baskısını azalt | L1 world_knn, future_world.py komşuları oturum içinde grupla, hız ve yanal belirsizlik üret | G1 1536 MiB | FDE P95 ve Brier ↓ | Seyrek komşu R1 | M | P0 |
+| M26 WoTE / Auto-JEPA | R+A | Aktör kutuları ötesinde gelecek | L2 world-latent, donuk BEV'den aday koşullu latent sapma ve 8 zamanlı risk | G1 4096 MiB | Kuyruk çarpışması ↓ | Veri ihtiyacı R2 | L | P2 |
 | M11 kuantil başlığı | A | Katastrofik maliyet kuyruklarını öğren | L2 selection-quantile, options_head.py 32 maliyet kuantili ve kalibrasyon, M11 tek aktör | C 1 ms | CVaR90 ↓ | Nadir olay azlığı R2 | M | P1 |
 | M11 DRAMA/SSM | A | Uzun süreli bağlam, sabit durum | L2 selection-ssm, iz zaman farkı ve reset maskeli durum, adayla çarpım | C 2 ms | Geçerli karar salınımı ↓ | CPU çekirdeği gecikirse R2 | L | P2 |
 | M11 kısa nedensel Transformer | A | İz kimlikleri ile geçmişi eşle | L2 selection-attn, 8 adımlı maske, gelecek tokenı yok | C 2 ms | Dur-kalk pişmanlığı ↓ | 28 logda aşırı uyum R2 | L | P2 |
@@ -190,12 +190,29 @@ Hedefin 0,2 m/s² adım sınırı ölçülen ivmeyi garanti etmez. Önceki vites
 | M16/M23 paylaşımlı halka | A | Yarım paket ve dosya gecikmesi ↓ | L2 ipc-ring, response_probe.py boyut, salt okunur dilim, iki kez sıra denetimi | C 0,4 ms, RAM 256 MiB | IPC P99 ↓ | ABA sorunu R2 | M | P0 |
 | M23 hareket telafisi | R | Taze paketi güncel gövdeye getir | L1 pose_bridge, evidence.py sensör zamanı→dünya→gövde ve ufuk kırpma | C 0,5 ms | Piksel ve yanal hata ↓ | TTL aşımı daima ret R1 | M | P0 |
 | M22 monoton saat zinciri | A | Üretimden gönderime görünürlük | L1 timing_trace, M11 başı, Guardian açılışı, IPC dönüş ve fizik geri okuması | C 0,1 ms | Negatif yaş ve çift kabul sıfır | Saat alanı hatası R1 | S | P0 |
-| HW tüm uzmanlar için yerleşim | A | GPU çekişmesi ve kuyruk yaşı ↓ | L2 placement-graph, resident_probe.py ve residency.py işlem-sınırı aktarım tablosu | Her GPU <24 GiB | RTF ↑, yaş P95 ↓ | Alan taşarsa R2 | M | P0 |
+| HW tüm uzmanlar için yerleşim | A | GPU çekişmesi ve kuyruk yaşı ↓ | L2 placement-graph, resident_probe.py ve residency.py işlem-sınırı aktarım tablosu | Her GPU <24564 MiB | RTF ↑, yaş P95 ↓ | Alan taşarsa R2 | M | P0 |
 
 ## Yerleşim ve seri ölçüm
 
 Yalnız M03 için değil tüm GPU ve CPU uzmanları için aynı kural. Önce tekil çevrimdışı ölçüm, sonra ortak çalışma, sonra kilitli A/B. Deney değişince ikame edilen işçi çıkar, CUDA bağlamı ve alt süreçlerinin bitişi doğrulanır. Yeni yerleşim ancak başlangıçtaki boş süreç envanteri doğrulandıktan sonra açılır. Masaüstü belleği sıfır sayılmaz. GPU reset veya yabancı işçi öldürme yok.
 
 1. **P0** canlı 19 düzeni. **P1** M03+M08 bağlamını aynı kartta tutup M07'yi karşı karta, gerekirse algının tamamını karşı yönde taşı. CARLA GPU'su süreç ve fiziksel UUID ile ayrıca teyit edilir. **P2** DINO+SAM olay işçisi veya M26 karşı karta taşınır. M26 sayısal FP32 CPU sürümü ayrı eşdeğerlik deneyidir. İlk ısınmadan sonra her kombinasyon en az üç ayrı temiz başlangıç ve iki yönlü trafikle ölçülür.
-2. **P3** tek model katman bölümü yalnız tekil model bir karta sığmadığında denenir. Katman sınırı başına KV devri ve senkron kaybı ölçülür. Sırf toplam 48 GB diye tek arabellek varsayılmaz. Görüntü, maske, aday ve bağlam ayrı transfer sınıflarıdır. İlk BF16 [aktarım deneyi](DEEP_RESEARCH_DOSSIER.md) her yönde doğrudan kopyanın üstün olmadığını gösterdi.
+2. **P3** tek model katman bölümü yalnız tekil model bir karta sığmadığında denenir. Katman sınırı başına KV devri ve senkron kaybı ölçülür. Sırf toplam 49128 MiB diye tek arabellek varsayılmaz. Görüntü, maske, aday ve bağlam ayrı transfer sınıflarıdır. İlk BF16 [aktarım deneyi](DEEP_RESEARCH_DOSSIER.md) her yönde doğrudan kopyanın üstün olmadığını gösterdi.
 3. M03 değişiminin M08 bağımlılığını çözmeden eski InternVL modelini bellekte tutarak Gemma yanına eklemek yasak. Gerekirse DiT'nin kullandığı görüntü temsili için yeni modelin görsel gizli durumundan tek projeksiyon eğitilir. Eski öğretmen özellikleri yalnız izinli eğitim oturumlarında önceden diske yazılır. Projeksiyon aynı girişte DiT'nin çıkışını değiştirirse birleşik deney olarak etiketlenir, M03'e tekil kazanç atfedilmez.
+
+### M03 değişiminin M08 maliyeti ve aktarım kararı
+
+[Gerçek kod](../../scripts/astra_intern.py#L19) planlama istemini, üç görüntüyü ve dil modelinin son gizli durumunu birlikte kullanıyor. [M08 girişi](../../scripts/astra_intern.py#L54) bu bağlamı karta bir defa taşıyıp altı adaya genişletiyor. Sadece eski görüntü kodlayıcısını saklamak bu temsili geri vermez.
+
+| Deney | Tek M03 | M08 girdisi | Kart başına maliyet hesabı | Karar |
+|---|---|---|---|---|
+| P0 mevcut | InternVL | Ortak modelin ayrı bağlam çağrısı | G0 ortak ağırlığı bir kez say, iki çağrının geçici belleğini zaman serisinde ölç. G1 DiT ve aday açılımını dahil et | [Ölçüm](DEEP_RESEARCH_DOSSIER.md#yük-altında-aktarım) |
+| L2 exp/m08-vision-retained | Gemma veya Qwen | Yalnız eski görsel gövde ve yeni modelle uyumlu öğrenilmiş izdüşüm | G0 veya G1 toplamına kalan gövde, aktivasyon, ara tampon, izdüşüm ve bağımsız CUDA bağlamı dahil. Kodlayıcı ve köprü P50/P95/P99/tepe ve kare yaşı zorunlu | Ölçülmedi. Toplam bütçe açık, terfi kapalı |
+| L2 exp/m08-context-bridge | Tek yeni VLM | Yeni gizli durumu maskeyle birlikte DiT koşul uzayına eşle | G0 yeni model ve projeksiyon, G1 giriş kopyası, altı aday, DiT. Dondurulmuş öğretmenden eğitim oturumunda eşleştir | Bağlam uzunluğunu sabite kesme. Aynı gürültüde ADE, fizibilite ve M11 kaybı ölç |
+| İki tam VLM | Yeni + eski dil modeli | Eski bağlam | Yasak profil | Başlatma |
+
+Her kart için eşzamanlı toplam, tüm süreçler açıkken gözlenen fiziksel kullanım tepesidir. Bileşen tepelerinin toplamı ayrı bir üst tahmindir. Üçüncü satırda köprü ile VLM etkisini ayırmak için aynı yeni VLM altında iki köprü kıyaslanır. Bilinmeyen bellek veya süre sıfırla kapatılmaz. İlk denemede 0→1 tekil bağlam doğrudan taşınır. 1→0 mümkün olduğunca karar kimliği, 6×8×3 çıktı veya seyrek kanıt taşır. Büyük dönüş kaçınılmazsa çift sabitlenmiş CPU tamponu ayrı deneydir. Kopya bekleme olayı yalnız alıcı GPU işçisine aittir. Hızlı hat taze, tamamlanmış paket okur. Eksik veya bayat sonucu yeniden etiketlemez.
+
+### v2b_astra_live_alternatives · dal kuralı
+
+L1 / L2 ayrımı uyarlamanın kapsamıdır. İki seviyede de **her adayın kendi dalı** vardır. L1 bayrağı da adayın dalında uygulanır. [Dal haritası](../../reports/pre_antigravity/checks/branch_map.csv) planlanmış adları ve çalıştırılabilirlik durumunu gösterir. Başlangıç etiketi `v4-astra-baseline-frozen` ve üst bilgideki SHA birlikte doğrulanır. Plan 2 tamamlanmadan muadil yüklenmez. Aday önce küçük odak alt kümesinde, sonra dört ölçekte eşli sınanır. Başarısız ve yarıda kalan dallar korunur. Kendiliğinden birleştirme veya dal geçmişini değiştirme yapılmaz.

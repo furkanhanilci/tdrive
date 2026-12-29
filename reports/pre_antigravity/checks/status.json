@@ -1,0 +1,32 @@
+{
+  "version": "v2_pre_antigravity_frozen",
+  "manifest_sha256": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+  "baseline": "d280f8bd7c40f93fb483775c8996b4dd1e676bc6",
+  "cases": 1920,
+  "closed_subset": 480,
+  "focus": 120,
+  "post_tick_pose": {
+    "ego_only": 1920
+  },
+  "rig": {
+    "sensors_only": 52
+  },
+  "pose_error_max_m": 0.013016710057854652,
+  "probe_overlap": 917,
+  "simultaneous_sensor_frames": 514,
+  "startup_interventions": 8,
+  "delta_gt_001": 1,
+  "candidate_branches_planned": 51,
+  "driver_qualification": {
+    "speed_integrity": "unverified",
+    "map_free": "unverified",
+    "comfort": "failed",
+    "superiority": "unverified",
+    "causal_and_timing": "unverified"
+  },
+  "valid_dynamic_events": 0,
+  "completed_closed_cases": 0,
+  "full_offline_pairs": 0,
+  "benchmark_freeze": false,
+  "release_v2b": false
+}

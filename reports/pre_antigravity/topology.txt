@@ -1,0 +1,48 @@
+	GPU0	GPU1	CPU Affinity	NUMA Affinity	GPU NUMA ID
+GPU0	 X 	NODE	0-23,48-71	0		N/A
+GPU1	NODE	 X 	0-23,48-71	0		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+	GPU0	GPU1
+ GPU0	X	OK
+ GPU1	OK	X
+
+Legend:
+
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown
+	GPU0	GPU1
+ GPU0	X	OK
+ GPU1	OK	X
+
+Legend:
+
+  X    = Self
+  OK   = Status Ok
+  CNS  = Chipset not supported
+  GNS  = GPU not supported
+  TNS  = Topology not supported
+  NS   = Not supported
+  U    = Unknown
+index, pci.bus_id, pcie.link.gen.current, pcie.link.gen.max, pcie.link.width.current, pcie.link.width.max, memory.total [MiB]
+0, 00000000:15:00.0, 3, 3, 16, 16, 24564 MiB
+1, 00000000:2D:00.0, 2, 3, 16, 16, 24564 MiB
+0000:15:00.0
+no_visible_group
+0000:2d:00.0
+no_visible_group
+iommu_groups
+0

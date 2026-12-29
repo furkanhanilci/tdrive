@@ -1,0 +1,52 @@
+planned_branch,base_tag,base_commit,layer,module,level,status,gpu0_peak_mib,gpu1_peak_mib,p95_ms,delta_ms,raw_path,reason
+exp/l1-yolo-world,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,TXT YOLO-World,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-yoloe,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,TXT YOLOE,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-efficienttam,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,SAM EfficientTAM,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-fastsam,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,SAM FastSAM,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-det-join,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,DET RT-DETR + SSDLite eşleme,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-tacodepth,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,FUS TacoDepth,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-stereo,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,PAIR FoundationStereo,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-ocsort,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,MOT OC-SORT + görünüm,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-streampetr,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,BEV StreamPETR,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l1-sparsedrive,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,1,BEV SparseDrive,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-internvl-history,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 InternVL zamanlı,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-gemma4-e2b,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 Gemma 4 E2B,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-gemma4-e4b,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 Gemma 4 E4B,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-gemma3-4b,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 Gemma 3 4B,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-paligemma2,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 PaliGemma 2 3B,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-qwen25-vl,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 Qwen2.5-VL 3B,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-qwen3-vl,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 Qwen3-VL 2B,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-llava-onevision,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 LLaVA-OneVision 0.5B,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-qdrive-vqa,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M03 Qwen-Drive VQA,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l2-grounding,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,2,M06 kalibre iddia doğrulama,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-flow-cache,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M07 sabit görsel önbellek,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-feasibleflow,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M07 FeasibleFlow yaklaşımı,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-ddim2,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M08 DDIM2/5 ve DPM-Solver,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-ddim5,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M08 DDIM2/5 ve DPM-Solver,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-dpm-solver,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M08 DDIM2/5 ve DPM-Solver,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-diffusiondrive,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M08 DiffusionDrive,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-diffusiondrive-v2,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M08 DiffusionDriveV2,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-hydra-coplanner,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M09/M10 Hydra-MDP + CoPlanner,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l3-feature-scale,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M10 ölçek hizalama,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-session-knn,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M26 oturum ağırlıklı komşular,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-wote,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M26 WoTE / Auto-JEPA,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-auto-jepa,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M26 WoTE / Auto-JEPA,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-quantile,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M11 kuantil başlığı,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-drama-ssm,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M11 DRAMA/SSM,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-transformer,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M11 kısa nedensel Transformer,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-option-stop,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M24/M35 öğrenilmiş sonlanma,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l4-scene-cal,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,4,M32/M33 oturum kalibrasyonu,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l5-residual,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,5,M12 artık projeksiyonu,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l5-cbf,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,5,M13 örneklemeli CBF filtre,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l5-stop-nmpc,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,5,M14-B + M28 duruş NMPC,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l5-shift,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,5,M29 vites koşullu aktüatör artığı,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l5-tracking,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,5,M14-A/B ortak zamanlama,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l5-receipt,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,5,M15 geri okuma bağı,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l6-ring,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,6,M16/M23 paylaşımlı halka,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l6-pose,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,6,M23 hareket telafisi,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l6-timing,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,6,M22 monoton saat zinciri,1,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l6-placement-p1,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,6,HW tüm uzmanlar için yerleşim,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l6-placement-p2,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,6,HW tüm uzmanlar için yerleşim,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/l6-placement-p3,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,6,HW tüm uzmanlar için yerleşim,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/m08-vision-retained,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M03 → M08 vision-retained,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor
+exp/m08-context-bridge,v4-astra-baseline-frozen,d280f8bd7c40f93fb483775c8996b4dd1e676bc6,3,M03 → M08 context-bridge,2,Koşulamadı,,,,,,Plan 2 tam eşli sürüş ve ablasyon bekliyor

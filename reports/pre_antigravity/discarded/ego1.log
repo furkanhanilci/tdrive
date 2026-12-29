@@ -1,0 +1,13 @@
+Town04
+Town01
+Town02
+Town03
+Town05
+Traceback (most recent call last):
+  File "scripts/benchmark_spawns.py", line 62, in <module>
+    survey(Path(sys.argv[1]))
+  File "scripts/benchmark_spawns.py", line 28, in survey
+    world = prepare(client, town, 307, False)
+  File "scripts/world_setup.py", line 33, in prepare
+    assert w.get_map().name.split("/")[-1]==town
+AssertionError

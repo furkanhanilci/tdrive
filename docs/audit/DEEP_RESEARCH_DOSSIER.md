@@ -52,7 +52,7 @@ Birden fazla işçinin ilerlemesi anahtar karenin kritik yoldan çıktığı anl
 | [LLaVA-OneVision 0.5B](https://huggingface.co/lmms-lab/llava-onevision-qwen2-0.5b-ov) 2024 | Apache-2.0 kartı | Tek ve çok görüntü arası transfer. Düşük model boyutunda erken niyet kaybını ara |
 | [InternVL ve DiT](../../src/frozen.py#L15) | Yerel VLM 2.088.982.016 tensör elemanı. Türetilmiş lisans ayrıca kontrol edilmeli | L n=3, medyan 438,31 ms, P95 895,91 ms. İlk alan 89,67 ms. Tam cümle süresiyle aynı ölçü değil |
 
-**Yerleşim hesabı.** [Üretici BF16 tablosu](https://ai.google.dev/gemma/docs/core) 11,4 ve 17,9 ondalık GB bildiriyor. MiB karşılıkları yaklaşık 10.872 ve 17.071. [Flow süreç tepesi](../../reports/astra/live19/gpu.csv) 12.020 MiB ile toplandığında GPU 0'da 24.564 MiB kapasiteden sırasıyla 1.672 MiB kalır veya 4.527 MiB aşım beklenir. Bu kaba eşik ekran, bağlam, geçici tensör ve işçi farkını bütünüyle içermez. GPU 1 de 19. deneyde 18.641 MiB gördü. Bu nedenle bir modelin kartını değiştirmek tek başına sığma kanıtı olamaz. Aynı anda eski görsel omurgayı açık tutarak kıyas yapmak elendi. İlk sıra çevrimdışı 100 sahne, sonra tek kodlayıcılı DiT köprüsü. Çıktıdan ayrıştırma başarısı, nesneyle bağlanma, Brier ve tehlikeli iyimser iddia oranını ayrı raporla.
+**Yerleşim hesabı.** [Üretici BF16 tablosu](https://ai.google.dev/gemma/docs/core) E2B için yaklaşık 10.872 MiB, E4B için yaklaşık 17.071 MiB karşılığı bildiriyor. [Flow süreç tepesi](../../reports/astra/live19/gpu.csv) 12.020 MiB ile toplandığında GPU 0'da 24.564 MiB kapasiteden sırasıyla 1.672 MiB kalır veya 4.527 MiB aşım beklenir. Bu kaba eşik ekran, bağlam, geçici tensör ve işçi farkını bütünüyle içermez. GPU 1 de 19. deneyde 18.641 MiB gördü. Bu nedenle bir modelin kartını değiştirmek tek başına sığma kanıtı olamaz. Aynı anda eski görsel omurgayı açık tutarak kıyas yapmak elendi. İlk sıra çevrimdışı 100 sahne, sonra tek kodlayıcılı DiT köprüsü. Çıktıdan ayrıştırma başarısı, nesneyle bağlanma, Brier ve tehlikeli iyimser iddia oranını ayrı raporla.
 
 ## 3. Tek üreticiye yığılma, örnekleme ve erişilebilir tavan
 
@@ -114,7 +114,7 @@ Birden fazla işçinin ilerlemesi anahtar karenin kritik yoldan çıktığı anl
 | 18.662.400 · 0→1 | 2,23603 | 4,71980 |
 | 18.662.400 · 1→0 | 16,68657 | 4,76246 |
 
-Büyük boyut altı tam çözünürlüklü sentetik tampon, gerçek karışık çözünürlüklü rig değildir. Orta boyut gerçek 1263×1536 bağlam şeklidir. Ters yönde dikkat çekici asimetri üç çalıştırmada da var. Kök neden olarak PCIe veya sürücü tek başına atanamaz. PyTorch doğrudan copy_ yolunun gerçekte hangi motoru kullandığı izlenmedi. **Seçim** 0→1 büyük tensör için doğrudan, 1→0 için host aktarımı ilk deney adayı. Kart yerlerini değiştirirken yalnız model sürelerine bakmak elendi. Gerçek yükte kuyruk yaşı ve kopya çakışması yeniden ölçülecek.
+Büyük boyut altı tam çözünürlüklü sentetik tampon, gerçek karışık çözünürlüklü rig değildir. Orta boyut 1263×1536 referans şeklidir. Aşağıdaki yük deneyinde güncel token sayısı ayrıca ölçüldü. Ters yönde dikkat çekici asimetri üç çalıştırmada da var. Kök neden olarak PCIe veya sürücü tek başına atanamaz. PyTorch doğrudan copy_ yolunun gerçekte hangi motoru kullandığı izlenmedi. **Seçim** 0→1 büyük tensör için doğrudan, 1→0 için host aktarımı ilk deney adayı. Kart yerlerini değiştirirken yalnız model sürelerine bakmak elendi. Kopya çakışması aşağıda ölçüldü. Canlı karar kuyruğunun yaşı ayrı bir sonuçtur.
 
 Gelecek halka için sözleşme sürüm, oturum UUID, kamera, kaynak simülasyon zamanı, yayın zamanı, üretim sayacı, son geçerlik, boyut, dtype, stride, poz ve kalibrasyon özeti. Üretici yazım sırasında tek, tamamlandığında çift sıra yayınlar. Okur sıra sabit ve çiftken ödünç alır, işlem sonrası yeniden doğrular. Bellek düzeni acquire/release ve tüketici ömrü olmadan sıradan Python ataması yeterli değildir. Ego hareketi sadece geçerli paketi taşır. TTL dolunca STALE_DROP. M22'ye yeni zaman etiketi yapıştırarak eski üretim zamanı sıfırlanamaz.
 
@@ -207,3 +207,43 @@ Gelecek halka için sözleşme sürüm, oturum UUID, kamera, kaynak simülasyon 
 - **Q3** · Qwen (2025). [Qwen3-VL 2B Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct).
 - **Q25** · Qwen (2025). [Qwen2.5-VL 3B Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct).
 - **FAST** · CASIA-LMC-Lab (2023). [FastSAM](https://github.com/CASIA-LMC-Lab/FastSAM).
+
+## Yük altında aktarım
+
+**Soru.** Boş kartlarda görülen yön farkı, aynı yerleşimde model işçileri çalışırken ve gerçek sensör verisi gelirken sürüyor mu? Tek bir M03 seçimi M08 için ne kadar ek iş gerektiriyor?
+
+**Kaynak ve deney.** [nvidia-smi topo -m, P2P, PCIe ve IOMMU gözlemi](../../reports/pre_antigravity/topology.txt) iki kart arasında NODE, NUMA 0, CPU 0–23 ve 48–71 gösterdi. İki yönde P2P okuma ve yazma OK, CUDA eş erişim sorgusu olumlu. PCIe üst sınırı iki kartta Gen3 ×16, ön ölçümde GPU 0 Gen3 ×16 ve GPU 1 Gen2 ×16. Ortak yük pencerelerinde her ikisi de Gen3 ×16. Görünür IOMMU grubu sıfır. Bununla BIOS veya çekirdekte IOMMU kapalı sonucuna varılamaz. Bağlantı yeteneği ve fiilen seçilen DMA yolu ayrıdır. Asimetriyi yalnız bağlantı hızına atfetmek için kanıt yok.
+
+**Yöntem.** [Yük düzeneği](../../scripts/benchmark_load.py) ve [pencere hesabı](../../scripts/summarize_load.py) her tekrarda yeni işçiler başlatır. Aynı CARLA sunucusu Town04 dünyasını yeniden yükler. Altı RGB, ön radar ve hakem akışı gerçek, araçlar sabit. İşçiler geçmiş örtülü yaya görüntülerinden çıkarım yapar. Trafik üreten kameralar aynı anda çalışır, bu görüntüler işçilerin girdisi değildir. CPU tarafı live19 karar yolunu ve sabitlenmiş giriş durumunu 20 Hz zamanlayıcıyla tekrarlar. M14, M28 ve dönüş değerli yazıcı çalışır. CARLA komutu uygulanmaz. M11 yeniden seçimi, tam Guardian, M23 tazeliği ve zincirin tamamı ölçüme dahil değildir.
+
+BF16 kopya işçisi ayrı bir CUDA bağlamı kullanır, her kartta 320 MiB ek gözlendi. Yön ve kopya sırası dönüşümlü. Her kopyada iki uç tamamlanması, sabitlenmiş bellek yolunda ayrıca ilk bacağın tamamlanması beklenir. Zaman, başlatma ve kuyruk beklemesini de içerir. İlk işçinin bitişi öncesi son ortak monitör örneği kesim noktasıdır. Monitör örnek aralığı dışındaki tepe kaçabilir. Bu pencere eşzamanlı hizmet yükünü gösterir, her modülün her mikrosaniyede GPU kullandığını göstermez. [Ham diziler ve özetler](../../reports/pre_antigravity/) aynı numarayı taşır.
+
+| BF16 şekil ve yön | Boş P95 doğrudan / sabitlenmiş ms | Yükte P95 doğrudan / sabitlenmiş ms | Tekrarlar |
+|---|---:|---:|---|
+| 1263×1536 0→1 | 0,631 / 1,285 | 0,718 / 0,927 | 1–3 |
+| 1263×1536 1→0 | 4,281 / 1,310 | 3,659 / 1,004 | 1–3 |
+| 1264×1536 0→1 | ölçülmedi | 0,670 / 1,042 | 4–6 |
+| 1264×1536 1→0 | ölçülmedi | 3,717 / 0,958 | 4–6 |
+| 6×8×3 1→0 | 0,036 / 0,027 | 2,407 / 2,055 | 4–6 |
+| 6×3×540×960 1→0 | 16,687 / 4,762 | 11,120 / 4,872 | 4–6 |
+
+Her hücre üç P95'in medyanıdır. 1263 ve 1264 birleştirilmedi. İkinci seri [gerçek bağlamın](../../reports/pre_antigravity/load4/heads.jsonl) bir token daha uzun çıkması üzerine eklendi. Yüklü, küçük pakette de yüksek P95 çıkıyor. Bu ölçüm senkronizasyonlu sürekli baskı deneyidir. Tek başına bayt sayısını küçültmek kuyruk maliyetini çözmüyor. Yükle bazı sürelerin düşmesi hızlanma iddiası sağlamaz. CARLA süreç kullanım tepesi tekrarlar arasında 7106'dan 4318 MiB'ye kadar değişti. Saat, trafik sırası ve bellek yerleşimini bağımsız kontrol eden bir nedensellik testi yapılmadı.
+
+| Tekrar | Ortak s | Sensör karesi | CPU n | CPU P95 / zamanlayıcı dahil P95 ms | GPU 0 / 1 örneklenmiş tepe MiB |
+|---|---:|---:|---:|---:|---:|
+| 1 | 7,938 | 94 | 159 | 16,845 / 16,980 | 17549 / 19139 |
+| 2 | 7,803 | 88 | 156 | 16,688 / 16,784 | 17549 / 18399 |
+| 3 | 7,863 | 85 | 157 | 16,810 / 16,901 | 17549 / 18317 |
+| 4 | 7,189 | 79 | 144 | 16,790 / 16,930 | 17549 / 17680 |
+| 5 | 7,153 | 77 | 143 | 17,035 / 17,175 | 17549 / 17125 |
+| 6 | 7,892 | 91 | 158 | 17,845 / 17,936 | 17549 / 16656 |
+
+**Karar.** 917/917 CPU ölçümü bir kopyayla çakıştı. Bu süreç CUDA cihazı görmüyor ve kontrol adımı bir CUDA olayı veya veri kopyası beklemiyor. Zamanlayıcı dahil en yüksek tek örnek 20,593 ms. Sonuç bu bağımsız kontrol tezgâhında 25 ms eşiğini karşılıyor. 514 sensör karesi ayrı akışta geldi. Canlı uçtan uca zamanlama ve uzun süreli sızıntı kanıtı açık. 0→1 tek bağlamı doğrudan aktarmak ve 1→0 yönünde mümkünse yalnız seyrek sonuç döndürmek ilk tercih. Büyük ters dönüşte sabitlenmiş tamponla işçi düzeyinde kopya denenir. İki yönde her zaman doğrudan kopya ve hızlı kontrol iş parçacığında bekleme elendi.
+
+**M08 bağımlılık hesabı.** [Kod](../../scripts/astra_intern.py#L20) eski görsel gövdenin ardından dil modeli gizli durumunu da hesaplar. İlk üç tekrarda bu ayrı bağlam çağrısının P95 değerleri 172,120 / 171,698 / 171,010 ms. Ortak G0 işçisi 4534 MiB, bunun içinde PyTorch ayrılmış canlı tepe 4229,32 MiB. G1 başlık süreci aynı PID'nin diğer kart kaydıdır. İlk tekrarda 414 MiB gözlendi. Bunlar iki bağımsız VLM olarak toplanmaz. Birinci tekrarda DiT P95 78,465 ms, bağlam aktarımı ayrı operasyondur. Ortak işçiden görsel gövdenin tek başına maliyeti çıkarılamaz. Gemma yanında gövdeyi tutan L2 deneyinde gövde tepe MiB, ileri geçiş süresi, adapter, kopya, alıcı ve kart toplamı tek yapılandırma altında ölçülmeden sığma kararı verilemez. [Deney kolları](ALTERNATIVE_MODELS_PLAN.md#m03-değişiminin-m08-maliyeti-ve-aktarım-kararı) ikinci bir dil modeline izin vermez.
+
+### Yeni gözlem · ilk hareket öncesi semantik çelişki
+
+Kilitli [kuyruk başlangıcında](../../reports/pre_antigravity/startup.json) güncel bağlam 1258×1536 oldu. [M03 ve DiT işçisi](../../reports/pre_antigravity/queue/heads.log) bağlam P95 205,014 ms verdi. 1263 ve 1264 örnekleriyle birlikte bu bulgu, farklı geçmiş hızlarında tek sabit dizi biçimine güvenmenin hatalı olacağını gösteriyor. Dolgu maskesi ve gerçek token sayısı her pakette kaydedilmeli. Birden fazla işçide farklı şekilde dizi kesme elendi. [Yükleyici uyarıları](../../reports/pre_antigravity/warnings.txt) InternVL tokenizer deseni ile SAM 2 video kontrol noktasının görüntü sınıfıyla açılmasını ayrıca incelemeyi gerektiriyor. Yükleyici uyarısı tek başına yanlış niyetin nedeni olarak gösterilemez.
+
+[Karşı olgu](../../reports/pre_antigravity/queue_cf.jsonl) M06 denetimi kaldırıldığında riskin 1'den 0,182006'ya düştüğünü, seçilen adayın ve komutun sabit kaldığını gösterdi. [Üretici denklemi](../../src/astra_policy.py#L43) bu durumu açıklıyor. Başlangıç hızı sıfırken negatif ivmeli tüm geometrik adaylarda hareket süresi sıfır. Risk yalnız negatif ivmelerin bir kısmına katılıyor. Aynı aday matrisini [M26 özeti](../../src/future_world.py#L9) doğruluyor. Bu gözlem M06'nın genel etkisizliğini kanıtlamıyor, fakat başlangıçta M11'e ulaşan risk bilgisinin kaybolabildiğini gösteriyor. Deney önerisi aynı sahnenin farklı başlangıç hızlarında semantik özellik, aday konumu, sıralama ve komut farklarını ayrı kaydetmek. M06 riskini aday bazlı öğrenilen etkileşime bağlamak ayrı deney gerektirir. Sabit bir risk eşiğiyle komutu devralmak elendi.
