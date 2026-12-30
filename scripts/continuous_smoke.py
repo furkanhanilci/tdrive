@@ -1,5 +1,7 @@
 """Isolated CARLA short-prefix engineering probe, never scored as a complete run."""
 import argparse
+import cv2
+import contextlib
 import collections
 import hashlib
 import json
@@ -13,7 +15,7 @@ import numpy as np
 from benchmark_routes import pick_route
 from continuous_runtime import workers, wait
 from continuous_survey import LOCK
-from control import Writer
+from vcu import Endpoint
 from generation import publish, nav
 from sensors import Sensors, discard
 from inertial import Inertial
@@ -82,30 +84,6 @@ def observe(ego,rig,frame,audit,history,route):
     return snap,dict(frame=frame,inertial=imu,navigation=target,capture_ns=capture,previous_steer=ctrl.steer),health
 
 
-def apply(client,world,ego,writer,seq,decision,frame):
-    if decision['frame']!=frame or world.get_snapshot().frame!=frame:
-        raise RuntimeError('STALE_DROP')
-    if decision['emergency'] and decision['cmd'][2]!=.95:
-        raise RuntimeError('invalid BRK')
-    auth=writer.send(seq,decision['gate_start'],decision['cmd'],not decision['emergency'],
-                     receipt=decision['reference'],gen_id=frame)
-    if not auth['accepted'] or auth['ratio'] is not None:
-        raise RuntimeError(auth)
-    gas,steer,brake=auth['cmd']
-    cmd=carla.VehicleControl(throttle=gas,steer=steer,brake=brake)
-    reply=client.apply_batch_sync([carla.command.ApplyVehicleControl(ego.id,cmd)],False)
-    sent=time.monotonic_ns()
-    if len(reply)!=1 or reply[0].error:
-        raise RuntimeError('CARLA rejected M15')
-    nxt=world.tick()
-    ctrl=ego.get_control()
-    actual=[ctrl.throttle,ctrl.steer,ctrl.brake]
-    if nxt!=frame+1 or not np.allclose(actual,auth['cmd'],atol=1e-5,rtol=0):
-        raise RuntimeError(('readback',actual,auth))
-    return dict(next_frame=nxt,writer=auth,readback=actual,m22_auth_ts=auth['issued'],
-                m15_write_ts=auth['written'],apply_ts=sent,fast_ms=(sent-decision['gate_start'])/1e6)
-
-
 def probe(args):
     raw=Path('scenarios_manifest.json').read_bytes()
     if os.environ['CARLA_PORT']!='28940' or hashlib.sha256(raw).hexdigest()!=LOCK:
@@ -136,7 +114,7 @@ def probe(args):
                               carla.Transform(),attach_to=ego)
         items.append(col)
         col.listen(lambda e:contacts.append(e.frame))
-        writer=Writer(args.case)
+        writer=Endpoint(ego,world,args.case)
         history=collections.deque(maxlen=31)
         clips=collections.deque(maxlen=31)
         audit=StreamAudit()
@@ -147,19 +125,30 @@ def probe(args):
             snap,meta,health=observe(ego,rig,frame,audit,history,route)
             clips.append(snap)
         started=time.monotonic_ns()
-        with workers(args.world,out) as proc, (out/'ticks.jsonl').open('x') as f:
+        media=out/'defense_videos'
+        media.mkdir()
+        h,w=snap['arr_0'].shape[:2]
+        with contextlib.ExitStack() as files, workers(args.world,out) as proc, (out/'ticks.jsonl').open('x') as f:
+            video=cv2.VideoWriter(str(media/'front.mp4'),cv2.VideoWriter_fourcc(*'mp4v'),20,(w,h))
+            files.callback(video.release)
+            if not video.isOpened():raise RuntimeError('video encoder')
             for n in range(args.ticks):
                 deadline=time.monotonic()+240
                 with tempfile.TemporaryDirectory(dir='/dev/shm') as directory:
                     folder=Path(directory)
                     for age in (0,10,20,30):
                         np.savez(folder/f'scene_occluded_ped_{age}.npz',**clips[-1-age])
+                    meta.update(target_kmh=spec['target_kmh'],arm=os.environ.get('ASTRA_ARM','full'))
                     publish(folder/'input.json',meta)
                     for p in proc.values():
                         print(json.dumps(directory),file=p.stdin,flush=True)
                     wait(proc,[folder/'decision.json'],deadline)
                     decision=json.loads((folder/'decision.json').read_bytes())
-                    receipt=apply(client,world,ego,writer,n,decision,frame)
+                    try:
+                        receipt=writer.send(n,decision,frame)
+                    except Exception:
+                        publish(out/'write_failure.json',dict(decision=decision,elapsed_ms=(time.monotonic_ns()-decision['gate_start'])/1e6))
+                        raise
                     frame=receipt['next_frame']
                     past=snap
                     snap,next_meta,next_health=observe(ego,rig,frame,audit,history,route)
@@ -169,8 +158,17 @@ def probe(args):
                     if any(p['frame']!=decision['frame'] for p in packets.values()):
                         raise RuntimeError('worker generation mismatch')
                     wall=time.monotonic_ns()
+                    fid=str(decision['frame'])
+                    video.write(past['arr_0'][:,:,:3].copy())
+                    for label,img in [('front',past['arr_0']),('bev',np.load(folder/'bev.npy'))]:
+                        if label=='bev':
+                            img=(np.maximum((img[0]>0)*96,(img[1]>0)*255)).astype(np.uint8)[::-1]
+                        if not cv2.imwrite(str(media/(fid+'-'+label+'.png')),img):
+                            raise IOError(label)
+                    evidence={p.stem:json.loads(p.read_bytes()) for p in folder.glob('*.json')}
+                    publish(out/(fid+'.json'),evidence)
                     record=dict(id=args.case,scope='prefix_only',manifest=LOCK,decision=decision,health=health,
-                                input=meta,ax=snap['a'],gear=snap['gear'],jerk=(snap['a']-past['a'])/.05,
+                                input=meta,archive_ns=time.monotonic_ns()-wall,speed=float(np.linalg.norm(snap['hist'][-1,3:5])),ax=snap['a'],gear=snap['gear'],jerk=(snap['a']-past['a'])/.05,
                                 packets=packets,wall_ns=wall,contacts=contacts[:],**receipt)
                     print(json.dumps(record,allow_nan=False),file=f,flush=True)
                     os.fsync(f.fileno())

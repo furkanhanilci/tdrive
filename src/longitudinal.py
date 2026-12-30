@@ -21,7 +21,8 @@ class Longitudinal:
             dict(error_on_fail=False))
         self.prev=None
 
-    def track(self,path,v,a,gap,lead):
+    def track(self,path,v,a,gap,lead,*,radius=1.):
+        if not 0<radius<=1:raise ValueError("combined envelope")
         if np.shape(path)!=(8,3) or not np.isfinite(path).all() or not np.isfinite([v,a,gap,lead]).all():
             raise ValueError('invalid longitudinal reference')
         knots=np.arange(9)*.5
@@ -32,8 +33,8 @@ class Longitudinal:
         low=initial-.2
         high=initial+.2
         # Only the initial jerk inequality may be infeasible with a measured violation.
-        low[0]=min(low[0],3.5)
-        high[0]=max(high[0],-6.5)
+        low[0]=min(low[0],3.5*radius)
+        high[0]=max(high[0],-6.5*radius)
         # Ground contact can stop the vehicle sooner than the jerk model. The first
         # admissible acceleration must permit release to zero without reversing.
         if a < 0:
@@ -46,7 +47,7 @@ class Longitudinal:
         reference=regressor@(arc-v*knots[1:])/(regressor@regressor)
         g-=self.penalty*reference
         x0=np.full(self.n,a) if self.prev is None else np.r_[self.prev[1:],self.prev[-1]]
-        params=dict(h=self.h,g=g,a=self.constraints,lbx=-6.5,ubx=3.5,
+        params=dict(h=self.h,g=g,a=self.constraints,lbx=-6.5*radius,ubx=3.5*radius,
                        lba=np.r_[low,np.full(self.n,-v)],uba=np.r_[high,np.full(self.n,np.inf)],x0=x0)
         result=self.qp(**params)
         self.restarted=False
@@ -56,7 +57,7 @@ class Longitudinal:
             result=self.qp(**params)
         if not self.qp.stats()['success']:raise ValueError('infeasible tracking QP')
         pred=np.array(result['x']).ravel()
-        if not np.all(np.isfinite(pred)) or pred.min()< -6.500001 or pred.max()>3.500001:raise ValueError('QP output')
+        if not np.all(np.isfinite(pred)) or pred.min()< -6.5*radius-1e-6 or pred.max()>3.5*radius+1e-6:raise ValueError('QP output')
         if np.any(self.diff@pred<low-1e-6) or np.any(self.diff@pred>high+1e-6) or min(v+self.dv@pred)<-1e-6:
             raise ValueError('QP constraint')
         remaining=gap+lead*self.t-(v*self.t+self.ds@pred)

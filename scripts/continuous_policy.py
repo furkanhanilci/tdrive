@@ -1,6 +1,8 @@
 """One CPU worker per episode. No simulator import, actor handle or world map."""
 import json
 import sys
+import os
+from experiment_arms import configure,semantic,Reference
 import time
 from pathlib import Path
 
@@ -14,13 +16,16 @@ from generation import nav, publish, receive, validate_packet
 from heads import LampTracker
 from longitudinal import Longitudinal
 from mapfree import Corridor, occupancy
-from release import Transfer
+from vcu import plan_request
 
 
 class Episode:
     def __init__(self):
-        self.agent = Selector(True)
-        self.servo = Transfer()
+        self.arm=os.environ.get('ASTRA_ARM','full')
+        self.reference=Reference(self.arm) if self.arm.startswith('rb') else None
+        if not self.reference:
+            self.agent=Selector(True)
+            configure(self.agent,self.arm)
         self.lamp = LampTracker()
         self.corridor = Corridor()
         self.lon, self.lat = Longitudinal(), Lateral()
@@ -48,8 +53,6 @@ class Episode:
             speed=float(np.linalg.norm(h[3:5]))
             a,gear,pitch=float(data['a']),int(data['gear']),float(data['pitch'])
             vy,r=float(data['vy']),float(data['r'])
-            if first:
-                self.servo.u,self.servo.ref=float(data['last_u']),a
             road,_,detected=self.corridor.read(data['arr_0'],tuple(h[:3]),aim)
             if first:
                 for age in (30,20,10):
@@ -66,16 +69,21 @@ class Episode:
             emergency=emergency or gap<.25*speed+speed**2/11.+.65
         if emergency:
             # No wait for M03, planners, forecast or QP. Lateral command is held.
-            u=self.servo.step(speed,a,gear,-6.5,pitch,True)
-            if u != -.95:
-                raise RuntimeError('BRK')
             publish(folder/'decision.json',dict(frame=frame,gate_start=checked,emergency=True,
-                    cmd=[0.,meta['previous_steer'],-u],reference='BRK-'+str(frame)))
+                    cmd=[0.,meta['previous_steer'],.95],reference='BRK-'+str(frame)))
             publish(folder/'forecast.json',dict(frame=frame,brk=True))
+            return
+        if self.reference:
+            if not detected:
+                raise RuntimeError("lane_missing")
+            cmd,want,ttc=self.reference.command(self,road,speed,a,gear,pitch,vy,r,gap,lead,meta['target_kmh']/3.6)
+            publish(folder/'forecast.json',dict(frame=frame,reference=self.arm))
+            publish(folder/'decision.json',dict(frame=frame,gate_start=checked,emergency=False,
+                    vcu=cmd,reference=self.arm+'-'+str(frame),qp=dict(want=want),speed=speed,ttc=ttc))
             return
         occ=occupancy(radar,tracks)
         scores=read('scores')
-        state,risk=semantic_risk(scores['scores'],read('horizons')['horizons'],occ['shadow']>0,
+        state,risk=semantic(self.arm,scores['scores'],read('horizons')['horizons'],occ['shadow']>0,
                                  tracks,scores['semantic_json'])
         pools=dict(flow=read('flow')['flow'],dit=read('dit')['dit'],
                    geo=np.asarray(geometry(speed,road,risk)).tolist())
@@ -110,12 +118,24 @@ class Episode:
                 rejected.append(str(exc))
                 return False
             ay=speed**2*np.tan(delta)/2.86
+            if abs(ay)<3.2 and (ay/3.2)**2+(want/(3.5 if want>=0 else 6.5))**2>1:
+                # Re-solve the same path within the exact remaining traction budget.
+                radius=float(np.sqrt(1-(ay/3.2)**2))*(1-1e-7)
+                try:
+                    want,clearance=self.lon.track(after,speed,a,gap,lead,radius=radius)
+                except ValueError as exc:
+                    rejected.append(str(exc))
+                    return False
             if (ay/3.2)**2+(want/(3.5 if want>=0 else 6.5))**2>1 or not detected:
                 rejected.append('envelope' if detected else 'lane_missing')
                 return False
             accepted.update(steer=steer,delta=delta,want=want,clearance=clearance,ay=ay)
             return True
 
+        if self.arm=='no_m26':
+            world={k:np.zeros_like(v) for k,v in world.items()}
+        elif self.arm=='no_bev':
+            bev=None
         before=self.agent.step
         path,events=self.agent.select(packets,frame,frame*50,speed,tracks,[0.,0.],screen,guard,world,bev=bev)
         if path is None or self.agent.step!=before+1:
@@ -124,10 +144,9 @@ class Episode:
                                                veto=self.agent.world_veto))
             raise RuntimeError('M11 abstained or invalid state advance')
         self.delta=accepted['delta']
-        step=self.servo.handoff if first else self.servo.step
-        u=step(speed,a,gear,accepted['want'],pitch,False)
+        q=plan_request(speed,self.lon.prev,self.delta,meta['target_kmh']/3.6)
         publish(folder/'decision.json',dict(frame=frame,gate_start=start,checked_ns=checked,
-                emergency=False,cmd=[max(0.,u),accepted['steer'],max(0.,-u)],
+                emergency=False,vcu=q,
                 reference=events[-1]['receipt'],attempts=events,world_veto=self.agent.world_veto,
                 rejected=rejected,gru_steps=self.agent.step,state=state,risk=risk,signal=color,
                 qp=accepted,path=path.tolist(),speed=speed,ax=a))

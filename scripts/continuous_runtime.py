@@ -79,6 +79,8 @@ class Monitor:
 def workers(world, out):
     specs=[('flow','qwen_drive',0,'0-3'),('heads','recogdrive','0,1','4-7'),
            ('vision','recogdrive',1,'8-11'),('cpu',None,None,'12-15')]
+    if os.environ.get('ASTRA_ARM','').startswith('rb'):
+        specs=specs[2:]
     proc={}
     with exclusive(world), contextlib.ExitStack() as stack:
         monitor=Monitor(out)

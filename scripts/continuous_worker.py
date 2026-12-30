@@ -29,7 +29,8 @@ def perception(resident, folder, meta):
             stack[tag]=build(tag,imgs,dtype,resident=resident)
         if 'stream' not in resident:
             resident['stream']=torch.cuda.Stream()
-            resident['world']=Response()
+            if not os.environ.get('ASTRA_ARM','').startswith('rb'):
+                resident['world']=Response()
         slow=resident['stream']
         slow.wait_stream(torch.cuda.current_stream())
         with torch.cuda.stream(slow):
@@ -47,11 +48,12 @@ def perception(resident, folder, meta):
     valid={name:(masks[i,:len(labels[i])]>0).any(0) for i,name in enumerate(MOUNTS)}
     cal=align(depths[0],radar)
     support,inst,stats=fuse(dict(zip(MOUNTS,depths)),valid,cal['scale'] or 1.)
+    np.save(folder/"bev.npy",np.stack([support,inst]))
     log(frame=frame,keyframe_bev=stats,calibration=cal)
     req=receive(folder/'forecast.json',time.monotonic()+120)
     if req['frame']!=frame:
         raise ValueError('STALE_DROP')
-    if req.get('brk'):
+    if req.get('brk') or req.get('reference') in ('rb1','rb2'):
         return
     pools=req['pools']
     tracks=req['tracks']
