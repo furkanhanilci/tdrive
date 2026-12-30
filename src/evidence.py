@@ -1,6 +1,8 @@
 """Causal four-frame M05 feature interface. Body y is right, NAVSIM y is left."""
 import numpy as np
 import os
+import hashlib
+import copy
 from pathlib import Path
 
 def encode(history):
@@ -28,12 +30,38 @@ def encode(history):
         egos.append(e)
     return np.concatenate(grids),np.concatenate(egos)
 
-def from_capture(detector,auxiliary,segment,*,navigation=False):
+class FrameCache:
+    """Episode-local exact reuse. Never propagate masks into a different generation."""
+    def __init__(self):
+        self.items={}
+        self.hits=0
+        self.misses=0
+
+    def infer(self,frame,image,detector,auxiliary,segment):
+        if image.dtype!=np.uint8 or image.ndim!=3 or image.shape[2]!=4:
+            raise ValueError("expected BGRA")
+        sig=(image.shape,hashlib.sha256(np.ascontiguousarray(image)).digest())
+        if frame in self.items:
+            original,boxes,masks=self.items[frame]
+            if original!=sig:raise ValueError("capture collision")
+            self.hits+=1
+        else:
+            boxes=detector(image)+auxiliary(image)
+            boxes.sort(key=lambda b:-b[5])
+            masks=segment(image,[[2.5*x for x in b[:4]] for b in boxes[:6]])
+            self.items[frame]=(sig,boxes,masks)
+            self.misses+=1
+            while len(self.items)>31:del self.items[min(self.items)]
+        return copy.deepcopy(boxes),masks.copy()
+
+
+def from_capture(detector,auxiliary,segment,*,navigation=False,cache=None):
     from mask_link import evidence
     links=[]
     from vision import Tracker,radar_points
     tracker=Tracker(association_frames=10)
     history=[]
+    if cache is None:cache=FrameCache()
     for age in (30,20,10,0):
         with np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/f'scene_occluded_ped_{age}.npz') as snap:
             frame=int(snap['frame'])
@@ -42,14 +70,11 @@ def from_capture(detector,auxiliary,segment,*,navigation=False):
             # Associate at each capture pose before projecting to the latest body frame.
             c,s=np.cos(h[2]),np.sin(h[2])
             dyn=(h[3:7].reshape(2,2)@np.array([[c,s],[s,-c]])).ravel()
-            boxes=detector(snap['arr_0'])+auxiliary(snap['arr_0'])
-            boxes.sort(key=lambda b:-b[5])
+            boxes,masks=cache.infer(frame,snap['arr_0'],detector,auxiliary,segment)
             pose=tuple(h[:3])
             tracker.step(frame,pose,np.hypot(*dyn[:2]),boxes,radar_points(raw))
             cmd=snap["command"] if navigation else [0.,1.,0.,0.]
             history.append((frame,dyn,cmd,tracker.predict(frame,pose)))
-            prompts=[[2.5*x for x in b[:4]] for b in boxes[:6]]
-            masks=segment(snap['arr_0'],prompts)
             links.append((frame,history[-1][-1],masks))
     matches=evidence(links)
     for (_,_,_,tracks),e in zip(history,matches):

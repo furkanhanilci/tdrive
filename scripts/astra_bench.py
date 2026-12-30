@@ -118,11 +118,12 @@ def semantic(dtype,stack,resident=None):
         head.eval().to('cuda',dtype)
         cls.eval().to('cuda',dtype)
         if resident is not None:resident['m05']=(head,cls,ck)
-    from evidence import from_capture
+    from evidence import from_capture,FrameCache
+    cache=resident.setdefault("evidence_cache",FrameCache()) if resident is not None else FrameCache()
     with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
-        (v,e),tracks,links=from_capture(stack['rtdetr'].detect,stack['ssd'].detect,stack['sam2'].segment,navigation=resident is not None)
+        (v,e),tracks,links=from_capture(stack['rtdetr'].detect,stack['ssd'].detect,stack['sam2'].segment,navigation=resident is not None,cache=cache)
     a,b=[((torch.from_numpy(x)-ck[k+'_mean'])/ck[k+'_std']).to('cuda',dtype) for x,k in ((v,'vh'),(e,'eg'))]
-    log(tracks=tracks,mask_history=links,frame=int(np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')['frame']))
+    log(cache_hits=cache.hits,cache_misses=cache.misses,tracks=tracks,mask_history=links,frame=int(np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')['frame']))
     return lambda:cls(head(a,b).horizon_tokens)
 
 def log(**info):
