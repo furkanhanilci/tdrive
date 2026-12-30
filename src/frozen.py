@@ -142,9 +142,11 @@ def load(dit_device='cuda:0'):
     filtered = {}
     for k, v in sd.items():
         k2 = k[len("agent.action_head."):] if k.startswith("agent.action_head.") else k
-        if k2 in model_dict and v.shape == model_dict[k2].shape:
+        if k2 in model_dict:
+            if k2 in filtered or v.shape!=model_dict[k2].shape:
+                raise ValueError(("ambiguous or malformed DiT tensor",k2))
             filtered[k2] = v
-    missing, unexpected = action_head.load_state_dict(filtered, strict=False)
+    missing, unexpected = action_head.load_state_dict(filtered, strict=True)
     print(f"[ReCogDrive-2B-RL] Loaded {len(filtered)}/{len(model_dict)} DiT tensors (missing={len(missing)}, unexpected={len(unexpected)})", flush=True)
     head_dtype = torch.bfloat16
 
