@@ -19,6 +19,11 @@ from mapfree import Corridor, occupancy
 from vcu import plan_request
 
 
+def usable_segments(path):
+    # Match the minimum segment length in dynamics.local_path, including origin.
+    return bool(np.any(np.linalg.norm(np.diff(np.vstack(([0.,0.],path[:,:2])),axis=0),axis=1)>.05))
+
+
 class Episode:
     def __init__(self):
         self.arm=os.environ.get('ASTRA_ARM','full')
@@ -114,6 +119,9 @@ class Episode:
         def guard(before,after):
             if not screen(after) or max(abs(before[:,1]-after[:,1]))>=.4:
                 rejected.append('corridor')
+                return False
+            if not usable_segments(after):
+                rejected.append('degenerate_reference')
                 return False
             lane=local_path(np.vstack(([0.,0.],after[:,:2])),[0.,0.,0.])
             self.lon.prev=warm

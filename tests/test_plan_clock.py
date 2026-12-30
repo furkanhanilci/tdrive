@@ -39,3 +39,13 @@ def test_qp_rejects_missing_and_non_monotonic_horizon():
 def test_passed_waypoints_not_counted_twice():
     from longitudinal import projected_arc
     assert np.allclose(projected_arc(np.c_[np.arange(-2,6),np.zeros((8,2))]),[0,0,0,1,2,3,4,5])
+
+
+def test_degenerate_candidate_is_rejected_before_lateral_solver():
+    from continuous_policy import usable_segments
+    p=np.zeros((8,3))
+    assert not usable_segments(p)
+    p[:,0]=.05*np.arange(1,9)/2
+    assert not usable_segments(p)
+    p[-1,0]=1.
+    assert usable_segments(p)
