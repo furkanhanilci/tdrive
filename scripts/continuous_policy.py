@@ -11,7 +11,7 @@ import torch
 from astra_policy import Evidence, Selector, geometry, semantic_risk
 from control import hazards
 from dynamics import local_path, Lateral
-from future_world import validate_response
+from future_world import validate_response,fingerprint
 from generation import nav, publish, receive, validate_packet
 from heads import LampTracker
 from longitudinal import Longitudinal
@@ -91,7 +91,12 @@ class Episode:
         result=receive(folder/'world.json',deadline)
         start=time.monotonic_ns()
         row=validate_packet(result,frame,meta['capture_ns'])['world']
-        world=validate_response(row,frame,pools,tracks)
+        if self.arm=='no_m26':
+            if row['risk'] is not None or row['fingerprint']!=fingerprint(frame,pools,tracks):
+                raise ValueError('M26 isolation or generation')
+            world=None
+        else:
+            world=validate_response(row,frame,pools,tracks)
         bev=np.asarray(row['bev'])
         if bev.shape!=(18,8) or not np.isfinite(bev).all() or bev.min()<0 or bev.max()>1:
             raise ValueError('BEV')
@@ -132,9 +137,7 @@ class Episode:
             accepted.update(steer=steer,delta=delta,want=want,clearance=clearance,ay=ay)
             return True
 
-        if self.arm=='no_m26':
-            world={k:np.zeros_like(v) for k,v in world.items()}
-        elif self.arm=='no_bev':
+        if self.arm=='no_bev':
             bev=None
         before=self.agent.step
         path,events=self.agent.select(packets,frame,frame*50,speed,tracks,[0.,0.],screen,guard,world,bev=bev)

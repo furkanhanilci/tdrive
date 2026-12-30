@@ -29,7 +29,7 @@ def perception(resident, folder, meta):
             stack[tag]=build(tag,imgs,dtype,resident=resident)
         if 'stream' not in resident:
             resident['stream']=torch.cuda.Stream()
-            if not os.environ.get('ASTRA_ARM','').startswith('rb'):
+            if os.environ.get('ASTRA_ARM','full') not in ('rb1','rb2','no_m26'):
                 resident['world']=Response()
         slow=resident['stream']
         slow.wait_stream(torch.cuda.current_stream())
@@ -57,10 +57,13 @@ def perception(resident, folder, meta):
         return
     pools=req['pools']
     tracks=req['tracks']
-    forecast=measure('M26',resident['world'].prepare(pools,tracks,req['speed']))
+    ablated=os.environ.get('ASTRA_ARM')=='no_m26'
+    if ablated and 'world' in resident:
+        raise RuntimeError('unexpected M26 worker')
+    risk=None if ablated else measure('M26',resident['world'].prepare(pools,tracks,req['speed'])).tolist()
     paths=np.concatenate([pools[k] for k in ('flow','dit','geo')])
     bev=corridor_support(support,inst,paths)
-    log(frame=frame,world=dict(risk=forecast.tolist(),bev=bev,actors=len(tracks),
+    log(frame=frame,world=dict(risk=risk,bev=bev,actors=len(tracks),
                                fingerprint=fingerprint(frame,pools,tracks)))
 
 

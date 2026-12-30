@@ -150,12 +150,13 @@ class Selector:
         original=x.clone()
         self.diagnostics=None
         self.world_veto=[]
+        if bev is not None:
+            for j,(tag,i,_) in enumerate(rows):
+                x[0,j,5]*=1.-max(bev[6*('flow','dit','geo').index(tag)+i][:4])
         if world is not None:
             for j,(tag,i,_) in enumerate(rows):
                 # Expected unobstructed fraction of projected 2s clearance.
                 if not legacy:x[0,j,2]*=float(1.-max(world[tag,i][:4]))
-                if bev is not None:
-                    x[0,j,5]*=1.-max(bev[6*('flow','dit','geo').index(tag)+i][:4])
                 if max(world[tag,i])>=.5:
                     mask[0,j]=False
                     self.world_veto.append([tag,i])
