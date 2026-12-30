@@ -120,7 +120,7 @@ def write_map(path):
             writer.writerow(dict(planned_branch=name,origin_tag=TAG,origin_commit=BASE,
                 runner_base_tag="v4-astra-continuous-base",layer=layer,module=label,
                 source="Plan51" if i<51 else "Self-Fix",level="L"+str(level),priority=priority,
-                stage="N/A",status="Koşulamadı",reason="Sürekli taban etiketi ve Faz 2 kanıtı bekliyor"))
+                stage="N/A",status="Kapsam Dışı (YL Tezi / Gelecek Q1 Makale)",reason="Dış kıyas ve sinerji kapsamı ertelendi"))
 
 
 if __name__=="__main__":
