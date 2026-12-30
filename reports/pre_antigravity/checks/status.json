@@ -9,7 +9,11 @@
     "ego_only": 1920
   },
   "rig": {
-    "sensors_only": 52
+    "maps": 8,
+    "routes": 480,
+    "sensors_only": 480,
+    "frames": 2400,
+    "images": 14400
   },
   "pose_error_max_m": 0.013016710057854652,
   "probe_overlap": 917,
@@ -28,5 +32,28 @@
   "completed_closed_cases": 0,
   "full_offline_pairs": 0,
   "benchmark_freeze": false,
-  "release_v2b": false
+  "release_v2b": false,
+  "prior_survey": {
+    "sensors_only": 52
+  },
+  "continuous_prefix": {
+    "case": "general-medium-52",
+    "commit": "82d54c4ba4c4a7f35df7ca58f07b92228c455e0e",
+    "fast_ms": [
+      10.649673,
+      14.64461175,
+      15.920780100000004,
+      16.565973
+    ],
+    "warm_rtf": 0.533934023176789,
+    "cold_rtf": 0.1433183144210888,
+    "ax_violations": 3,
+    "moving20": 4,
+    "contacts": [],
+    "plan_count": 5,
+    "ready": false
+  },
+  "dynamic_fixture_checks": 5,
+  "branch_map_rows": 61,
+  "antigravity_ready": false
 }

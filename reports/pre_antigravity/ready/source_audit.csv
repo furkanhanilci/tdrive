@@ -1,0 +1,325 @@
+path,line,kind,detail
+scripts/actuator_replay.py,42,CARLA boundary,get_location
+scripts/actuator_replay.py,65,CARLA boundary,apply_control
+scripts/actuator_replay.py,73,configuration,os.environ.get('ASTRA_GEAR')
+scripts/actuator_replay.py,38,CARLA boundary,get_transform
+scripts/actuator_replay.py,44,configuration,os.getenv('ASTRA_CAPTURE')
+scripts/adapt_options.py,81,weight loading,adapter.load_state_dict(saved)
+scripts/astra_bench.py,116,weight loading,head.load_state_dict(ck['head_state'])
+scripts/astra_bench.py,117,weight loading,cls.load_state_dict(ck['cls_head_state'])
+scripts/astra_bench.py,204,review exception,"except Exception as exc:
+    import traceback
+    traceback.print_exc()
+    log(module=tag, error=str(exc)[:350])
+    failed.append(tag"
+scripts/astra_bench.py,17,weight loading,"model.load_state_dict(torch.load(base / 'ssd.pth', map_location='cpu', weights_only=True))"
+scripts/astra_bench.py,26,weight loading,"Sam2Model.from_pretrained('.local/sam', dtype=dtype)"
+scripts/astra_bench.py,27,weight loading,Sam2Processor.from_pretrained('.local/sam')
+scripts/astra_bench.py,179,configuration,"os.getenv('ASTRA_INPUT_DIR', '.local')"
+scripts/astra_bench.py,34,weight loading,"AutoModelForZeroShotObjectDetection.from_pretrained('.local/dino', dtype=dtype)"
+scripts/astra_bench.py,35,weight loading,AutoProcessor.from_pretrained('.local/dino')
+scripts/astra_bench.py,41,weight loading,"(AutoModelForObjectDetection if tag == 'rtdetr' else AutoModelForDepthEstimation).from_pretrained(base / tag, dtype=dtype)"
+scripts/astra_bench.py,42,weight loading,AutoImageProcessor.from_pretrained(base / tag)
+scripts/astra_bench.py,126,configuration,"os.getenv('ASTRA_INPUT_DIR', '.local')"
+scripts/astra_flow.py,16,configuration,"os.getenv('ASTRA_INPUT_DIR', '.local')"
+scripts/astra_flow.py,38,weight loading,"QwenDriveForPlanning.from_pretrained(str(model_dir), planner=str(model_dir / 'planner-rl'), dtype=torch.bfloat16, attn_implementation='sdpa')"
+scripts/astra_intern.py,87,configuration,os.getenv('ASTRA_ECHO')
+scripts/astra_intern.py,19,configuration,"os.getenv('ASTRA_INPUT_DIR', '.local')"
+scripts/astra_intern.py,52,numeric review,head.ddim_alphas.bfloat16()
+scripts/async_pipeline.py,87,configuration,"os.environ.get('ASTRA_ARM', 'full')"
+scripts/async_pipeline.py,54,configuration,os.environ.get('ASTRA_REPLAY')
+scripts/async_pipeline.py,117,raises,"except Exception:
+    publish(out / 'write_failure.json', dict(decision=d, elapsed_ms=(time.monotonic_ns() - d['gate_start']) / 1000000"
+scripts/audit_loaders.py,25,weight loading,"Sam2Model.from_pretrained('.local/sam', dtype=torch.bfloat16, output_loading_info=True)"
+scripts/audit_loaders.py,20,weight loading,"AutoTokenizer.from_pretrained(str(VLM_DIR), trust_remote_code=True, use_fast=False, **kwargs)"
+scripts/audit_speed.py,82,raises,"except RuntimeError as e:
+    if 'M11 abstained' not in str(e):
+        raise
+    val = {'abstain': str(e)}"
+scripts/benchmark_load.py,195,review exception,"except subprocess.TimeoutExpired:
+    proc.kill()
+    proc.wait()"
+scripts/benchmark_load.py,192,review exception,"except subprocess.TimeoutExpired:
+    pass"
+scripts/benchmark_load.py,192,pass,pass
+scripts/benchmark_routes.py,117,CARLA boundary,get_map
+scripts/benchmark_routes.py,145,review exception,"except (RuntimeError, ValueError) as exc:
+    record.update(status='invalid', error=str(exc))"
+scripts/benchmark_spawns.py,34,raises,"except AssertionError:
+    print('map/settings assertion', town, file=sys.stderr)
+    for _ in range(40):
+        time.sleep(0.5)
+     "
+scripts/benchmark_spawns.py,43,CARLA boundary,get_map
+scripts/benchmark_spawns.py,75,review exception,"except (RuntimeError, ValueError) as exc:
+    info.update(status='invalid', reason=str(exc))"
+scripts/benchmark_spawns.py,67,CARLA boundary,get_transform
+scripts/benchmark_spawns.py,38,CARLA boundary,get_map
+scripts/benchmark_startup.py,25,CARLA boundary,get_map
+scripts/benchmark_startup.py,47,CARLA boundary,apply_control
+scripts/benchmark_startup.py,59,CARLA boundary,get_transform
+scripts/benchmark_startup.py,75,CARLA boundary,get_location
+scripts/benchmark_startup.py,75,CARLA boundary,get_location
+scripts/calibrate.py,7,CARLA boundary,get_map
+scripts/calibrate.py,19,CARLA boundary,set_target_velocity
+scripts/calibrate.py,21,CARLA boundary,apply_control
+scripts/calibrate.py,30,CARLA boundary,apply_control
+scripts/calibrate.py,34,CARLA boundary,get_transform
+scripts/calibrate.py,29,CARLA boundary,set_target_velocity
+scripts/calibrate.py,29,CARLA boundary,get_transform
+scripts/check_continuity.py,41,review exception,"except ValueError as err:
+    assert str(err) == 'STALE_DROP'"
+scripts/command_lag.py,27,CARLA boundary,apply_control
+scripts/command_lag.py,29,CARLA boundary,apply_batch_sync
+scripts/continuous_policy.py,29,configuration,"os.environ.get('ASTRA_ARM', 'full')"
+scripts/continuous_policy.py,147,constant return,return True
+scripts/continuous_policy.py,122,constant return,return False
+scripts/continuous_policy.py,125,constant return,return False
+scripts/continuous_policy.py,131,review exception,"except ValueError as exc:
+    rejected.append(str(exc))
+    return False"
+scripts/continuous_policy.py,145,constant return,return False
+scripts/continuous_policy.py,133,constant return,return False
+scripts/continuous_policy.py,140,review exception,"except ValueError as exc:
+    rejected.append(str(exc))
+    return False"
+scripts/continuous_policy.py,45,configuration,os.environ.get('ASTRA_PIPELINE')
+scripts/continuous_policy.py,142,constant return,return False
+scripts/continuous_runtime.py,74,review exception,"except Exception as exc:
+    self.error = exc"
+scripts/continuous_runtime.py,84,configuration,os.environ.get('ASTRA_PIPELINE')
+scripts/continuous_runtime.py,82,configuration,"os.environ.get('ASTRA_ARM', '')"
+scripts/continuous_runtime.py,70,review exception,"except (FileNotFoundError, ProcessLookupError):
+    continue"
+scripts/continuous_smoke.py,71,CARLA boundary,get_transform
+scripts/continuous_smoke.py,59,CARLA boundary,get_map
+scripts/continuous_smoke.py,135,configuration,os.environ.get('ASTRA_PIPELINE')
+scripts/continuous_smoke.py,154,raises,"except Exception:
+    publish(out / 'write_failure.json', dict(decision=decision, elapsed_ms=(time.monotonic_ns() - decision['gate_star"
+scripts/continuous_smoke.py,146,configuration,"os.environ.get('ASTRA_ARM', 'full')"
+scripts/continuous_survey.py,32,CARLA boundary,get_map
+scripts/continuous_survey.py,61,review exception,"except (ValueError, RuntimeError) as exc:
+    record.update(status='invalid', error=str(exc))"
+scripts/continuous_worker.py,60,configuration,os.environ.get('ASTRA_ARM')
+scripts/continuous_worker.py,32,configuration,"os.environ.get('ASTRA_ARM', 'full')"
+scripts/continuous_worker.py,84,configuration,os.environ.get('ASTRA_PIPELINE')
+scripts/course.py,20,CARLA boundary,get_map
+scripts/course.py,24,CARLA boundary,get_waypoint
+scripts/course.py,17,CARLA boundary,get_actors
+scripts/detect.py,14,weight loading,"model.load_state_dict(torch.load(weights, map_location='cpu', weights_only=True))"
+scripts/detect.py,92,review exception,"except (OSError, ValueError) as exc:
+    print(str(exc), flush=True)"
+scripts/detect.py,51,numeric review,"b.clamp(0, 320)"
+scripts/detect.py,49,numeric review,"(delta[:, 2:] / 5.0).clamp(max=model.box_coder.bbox_xform_clip)"
+scripts/event_judge.py,90,constant return,return False
+scripts/event_judge.py,26,constant return,return 0.0
+scripts/experiment_arms.py,59,numeric review,"sat(min(request, follow), -6.5, 3.5)"
+scripts/experiment_arms.py,62,numeric review,"sat(min(err, follow), -6.5, 3.5)"
+scripts/experiment_arms.py,58,numeric review,"sat(self.integral + err * 0.05, -8, 8)"
+scripts/experts.py,17,weight loading,"AutoImageProcessor.from_pretrained(src, local_files_only=True)"
+scripts/experts.py,18,weight loading,"cls.from_pretrained(src, local_files_only=True)"
+scripts/follow.py,6,numeric review,"sat(1.35 * (speed - v), -4, 3.05)"
+scripts/identify.py,10,CARLA boundary,get_map
+scripts/identify.py,19,CARLA boundary,get_transform
+scripts/identify.py,26,CARLA boundary,apply_control
+scripts/judge_fixture.py,71,CARLA boundary,get_map
+scripts/judge_fixture.py,84,CARLA boundary,get_waypoint
+scripts/judge_fixture.py,84,CARLA boundary,get_location
+scripts/judge_fixture.py,20,CARLA boundary,get_map
+scripts/judge_fixture.py,149,CARLA boundary,get_transform
+scripts/judge_fixture.py,90,CARLA boundary,get_actors
+scripts/judge_fixture.py,109,CARLA boundary,get_transform
+scripts/lighting.py,14,CARLA boundary,get_location
+scripts/live_tick.py,27,CARLA boundary,get_location
+scripts/live_tick.py,48,CARLA boundary,apply_batch_sync
+scripts/live_tick.py,28,CARLA boundary,get_transform
+scripts/live_tick.py,70,CARLA boundary,apply_batch_sync
+scripts/live_tick.py,89,configuration,os.getenv('ASTRA_GEAR')
+scripts/m15_bridge.py,57,CARLA boundary,apply_control
+scripts/m15_bridge.py,59,CARLA boundary,apply_ackermann_control
+scripts/policy_replay.py,88,constant return,return True
+scripts/policy_replay.py,75,constant return,return False
+scripts/policy_replay.py,82,review exception,"except ValueError as exc:
+    rejected.append(str(exc))
+    return False"
+scripts/policy_replay.py,86,constant return,return False
+scripts/policy_replay.py,84,constant return,return False
+scripts/policy_replay.py,23,configuration,"os.getenv('ASTRA_INPUT_DIR', '.local')"
+scripts/policy_replay.py,64,configuration,"os.getenv('ASTRA_INPUT_DIR', '.local')"
+scripts/preflight.py,15,constant return,return True
+scripts/preflight.py,7,constant return,return False
+scripts/preflight.py,10,constant return,return False
+scripts/preflight.py,12,constant return,return False
+scripts/rtdetr.py,11,weight loading,"AutoImageProcessor.from_pretrained(path, local_files_only=True)"
+scripts/rtdetr.py,12,weight loading,"AutoModelForObjectDetection.from_pretrained(path, local_files_only=True)"
+scripts/run.py,123,review exception,"except Exception as e:
+    traceback.print_exc()
+    m['error'] = repr(e)"
+scripts/run.py,68,configuration,os.getenv('ASTRA_SHM')
+scripts/run.py,75,CARLA boundary,get_transform
+scripts/run.py,86,CARLA boundary,apply_control
+scripts/run.py,131,review exception,"except Exception as e:
+    traceback.print_exc()
+    m['error'] = m.get('error', '') + ' cleanup ' + repr(e)"
+scripts/run.py,97,CARLA boundary,get_location
+scripts/run_antigravity.py,45,constant return,return 'NO_GO'
+scripts/run_benchmark_suite.py,173,review exception,"except ProcessLookupError:
+    pass"
+scripts/run_benchmark_suite.py,294,review exception,"except subprocess.TimeoutExpired:
+    record.update(status='timeout')
+    if attempt:
+        break
+    print(json.dumps(record), file="
+scripts/run_benchmark_suite.py,298,raises,"except Exception as e:
+    record.update(status='blocked', error=str(e))
+    print(json.dumps(record), file=log, flush=True)
+    raise"
+scripts/run_benchmark_suite.py,174,pass,pass
+scripts/score.py,102,review exception,"except (EOFError, gzip.BadGzipFile) as exc:
+    episodes.append(dict(group=f.parent.name, id=f.name[:-8], error=repr(exc), valid=False,"
+scripts/sensors.py,26,raises,"except queue.Empty:
+    raise RuntimeError(('stream_timeout', k, frame))"
+scripts/source_audit.py,8,marker,"if re.search(r'\b(stub|mock|placeholder|no.op|fallback|todo|fixme|dummy|NotImplementedError)\b',l,re.I):"
+scripts/stimulus.py,7,CARLA boundary,get_transform
+scripts/stimulus.py,10,CARLA boundary,get_map
+scripts/stimulus.py,12,CARLA boundary,get_waypoint
+scripts/stimulus.py,85,CARLA boundary,set_target_velocity
+scripts/stimulus.py,45,CARLA boundary,apply_control
+scripts/stimulus.py,56,CARLA boundary,apply_control
+scripts/stimulus.py,79,CARLA boundary,get_location
+scripts/stimulus.py,74,CARLA boundary,apply_control
+scripts/stimulus.py,71,CARLA boundary,get_location
+scripts/stimulus.py,71,CARLA boundary,get_location
+scripts/stimulus_metrics.py,23,constant return,return False
+scripts/stimulus_metrics.py,45,numeric review,"np.clip((rel * d).sum(axis=-1), 0, np.linalg.norm(np.diff(path, axis=0), axis=1))"
+scripts/targets.py,23,CARLA boundary,get_location
+scripts/targets.py,23,CARLA boundary,get_location
+scripts/targets.py,24,CARLA boundary,get_actors
+scripts/targets.py,24,CARLA boundary,get_location
+scripts/targets.py,24,CARLA boundary,get_location
+scripts/vcu_fixture.py,11,CARLA boundary,get_map
+scripts/vcu_fixture.py,27,CARLA boundary,get_transform
+scripts/world_setup.py,59,CARLA boundary,get_map
+scripts/world_setup.py,61,CARLA boundary,get_waypoint
+scripts/world_setup.py,30,CARLA boundary,get_map
+scripts/world_setup.py,48,CARLA boundary,get_map
+src/actuator.py,7,numeric review,"sat(want, -6.5, 3.5)"
+src/actuator.py,19,numeric review,"sat(sat(target, low, high), -6.5, 3.5)"
+src/actuator.py,19,numeric review,"sat(target, low, high)"
+src/actuator.py,73,numeric review,"sat(u + self.i, -1, 1)"
+src/actuator.py,59,numeric review,"sat(want, -6.5, 3.5)"
+src/actuator.py,57,numeric review,"sat(self.i + 0.0025 * self.ema, -0.035, 0.035)"
+src/actuator.py,75,numeric review,"sat(u - self.u, -0.14, 0.14)"
+src/actuator.py,72,numeric review,"sat((req - coast) / (0.65 + 0.08 * v), 0, 1)"
+src/astra_policy.py,121,weight loading,"self.net.load_state_dict(ck['best_state_dict'], strict=True)"
+src/astra_policy.py,81,numeric review,"np.clip((front - 2 * mean) / 25, 0, 1)"
+src/control.py,19,numeric review,"sat(g / max(1.0, v - max(speed, 0)), 0.25, 3.0)"
+src/control.py,46,configuration,os.getenv('ASTRA_GEAR')
+src/control.py,30,numeric review,"sat((34 - x) / 18, 0, 1)"
+src/decision.py,57,review exception,"except ValueError as err:
+    emergency = True
+    reason = 'm13_' + str(err)
+    delta = self.delta
+    steer = math.copysign(inverse("
+src/decision.py,47,numeric review,"sat(want, -6.5 * joint, 3.5 * joint)"
+src/decision.py,9,configuration,os.getenv('ASTRA_TRANSFER')
+src/decision.py,43,numeric review,"sat(want, -6.5 * available, 3.5 * available)"
+src/decision.py,38,numeric review,"sat(shift, -0.2, 0.2)"
+src/drive_service.py,123,review exception,"except Exception as exc:
+    traceback.print_exc()
+    self.send(dict(error=str(exc)))"
+src/drive_service.py,114,configuration,os.getenv('ASTRA_SHM')
+src/drive_service.py,110,configuration,os.getenv('ASTRA_TRANSFER')
+src/drive_service.py,110,configuration,"os.getenv('ASTRA_GEAR', 'auto')"
+src/drive_service.py,110,configuration,os.getenv('ASTRA_SHM')
+src/dynamics.py,9,numeric review,"sat(v / 2 - 1, 0, 6)"
+src/dynamics.py,24,numeric review,"np.clip(-np.sum(path[:-1] * u, axis=1), 0, length)"
+src/dynamics.py,76,numeric review,"sat(a * (1 - (v / max(goal, 0.01)) ** 4 - (s / max(0.01, gap)) ** 2), -6.5, 3.5)"
+src/dynamics.py,50,numeric review,"sat(3.4 + 0.62 * v, 4, 13)"
+src/dynamics.py,69,numeric review,"sat(steer, d - 0.65 * 0.05, d + 0.65 * 0.05)"
+src/dynamics.py,70,numeric review,"sat(steer, -min(0.55, math.atan(3.2 * 2.86 / max(0.01, v * v))), min(0.55, math.atan(3.2 * 2.86 / max(0.01, v * v))))"
+src/dynamics.py,82,numeric review,"np.clip(cand[:, None] - prev, -6 * t, 6 * t)"
+src/dynamics.py,62,numeric review,"np.clip(cand, -0.54, 0.54)"
+src/evidence.py,66,configuration,"os.getenv('ASTRA_INPUT_DIR', '.local')"
+src/frozen.py,106,weight loading,"AutoTokenizer.from_pretrained(str(VLM_DIR), trust_remote_code=True, use_fast=False)"
+src/frozen.py,149,weight loading,"action_head.load_state_dict(filtered, strict=True)"
+src/frozen.py,99,weight loading,"AutoModel.from_pretrained(str(VLM_DIR), dtype=torch.bfloat16, low_cpu_mem_usage=True, trust_remote_code=True, use_flash_attn=False)"
+src/generation.py,26,review exception,"except FileNotFoundError:
+    time.sleep(0.001)"
+src/guardian.py,81,constant return,return None
+src/guardian.py,60,constant return,return 'missing'
+src/guardian.py,62,constant return,return 'invalid_result'
+src/guardian.py,64,constant return,return 'wrong_generation'
+src/guardian.py,66,constant return,return 'wrong_reference'
+src/guardian.py,68,constant return,return 'unvalidated'
+src/guardian.py,70,constant return,return 'invalid_finish_time'
+src/guardian.py,72,constant return,return 'late'
+src/guardian.py,75,constant return,return 'invalid_command'
+src/guardian.py,77,constant return,return 'invalid_command'
+src/guardian.py,80,constant return,return 'invalid_command'
+src/mapfree.py,49,numeric review,"np.clip(c[2], -0.018, 0.018)"
+src/mapfree.py,56,numeric review,"np.clip((y - np.interp(x, d, b)) / max(x, 10), -0.08, 0.08)"
+src/options_head.py,36,weight loading,"self.adapter.load_state_dict(torch.load(path, map_location='cpu', weights_only=True), strict=True)"
+src/release.py,154,numeric review,"sat((a - coast) / max(last, 0.01), 3.0, 20.0)"
+src/release.py,164,constant return,return 0.0
+src/release.py,168,constant return,return 0.0
+src/release.py,169,numeric review,"sat(last + sat(0.55 * error / gain, -0.2 / gain, 0.2 / gain), 0.0, 1.0)"
+src/release.py,67,numeric review,"sat(ideal, self.ref - 0.2, self.ref + 0.05 * jerk)"
+src/release.py,68,numeric review,"sat(req, -6.5, 3.5)"
+src/release.py,83,numeric review,"sat(raw, max(-1.0, old - 0.06), min(0.0, old + jerk * 0.05 / self.gain))"
+src/release.py,86,numeric review,"sat(self.residual, -0.035, 0.035)"
+src/release.py,98,numeric review,"sat(sat(want, a - 0.2, a + 0.2), -6.5, 3.5)"
+src/release.py,127,numeric review,"sat(self.u, -1.0, 1.0)"
+src/release.py,145,numeric review,"sat(self.u + sat((self.ref - a) / gain, -0.2 / gain, 0.2 / gain), 0.0, 1.0)"
+src/release.py,33,numeric review,"sat(self.residual, -0.035, 0.035)"
+src/release.py,46,numeric review,"sat(self.residual, -0.035, 0.035)"
+src/release.py,98,numeric review,"sat(want, a - 0.2, a + 0.2)"
+src/release.py,120,numeric review,"sat(proposed, previous - step, previous + step)"
+src/release.py,131,numeric review,"sat(self.i + 0.1 * (self.u - proposed), -0.035, 0.035)"
+src/release.py,159,numeric review,"sat(last + 0.2 / 6.5, 0.0, 1.0)"
+src/release.py,169,numeric review,"sat(0.55 * error / gain, -0.2 / gain, 0.2 / gain)"
+src/release.py,80,numeric review,"sat(self.residual, -0.035, 0.035)"
+src/release.py,124,numeric review,"sat(target, previous - step, previous + step)"
+src/release.py,126,numeric review,"sat(proposed, previous - step, previous + step)"
+src/release.py,145,numeric review,"sat((self.ref - a) / gain, -0.2 / gain, 0.2 / gain)"
+src/residency.py,54,review exception,"except FileNotFoundError:
+    continue"
+src/scoring.py,50,constant return,return None
+src/vision.py,101,numeric review,"np.clip(np.median(slopes), -4.0, 4.0)"
+src/writer.py,77,constant return,return False
+src/writer.py,80,review exception,"except OverflowError:
+    return False"
+src/writer.py,86,constant return,return False
+src/writer.py,88,constant return,return False
+src/writer.py,244,constant return,return None
+src/writer.py,81,constant return,return False
+src/writer.py,198,constant return,return 'invalid_clock'
+src/writer.py,201,constant return,return 'wrong_episode'
+src/writer.py,203,constant return,return 'wrong_episode'
+src/writer.py,207,constant return,return 'invalid_cycle'
+src/writer.py,209,constant return,return 'invalid_cycle'
+src/writer.py,211,constant return,return 'duplicate_cycle'
+src/writer.py,213,constant return,return 'stale_cycle'
+src/writer.py,216,constant return,return 'inactive_cycle'
+src/writer.py,218,constant return,return 'unauthorized'
+src/writer.py,220,constant return,return 'duplicate_token'
+src/writer.py,223,constant return,return 'invalid_authorization'
+src/writer.py,225,constant return,return 'wrong_identity'
+src/writer.py,227,constant return,return 'unauthorized'
+src/writer.py,230,constant return,return 'wrong_reference'
+src/writer.py,232,constant return,return 'wrong_window'
+src/writer.py,234,constant return,return 'late_decision'
+src/writer.py,236,constant return,return 'not_yet_valid'
+src/writer.py,238,constant return,return 'expired'
+src/writer.py,240,constant return,return 'invalid_authorized_command'
+src/writer.py,243,constant return,return 'unknown_authorization'
+src/writer.py,306,review exception,"except Exception:
+    (reason, accepted) = ('delivery_uncertain', False)"
+src/writer.py,266,review exception,"except Exception:
+    return record('authorization_check_failed')"
+src/writer.py,272,review exception,"except (ValueError, TypeError, OverflowError):
+    return record('invalid_command')"
+src/writer.py,283,review exception,"except Exception:
+    return record('control_construction_failed')"
+src/writer.py,288,review exception,"except Exception:
+    return record('authorization_check_failed')"

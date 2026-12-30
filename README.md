@@ -2,6 +2,12 @@
 
 **Sürekli çalışma dalı · NO-GO** · [18 soru](reports/pre_antigravity/OPEN_QUESTIONS_RESOLUTION.md) · [Öz denetim](reports/pre_antigravity/SELF_AUDIT_AND_DISCOVERIES.md) · [Ölçüm kılavuzu](reports/pre_antigravity/CONTINUOUS.md) · [Deney envanteri](reports/pre_antigravity/checks/branch_map.csv)
 
+## Antigravity öncesi doğrulama · 30 Aralık 2026
+
+[100 adımlık doğrulama](reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md) · [Zaman ve bellek](reports/pre_antigravity/SPEEDUP_AND_METHODOLOGY_LOG.md) · [İstatistik protokolü](reports/pre_antigravity/LOW_BUDGET_EVAL_METHODOLOGY.md) · [Komutlar ve R1–R7 devir kaydı](reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json)
+
+Son kayıt 100/100 yetkili komut, 10,485 m, 21,66 km/sa tepe, 14,645 ms hızlı hat P95 ve 0,534 sıcak RTF içeriyor. Üç ham ivme ihlali ve yalnız dört karelik 20 km/sa üzeri sürüş nedeniyle kabul açık. Aşağıdaki tarihsel sürüm notları kendi ölçüm dönemlerini anlatır.
+
 [Denetim](docs/audit/FULL_MODULE_AUDIT.md) · [Deney sonuçları](reports/astra/STATUS.md) · [Mimari atlası](docs/research/current_phase/v4_onay/README.md) · [Çalıştırma](ASTRA_RUNBOOK.md) · [Kabul kaydı](records/qualification.json)
 
 CARLA üzerinde altı RGB kamera, radar ve araç telemetrisi ile öğrenilmiş yörünge üretimi, risk duyarlı seçim ve bağımsız komut denetimi araştırması. **Geliştirme sürümü.** Sürüm dondurulmadı. Fiziksel araç kullanımı için doğrulanmadı.

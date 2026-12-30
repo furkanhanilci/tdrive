@@ -1,0 +1,21 @@
+{
+  "manifest_sha256": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+  "rig": {
+    "maps": 8,
+    "routes": 480,
+    "sensors_only": 480,
+    "frames": 2400,
+    "images": 14400
+  },
+  "closed_complete": 0,
+  "dynamic_complete": 0,
+  "verified_runner": false,
+  "go": false,
+  "phase": 1,
+  "steps": {
+    "small": 46400,
+    "medium": 172980,
+    "large": 610740,
+    "marathon": 1568880
+  }
+}

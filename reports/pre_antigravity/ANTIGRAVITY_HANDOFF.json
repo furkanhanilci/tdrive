@@ -1,0 +1,181 @@
+{
+  "version": "pre_antigravity_engineering_review",
+  "date": "2026-12-30",
+  "decision": "NO_GO",
+  "allow_bulk": false,
+  "ready_tag": null,
+  "branch": "v4-astra-continuous-runner",
+  "code_commit": "1d9d88f4ac874c6c81b93348088346d69d2e9d60",
+  "frozen_baseline": "d280f8bd7c40f93fb483775c8996b4dd1e676bc6",
+  "signature": "unsigned annotated tag",
+  "manifest_sha256": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+  "seed": 307,
+  "scopes": {
+    "v1_pre_antigravity": "design history",
+    "v2_pre_antigravity_frozen": "definition lock only, 480 sensor inspections, no completed dynamic runs",
+    "v2b_astra_live_alternatives": "61 rows retained for future journal work, no external models run",
+    "v3_antigravity_final": "independent blind review not started"
+  },
+  "gates": {
+    "speed_integrity": "unverified",
+    "map_free": "unverified",
+    "comfort": "failed",
+    "superiority": "unverified",
+    "causal_and_timing": "unverified"
+  },
+  "measurements": {
+    "full100": {
+      "key": {
+        "pipeline": true,
+        "arm": "full",
+        "ticks": 100,
+        "commit": "82d54c4ba4c4a7f35df7ca58f07b92228c455e0e",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52"
+      },
+      "sha256": "5650d95f1c50e3e62404cb3f72f758be4b204ee723789202f0092043388a1cac",
+      "tier": "NO_GO"
+    },
+    "post_guard": {
+      "key": {
+        "pipeline": true,
+        "arm": "full",
+        "ticks": 4,
+        "commit": "fbfb880c2a8f60efe9f183facb29a2c6a22bdc31",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52"
+      },
+      "sha256": "e7dab70d2b63886d3de7d26b6bab79339b60ca3e153aa5ea3e197bd6bd02ae1f",
+      "tier": "NO_GO"
+    },
+    "counts": {
+      "active": 116,
+      "infra": 13,
+      "legacy": 351,
+      "legacy_subtests": 59
+    },
+    "offline_interventions": 8,
+    "keyframes": 5,
+    "actor_fixtures": 5
+  },
+  "local_root": "../Astra-Results/f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663/continuous/ready",
+  "cases": [
+    "gate/full-100-82d54c4ba4c4",
+    "finalcheck/full-4-fbfb880c2a8f",
+    "finalcheck/no_m26-4-fbfb880c2a8f",
+    "finalcheck/rb1-4-fbfb880c2a8f",
+    "finalcheck/rb2-4-fbfb880c2a8f"
+  ],
+  "local_only": [
+    "ticks.jsonl",
+    "nvml.jsonl",
+    "defense_videos/front.mp4",
+    "defense_videos/{frame}-{front,bev}.png",
+    "{frame}.json",
+    "replay/{frame}/*"
+  ],
+  "frame_ids": [
+    7541,
+    7542,
+    7563,
+    7584,
+    7607
+  ],
+  "review": {
+    "models": 4,
+    "model_ids": "record distinct actual model IDs before R1",
+    "independent": true,
+    "blinding": "randomize pseudonyms and seal model mapping. Each reviewer submits evidence hashes and verdict before seeing peers. This file is an operator log, not a blind input.",
+    "rubric": [
+      {
+        "id": "R1",
+        "topic": "Provenance",
+        "requirement": "Immutable manifest, official test populations, split and checkpoint hashes, no tuning or blind-set leakage."
+      },
+      {
+        "id": "R2",
+        "topic": "Sensors",
+        "requirement": "Six independent RGB views, radar, GNSS/IMU timestamp continuity, axes, MOT, temporal mask integrity, MAP_FREE boundary."
+      },
+      {
+        "id": "R3",
+        "topic": "Causality",
+        "requirement": "Perturb one input at a time. Require refreshed upstream evidence, continuous decision effect and no silent substitutes."
+      },
+      {
+        "id": "R4",
+        "topic": "Authority",
+        "requirement": "M11-only selection, raw residual recheck, M13 veto, one M15 writer, current generation, instantaneous 0.95 interrupt."
+      },
+      {
+        "id": "R5",
+        "topic": "Dynamics",
+        "requirement": "Six views including launch, shifts and release, true speed, physical ax, jerk and emergency recovery. No filtering away failures."
+      },
+      {
+        "id": "R6",
+        "topic": "Independent judge",
+        "requirement": "Collision, red/green, lane, stop/resume and matched occlusion controls. Separate fixtures from validated routes."
+      },
+      {
+        "id": "R7",
+        "topic": "Resources and reproducibility",
+        "requirement": "Independent time domains, GPU telemetry and release, one BF16 VLM, blocked bootstrap, verified replay, resume and provenance."
+      }
+    ],
+    "levels": [
+      "Standard: 4 independent evidence checks per rubric",
+      "Orta: rerun any missing proof or dissent independently",
+      "High: reproduce the disputed minimal case with telemetry and compare paired traces",
+      "Devre Kesici: quarantine all safety, leakage, authorization or unresolved failures"
+    ],
+    "acceptance": "4/4 pass with evidence per rubric. Abstention is unresolved. Never outvote a hard failure. Preserve pre-fix vote and retest independently after any repair. No automatic promotion.",
+    "votes": []
+  },
+  "blockers": [
+    "three launch acceleration violations and SG peak",
+    "brake 1.0 on two recovery ticks",
+    "4/100 ticks at or above 20 km/h, no 1 to 2 shift in full run",
+    "five Flow choices, no observed standalone effect of M26, BEV, M03, M06, M24 or DiT in empty scene",
+    "plan age 2150 ms peak, no route-long stability proof",
+    "no dynamic full-route integration certification or paired superiority",
+    "six hour budget infeasible",
+    "three unrelated system zombies at inspection"
+  ],
+  "commands": {
+    "preflight": [
+      "source scripts/env",
+      "sha256sum scenarios_manifest.json",
+      "git rev-parse v4-astra-baseline-frozen^{commit}",
+      "test -f .local/steer.so && test -f .local/m26.npz",
+      "CUDA_VISIBLE_DEVICES=\"\" \"$PY\" -m pytest -q tests --disable-warnings",
+      "\"$PY\" scripts/benchmark_tests.py",
+      "bash scripts/legacy_tests"
+    ],
+    "existing_data": [
+      "source scripts/env",
+      "D=\"$PWD/../Astra-Results/f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663/continuous/ready\"",
+      "(cd \"$D\" && sha256sum -c \"$OLDPWD/reports/pre_antigravity/ready/artifacts.sha256\")",
+      "\"$PY\" scripts/verify_prefix.py \"$D\"/gate/*/ \"$D\"/finalcheck/*/ \"$D\"/{repeat1,upshift}.jsonl",
+      "CUDA_VISIBLE_DEVICES=\"\" \"$PY\" scripts/replay_keyframes.py \"$D/gate/full-100-82d54c4ba4c4\""
+    ],
+    "live_smoke_only": [
+      "source scripts/env",
+      "export R=$(mktemp -d \"$PWD/../Astra-Results/smoke.XXXXXXXX\")",
+      "mkdir -p \"$R/ready\"",
+      "bash scripts/world >\"$R/world.log\" 2>&1 & WORLD=$!",
+      "trap 'kill -INT \"$WORLD\" 2>/dev/null || true' EXIT",
+      "\"$CPY\" -c 'import carla;c=carla.Client(\"127.0.0.1\",28940);c.set_timeout(90.);print(c.get_world().get_map().name)'",
+      "\"$CPY\" scripts/run_antigravity.py --pipeline --world \"$WORLD\" --out \"$R/ready/gate\" --ticks 100 --arms full",
+      "\"$CPY\" scripts/run_antigravity.py --pipeline --world \"$WORLD\" --out \"$R/ready/finalcheck\" --ticks 4 --arms no_m26 rb1 rb2 full",
+      "\"$CPY\" scripts/vcu_fixture.py --upshift",
+      "\"$CPY\" scripts/vcu_fixture.py repeat1",
+      "\"$CPY\" scripts/judge_fixture.py \"$R/ready/actors.jsonl\"",
+      "kill -INT \"$WORLD\"",
+      "wait \"$WORLD\" || true",
+      "trap - EXIT",
+      "nvidia-smi"
+    ],
+    "notes": "Run in Bash from a clean development checkout with the local environments and read-only weights. Require an idle isolated 28940 and clean GPU inventory first. Preserve hashes of historical outputs. Relative paths are from the development repo. No campaign command is authorized."
+  }
+}

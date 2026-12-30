@@ -1,6 +1,6 @@
 {
-  "branch": "V4-Astra",
-  "stage": "v4-integration-preaudit",
+  "branch": "v4-astra-continuous-runner",
+  "stage": "v2_pre_antigravity_frozen / prefix review only",
   "frozen": false,
   "deployment": false,
   "gates": {
@@ -39,7 +39,10 @@
     "reports/astra/tests_final.log",
     "reports/astra/cleanup_final.log",
     "reports/astra/source_audit.csv",
-    "docs/audit/FULL_MODULE_AUDIT.md"
+    "docs/audit/FULL_MODULE_AUDIT.md",
+    "reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md",
+    "reports/pre_antigravity/ready/verified.json",
+    "reports/pre_antigravity/ready/probes.csv"
   ],
   "missing": [
     "continuous asynchronous control and per-module closed loop ablations",
@@ -71,8 +74,27 @@
   "validation_scope": {
     "inventory_nodes": 68,
     "all_six_proven": 0,
-    "continuous_run": false,
+    "continuous_run": true,
     "last_tick": "live19",
-    "training_protocol": "session_v1"
+    "training_protocol": "session_v1",
+    "continuous_prefix_ticks": 100,
+    "complete_route": false
+  },
+  "short_prefix": {
+    "case": "general-medium-52",
+    "commit": "82d54c4ba4c4a7f35df7ca58f07b92228c455e0e",
+    "fast_ms": [
+      10.649673,
+      14.64461175,
+      15.920780100000004,
+      16.565973
+    ],
+    "warm_rtf": 0.533934023176789,
+    "cold_rtf": 0.1433183144210888,
+    "ax_violations": 3,
+    "moving20": 4,
+    "contacts": [],
+    "plan_count": 5,
+    "ready": false
   }
 }

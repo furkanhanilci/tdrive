@@ -2,6 +2,8 @@ Version: v1_pre_antigravity | Commit: d280f8bd7c40f93fb483775c8996b4dd1e676bc6 |
 
 # τDRIVE V4-Astra • bütünlük denetimi
 
+**30 Aralık 2026 ek kaydı.** [Sürekli kısa sürüş ve müdahale kanıtı](../../reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md) · [Donanım ve hız](../../reports/pre_antigravity/SPEEDUP_AND_METHODOLOGY_LOG.md). Tarihsel satırlar ilk inceleme kapsamındadır. Güncel sensör taraması 8 haritada 480/480, bağımsız hakem kontrolü 5/5, tamamlanmış dinamik rota 0. Dış model ve sinerji çalışmaları 61 kayıtla makale kapsamına ayrıldı.
+
 **Karar açık.** [Kabul kaydı](../../records/qualification.json) · [Fizik ve model kıyasları](../../reports/astra/STATUS.md) · [Onaylı 68 düğüm](../research/current_phase/v4_onay/baglantilar.csv)
 
 Bu belge sürüm öncesi inceleme içindir. 39 numaralı modül ve 29 bileşenin hiçbirine altı koşulu birlikte geçti statüsü verilmedi. 68 satırın tamamında izlenen sözleşme ve eksik kanıt ayrıdır. Çevrimdışı hakem ve regresyonlara aktüasyon yetkisi verilmez.

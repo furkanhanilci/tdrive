@@ -1,0 +1,10 @@
+pid, process_name, used_gpu_memory [MiB]
+1157265, /usr/share/rustdesk/rustdesk, 484 MiB
+1110214, /usr/bin/hoptodesk, 336 MiB
+index, memory.used [MiB]
+0, 700 MiB
+1, 1510 MiB
+Z    chrome <defunct>
+Zs   codex <defunct>
+Z+   chrome <defunct>
+system_zombies=3

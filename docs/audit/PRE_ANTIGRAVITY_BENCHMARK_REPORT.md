@@ -2,6 +2,8 @@ Version: v2_pre_antigravity_frozen | Manifest-SHA256: f5f7796bbf4bddd05d626f8995
 
 # τDRIVE V4-Astra · deney öncesi kanıt kaydı
 
+**30 Aralık 2026 ek kaydı.** [Sürekli kısa sürüş ve müdahale kanıtı](../../reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md) · [Donanım ve hız](../../reports/pre_antigravity/SPEEDUP_AND_METHODOLOGY_LOG.md). Tarihsel satırlar ilk inceleme kapsamındadır. Güncel sensör taraması 8 haritada 480/480, bağımsız hakem kontrolü 5/5, tamamlanmış dinamik rota 0. Dış model ve sinerji çalışmaları 61 kayıtla makale kapsamına ayrıldı.
+
 **Yalnız senaryo tanımları ve hakem rota eşlemeleri kilitlendi.** Dinamik geçerlilik, tam baz çizgi ve kapalı çevrim ablasyonları açık. [Makine kaydı](../../reports/pre_antigravity/checks/status.json) bu aşamada `benchmark_freeze=false` ve `release_v2b=false` tutar. Etiket referansı, sürüş yeterliliği beyanı taşımaz.
 
 ## v1_pre_antigravity
