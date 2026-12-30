@@ -68,6 +68,12 @@ if __name__=='__main__':
     main()
 
 
+def response_times(heads):
+    vlm=[r for r in heads if r.get('module')=='M03']
+    require(all(r['n']==1 and len(r['ms'])==4 and len(set(r['ms']))==1 for r in vlm),'M03 grouped percentiles')
+    return [r['ms'][0] for r in vlm]
+
+
 def summarize_probe(out):
     import numpy as np
     def stats(array):
@@ -119,6 +125,6 @@ def summarize_probe(out):
         result['speed_peak_kmh']=max((r['decision']['speed']*3.6 for r in records if 'speed' in r['decision']),default=None)
         result['picks']=dict(collections.Counter('BRK' if r['decision']['emergency'] else
                 (r['decision']['attempts'][-1]['source'] if 'attempts' in r['decision'] else r['input']['arm']) for r in records))
-        result['M03_ms']=stats([r['ms'] for r in heads if r.get('module')=='M03'])
+        result['M03_ms']=stats(response_times(heads))
         result['ttft_ms']=stats([r['ttft_ms'][0] for r in heads if 'ttft_ms' in r])
     return result

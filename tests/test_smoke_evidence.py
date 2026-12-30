@@ -22,3 +22,11 @@ def test_launch_and_neutral_overlap():
     w=windows(np.arange(30),np.ones(30),np.ones(30),[0]*6+[1]*9+[0,0]+[2]*13,[0]*30)
     assert w['shift']['n']==14 and w['shifts']==[[7,1],[18,2]]
     assert w['cruising']['n']==16 and w['shift']['ax_max']==20
+
+
+def test_one_latency_observation_per_m03_call():
+    from phase1_evidence import response_times
+    rows=[dict(module='M03',n=1,ms=[v]*4) for v in [100,200,300]]
+    assert response_times(rows)==[100,200,300]
+    rows[1]['n']=2
+    with pytest.raises(ValueError):response_times(rows)
