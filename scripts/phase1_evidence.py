@@ -83,10 +83,22 @@ def summarize_probe(out):
         require(len({r['writer']['token'] for r in records})==len(records),'repeated authorization')
         for i,r in enumerate(records):
             f=r['input']['frame']
+            if r.get('interface')=='Ackermann':
+                import struct
+                q=r['decision']['vcu']
+                sig=hashlib.sha256(struct.pack('<5d',*(q[k] for k in
+                    ['speed','acceleration','steer','jerk','steer_speed']))).hexdigest()
+                a=q['acceleration']
+                expected=[max(0.,a)/3.5,q['steer']/.55,max(0.,-a)/6.5]
+                g,s,b=r['readback']
+                require(r['reference']==r['decision']['reference']+'-'+sig
+                        and 0<=g<=1 and abs(s)<=1 and 0<=b<=1 and g*b==0
+                        and np.allclose(r['writer']['cmd'],expected,rtol=0,atol=1e-9),'VCU payload')
+            else:
+                require(np.allclose(r['writer']['cmd'],r['readback'],rtol=0,atol=1e-5),'raw brake')
             require(r['writer']['seq']==i and r['writer']['accepted'] and r['manifest']==LOCK and
                     r['decision']['frame']==f and r['next_frame']==f+1 and
-                    (not i or records[i-1]['next_frame']==f) and
-                    np.allclose(r['writer']['cmd'],r['readback'],rtol=0,atol=1e-5),'M15')
+                    (not i or records[i-1]['next_frame']==f) ,'M15')
             require(r['input']['capture_ns']<=r['decision']['gate_start']<=r['m22_auth_ts']
                     <=r['m15_write_ts']<=r['apply_ts']<=r['wall_ns'],'clock')
         times=[r['fast_ms'] for r in records]
@@ -97,7 +109,7 @@ def summarize_probe(out):
                           k:v['peak'] for k,v in records[-1]['packets'].items() if 'peak' in v})
         if len(records)>1:
             result['warm_rtf']=.05*(len(records)-1)*1e9/(records[-1]['wall_ns']-records[0]['wall_ns'])
-        heads=[json.loads(line) for line in (out/'heads.log').read_text().splitlines() if line.startswith('{')]
+        heads=[json.loads(line) for line in ((out/'heads.log').read_text().splitlines() if (out/'heads.log').exists() else []) if line.startswith('{')]
         result['copy01_ms']=stats([(r['copy_end_ns']-r['copy_start_ns'])/1e6 for r in heads if r.get('direction')=='0->1'])
         for pinned in [True,False]:
             result['echo10_'+('pinned' if pinned else 'direct')+'_ms']=stats([
@@ -106,7 +118,7 @@ def summarize_probe(out):
         result['capture_apply_ms']=stats([(r['apply_ts']-r['input']['capture_ns'])/1e6 for r in records])
         result['speed_peak_kmh']=max((r['decision']['speed']*3.6 for r in records if 'speed' in r['decision']),default=None)
         result['picks']=dict(collections.Counter('BRK' if r['decision']['emergency'] else
-                r['decision']['attempts'][-1]['source'] for r in records))
+                (r['decision']['attempts'][-1]['source'] if 'attempts' in r['decision'] else r['input']['arm']) for r in records))
         result['M03_ms']=stats([r['ms'] for r in heads if r.get('module')=='M03'])
         result['ttft_ms']=stats([r['ttft_ms'][0] for r in heads if 'ttft_ms' in r])
     return result

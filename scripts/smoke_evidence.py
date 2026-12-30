@@ -43,6 +43,13 @@ def report(folder):
     if not rows:return summary
     vals=lambda key:[r[key] for r in rows]
     v=vals('speed')
+    usage=[r['process_mib'] for r in read(folder/'nvml.jsonl') if 'process_mib' in r]
+    summary['process_mib']=[{k:max(d[i][k] for d in usage if d[i].get(k)!=None)
+                             for k in set(k for d in usage for k,vv in d[i].items() if vv!=None)}
+                            for i in range(2)]
+    summary['m15_brk']=sum(r['decision']['emergency'] for r in rows)
+    summary['steer_peak']=max(abs(r['readback'][1]) for r in rows)
+    summary['imu_frames']=sum('inertial' in r['input'] for r in rows)
     summary.update(physical=windows(vals('ax'),vals('jerk'),v,vals('gear'),[r['readback'][2] for r in rows]),
                    measured_kmh=max(v)*3.6,at40_kmh=v[39]*3.6 if len(rows)>=40 else None,
                    final_kmh=v[-1]*3.6,moving20=sum(s*3.6>=20 for s in v))
