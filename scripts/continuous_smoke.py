@@ -15,7 +15,7 @@ import numpy as np
 from benchmark_routes import pick_route
 from continuous_runtime import workers, wait
 from continuous_survey import LOCK
-from vcu import Endpoint
+from m15_bridge import Endpoint,mkz_blueprint
 from generation import publish, nav
 from sensors import Sensors, discard
 from inertial import Inertial
@@ -105,7 +105,7 @@ def probe(args):
     world.set_weather(setting)
     items=[]
     try:
-        ego=world.spawn_actor(world.get_blueprint_library().find('vehicle.lincoln.mkz_2020'),pose)
+        ego=world.spawn_actor(mkz_blueprint(world),pose)
         items.append(ego)
         rig=Sensors(world,ego,items)
         rig.inertial=Inertial(world,ego,items)

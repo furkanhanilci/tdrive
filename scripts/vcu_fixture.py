@@ -1,13 +1,14 @@
 """Synthetic speed demand on isolated MKZ. No route IDs, trained model or test data."""
 from world_setup import carla,connect,prepare
 from sensors import discard
-from vcu import Endpoint, request, GAINS
+from vcu import request
+from m15_bridge import Endpoint, GAINS,mkz_blueprint
 import os,sys,time,json,math
 from pathlib import Path
 
 
 def drive(w,gains,out):
-    ego=w.spawn_actor(w.get_blueprint_library().find('vehicle.lincoln.mkz_2020'),w.get_map().get_spawn_points()[107])
+    ego=w.spawn_actor(mkz_blueprint(w),w.get_map().get_spawn_points()[107])
     try:
         for _ in range(35):w.tick()
         end=Endpoint(ego,w,out.stem,gains)
@@ -16,7 +17,7 @@ def drive(w,gains,out):
             for n in range(100):
                 start=time.monotonic_ns()
                 frame=w.get_snapshot().frame
-                d=dict(gate_start=start,emergency=80<=n<84,frame=frame,reference='bench-'+str(n))
+                d=dict(gate_start=start,emergency=(80<=n<84 or n==91),frame=frame,reference='bench-'+str(n))
                 if d['emergency']:d.update(cmd=[0.,0.,.95])
                 else:d.update(vcu=request(40/3.6,min(2.5,(n+1)*.2),0.))
                 r=end.send(n,d,frame)
