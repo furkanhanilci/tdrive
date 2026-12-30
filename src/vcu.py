@@ -20,3 +20,19 @@ def plan_request(speed,pred,steer,target):
     goal=min(target,max(0.,speed+.05*sum(pred)))
     bound=max(pred) if goal>=speed else min(pred)
     return request(goal,bound,steer)
+
+
+def project_path(path,origin,current,age):
+    """Re-express remaining M11 knots in current CARLA body axes. No extrapolation."""
+    import numpy as np
+    from vision import to_body,to_world
+    path=np.asarray(path,float)
+    if path.shape!=(8,3) or not np.isfinite(path).all() or not 0<=age<2.4:
+        raise ValueError('invalid path or STALE_DROP')
+    times=np.arange(1,9)*.5
+    future=np.linspace(0.,4.-age,9)[1:]
+    a=np.interp(future+age,np.r_[0.,times],np.r_[0.,path[:,0]])
+    b=np.interp(future+age,np.r_[0.,times],np.r_[0.,path[:,1]])
+    x,y=to_body(current,*to_world(origin,a,b))
+    heading=np.interp(future+age,times,np.unwrap(path[:,2]))+origin[2]-current[2]
+    return np.c_[x,y,heading],future

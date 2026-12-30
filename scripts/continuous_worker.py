@@ -81,7 +81,7 @@ def main(role):
         folder=Path(json.loads(line))
         meta=json.loads((folder/'input.json').read_bytes())
         frame=meta['frame']
-        if type(frame) is not int or last is not None and frame!=last+1:
+        if type(frame) is not int or last is not None and frame<=last or last is not None and os.environ.get('ASTRA_PIPELINE')!='1' and frame!=last+1:
             raise ValueError('STALE_DROP')
         last=frame
         ctx=nav(meta['navigation'],frame)

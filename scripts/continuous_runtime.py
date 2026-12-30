@@ -81,6 +81,8 @@ def workers(world, out):
            ('vision','recogdrive',1,'8-11'),('cpu',None,None,'12-15')]
     if os.environ.get('ASTRA_ARM','').startswith('rb'):
         specs=specs[2:]
+    if os.environ.get('ASTRA_PIPELINE')=='1':
+        specs.append(('follow',None,None,'16-19'))
     proc={}
     with exclusive(world), contextlib.ExitStack() as stack:
         monitor=Monitor(out)
@@ -89,7 +91,7 @@ def workers(world, out):
         try:
             for name,env,gpu,cores in specs:
                 cmd=[f'../tdrive/envs/{env}/bin/python','-u','scripts/continuous_worker.py',name] if env else [
-                    os.environ['PY'],'-u','scripts/continuous_policy.py']
+                    os.environ['PY'],'-u','scripts/trajectory_tracker.py' if name=='follow' else 'scripts/continuous_policy.py']
                 child=environment(gpu)
                 for key in ('ASTRA_BARRIER','ASTRA_GEAR','ASTRA_INPUT_DIR','R','CARLA_PORT','CARLA'):
                     child.pop(key,None)

@@ -21,11 +21,12 @@ class Longitudinal:
             dict(error_on_fail=False))
         self.prev=None
 
-    def track(self,path,v,a,gap,lead,*,radius=1.):
+    def track(self,path,v,a,gap,lead,*,radius=1.,times=None):
         if not 0<radius<=1:raise ValueError("combined envelope")
         if np.shape(path)!=(8,3) or not np.isfinite(path).all() or not np.isfinite([v,a,gap,lead]).all():
             raise ValueError('invalid longitudinal reference')
-        knots=np.arange(9)*.5
+        knots=np.arange(9)*.5 if times is None else np.r_[0.,times]
+        if knots.shape!=(9,) or not np.isfinite(knots).all() or min(np.diff(knots))<=0 or knots[-1]<self.t[-1]:raise ValueError("horizon")
         arc=np.cumsum(np.linalg.norm(np.diff(np.vstack(([0.,0.],path[:,:2])),axis=0),axis=1))
         target=np.interp(self.t,knots,np.r_[0.,arc])
         desired=np.diff(np.r_[0.,target])/self.dt

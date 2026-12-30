@@ -132,6 +132,11 @@ def probe(args):
             video=cv2.VideoWriter(str(media/'front.mp4'),cv2.VideoWriter_fourcc(*'mp4v'),20,(w,h))
             files.callback(video.release)
             if not video.isOpened():raise RuntimeError('video encoder')
+            if os.environ.get("ASTRA_PIPELINE")=="1":
+                from async_pipeline import drive
+                root=Path(files.enter_context(tempfile.TemporaryDirectory(dir="/dev/shm")))
+                return drive(root,args,spec,proc,writer,clips,meta,health,
+                    lambda k:observe(ego,rig,k,audit,history,route),contacts,video,f,started,LOCK)
             for n in range(args.ticks):
                 deadline=time.monotonic()+240
                 with tempfile.TemporaryDirectory(dir='/dev/shm') as directory:

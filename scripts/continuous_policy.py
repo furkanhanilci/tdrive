@@ -37,9 +37,10 @@ class Episode:
         meta = json.loads((folder/'input.json').read_bytes())
         frame = meta['frame']
         aim = nav(meta['navigation'],frame)[0]
-        if type(frame) is not int or self.last is not None and frame != self.last+1:
+        if type(frame) is not int or self.last is not None and frame <= self.last or self.last is not None and os.environ.get('ASTRA_PIPELINE')!='1' and frame != self.last+1:
             raise ValueError('STALE_DROP')
         first = self.last is None
+        dt=.5 if first else (frame-self.last)*.05
         self.last = frame
 
         def read(k):
@@ -58,7 +59,7 @@ class Episode:
                 for age in (30,20,10):
                     with np.load(folder/f'scene_occluded_ped_{age}.npz') as past:
                         self.lamp.step(past['arr_0'],road,float(np.linalg.norm(past['hist'][-1,3:5])),dt=.5)
-            red,color=self.lamp.step(data['arr_0'],road,speed,dt=.5 if first else .05)
+            red,color=self.lamp.step(data['arr_0'],road,speed,dt=dt)
             radar=data['radar'].tobytes()
         tracks=read('tracks')['tracks']
         checked=time.monotonic_ns()

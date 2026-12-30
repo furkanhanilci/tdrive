@@ -1,5 +1,6 @@
 """Frame integrity checks shared by the evaluator and M00. No truth inputs."""
 import hashlib
+import cv2
 import numpy as np
 
 
@@ -19,8 +20,8 @@ class StreamAudit:
             shape = (540, 960, 4) if i == 0 else (216, 384, 4)
             if image.dtype != np.uint8 or image.shape != shape:
                 raise ValueError("camera layout")
-            pixels = np.ascontiguousarray(image[:, :, :3])
-            std.append(float(pixels.std()))
+            pixels = cv2.cvtColor(image,cv2.COLOR_BGRA2BGR)
+            std.append(float(cv2.meanStdDev(pixels.reshape(-1,1))[1][0,0]))
             if std[-1] < 1:
                 raise ValueError("blank camera " + str(i))
             hashes.append(hashlib.blake2b(pixels, digest_size=16).hexdigest())
