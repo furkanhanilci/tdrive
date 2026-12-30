@@ -7,7 +7,7 @@ import os,sys,time,json,math
 from pathlib import Path
 
 
-def drive(w,gains,out):
+def drive(w,gains,out,*,shift=False):
     ego=w.spawn_actor(mkz_blueprint(w),w.get_map().get_spawn_points()[107])
     try:
         for _ in range(35):w.tick()
@@ -17,8 +17,9 @@ def drive(w,gains,out):
             for n in range(100):
                 start=time.monotonic_ns()
                 frame=w.get_snapshot().frame
-                d=dict(gate_start=start,emergency=(80<=n<84 or n==91),frame=frame,reference='bench-'+str(n))
+                d=dict(gate_start=start,emergency=not shift and (80<=n<84 or n==91),frame=frame,reference='bench-'+str(n))
                 if d['emergency']:d.update(cmd=[0.,0.,.95])
+                elif shift:d.update(vcu=request(50/3.6,min(3.5,(n+1)*.2),0.))
                 else:d.update(vcu=request(40/3.6,min(2.5,(n+1)*.2),0.))
                 r=end.send(n,d,frame)
                 vel=ego.get_velocity()
@@ -34,6 +35,9 @@ def drive(w,gains,out):
 if __name__=='__main__':
     if os.environ['CARLA_PORT']!='28940':raise ValueError('isolation')
     w=prepare(connect(),'Town04',307,False)
+    if sys.argv[1:]==['--upshift']:
+        drive(w,GAINS,Path(os.environ['R'])/'ready/upshift.jsonl',shift=True)
+        sys.exit(0)
     for spec in sys.argv[1:]:
         name,*params=spec.split(',')
         drive(w,tuple(map(float,params)) or GAINS,Path(os.environ['R'])/'ready'/(name+'.jsonl'))
