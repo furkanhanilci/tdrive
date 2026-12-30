@@ -234,6 +234,24 @@ Başlangıçta kutu kesişimi, gerçek koridor girişi ve tampon işaret değiş
 - P1 hatalı olay, eşleşmeyen müdahale, kesit kümelenmesi kaybı, belirsizlik veya bütçe hesabı kusuru.
 - P2 keşifsel alt grubun biçimsel rapor sorunu.
 
+##### Bağımsız muadil denetimi · W1–W3, D1–D3, S1–S3
+
+Bu ek planın ölçümü henüz başlamadı. Salt-okunur denetimde sözleşmeyi ve kanıtı kontrol et. Eğitimi, canlı koşuyu veya aday kurulumunu bu yönergeyle başlatma. Bilinen yedi açığı ve diğer on bir sürüş kolunu bu kıyasla kapatma.
+
+1. **Ön kayıt.** `scripts/session_split.py::partition` ile oturum kimliği ve içerik özetlerini kontrol et. Aynı sürüşten farklı kesitler bağımsız tekrar sayılmaz. Sadece 28 eğitim günlüğünde yöntem uyumu, yalnız ayrık 7 günlükte değerlendirme yapılır. 1.920 senaryodan, saklı haritalardan, eski kalibrasyon kümesinden ve raporlanmış test karelerinden veri çekme. `scripts/world_memory.py` içindeki geçmiş bölme döngüsünü yeniden çalıştırma.
+2. **Ucuz uyum sınavı.** Eğitimden sabit sekiz örnek seç. D için dönüşüm ve altı sınıfı, S için seçenek ayrımını ve hatalı JSON reddini, W için ağırlık toplamını ve [18,8] risk sırasını kontrol et. Her hücre ayrı süreçte, tek aktif modelle çalışır. Ağırlık revizyonu, işlemci, ortam, tohum 307, girdi ve etiket özeti doğrulanmadan skor tablosu açma. Sürüm çakışmasında çekirdek ortamı değiştirme. Engeli ve son başarılı adımı yaz.
+3. **Eşlenmiş örnekler.** D ve S için en çok 84 ortak ön kare hedefle. Her doğrulama günlüğünde ayrı olaylardan en çok 12 kare seç. Önce tehlike, örtülme, park/kuyruk, geçiş, kavşak ve açık yol gruplarını belirle. Aynı olaydan ardışık kareyle kotayı doldurma. Kimlikleri, görüntü özetini, geçerli etiket maskelerini ve sınıf desteğini aday yanıtlarından önce kilitle. Bağımsız insan etiketlerini uyuşmazlık çözümüyle sabitle. S için altı alan ve yanlış açık paydası, D için gerçek 2B kutular gereklidir. Etiket yoksa bütün kollarda aynı eksiği bildir. W için izinli doğrulama günlüklerinin uygun sürekli aktör izlerini kullan. Örnek seçiminde sekiz ufuk boyunca görünür kalma şartının doğurduğu yanlılığı ve dışlanan sayıları belirt.
+4. **Tek değişken.** Her tabloda aynı veri, aynı referans ve üç ayrı muadil bulunur. `src/evidence.py::FrameCache` anahtarı model kimliğini içermez. Her D hücresinde yeni önbellek ve aynı yardımcı uzman kullan. S kolunda `src/intent_json.py::parse` ile hataları say, şemayı bozana ücretsiz tekrar verme. W kolunda örnek bankasını, GRU durumunu ve M13'ü sabitle. Aynı girdiyi sırayla işleyip önceki kolun durumunu aktarmak eşli deney sayılmaz.
+5. **Rapor.** W için ADE düşüşü, D için yaya/bisikletli geri çağırma artışı ve S için makro F1 artışı birincildir. Sınıfsız hücreleri ayrı göster. Desteksiz birincil ölçüte sıfır yazma. Cevap vermeyen adayı paydadan çıkarma. W için son konum hatası ve kaçırılmış kritik risk, D için yanlış pozitif/kare, S için tehlikeli yanlış açık ve şema hatası artarsa otomatik geçiş yok. Karşılaştırmayı yalnız ilgili modülün tabanına göre yap. Bağımsız oturum sayısı, ham eşli fark ve oturum kümeli 10.000 tekrarlı aralıkları tohum 307 ile ver. Dokuz karşılaştırma tek ailede Holm düzeltmesine tabidir. Eksik kollar aile boyutunu küçültmez. Bu ölçekte sonuçlar keşifseldir. Nadir güvenlik olayları ve kuyruk üstünlüğü için yeterli güç varsayma.
+6. **Süre ve kaynak.** D ve S için en fazla 2 × 4 × 84 = 672 puanlanan görüntü işlemi planlanır. Sekiz uyum örneğini ve ısınmayı ayrı maliyetlendir. W için üç yöntemin kurulumunu ve dört geçişin örnek sayısını ayrı topla. Toplam süreye veri hazırlığı, etiketleme, transfer, yükleme, temizlik ve kalan ana kampanyayı da ekle. 6–8 saat hedefi doğrulanmış sayılmaz. Pilot tahmini aşarsa sonuç görmeden kapsamı yeniden kayda al veya sığmayan kolu gerekçesiyle açık bırak. 11 ana kolu sessizce kısaltma.
+7. **Karar sınırı.** Sürüşe yazma kapalı. Tam sistem için P95 ≤25 ms, sıcak RTF ≥0,50, OOM=0 ve kart başına kapanış ≤+64 MiB canlı doğrulama gerektirir. Tek başına çevrimdışı çıkarım süresiyle bu kapılara PASS verme. S için M08 uyumu ve birlikte bellek ölçümü ayrı kanıt gerektirir. Gizli ikinci gövde veya eski modelin bellekte kalması kıyası geçersiz kılar. Yeni bir üretici veya sinerji taraması ekleme.
+
+Raporu kendi yetkili tur dosyanda aşağıdaki alanlarla tut. Ölçüm yapılmadıysa gözlem yerine `PLANLANDI` veya `KOŞULAMADI` ve gerekçe yaz.
+
+| Modül / kod | Revizyon ve veri özeti | Oturum / örnek / eksik | Ana metrik, taban, Δ, aralık | Güvenlik karşı ölçütü | Sıcak P95 / soğuk yük | Tepe / kalıntı MiB | Kayıt ve karar |
+|---|---|---|---|---|---|---|---|
+| W, D veya S | … | … | … | … | … | … | … |
+
 #### R-12 · Yeniden üretim, kaldığı yerden devam ve tez
 
 ```bash

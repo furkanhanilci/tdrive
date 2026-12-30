@@ -1,6 +1,6 @@
 {
-  "version": "manual_folder_handoff_v1",
-  "date": "2026-12-30",
+  "version": "manual_folder_handoff_v2",
+  "date": "2026-12-31",
   "decision": "NO_GO",
   "allow_bulk": false,
   "ready_tag": null,
@@ -14,7 +14,8 @@
     "v1_pre_antigravity": "design history",
     "v2_pre_antigravity_frozen": "definition lock only, 480 sensor inspections, no completed dynamic runs",
     "v2b_astra_live_alternatives": "61 rows retained for future journal work, no external models run",
-    "v3_antigravity_final": "independent blind review not started"
+    "v3_antigravity_final": "independent blind review not started",
+    "limited_module_comparison": "3 modules x 3 alternatives plus a separate reference per module, offline only, planned"
   },
   "gates": {
     "speed_integrity": "unverified",
@@ -246,15 +247,15 @@
       "auto_tag": false
     },
     "sha256": {
-      "aethra/DUM-E/DUM-E_BRIEFING.md": "78bb8641a57c2740756c7e53a8a3a63706965126f1dc357c623908895081f96d",
-      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "a89c11856636e22bfa9b85beea2706453e166cfc34deba3cae06f7e95a4719f6",
-      "aethra/EDITH/EDITH_BRIEFING.md": "218b222414cc0e681a3900a7053cc323ee58bf3c8448c47cc42b0bbaa508cb12",
-      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "0c3cd06623eeaf62a91e542c54da9bcd05bfb25778fe9954da82b868dcdb106b",
-      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "6ed0067641e3efd4c1c7a4d72a6920e41912a224dd75437113b357eb2f577b15",
-      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "7db0f88e81c53214142753ebf291f0fc1ea44745d349e468920558bbd2d27539",
-      "aethra/JARVIS/JARVIS_BRIEFING.md": "4d41eb6eeca97db6cae876400ec36881c8e92993486a66f8c12f592e5d993dcc",
-      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "9b07b9e9286f7322afad69231821093ecd7476d83f69bf1e832049a016c20286",
-      "aethra/README.md": "0ebb1731d44e8ab935e1f2ce3fc595354a5978875258a21671158551f4c6eca3",
+      "aethra/DUM-E/DUM-E_BRIEFING.md": "fbc61d1b7de65f4d5101c8ee97beadb29e823d2a1ffcc045560e8a275fa70693",
+      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "c6c33281a99d42de69e75f1e07b4040e296aec71b4a2cd7d69ab6bb62858064d",
+      "aethra/EDITH/EDITH_BRIEFING.md": "2a51e9265e507309a51687e8043600205197202582a29295da207b54e0490e63",
+      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "d751aabac81e2d909a0f43dfe31590dfaca03c7fc913e6f32f8e4b5302a8934b",
+      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "3698dac8be915200e9453df800498dfaf4d0aff7ede24c0e84c969acf94f3e32",
+      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "eda5a9f7d28801cff88c69141d7359f1e49d84a648d733d404338e973a16c6b7",
+      "aethra/JARVIS/JARVIS_BRIEFING.md": "918147d143d4f96668a81d02bfed9bbb64d6a7ee6761e047ccbe867f3121bdf2",
+      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "ffdc33b53a3d4da6b8bb0060fd6b811e76b325af800c3fcc5b946d0af0054043",
+      "aethra/README.md": "9cd5090a19dff51cbd54a0d1001bb9565b8d9a8ac8919232e2ba31b40f2575b5",
       "sync_pack/traceability_matrix.csv": "8b6a1dd379dbd783941d325c15256d3a9e922e7276d358d50c4ae32f12b7ab4c"
     }
   },
@@ -306,5 +307,133 @@
   "historical_limits": [
     "PhysX MKZ engagement documented. Keep raw and SG peaks. No PID search.",
     "Three unrelated system zombies at prior inspection. Recheck ownership."
-  ]
+  ],
+  "benchmark_plan": {
+    "state": "planned_only",
+    "started": false,
+    "offline_only": true,
+    "main_arms": 11,
+    "full_factorial": false,
+    "automatic_promotion": false,
+    "families": [
+      {
+        "module": "M26",
+        "baseline": "uniform 32 neighbors",
+        "candidates": {
+          "W1": "inverse distance, K=32",
+          "W2": "random split leaf distribution",
+          "W3": "bootstrap optimal split leaf distribution"
+        },
+        "primary": "ADE_m",
+        "direction": "lower",
+        "fixed_gain": 0.5,
+        "forest": {
+          "trees": 64,
+          "max_depth": 12,
+          "min_samples_leaf": 32,
+          "max_features": 4
+        },
+        "trace": [
+          "feature_2_first4",
+          "veto_all8",
+          "M11_initial",
+          "M11_final"
+        ]
+      },
+      {
+        "module": "DET",
+        "baseline": "current main detector",
+        "candidates": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "primary": "pedestrian_cyclist_recall",
+        "direction": "higher",
+        "score_threshold": 0.3,
+        "iou": 0.5
+      },
+      {
+        "module": "M03",
+        "baseline": "current front semantic head",
+        "candidates": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "primary": "event_macro_f1",
+        "direction": "higher",
+        "m08_swap": false
+      }
+    ],
+    "catalog": [
+      {
+        "id": "D1",
+        "paper": "https://arxiv.org/abs/2407.17140",
+        "hub_id_sha256": "1d6ac9536e9b3c75568b3e289dfd6adbfb762dd4a3de063fb2a1f73c8abf40aa",
+        "revision": "5650961749fa93567c0d46fc7f43ea4f9e914107",
+        "parameters": 20209716,
+        "two_byte_mib": 38.55
+      },
+      {
+        "id": "D2",
+        "paper": "https://arxiv.org/abs/2410.13842",
+        "hub_id_sha256": "01bb9af942f5fb44cb12778a70919cf0d264fbe371bae00bc448d8abd8f037c0",
+        "revision": "f79e65b5fbb33ceb9d3ebba042955d7410c608f8",
+        "parameters": 10350057,
+        "two_byte_mib": 19.74
+      },
+      {
+        "id": "D3",
+        "paper": "https://arxiv.org/abs/2005.12872",
+        "hub_id_sha256": "da8055df4c8488d0e2a5c47c0a39c495b77bf68e9d2f15079286bda92cb56ca4",
+        "revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+        "parameters": 41631008,
+        "two_byte_mib": 79.4
+      },
+      {
+        "id": "S1",
+        "paper": "https://arxiv.org/abs/2511.21631",
+        "hub_id_sha256": "bae3815d60682a67ec8ee234266fd0a4b192bbcfc65cbacb77625315bc552ebc",
+        "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "parameters": 2127532032,
+        "two_byte_mib": 4057.95
+      },
+      {
+        "id": "S2",
+        "paper": "https://arxiv.org/abs/2504.05299",
+        "hub_id_sha256": "12f222fbd3c7c97dd5bdaa741061a24a4ed74e196f019316f561052505b89e88",
+        "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+        "parameters": 2246784880,
+        "two_byte_mib": 4285.4
+      },
+      {
+        "id": "S3",
+        "paper": "https://arxiv.org/abs/2607.02770",
+        "hub_id_sha256": "1a008db117d2a698393409a7e4b49127b42294679e371ac1dec4145a1003d69d",
+        "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+        "parameters": 5123178051,
+        "two_byte_mib": 9771.69
+      }
+    ],
+    "revision_note": "Public metadata only. Hash input is UTF-8 publisher/repository, case sensitive, no newline. Check downloaded file hashes separately.",
+    "design": {
+      "seed": 307,
+      "train_logs": 28,
+      "validation_logs": 7,
+      "max_front_frames_per_log": 12,
+      "max_scored_front_frames_per_arm": 84,
+      "bootstrap_cluster": "drive_session",
+      "bootstrap_draws": 10000,
+      "holm_family": 9,
+      "inference": "exploratory",
+      "writes_to_vehicle": false,
+      "archive_rows_unchanged": 61
+    },
+    "followup_proposal": {
+      "max_shortlisted_per_family": 1,
+      "authorized": false,
+      "requires_shared_context_compatibility": true
+    }
+  }
 }

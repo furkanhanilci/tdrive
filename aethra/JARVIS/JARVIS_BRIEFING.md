@@ -255,7 +255,60 @@ BUÜ FBE YL Tezi · 3 Ocak 2027. CARLA 0.9.15, Lincoln MKZ 2020, 50 ms fizik ad�
 
 Tüm kollarda aynı Ackermann VCU kazançları, aynı araç, aynı acil fren ve altı ölçüm görünümü. Referansın ham pedalı doğrudan yazamaz. Karşılaştırmayı rota, uyaran ve rastgele akış kimlikleriyle eşleştir. Uygun olmayan olayı, önleyici başarıyı ve altyapı kesintisini ayrı tut.
 
-**Kapsam dışı.** Autoware, 15 dış VLM/planlayıcı ve 16'lı sinerji matrisi. Açma, canlandırma veya önerme. `reports/pre_antigravity/checks/branch_map.csv` içindeki 61 kayıt ve MiB hesapları korunacak. Durum “Kapsam Dışı (YL Tezi / Gelecek Q1 Makale)”.
+### Tez için sınırlı muadil kıyası · 3 × 3
+
+**Planlandı, koşulmadı.** Üç modülün her birinde mevcut uygulamaya karşı üç alternatif ölçülecek. Altı yayımlanmış ağırlık ile üç öğrenilmiş risk kestirim yöntemi var. Her modülde bir referans ve üç tekil değişim, toplam 12 ölçüm hücresi. Adayları birbirleriyle birleştirme. Ana 11 sürüş kolu ve yedi açık madde korunur. Sonuçlar modül düzeyinde raporlanır. Bu plan sürüş kodunu değiştirme, denetim başlatma veya modeli otomatik terfi ettirme yetkisi vermez.
+
+**Öncelik sırası.** Önce M26 için hazır sayısal örnekleri kullan. M11 kararındaki değişimi izleyerek planlama savını doğrudan sına. Sonra ana algılayıcıyı aynı ön görüntüde karşılaştır. En son M03 için altı alanlı semantik sınavı yap. Yeni uçtan uca üretici, farklı kamera dizilimi, ek algılayıcı gövdesi veya eğitim gerektiren M08 bağlam dönüşümü bu dar kapsamı aşar. Autoware, eski 15'li taramanın tümü ve 16'lı sinerji matrisi açılmaz. `reports/pre_antigravity/checks/branch_map.csv` dosyasındaki 61 tarihsel satır ile bellek hesapları arşivdir. Yeni seçim listesi aşağıdadır.
+
+#### W · M26 → M11 karar etkisi · R-03, R-05, R-06, R-10
+
+`scripts/world_memory.py::examples` her örnekte [x,y,vx,vy,kırılgan aktör bayrağı,ego hızı,ego x₂,ego y₂] ile sekiz yarım saniyelik (Δx,Δy) artık üretir. Eksenler ileri ve sağ, konum metre, hız m/s. `src/future_world.py::Response` ölçekli sekiz boyutlu sorgu için eşit ağırlıklı 32 yakın iz kullanır. Değişecek tek parça bu izlerin koşullu ağırlığıdır. İzinli eğitim örnekleri üzerinde üç muadil kurulur. Hedef her örneğin 16 bileşenli artığıdır. Yeni bir sürüş kuralı eklenmez.
+
+| Kod | Aynı bankadan hesaplama | Neyin etkisini ayırır? |
+|---|---|---|
+| W1 | Aynı 32 komşuya ters mesafe ağırlığı ver. Tam eşleşme varsa kütleyi yalnız o eşleşmeler arasında eşit böl. | Uzak komşular veto sınırını kaydırıyor mu? Yeniden eğitim gerekmez. |
+| W2 | Çok çıktılı, rastgele bölünmeli ağaç topluluğu. Her düğümde rastgele eşik adayları, tüm eğitim kümesi, yeniden örnekleme yok. | Doğrusal mesafeye sığmayan aktör ve manevra etkileşimlerini yakalıyor mu? |
+| W3 | Çok çıktılı rastgele orman. Yerine koyarak örneklenmiş eğitim kümeleri ve en iyi eşik bölünmesi. | Aynı kapasitede daha seçici bölünme, nadir kesişmeleri daha iyi ayırıyor mu? |
+
+W2 ve W3 için başlangıç tasarımı 64 ağaç, derinlik en çok 12, yaprak başına en az 32 örnek, bölünme başına 4 özellik, tohum 307. [Koşullu orman dağılımı](https://jmlr.org/papers/v7/meinshausen06a.html) fikrini sekiz adımlı bütün izlere uyarla. Her ağaçta sorguyla aynı yaprağa düşen eğitim izlerine toplam bir birim ağırlık dağıt. Ağaçlar üzerinde ortalama al. İki yöntemde de yaprak üyeliğini aynı 28 eğitim günlüğü üzerinden hesapla. En yüksek ağırlıklı 32 izi seç, eşitlikte sabit örnek kimliği kullan ve yeniden normalize et. Atılan kütleyi raporla. İzleri tek bir ortalama yola indirip çarpışma riskini ikili hale getirme.
+
+Referans ve W1–W3 için kazanç, nominal hareket, çarpışma zarfı ve aktörler arası maksimum sabit kalır. `reports/astra/world_fit.json` tarihsel olarak 89.823 eğitim ve 18.527 doğrulama örneği, kazanç 0,5 ve ADE 0,742 m bildirir. Bu yeni muadil sonucu değildir. Eski betik ayrıca kalibrasyon kümesi okur ve dosyaların üzerine yazar. Bu betiğin `main` işlevini çalıştırma. Mevcut kazancı sabit tut, yeni öğrenmeyi 28 günlük eğitimle sınırla ve çıktıları ayrı sakla.
+
+**İki ayrı sınav.** Kayıtlı ego hareketi ile koşullu tahmin sınavında birincil ölçüt aktör başına sekiz zamanın ortalama konum hatası (ADE, düşük iyi). Son konum hatası, p95 hata ve aktör sınıfı eşlik eder. Kayıttaki gerçekleşmiş ego konumu yalnız bu çevrimdışı tanımın parçasıdır. Karar tekrarında gelecek gerçek ego pozu yasak. Her adayın kendi dördüncü noktası kullanılır. Eşlenmiş 6 Flow + 6 DiT + 6 Geo yolu, aynı izler ve sabit GRU başlangıcı gerekir. Bu kayıtlar yoksa karar etkisi ölçülemedi yaz. Seçilmemiş karşı-olgusal yolda gerçek çarpışma olmuş gibi etiket üretme.
+
+`src/future_world.py::validate_response` sözleşmesi sonlu [18,8] risk ve [0,1] aralığıdır. `src/astra_policy.py::select` içinde ilk dört ufuk özellik 2'yi değiştirir, sekiz ufuktan herhangi biri ≥0,5 ise aday maskelenir. Aile ve yerel aday kimliğini koruyarak özellik değişimini, veto sayısını, M11 ilk/son seçimini ve uygulanabilir olduğunda |Δu| değerini ayrı ölç. BEV desteğini ve aday sırasını sabitle. Tek ailede yığılmayı kaynak kotasıyla giderme. Aktörsüz tümü sıfır risk kareleri ayrı negatif kontroldür.
+
+#### D · Ana 2B algılayıcı · R-01, R-02, R-09
+
+`scripts/astra_bench.py` içindeki ana tespit çağrısını çevrimdışı değiştir. Ön BGRA görüntüyü bir kez RGB'ye çevir. Her adayın kendi görüntü işleyicisini ve son işlemcisini kullan. `[x1,y1,x2,y2,sınıf,skor]` kutularını 384×216 düzlemine geri taşı. Kişi, bisiklet, otomobil, motosiklet, otobüs, kamyon kimliklerini sırasıyla 1,2,3,4,6,8 olarak **etiket adından** eşle. `src/evidence.py` içindeki yardımcı tespit, ilk altı maske ve 2,5 ölçekleme değişmez. Kare önbelleğini her kol için ayır. Aksi halde önceki koldan gelen kutular yeni sonuç gibi okunabilir.
+
+Ana tespitte birincil ölçüt sabit 0,30 skor eşiğinde ve IoU ≥0,50 ile birebir eşleştirilmiş yaya ve bisikletli geri çağırma oranıdır. Yanlış pozitif/kare, sınıf başına kesinlik, kısmi örtülme, küçük nesne ve yardımcı birleşim sonrası farkı ayrıca göster. Gerçek 2B etiket ve görünürlük bilgisi yoksa puan üretme. Aynı görüntüler üzerinde birbirinin tahminini gerçek etiket olarak kullanma.
+
+#### S · M03 → M06 · R-04, R-05, R-08
+
+`scripts/astra_intern.py` ortak gövdeden M03 için ön görüntüyü, M08 için üç görüntünün bağlamını çıkarır. S1–S3 yalnız kaydedilmiş ön görüntüde, seri ve ayrı süreçlerde karşılaştırılır. Yerel mesaj biçimi ve görüntü işleyici modele özgüdür. Semantik soru, seçenekler ve üretim kuralı sabittir. `src/intent_json.py` sırasıyla `event, lead, pedestrian, signal, intent, risk` alanlarını denetler. Her adayda seçeneklerin ilk token çakışmasını kontrol et. Çakışmada tüm seçenek dizisini puanlayan eşdeğer yöntem bütün kollara uygulanmadan olasılık kıyası yapma.
+
+Birincil ölçüt olay sınıflarının makro F1 değeridir. Altı alanın tam doğruluğunu, geçersiz JSON oranını, tehlikede yanlış açık/düşük risk oranını, TTFT ve tam yanıtı yan yana yaz. Hatalı yanıtlar paydada kalır. M06 için yalnız geçerli altı olay olasılığı ve aynı M05, örtü ve iz girdileri varsa çatışma değişimini ölç. Metinden sahte dağılım üretme. Özgün M08 bağlamını taklit etme, ikinci VLM yükleme. M03'e ait birincilik kapalı çevrim üstünlüğü değildir.
+
+#### Kör katalog ve ölçüm sınırı
+
+| Kod | Kaynak | Katalog revizyonu | İki bayt/parametre (MiB) | Deney sorusu |
+|---|---|---|---:|---|
+| D1 | [2407.17140](https://arxiv.org/abs/2407.17140) | `5650961749fa93567c0d46fc7f43ea4f9e914107` | 38.55 | 18 katmanlı v2 omurga. Mevcut sınıf ve kutu arayüzüne en yakın aday. |
+| D2 | [2410.13842](https://arxiv.org/abs/2410.13842) | `f79e65b5fbb33ceb9d3ebba042955d7410c608f8` | 19.74 | Küçük COCO sürümü. İnce kutu sınırları ile işlem maliyetini karşılaştır. |
+| D3 | [2005.12872](https://arxiv.org/abs/2005.12872) | `1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b` | 79.40 | 50 katmanlı klasik kodlayıcı. Daha büyük gövdenin küçük nesneye katkısını ölç. |
+| S1 | [2511.21631](https://arxiv.org/abs/2511.21631) | `89644892e4d85e24eaac8bacfd4f463576704203` | 4057.95 | 2B talimat sürümü. Örtülme ve park ile kuyruk ayrımı için ilk aday. |
+| S2 | [2504.05299](https://arxiv.org/abs/2504.05299) | `be92141c8d0ceb98596a923c308ac2bbb4a7c466` | 4285.40 | 2,2B talimat sürümü. Tek ön karede doğruluk ve TTFT dengesini ölç. |
+| S3 | [2607.02770](https://arxiv.org/abs/2607.02770) | `4adf15748de9e1a0097b6274cee9c15836c41c37` | 9771.69 | E2B talimat sürümü. Etkin parametre sayısıyla bellek hesabı yapma. Gömme tabloları dahil. |
+
+Kodlar sabittir. Sayılar katalogdaki parametre sayısı × 2 / 2²⁰ hesabıdır. Bunlar tepe VRAM tahmini yerine kullanılamaz. Revizyonlar 31 Aralık 2026 tarihinde doğrulanan açık katalog üst verisidir. Ağırlık indirme, yerel çalışma ve donanım uyumu henüz doğrulanmadı. Kimlik kontrolü için devir kaydında yayımlayıcı/depo dizgesinin büyük-küçük harfe duyarlı UTF-8 SHA-256 değeri bulunur. Dosya özetleri edinme sırasında ayrıca kaydedilir. Önce lisans, sabit sürüm, işlemci uyumu ve ağırlık anahtarları kontrol edilir. Erişilemeyen adayı başkasıyla değiştirme. Kodu ve somut engeli raporla.
+
+#### İkinci aşamaya geçiş önerisi
+
+Önce çevrimdışı kıyas tamamlanır. Başarı ölçütünde tabanı geçen, güvenlik karşı ölçütlerini kötüleştirmeyen ve aynı oturum çıkarıldığında kazancı tek bir günlüğe bağlı kalmayan adaylardan her başlıkta en fazla biri kısa A/B sürüş önerisine alınır. Aday yoksa ilgili başlıkta taban korunur. M03 için M08 görsel bağlamı tek gövdeden aynı sözleşmeyle üretilemiyorsa sonuç semantik düzeyde kalır. Köprü eğitimini bu plana ekleme.
+
+Olası A/B doğrulaması ayrı bir yürütme kararı gerektirir. İzinli geliştirme sahnesinde yalnız o bileşen değişir. Aynı başlangıç, seyrek navigasyon, aktör zamanlaması, araç ve acil fren kullanılır. M26 için gerçek kesişen aktör, tespit için örtüden çıkan yaya, M03 için aynı geometride park ile trafik kuyruğu ayrımı seçilir. Kısa duman koşusu sadece bağlantı ve kaynak maliyetini gösterir. Tezde üstünlük veya R1–R7 kapanışı sağlamaz.
 
 ### Kırmızı çizgiler
 

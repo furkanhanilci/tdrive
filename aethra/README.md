@@ -27,3 +27,15 @@ Geliştirme kökü `v4-astra-continuous-runner` dalıdır. Tez dalındaki `sync_
 - Raporların tamamı sadece sahibinin `reports/` dizinine yazılır. Salt-okunur adımda kod, test ve yapılandırma değişmez. DUM-E yalnız EDITH kaynaklı kanıtlı P0/P1 için yetkilidir. Onarımda kalıcı kırmızı/yeşil test ve kısa A/B gerekir. FRIDAY ve JARVIS'in eğitim yetkileri ayrı onaya ve ortak bütçeye bağlıdır.
 - Onuncu adımın dört satırı aynı aşamadır. Dört oy birbirinden bağımsız hazırlanır. Tüm oylar kapanmadan içerik açılmaz. Açık P0/P1, bağlayıcı CONTEST, eksik kanıt veya R1–R7'de 4/4 dışı sonuç NO-GO üretir. Karar manuel verilir. Etiket ve kampanya bu paketin görevi değildir.
 - İlk temiz oturum için geliştirme kökünde `cat aethra/EDITH/EDITH_BRIEFING.md aethra/EDITH/EDITH_DENETIM_YONERGESI.md` çalıştır. Komut yalnız metni gösterir. Dosyaları okuyacak kişiye başlangıç SHA'sını ve inceleme iznini ayrıca bildir.
+
+## Sınırlı muadil planı · henüz koşulmadı
+
+Ana 11 sürüş kolu korunur. Ek kıyas **üç başlıkta üçer muadil** içerir. Her satırın kendi referansı ayrıdır. Aynı anda tek değişken değişir. Altı dış ağırlık ve üç risk kestirim yöntemi, üç ayrı tabloda değerlendirilir.
+
+| Sıra | Modül | Karşılaştırma | Öncelikli soru |
+|---|---|---|---|
+| 1 | M26 → M11 | W1 mesafe ağırlığı, W2 rastgele eşikler, W3 yeniden örneklemeli orman | Risk tahmini iyileşince aynı 18 yolun veto ve seçim dağılımı değişiyor mu? |
+| 2 | Ana nesne tespiti | D1 yakın sürüm, D2 küçük gövde, D3 klasik geniş gövde | Yaya ve bisikletli yakalama artışı yanlış alarm pahasına mı geliyor? |
+| 3 | M03 → M06 | S1, S2, S3 tek ön görüntülü semantik kıyas | Tehlikede yanlış açık kararı ve geçersiz yanıt azalıyor mu? |
+
+Her brifing değişkenleri ve sabit katalog revizyonlarını, her yönergenin R-11 bölümü eşli ölçümü açıklar. Tam sürüş, dış model kurulumu veya toplu tarama başlatılmaz. Bu güncelleme eski geniş muadil yasağını yalnız bu dokuz hücre için daraltır. 61 satırlık arşiv ve birleşim matrisi açılmaz. Yedi açık ve NO-GO sürer.
