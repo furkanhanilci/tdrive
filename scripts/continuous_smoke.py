@@ -16,6 +16,7 @@ from continuous_survey import LOCK
 from control import Writer
 from generation import publish, nav
 from sensors import Sensors, discard
+from inertial import Inertial
 from stream_audit import StreamAudit
 from world_setup import carla, connect, prepare
 
@@ -61,6 +62,7 @@ def prepare_route(world,spec):
 def observe(ego,rig,frame,audit,history,route):
     views,raw,_=rig.read(frame)
     capture=time.monotonic_ns()
+    imu=rig.inertial.sample(frame)
     health=audit.observe(frame,views,raw)
     if max(health['runs'])>=5:
         raise ValueError('repeat_review')
@@ -77,7 +79,7 @@ def observe(ego,rig,frame,audit,history,route):
               r=math.radians(ego.get_angular_velocity().z),vy=vel.y*c-vel.x*s,
               pitch=tf.rotation.pitch,gear=ctrl.gear,last_u=ctrl.throttle-ctrl.brake,
               **{'arr_'+str(i):im for i,im in enumerate(views)})
-    return snap,dict(frame=frame,navigation=target,capture_ns=capture,previous_steer=ctrl.steer),health
+    return snap,dict(frame=frame,inertial=imu,navigation=target,capture_ns=capture,previous_steer=ctrl.steer),health
 
 
 def apply(client,world,ego,writer,seq,decision,frame):
@@ -128,6 +130,7 @@ def probe(args):
         ego=world.spawn_actor(world.get_blueprint_library().find('vehicle.lincoln.mkz_2020'),pose)
         items.append(ego)
         rig=Sensors(world,ego,items)
+        rig.inertial=Inertial(world,ego,items)
         contacts=[]
         col=world.spawn_actor(world.get_blueprint_library().find('sensor.other.collision'),
                               carla.Transform(),attach_to=ego)
