@@ -16,3 +16,9 @@ def test_no_imputed_windows():
     assert w['sg5']['peak'] is None and w['cruising']['n']==0
     with pytest.raises(ValueError):
         windows([np.nan],[0],[0],[0],[0])
+
+
+def test_launch_and_neutral_overlap():
+    w=windows(np.arange(30),np.ones(30),np.ones(30),[0]*6+[1]*9+[0,0]+[2]*13,[0]*30)
+    assert w['shift']['n']==14 and w['shifts']==[[7,1],[18,2]]
+    assert w['cruising']['n']==16 and w['shift']['ax_max']==20
