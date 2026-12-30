@@ -2,6 +2,15 @@
 import numpy as np
 import casadi as ca
 
+def projected_arc(path):
+    """Signed first segment prevents counting a passed waypoint as future travel."""
+    xy=np.asarray(path)[:,:2]
+    segments=np.linalg.norm(np.diff(np.vstack(([0.,0.],xy)),axis=0),axis=1)
+    if xy[0,0]<0:
+        segments[0]*=-1
+    return np.maximum(0.,np.cumsum(segments))
+
+
 class Longitudinal:
     def __init__(self,n=20):
         self.n=n
@@ -28,6 +37,7 @@ class Longitudinal:
         knots=np.arange(9)*.5 if times is None else np.r_[0.,times]
         if knots.shape!=(9,) or not np.isfinite(knots).all() or min(np.diff(knots))<=0 or knots[-1]<self.t[-1]:raise ValueError("horizon")
         arc=np.cumsum(np.linalg.norm(np.diff(np.vstack(([0.,0.],path[:,:2])),axis=0),axis=1))
+        if times is not None:arc=projected_arc(path)
         target=np.interp(self.t,knots,np.r_[0.,arc])
         desired=np.diff(np.r_[0.,target])/self.dt
         initial=np.r_[a,np.zeros(self.n-1)]

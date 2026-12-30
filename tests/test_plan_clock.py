@@ -34,3 +34,8 @@ def test_qp_rejects_missing_and_non_monotonic_horizon():
     for t in [np.arange(1,8),np.ones(8),np.arange(1,9)*.1]:
         with pytest.raises(ValueError):
             m.track(np.zeros((8,3)),0.,0.,100.,0.,times=t)
+
+
+def test_passed_waypoints_not_counted_twice():
+    from longitudinal import projected_arc
+    assert np.allclose(projected_arc(np.c_[np.arange(-2,6),np.zeros((8,2))]),[0,0,0,1,2,3,4,5])

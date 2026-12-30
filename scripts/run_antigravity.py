@@ -65,7 +65,8 @@ def run(args):
             raise ValueError('uncommitted inputs')
         case='general-medium-52'
         for arm in args.arms:
-            key=dict(arm=arm,ticks=args.ticks,commit=rev,manifest=LOCK,case=case)
+            pipeline=args.pipeline and not arm.startswith('rb')
+            key=dict(pipeline=pipeline,arm=arm,ticks=args.ticks,commit=rev,manifest=LOCK,case=case)
             target=out/(arm+'-'+str(args.ticks)+'-'+rev[:12])
             if (target/'complete.json').exists():
                 proof=json.loads((target/'complete.json').read_bytes())
@@ -77,7 +78,7 @@ def run(args):
                 raise RuntimeError('incomplete attempt preserved, check release first and use a fresh results root')
             with target.with_suffix('.log').open('x') as stream:
                 subprocess.run([sys.executable,'scripts/continuous_smoke.py',str(args.world),
-                                str(target),case,'--ticks',str(args.ticks)],env=dict(os.environ,ASTRA_ARM=arm,ASTRA_ECHO='1'),
+                                str(target),case,'--ticks',str(args.ticks)],env=dict(os.environ,ASTRA_ARM=arm,ASTRA_ECHO='1',ASTRA_PIPELINE=str(int(pipeline)),ASTRA_REPLAY=str(int(pipeline))),
                                stdout=stream,stderr=subprocess.STDOUT,check=True)
             release=json.loads((target/'release.json').read_bytes())
             if max(release['delta_mib'])>64 or any(release['codes'].values()):
@@ -99,6 +100,7 @@ def run(args):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
+    parser.add_argument('--pipeline',action='store_true')
     parser.add_argument('--register',action='store_true')
     parser.add_argument('--world',type=int)
     parser.add_argument('--out',type=Path)

@@ -1,5 +1,6 @@
 """Single-flight inference, nonblocking trajectory handoff, independent CPU safety."""
 import json
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import shutil
@@ -12,21 +13,25 @@ from continuous_runtime import wait
 from generation import publish
 
 
-def submit(root,proc,clips,meta):
+def submit(root,proc,clips,meta,archive):
     folder=root/str(meta['frame'])
     folder.mkdir()
-    for age in (0,10,20,30):
-        np.savez(folder/f'scene_occluded_ped_{age}.npz',**clips[-1-age])
-    publish(folder/'input.json',meta)
-    paths=[]
-    for name,p in proc.items():
-        if name!='follow':
-            print(json.dumps(str(folder)),file=p.stdin,flush=True)
-            paths.append(folder/(name+'.done'))
+    paths=[folder/(name+'.done') for name in proc if name!='follow']
+    images=[clips[-1-age] for age in (0,10,20,30)]
+    archive(dispatch,folder,images,meta,proc)
     return folder,paths,clips[-1]
 
 
-def collect(job,frame,out,media):
+def dispatch(folder,images,meta,proc):
+    for age,image in zip((0,10,20,30),images):
+        np.savez(folder/f'scene_occluded_ped_{age}.npz',**image)
+    publish(folder/'input.json',meta)
+    for name,p in proc.items():
+        if name!='follow':
+            print(json.dumps(str(folder)),file=p.stdin,flush=True)
+
+
+def collect(job,frame,out,media,archive):
     folder,paths,src=job
     packets={p.name:json.loads(p.read_bytes()) for p in paths}
     evidence={p.stem:json.loads(p.read_bytes()) for p in folder.glob('*.json')}
@@ -36,20 +41,47 @@ def collect(job,frame,out,media):
         raise RuntimeError('worker generation mismatch')
     age=frame-fid
     evidence['delivery']=dict(age_ticks=age,received_ns=time.monotonic_ns(),packets=packets)
-    publish(out/(str(fid)+'.json'),evidence)
-    img=np.load(folder/'bev.npy')
-    bev=(np.maximum((img[0]>0)*96,(img[1]>0)*255)).astype(np.uint8)[::-1]
-    for label,data in [('front',src['arr_0']),('bev',bev)]:
-        if not cv2.imwrite(str(media/(str(fid)+'-'+label+'.png')),data):
-            raise IOError(label)
-    shutil.rmtree(folder)
+    archive(archive_frame,out,media,folder,src,fid,evidence)
     if not 0<=age<=24:
         raise RuntimeError(('STALE_DROP delivery',age))
     return dict(decision=decision,origin=src['hist'][-1,:3].tolist(),
                 tracks=evidence['forecast'].get('tracks',[])),packets
 
 
-def drive(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,started,manifest):
+def archive_frame(out,media,folder,src,fid,evidence):
+    publish(out/(str(fid)+'.json'),evidence)
+    img=np.load(folder/'bev.npy')
+    if os.environ.get('ASTRA_REPLAY')=='1':
+        local=out/'replay'/str(fid)
+        local.mkdir(parents=True)
+        shutil.copyfile(folder/'bev.npy',local/'bev.npy')
+        for age in (0,10,20,30):
+            name=f'scene_occluded_ped_{age}.npz'
+            with np.load(folder/name) as a:
+                keys=['arr_0','hist'] if age else ['arr_0','hist','a','gear','pitch','vy','r','radar','frame']
+                np.savez(local/name,**{k:a[k] for k in keys})
+    bev=(np.maximum((img[0]>0)*96,(img[1]>0)*255)).astype(np.uint8)[::-1]
+    for label,data in [('front',src['arr_0']),('bev',bev)]:
+        if not cv2.imwrite(str(media/(str(fid)+'-'+label+'.png')),data):
+            raise IOError(label)
+    shutil.rmtree(folder)
+
+
+def drive(*args):
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending=[]
+        def archive(fn,*a):
+            while pending and pending[0].done():
+                pending.pop(0).result()
+            if len(pending)>=16:
+                raise RuntimeError('archive backlog')
+            pending.append(pool.submit(fn,*a))
+        run(*args,archive)
+        for future in pending:
+            future.result()
+
+
+def run(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,started,manifest,archive):
     out=args.out
     media=out/'defense_videos'
     arm=os.environ.get('ASTRA_ARM','full')
@@ -62,19 +94,21 @@ def drive(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,
         frame=past['frame']
         meta.update(arm=arm,target_kmh=spec['target_kmh'])
         if not n:
-            pending=submit(root,proc,clips,meta)
+            pending=submit(root,proc,clips,meta,archive)
             wait(proc,pending[1],time.monotonic()+240)
         if pending and all(p.exists() for p in pending[1]):
-            plan,packets=collect(pending,frame,out,media)
+            plan,packets=collect(pending,frame,out,media,archive)
             pending=None
         if not n:
             warm=time.monotonic_ns()
         elif not pending:
-            pending=submit(root,proc,clips,meta)
+            pending=submit(root,proc,clips,meta,archive)
         folder=root/('tick-'+str(n))
         folder.mkdir()
-        np.savez(folder/'fast.npz',**{k:past[k] for k in ('frame','hist','radar','a','vy','r','arr_0')})
-        publish(folder/'input.json',dict(meta,plan=plan,gate_ns=time.monotonic_ns()))
+        past['arr_0'].tofile(folder/'front.bgra')
+        past['radar'].tofile(folder/'radar.f32')
+        state=dict(hist=past['hist'][-1].tolist(),**{k:past[k] for k in ('frame','a','vy','r')})
+        publish(folder/'input.json',dict(meta,state=state,plan=plan,gate_ns=time.monotonic_ns()))
         print(json.dumps(str(folder)),file=proc['follow'].stdin,flush=True)
         wait(proc,[folder/'follow.json'],time.monotonic()+1)
         d=json.loads((folder/'follow.json').read_bytes())
@@ -87,7 +121,7 @@ def drive(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,
         snap,next_meta,next_health=observe(receipt['next_frame'])
         clips.append(snap)
         wall=time.monotonic_ns()
-        video.write(cv2.cvtColor(past['arr_0'],cv2.COLOR_BGRA2BGR))
+        archive(video.write,cv2.cvtColor(past['arr_0'],cv2.COLOR_BGRA2BGR))
         shutil.rmtree(folder)
         record=dict(id=args.case,scope='async_prefix_only',manifest=manifest,decision=d,health=health,
                     input=meta,tick_start=tick_start,tick_end=tick_end,archive_ns=time.monotonic_ns()-wall,speed=float(np.linalg.norm(snap['hist'][-1,3:5])),

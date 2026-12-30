@@ -35,17 +35,18 @@ class Follow:
         d=plan['decision']
         age=f-d['frame']
         t=m['gate_ns']
-        with np.load(folder/'fast.npz') as a:
-            x,y,h,vx,vy,*_=a['hist'][-1]
-            pose=(x,y,h)
-            v=float(np.hypot(vx,vy))
-            acc=float(a['a'])
-            if int(a['frame'])!=f:raise ValueError('STALE_DROP')
-            road,_,ok=self.corridor.read(a['arr_0'],pose,nav(m['navigation'],f)[0])
-            red,color=self.lamp.step(a['arr_0'],road,v,dt=.05)
-            self.radar.step(f,pose,v,[],radar_points(a['radar'].tobytes()))
-            tracks=self.radar.predict(f,pose)
-            lateral,yaw=float(a['vy']),float(a['r'])
+        a=m['state']
+        x,y,h,vx,vy,*_=a['hist']
+        pose=(x,y,h)
+        v=float(np.hypot(vx,vy))
+        acc=float(a['a'])
+        if a['frame']!=f:raise ValueError('STALE_DROP')
+        image=np.fromfile(folder/'front.bgra',np.uint8).reshape(540,960,4)
+        road,_,ok=self.corridor.read(image,pose,nav(m['navigation'],f)[0])
+        red,color=self.lamp.step(image,road,v,dt=.05)
+        self.radar.step(f,pose,v,[],radar_points((folder/'radar.f32').read_bytes()))
+        tracks=self.radar.predict(f,pose)
+        lateral,yaw=float(a['vy']),float(a['r'])
         origin=plan['origin']
         for obj in plan['tracks']:
             # Re-project measured velocities along with the centres.
@@ -65,7 +66,9 @@ class Follow:
         # Guard the near-time lane envelope again, including late paths.
         if np.max(abs(p[:4,1]-np.interp(p[:4,0],*road.T)))>=1.:
             raise ValueError('reprojected path outside corridor')
-        lane=local_path(np.vstack(([0.,0.],p[:,:2])),[0.,0.,0.])
+        future=p[p[:,0]>0.,:2]
+        if not len(future):raise ValueError('no forward reference')
+        lane=local_path(np.vstack(([0.,0.],future)),[0.,0.,0.])
         want,clearance=self.lon.track(p,v,acc,gap,lead,times=times)
         _,delta=self.lat.command(lane,v,lateral,yaw,self.delta,want,False)
         ay=v*v*np.tan(delta)/2.86047
