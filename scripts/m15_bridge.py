@@ -1,4 +1,5 @@
 """One M15 endpoint per episode. Signed longitudinal reference, CARLA right-positive radians."""
+import math
 import hashlib
 from vcu import request
 import struct
@@ -51,7 +52,9 @@ class Endpoint:
         if time.monotonic_ns()>=d['gate_start']+50_000_000:raise TimeoutError('expired dispatch')
         self.last=frame
         if brk:
-            self.ego.apply_control(payload)
+            # Sticky state is per client proxy, not the simulator actor. A new
+            # proxy prevents suppressing BRK after an intervening VCU frame.
+            self.world.get_actor(self.ego.id).apply_control(payload)
         else:
             self.ego.apply_ackermann_control(payload)
         sent=time.monotonic_ns()
@@ -69,10 +72,4 @@ class Endpoint:
 
 
 def mkz_blueprint(world):
-    # CARLA 0.9.15 Vehicle.cpp caches ApplyControl but not ApplyAckermannControl.
-    # Repeating an identical BRK after a VCU frame must still reach the server.
-    bp=world.get_blueprint_library().find('vehicle.lincoln.mkz_2020')
-    if not bp.has_attribute('sticky_control'):
-        raise RuntimeError('cannot guarantee repeated BRK')
-    bp.set_attribute('sticky_control','false')
-    return bp
+    return world.get_blueprint_library().find('vehicle.lincoln.mkz_2020')
