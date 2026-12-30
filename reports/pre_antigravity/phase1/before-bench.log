@@ -1,0 +1,18 @@
+test_closed_receipt (__main__.Benchmark) ... ok
+test_fail_closed (__main__.Benchmark) ... ok
+test_fixed_subset (__main__.Benchmark) ... ok
+test_future_stages_locked (__main__.Benchmark) ... ok
+test_hidden_cost_rejected (__main__.Benchmark) ... ok
+test_no_duplicate_result (__main__.Benchmark) ... ok
+test_proposal_ids (__main__.Benchmark) ... ok
+test_real_gru_delta (__main__.Benchmark) ... ok
+test_real_pose (__main__.Benchmark) ... ok
+test_reference_required (__main__.Benchmark) ... ok
+test_rejected_pre_tick_poses (__main__.Benchmark) ... ok
+test_rig (__main__.Benchmark) ... ok
+test_unpaired_input (__main__.Benchmark) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.180s
+
+OK

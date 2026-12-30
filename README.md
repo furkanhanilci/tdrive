@@ -1,5 +1,7 @@
 # τDRIVE · V4-Astra
 
+**Sürekli çalışma dalı · NO-GO** · [18 soru](reports/pre_antigravity/OPEN_QUESTIONS_RESOLUTION.md) · [Öz denetim](reports/pre_antigravity/SELF_AUDIT_AND_DISCOVERIES.md) · [Ölçüm kılavuzu](reports/pre_antigravity/CONTINUOUS.md) · [Deney envanteri](reports/pre_antigravity/checks/branch_map.csv)
+
 [Denetim](docs/audit/FULL_MODULE_AUDIT.md) · [Deney sonuçları](reports/astra/STATUS.md) · [Mimari atlası](docs/research/current_phase/v4_onay/README.md) · [Çalıştırma](ASTRA_RUNBOOK.md) · [Kabul kaydı](records/qualification.json)
 
 CARLA üzerinde altı RGB kamera, radar ve araç telemetrisi ile öğrenilmiş yörünge üretimi, risk duyarlı seçim ve bağımsız komut denetimi araştırması. **Geliştirme sürümü.** Sürüm dondurulmadı. Fiziksel araç kullanımı için doğrulanmadı.

@@ -1,0 +1,9 @@
+map,routes,sensors_only,repeat_review,invalid,frames,images,repeated_rgb,radar_empty
+Town01,45,45,0,0,225,1350,0,0
+Town02,39,39,0,0,195,1170,0,0
+Town03,59,59,0,0,295,1770,0,0
+Town04,90,90,0,0,450,2700,0,0
+Town05,48,48,0,0,240,1440,0,0
+Town06,100,100,0,0,500,3000,0,0
+Town07,47,47,0,0,235,1410,0,0
+Town10HD_Opt,52,52,0,0,260,1560,0,0
