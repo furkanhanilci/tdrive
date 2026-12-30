@@ -1,5 +1,5 @@
 {
-  "version": "pre_antigravity_engineering_review",
+  "version": "manual_folder_handoff_v1",
   "date": "2026-12-30",
   "decision": "NO_GO",
   "allow_bulk": false,
@@ -82,65 +82,190 @@
     7607
   ],
   "review": {
-    "models": 4,
-    "model_ids": "record distinct actual model IDs before R1",
-    "independent": true,
-    "blinding": "randomize pseudonyms and seal model mapping. Each reviewer submits evidence hashes and verdict before seeing peers. This file is an operator log, not a blind input.",
+    "mode": "manual_only",
+    "started": false,
+    "entry": "aethra/README.md",
+    "documentation_snapshot": "da20f29ac4ef2ee4140251c1df0652ad16be28e1",
+    "thesis_mirror": "sync_pack/aethra/",
+    "traceability_template": "sync_pack/traceability_matrix.csv",
+    "roles": {
+      "R-01": "Dünya, sensör ve kalibrasyon",
+      "R-02": "Algı, maske, BEV ve zaman telafisi",
+      "R-03": "GRU, artık ve dünya",
+      "R-04": "Semantik ve çatışma",
+      "R-05": "Damıtma, üretim ve havuz",
+      "R-06": "Risk, seçim ve yönlendirme",
+      "R-07": "Fizik, yetki ve VCU",
+      "R-08": "Asenkronluk, kartlar ve yaş",
+      "R-09": "Matematik ve yükleme",
+      "R-10": "Nedensellik ve gizli baypas",
+      "R-11": "Hakem, kıyas, veri ve istatistik",
+      "R-12": "Git, devam ve tez izi"
+    },
+    "briefing_pairs": {
+      "EDITH": [
+        "aethra/EDITH/EDITH_BRIEFING.md",
+        "aethra/EDITH/EDITH_DENETIM_YONERGESI.md"
+      ],
+      "DUM-E": [
+        "aethra/DUM-E/DUM-E_BRIEFING.md",
+        "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md"
+      ],
+      "FRIDAY": [
+        "aethra/FRIDAY/FRIDAY_BRIEFING.md",
+        "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md"
+      ],
+      "JARVIS": [
+        "aethra/JARVIS/JARVIS_BRIEFING.md",
+        "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md"
+      ]
+    },
+    "phases": [
+      {
+        "order": 1,
+        "owner": "EDITH",
+        "task": "Derin denetim",
+        "read_scope": "Yalnız kaynak, kayıt, test. Diğer raporlar kapalı.",
+        "output": "aethra/EDITH/reports/tur1_denetim.md"
+      },
+      {
+        "order": 2,
+        "owner": "DUM-E",
+        "task": "Uygulama",
+        "read_scope": "EDITH denetiminden kanıtlı P0/P1.",
+        "output": "aethra/DUM-E/reports/tur1_onarim.md"
+      },
+      {
+        "order": 3,
+        "owner": "FRIDAY",
+        "task": "Kör",
+        "read_scope": "EDITH, DUM-E ve JARVIS raporları kapalı.",
+        "output": "aethra/FRIDAY/reports/tur1_kor_denetim.md"
+      },
+      {
+        "order": 4,
+        "owner": "FRIDAY",
+        "task": "Birleşik",
+        "read_scope": "Kendi mühürlü kör raporu, EDITH denetim ve DUM-E onarım.",
+        "output": "aethra/FRIDAY/reports/tur1_birlesik_denetim.md"
+      },
+      {
+        "order": 5,
+        "owner": "FRIDAY",
+        "task": "Onarım",
+        "read_scope": "Kendi birleşik bulguları ve yeniden üretim.",
+        "output": "aethra/FRIDAY/reports/tur1_onarim.md"
+      },
+      {
+        "order": 6,
+        "owner": "JARVIS",
+        "task": "Kör",
+        "read_scope": "EDITH, DUM-E ve FRIDAY raporları kapalı.",
+        "output": "aethra/JARVIS/reports/tur1_kor_denetim.md"
+      },
+      {
+        "order": 7,
+        "owner": "JARVIS",
+        "task": "Birleşik",
+        "read_scope": "Kendi mühürlü kör raporu, önceki beş raporun tamamı.",
+        "output": "aethra/JARVIS/reports/tur1_birlesik_denetim.md"
+      },
+      {
+        "order": 8,
+        "owner": "JARVIS",
+        "task": "Onarım",
+        "read_scope": "Kendi sentezi, yeniden doğrulama ve kapı kanıtları.",
+        "output": "aethra/JARVIS/reports/tur1_onarim.md"
+      },
+      {
+        "order": 9,
+        "owner": "FRIDAY",
+        "task": "Peer-Check",
+        "read_scope": "JARVIS kör, birleşik ve onarım kayıtları ile son SHA. Salt okunur.",
+        "output": "aethra/FRIDAY/reports/tur1_peer_check.md"
+      },
+      {
+        "order": 10,
+        "task": "independent sealed votes",
+        "outputs": [
+          "aethra/EDITH/reports/tur1_final_oy.md",
+          "aethra/DUM-E/reports/tur1_final_oy.md",
+          "aethra/FRIDAY/reports/tur1_final_oy.md",
+          "aethra/JARVIS/reports/tur1_final_oy.md"
+        ]
+      }
+    ],
+    "blind_denied_reports": {
+      "FRIDAY": [
+        "aethra/EDITH/reports/",
+        "aethra/DUM-E/reports/",
+        "aethra/JARVIS/reports/"
+      ],
+      "JARVIS": [
+        "aethra/EDITH/reports/",
+        "aethra/DUM-E/reports/",
+        "aethra/FRIDAY/reports/"
+      ]
+    },
     "rubric": [
       {
         "id": "R1",
-        "topic": "Provenance",
-        "requirement": "Immutable manifest, official test populations, split and checkpoint hashes, no tuning or blind-set leakage."
+        "requirement": "250–300 adım kesintisiz kalkış, 20–50 km/sa seyir, 0 M15 reddi ve sonlu canlı zincir. M11 dağılımı, %100 Geo yasağı, M06 ve kritik modül pertürbasyonları."
       },
       {
         "id": "R2",
-        "topic": "Sensors",
-        "requirement": "Six independent RGB views, radar, GNSS/IMU timestamp continuity, axes, MOT, temporal mask integrity, MAP_FREE boundary."
+        "requirement": "Hassasiyet, hız, bellek ve kapanış sınırları, iki yaş hattı, altı fizik görünümü, tekrarlı BRK ve sarılmasız dönüş."
       },
       {
         "id": "R3",
-        "topic": "Causality",
-        "requirement": "Perturb one input at a time. Require refreshed upstream evidence, continuous decision effect and no silent substitutes."
+        "requirement": "Manifest ve veri ayrıklığı, doğru harita erişim etiketi, ortak VCU ve karşılaştırma bütçeleri."
       },
       {
         "id": "R4",
-        "topic": "Authority",
-        "requirement": "M11-only selection, raw residual recheck, M13 veto, one M15 writer, current generation, instantaneous 0.95 interrupt."
+        "requirement": "Sekiz müdahalenin ayrı izolasyonu, bağımlı yeniden hesaplama, hareketli ve pasiflik alt sınırı."
       },
       {
         "id": "R5",
-        "topic": "Dynamics",
-        "requirement": "Six views including launch, shifts and release, true speed, physical ax, jerk and emergency recovery. No filtering away failures."
+        "requirement": "Gerçek değeri bilinen sentetik testlerin tamamı, pilot ρ̂ ve λ̂, ortak rastgelelik, varyans hesabı, erken durdurma, 6–8 saat fizibilitesi."
       },
       {
         "id": "R6",
-        "topic": "Independent judge",
-        "requirement": "Collision, red/green, lane, stop/resume and matched occlusion controls. Separate fixtures from validated routes."
+        "requirement": "Aktörlü beş kontrolün tekrarında 5/5. Temas, ışık, şerit, dur-kalk, eş-poz piksel örtüsü ve negatif kontroller."
       },
       {
         "id": "R7",
-        "topic": "Resources and reproducibility",
-        "requirement": "Independent time domains, GPU telemetry and release, one BF16 VLM, blocked bootstrap, verified replay, resume and provenance."
+        "requirement": "Değişmez taban, 61 satır, soy ağacı, izlenebilirlik, iki dal eşlemesi, 4–8 vaka, CSV/JSONL, altı alanlı ham JSON, ön/BEV PNG ve yerel MP4."
       }
     ],
-    "levels": [
-      "Standard: 4 independent evidence checks per rubric",
-      "Orta: rerun any missing proof or dissent independently",
-      "High: reproduce the disputed minimal case with telemetry and compare paired traces",
-      "Devre Kesici: quarantine all safety, leakage, authorization or unresolved failures"
-    ],
-    "acceptance": "4/4 pass with evidence per rubric. Abstention is unresolved. Never outvote a hard failure. Preserve pre-fix vote and retest independently after any repair. No automatic promotion.",
-    "votes": []
+    "closure": {
+      "P0": 0,
+      "P1": 0,
+      "blocking_contests": 0,
+      "evidenced_pass_per_gate": "4/4",
+      "same_commit": true,
+      "auto_tag": false
+    },
+    "sha256": {
+      "aethra/DUM-E/DUM-E_BRIEFING.md": "78bb8641a57c2740756c7e53a8a3a63706965126f1dc357c623908895081f96d",
+      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "a89c11856636e22bfa9b85beea2706453e166cfc34deba3cae06f7e95a4719f6",
+      "aethra/EDITH/EDITH_BRIEFING.md": "218b222414cc0e681a3900a7053cc323ee58bf3c8448c47cc42b0bbaa508cb12",
+      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "0c3cd06623eeaf62a91e542c54da9bcd05bfb25778fe9954da82b868dcdb106b",
+      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "6ed0067641e3efd4c1c7a4d72a6920e41912a224dd75437113b357eb2f577b15",
+      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "7db0f88e81c53214142753ebf291f0fc1ea44745d349e468920558bbd2d27539",
+      "aethra/JARVIS/JARVIS_BRIEFING.md": "4d41eb6eeca97db6cae876400ec36881c8e92993486a66f8c12f592e5d993dcc",
+      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "9b07b9e9286f7322afad69231821093ecd7476d83f69bf1e832049a016c20286",
+      "aethra/README.md": "0ebb1731d44e8ab935e1f2ce3fc595354a5978875258a21671158551f4c6eca3",
+      "sync_pack/traceability_matrix.csv": "8b6a1dd379dbd783941d325c15256d3a9e922e7276d358d50c4ae32f12b7ab4c"
+    }
   },
   "blockers": [
-    "three launch acceleration violations and SG peak",
-    "brake 1.0 on two recovery ticks",
-    "4/100 ticks at or above 20 km/h, no 1 to 2 shift in full run",
-    "five Flow choices, no observed standalone effect of M26, BEV, M03, M06, M24 or DiT in empty scene",
-    "plan age 2150 ms peak, no route-long stability proof",
-    "no dynamic full-route integration certification or paired superiority",
-    "six hour budget infeasible",
-    "three unrelated system zombies at inspection"
+    "Hedef bant yalnız son dört karede. Aynı nominal hedefte ham M11 yol uzunluğunu, M14-B hız isteğini, M15 ve gerçek hızı hizala. → 250–300 ardışık adım, `v_ref` ve `v_actual`, bant süresi ve kesintisiz en uzun 20–50 km/sa kesiti, dönüş, şerit, fren, M15 reddi ve temas. Tepe tek başına yeterli olamaz.",
+    "İki dönüş karesinde `brake=1,0`. Yazarın gönderdiği arayüz ile bir sonraki tick'in gerçek pedallarını ayır. → Birinci ve ikinci kesmede aynı karede 0,95, bırakmada istemsiz 1,0 yok, takip eden 20 örneğin tamamında hız, ivme, jerk ve aşım. Kesme gecikirse ret.",
+    "Beş seçimin beşi Flow. Boş sahnede M26, BEV, M03, M06, M24, DiT tekil etkisi eşik altında. → Dinamik araç, kırmızı ışık ve örtülü yaya ile eş karede tekil müdahale. Değişen girdi, maske, logit, ilk seçim, son seçim, istenen ve gerçekleşen eylem, olumsuz örnek ve maruziyet n. Kaynak kotası yasak.",
+    "Birleşik plan P95 2.050 ms. Görüntü zamanı, hesap bitişi, teslim ve kullanım arasında biriken yaşı ayır. → Sistem-1 Flow/DiT için P95 hedef bandı 300–500 ms veya altı. 300 ve 500 ms üstü oranları ayrı. Sistem-2 M03 yaşını, TTFT ve tam çıkarımı ayrıca ver. Kaynak başına STALE_DROP sayısı, paydası ve bağımsız saat kanıtı.",
+    "`Reference.command` içinde rb1 özel PID'dir. → Gerçek harita destekli CARLA BehaviorAgent bağlantısı, ayrıcalık etiketi, RB-2 ile aynı VCU, aynı acil kesme ve olay hakemi. Harita erişimi öteki kollara taşmayacak.",
+    "Kısa kesit kilidi tamamlanmış çıktıyı yeniden tanıyor. → Küçük, orta, büyük ve maraton katmanlarında gerçek devam/kesinti kanıtı, dünya ve bellek sıfırlama, çift sayım yok, tepe ve MiB/dk eğimi, temiz kapanış.",
+    "42×11 sıcak tahmin 65,44 saat. → Kalıcı işçi, asimetrik PPI++/CRN/GST, önceden seçili kesitler, ortak rastgelelik, pozitif örnekleme desteği, pilot ve belirsizlikle 6–8 saat. 6 saat hedefi için yaklaşık 10,91×, 8 saat için 8,18× toplam hız veya iş azaltma gerek."
   ],
   "commands": {
     "preflight": [
@@ -176,6 +301,10 @@
       "trap - EXIT",
       "nvidia-smi"
     ],
-    "notes": "Run in Bash from a clean development checkout with the local environments and read-only weights. Require an idle isolated 28940 and clean GPU inventory first. Preserve hashes of historical outputs. Relative paths are from the development repo. No campaign command is authorized."
-  }
+    "notes": "Manual reference only. No run authorized by this package. Use the development checkout for code paths. Never start a campaign from the thesis mirror."
+  },
+  "historical_limits": [
+    "PhysX MKZ engagement documented. Keep raw and SG peaks. No PID search.",
+    "Three unrelated system zombies at prior inspection. Recheck ownership."
+  ]
 }
