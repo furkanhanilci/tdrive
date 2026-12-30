@@ -12,8 +12,13 @@ class Longitudinal:
         self.diff=np.eye(n)-np.eye(n,k=-1)
         self.constraints=np.vstack((self.diff,self.dv))
         self.h=self.ds.T@self.ds+.15*self.dv.T@self.dv+.01*self.diff.T@self.diff+.0001*np.eye(n)
-        self.qp=ca.conic('path_tracker','qrqp',dict(h=ca.DM(self.h).sparsity(),a=ca.DM(self.constraints).sparsity()),
-            dict(print_header=False,print_iter=False,print_info=False,error_on_fail=False,max_iter=200))
+        # Acceleration regularization around a least-squares inverse of the
+        # selected 4 s arc, instead of a zero prior. This removes the receding
+        # "always start later" degeneracy without commanding an independent speed.
+        self.penalty=1.
+        self.h+=self.penalty*np.eye(self.n)
+        self.qp=ca.conic('path_tracker','daqp',dict(h=ca.DM(self.h).sparsity(),a=ca.DM(self.constraints).sparsity()),
+            dict(error_on_fail=False))
         self.prev=None
 
     def track(self,path,v,a,gap,lead):
@@ -29,7 +34,17 @@ class Longitudinal:
         # Only the initial jerk inequality may be infeasible with a measured violation.
         low[0]=min(low[0],3.5)
         high[0]=max(high[0],-6.5)
+        # Ground contact can stop the vehicle sooner than the jerk model. The first
+        # admissible acceleration must permit release to zero without reversing.
+        if a < 0:
+            stop=0.
+            for i in range(1,self.n+1):
+                stop=min(stop,v/(i*self.dt)+.1*(i-1)) if i>1 else v/self.dt
+            high[0]=max(high[0],-stop)
         g=self.ds.T@(v*self.t-target)+.15*self.dv.T@(v-desired)-.01*self.diff.T@initial
+        regressor=.5*knots[1:]**2
+        reference=regressor@(arc-v*knots[1:])/(regressor@regressor)
+        g-=self.penalty*reference
         x0=np.full(self.n,a) if self.prev is None else np.r_[self.prev[1:],self.prev[-1]]
         params=dict(h=self.h,g=g,a=self.constraints,lbx=-6.5,ubx=3.5,
                        lba=np.r_[low,np.full(self.n,-v)],uba=np.r_[high,np.full(self.n,np.inf)],x0=x0)
