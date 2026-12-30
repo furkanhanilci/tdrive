@@ -8,6 +8,8 @@ import time
 import carla
 import numpy as np
 from sensors import discard
+from vcu import request
+from m15_bridge import Endpoint,mkz_blueprint
 from world_setup import connect,prepare
 from event_judge import visibility,bumper_crossing,lead_resume
 
@@ -21,7 +23,7 @@ def check(w,save):
     def pose(x,y=0,z=0):
         return carla.Transform(start.location+forward*x+right*y+carla.Location(z=z),start.rotation)
     def add(name,t,attach=None):
-        a=w.spawn_actor(lib.find(name),t,attach_to=attach)
+        a=w.spawn_actor(mkz_blueprint(w) if name=="vehicle.lincoln.mkz_2020" else lib.find(name),t,attach_to=attach)
         actors.append(a)
         return a
     def tick(count):
@@ -40,22 +42,47 @@ def check(w,save):
             lambda e:lanes.append(e.frame))
         tick(28)
         if contacts or lanes:raise ValueError('negative control')
-        speeds=[]
-        for i in range(22):
-            if i in (0,8,14):
-                lead.set_target_velocity(forward*({0:2.,8:0.,14:3.}[i]))
-            tick(1)
-            speeds.append([a.get_velocity().length() for a in (lead,fixture)])
-        save('resume',lead_resume(*zip(*speeds),trigger=8),speeds)
-        lead.set_target_velocity(forward*(-15.))
-        for _ in range(32):
-            tick(1)
-            if contacts:break
+        def excite(actor,key,targets):
+            e=Endpoint(actor,w,key)
+            speeds=[]
+            for i,(speed,steer) in enumerate(targets):
+                frame=w.get_snapshot().frame
+                d=dict(frame=frame,emergency=speed is None,gate_start=time.monotonic_ns(),reference=key+str(i))
+                if speed is None:d.update(cmd=[0.,0.,.95])
+                else:d.update(vcu=request(speed,2.5,steer))
+                e.send(i,d,frame)
+                speeds.append([a.get_velocity().length() for a in (actor,fixture)])
+            return speeds
+        speeds=excite(lead,'lead',[(2.,0.)]*36+[(None,0.)]*15+[(3.,0.)]*49)
+        save('resume',lead_resume(*zip(*speeds),trigger=36),speeds)
+        discard(w,actors)
+        actors=[]
+        fixture=add(car,start)
+        lead=add(car,pose(8))
+        lead.set_simulate_physics(False)
+        add('sensor.other.collision',carla.Transform(),fixture).listen(
+            lambda e:contacts.append((e.frame,e.other_actor.id)))
+        tick(28)
+        excite(fixture,'hit',[(6.,0.)]*70)
+        time.sleep(.1)
         save('collision',any(item[1]==lead.id for item in contacts),contacts)
-        fixture.set_target_velocity(right*7.)
-        tick(16)
+        discard(w,actors)
+        actors=[]
+        road=w.get_map()
+        wp=next(p for p in road.generate_waypoints(20.) if not p.is_junction and p.lane_width>3
+                and p.get_left_lane() is not None and p.get_left_lane().lane_type==carla.LaneType.Driving
+                and p.lane_id*p.get_left_lane().lane_id>0 and p.left_lane_marking.type!=carla.LaneMarkingType.NONE
+                and abs(p.transform.rotation.pitch)<1 and len(p.next(20))==1 and not p.next(20)[0].is_junction)
+        init=wp.transform
+        init.location.z+=.45
+        fixture=add(car,init)
+        add('sensor.other.lane_invasion',carla.Transform(),fixture).listen(
+            lambda e:lanes.append(e.frame))
+        tick(28)
+        excite(fixture,'lane',[(5.,-.38)]*80)
         time.sleep(.15)
-        save('lane',bool(lanes),lanes)
+        last=road.get_waypoint(fixture.get_location())
+        save('lane',bool(lanes),[wp.road_id,wp.lane_id,last.road_id,last.lane_id,lanes])
     finally:
         discard(w,actors)
     actors=[]
@@ -95,6 +122,7 @@ def check(w,save):
         ped=add('walker.pedestrian.0001',pose(15,0,.9))
         ped.set_simulate_physics(False)
         masks={}
+        target_id=None
         for block in [False,True]:
             if block:
                 van=add('vehicle.mercedes.sprinter',pose(9))
@@ -107,7 +135,18 @@ def check(w,save):
                 if im.frame!=f:raise ValueError('frame')
                 data=np.frombuffer(im.raw_data,np.uint8).reshape(im.height,im.width,4)
                 ids=data[:,:,1].astype(int)+256*data[:,:,0].astype(int)
-                masks[block,present]=(str(cam.get_transform()),ids==ped.id%65536)
+                unique,count=np.unique(data[data[:,:,2]==12][:,:2],axis=0,return_counts=True)
+                print('instance channels',ped.id,unique[:8],count[:8],flush=True)
+                # Instance colours may encode a mesh ID, not the Python actor ID.
+                # Only one pedestrian is spawned. Bind its unique colour in the
+                # matched unobstructed exposure. Reject ambiguous identity.
+                pedestrian=data[:,:,2]==12
+                if not present and pedestrian.any():raise ValueError('negative control')
+                if present and not block:
+                    keys=np.unique(ids[pedestrian])
+                    if len(keys)!=1:raise ValueError('instance ambiguity')
+                    target_id=int(keys[0])
+                masks[block,present]=(str(cam.get_transform()),pedestrian & (ids==target_id))
         save('visibility',visibility(masks),[int(x.sum()) for _,x in masks.values()])
     finally:
         discard(w,actors)
