@@ -17,6 +17,11 @@ class Memory(ct.Structure):
     _fields_=[('version',ct.c_uint)]+[(k,ct.c_ulonglong) for k in ('total','reserved','free','used')]
 
 
+class Process(ct.Structure):
+    _fields_=[('pid',ct.c_uint),('used',ct.c_ulonglong),
+              ('gpu_instance',ct.c_uint),('compute_instance',ct.c_uint)]
+
+
 class Monitor:
     def __init__(self, out):
         self.lib=ct.CDLL('libnvidia-ml.so.1')
@@ -43,6 +48,17 @@ class Monitor:
             vals.append(mem.used/2**20)
         return vals
 
+    def processes(self,pids):
+        names={pid:k for k,pid in pids.items()}
+        result=[]
+        for h in self.devices:
+            entries=(Process*128)()
+            count=ct.c_uint(len(entries))
+            self.call('nvmlDeviceGetComputeRunningProcesses_v3',h,ct.byref(count),entries)
+            result.append({names[p.pid]:p.used/2**20 if p.used!=2**64-1 else None
+                           for p in entries[:count.value] if p.pid in names})
+        return result
+
     def stream(self,pids):
         try:
             with (self.out/'nvml.jsonl').open('x') as f:
@@ -53,7 +69,7 @@ class Monitor:
                             rss[name]=int(Path('/proc',str(pid),'statm').read_text().split()[1])*os.sysconf('SC_PAGE_SIZE')/2**20
                         except (FileNotFoundError, ProcessLookupError):
                             continue
-                    print(json.dumps(dict(t=time.monotonic_ns(),mib=self.memory(),rss_mib=rss)),file=f,flush=True)
+                    print(json.dumps(dict(t=time.monotonic_ns(),mib=self.memory(),process_mib=self.processes(pids),rss_mib=rss)),file=f,flush=True)
                     self.stop.wait(.05)
         except Exception as exc:
             self.error=exc
