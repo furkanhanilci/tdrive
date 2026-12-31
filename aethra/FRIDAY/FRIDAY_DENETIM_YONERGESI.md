@@ -2,6 +2,12 @@
 
 Önce `FRIDAY_BRIEFING.md` ile çalışma sınırlarını öğren. Yetkili olduğun raporlar aşağıdadır.
 
+**Çalışma kökü** `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/` · [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner) · [manuel planlar](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra) · [devir kaydı](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [tez kopyası](https://github.com/furkanhanilci/tdrive/tree/thesis/fbe-xelatex/sync_pack/aethra)
+
+**FRIDAY** · [Brifing](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/FRIDAY/FRIDAY_BRIEFING.md) · [Yönerge](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md) · [Kendi rapor klasörün](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra/FRIDAY/reports)
+
+Tek rapor hedefin `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/FRIDAY/reports/`. Tez kopyasına ve muadil dallarına rapor yazma.
+
 - `aethra/FRIDAY/reports/tur1_kor_denetim.md` · Kör
 - `aethra/FRIDAY/reports/tur1_birlesik_denetim.md` · Birleşik
 - `aethra/FRIDAY/reports/tur1_onarim.md` · Onarım
@@ -31,11 +37,58 @@ Bu metin gelecekteki yetkili insan incelemesi içindir. Okumak görev, eğitim, 
 4. Aynı raporda gizli kusur, etkisiz modül, doğrulanmamış hipotez, programlama kusuru, deney sınırlaması ve kapsam dışı kalemi ayrı sınıfla. İkinci el ölçümün sahibini ve revizyonunu belirt. Her ölçümde örnek birimini, pay/paydayı, birimi ve belirsizliği yaz.
 5. Her adımın sonunda kendi klasöründeki tek raporu tamamla. Kör raporun SHA-256 değerini sonraki raporun başına geçir. Dosyayı geriye dönük değiştirme. Bir sonraki aşamaya insan eliyle geçilir. Otomatik etiket, görev tetikleme ve oy toplama yok.
 
+### Çalışma dizinleri ve kanıtlar
+
+`$HOME` ve `$USER` bu iş istasyonundaki hesabı gösterir. Aşağıdaki değişkenler yalnızca yolları tanımlar. Dizin değiştirmez, işçi çalıştırmaz.
+
+```bash
+TROOT="$HOME/Desktop/FH/Academic/Thesis"
+DEV="$TROOT/Astra-Runner"
+SYNC="$TROOT/v4_thesis_worktree/sync_pack"
+H="f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663"
+DATA="$TROOT/Astra-Results/$H"
+RAW="$DATA/continuous/ready"
+CM="$TROOT/Astra-Results/cm-4857ebc"
+CACHE="/media/$USER/DATADRIVE1/taudrive_models/CM-4857ebc"
+```
+
+| Kullanım | İş istasyonundaki yer | GitHub veya erişim sınırı |
+|---|---|---|
+| Aktif kod ve plan | `$DEV/` ve `$DEV/aethra/` | [v4-astra-continuous-runner](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner) · [manuel akış](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra) |
+| Yerel devir ve test kayıtları | `$DEV/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json`, `$DEV/reports/pre_antigravity/ready/` | [Devir kaydı](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [Test sonuçları](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/current_tests.log) |
+| İkinci bilgisayara yayın | `$SYNC/aethra/`, `$SYNC/ANTIGRAVITY_HANDOFF.json` | [thesis/fbe-xelatex](https://github.com/furkanhanilci/tdrive/tree/thesis/fbe-xelatex/sync_pack) · [devir](https://github.com/furkanhanilci/tdrive/blob/thesis/fbe-xelatex/sync_pack/ANTIGRAVITY_HANDOFF.json) · [tez izi](https://github.com/furkanhanilci/tdrive/blob/thesis/fbe-xelatex/sync_pack/traceability_matrix.csv) · [dosya özetleri](https://github.com/furkanhanilci/tdrive/blob/thesis/fbe-xelatex/sync_pack/SHA256SUMS) |
+| Tarihsel kesitler | `$TROOT/V4-Astra/`, `$TROOT/urban_v2/`, `$TROOT/TAUDRIVE_Entegrasyon/` | [V4-Astra](https://github.com/furkanhanilci/tdrive/tree/V4-Astra) · [donmuş d280f8bd](https://github.com/furkanhanilci/tdrive/tree/d280f8bd7c40f93fb483775c8996b4dd1e676bc6) · [ölçüm raporu da20f29](https://github.com/furkanhanilci/tdrive/tree/da20f29ac4ef2ee4140251c1df0652ad16be28e1) · [deney kökü 4857ebc](https://github.com/furkanhanilci/tdrive/tree/4857ebcb13bf14e59f996682c9a11b759c5a10a6) |
+| Ortam ve simülatör | `$TROOT/tdrive/.venv/bin/python`, `$TROOT/tdrive/configs/environment.json` | [scripts/env](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/env) içinde simülatör için `carla_root`, istemci için `benchmark_envs.Bench2Drive` okunur. Yerel `tdrive/` ortam bağımlılığıdır. |
+| Ağırlıklar ve derlenmiş parçalar | `$TROOT/tdrive/models/`, `$TROOT/tdrive/outputs/checkpoints/`, `$DEV/.local/`, `$CACHE/<revision>/` | Yerel ve salt okunur. Ağırlık dosyalarını Git’e ekleme. |
+| 100 adım ve dört kısa kol | `$RAW/gate/full-100-82d54c4ba4c4/`, `$RAW/finalcheck/` | Yerelde `ticks.jsonl`, `nvml.jsonl`, `replay/`, `defense_videos/`. GitHub’da [ölçüm özetleri](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/pre_antigravity/ready) var. |
+| Kuyruk tekrarı | `$DATA/evidence/queue/`, `$TROOT/V4-Astra/.local/queue_start/` | Paket ve görüntüyü kare kimliği ve içerik özetiyle eşleştir. |
+| Muadil deneyleri | `$TROOT/CM-<sonek>/` ve `$CM/` | Her dalda `CM.md` ve `reports/astra/cm_<sonek>.json`. JSON’daki `artifacts` yollarının başlangıcı `$CM/`. |
+
+**Dal ve sürüm.** `origin` adresi `https://github.com/furkanhanilci/tdrive.git`. Çalışmaya `v4-astra-continuous-runner` üzerinde başla. `v4-astra-baseline-frozen` geri dönüş noktasıdır. Dal adında veya dizinde belirsizlik varsa `git -C "$DEV" branch --show-current` ve `git -C "$DEV" rev-parse HEAD` ile kimliği doğrula.
+
+**Yol kuralı.** Kod, test ve rapor yolları `$DEV/` altında çözülür. Tez bilgisayarındaki kopya yalnız yayın içindir. Yerel klasörler başka bir bilgisayarda yoksa GitHub’daki özetlerden ham görüntü, ağırlık veya çalıştırma kanıtı türetme. Bağlantılar kör aşamanın okuma ve yazma sınırlarını değiştirmez.
+
+| Aranan bilgi | Geliştirme dalında doğrudan bağlantılar |
+|---|---|
+| Kaynak ve ortam | [README.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/README.md) · [ASTRA_RUNBOOK.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/ASTRA_RUNBOOK.md) · [env](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/env) · [src](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/src) · [scripts](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/scripts) · [configs](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/configs) · [tests](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/tests) · [manifests](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/manifests) |
+| Mimari | [V4-Astra.pdf](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/V4-Astra.pdf) · [atlas.pdf](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/atlas.pdf) · [baglantilar.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/baglantilar.csv) · [PROTOKOL.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/PROTOKOL.md) · [v1_depolar.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/v1_depolar.csv) |
+| Araştırma ve yöntem | [ALTERNATIVE_MODELS_PLAN.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/ALTERNATIVE_MODELS_PLAN.md) · [FULL_MODULE_AUDIT.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/FULL_MODULE_AUDIT.md) · [DEEP_RESEARCH_DOSSIER.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/DEEP_RESEARCH_DOSSIER.md) · [TEST_ENGINEERING_PLAN.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/TEST_ENGINEERING_PLAN.md) · [references.bib](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/references.bib) |
+| Hazırlık ve sınırlar | [ANTIGRAVITY_HANDOFF.json](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [qualification.json](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/records/qualification.json) · [E2E_INTEGRITY_AUDIT.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md) · [SELF_AUDIT_AND_DISCOVERIES.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/SELF_AUDIT_AND_DISCOVERIES.md) · [OPEN_QUESTIONS_RESOLUTION.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/OPEN_QUESTIONS_RESOLUTION.md) |
+| Ölçüm ve istatistik | [SPEEDUP_AND_METHODOLOGY_LOG.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/SPEEDUP_AND_METHODOLOGY_LOG.md) · [LOW_BUDGET_EVAL_METHODOLOGY.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/LOW_BUDGET_EVAL_METHODOLOGY.md) · [eval_stats.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/eval_stats.py) · [verify_prefix.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/verify_prefix.py) |
+| Testler ve raporlar | [astra](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/astra) · [benchmarks](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/benchmarks) · [ablations](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/ablations) · [tests](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/tests) · [development_actions](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/development_actions) · [INDEX.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/audit/prior_audits/INDEX.md) |
+| Sabit deney tanımı | [scenarios_manifest.json](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scenarios_manifest.json) · [v2_6h_core_ids.json](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/v2_6h_core_ids.json) · [branch_map.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/checks/branch_map.csv) · [PRE_ANTIGRAVITY_BENCHMARK_REPORT.md](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/PRE_ANTIGRAVITY_BENCHMARK_REPORT.md) |
+| Sürüş ve kaynak kanıtı | [verified.json](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/verified.json) · [full-100-82d54c4ba4c4.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/full-100-82d54c4ba4c4.csv) · [probes.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/probes.csv) · [actors5.jsonl](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/actors5.jsonl) · [artifacts.sha256](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/artifacts.sha256) · [topology.txt](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/topology.txt) |
+| Test ve kapanış | [current_tests.log](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/current_tests.log) · [current_bench.log](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/current_bench.log) · [current_legacy.log](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/current_legacy.log) · [clean.log](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/clean.log) · [sensor_checkpoint.json](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/sensor_checkpoint.json) · [source_audit.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/source_audit.csv) |
+
+Bir bulguyu raporlarken değişebilir dal bağlantısına ek olarak incelediğin commit, dosya yolu ve satır aralığını yaz.
+
 ### Çalışma kökü ve komut notasyonu
 
 Aşağıdaki komutlar geliştirme dalının kökünde Bash içindir. Tez kopyasında yürütülmez. `source scripts/env` yerel hazırlık dizinleri açabilir ve kabuğa hata durumunda çıkış ayarı getirir. Salt-okunur incelemede hazırlanmış bir inceleme kopyası ve dış geçici dizin kullan. Ortam eksikse BİLİNMİYOR kaydı düş. Çalıştırılmayan testi başarılı gösterme. Çıktıdaki özel adları, kullanıcı dizinlerini ve anahtarları paylaşmadan işlev koduyla maskele.
 
 ```bash
+cd "$HOME/Desktop/FH/Academic/Thesis/Astra-Runner" || exit 1
+test "$(git branch --show-current)" = v4-astra-continuous-runner || exit 1
 git branch --show-current
 git rev-parse HEAD
 git rev-parse 'v4-astra-baseline-frozen^{commit}'
@@ -90,6 +143,8 @@ Her rol için aşağıdaki komutlara ek olarak okunan satır aralığı, beklene
 
 #### R-01 · Sensör, kalibrasyon ve dünya
 
+İnceleme dosyaları · [scripts/world_setup.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/world_setup.py) · [scripts/sensors.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/sensors.py) · [scripts/rig.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/rig.py) · [scripts/inertial.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/inertial.py)
+
 ```bash
 grep -nE 'RIG|fov|image_size|frame|repeat_review|inertial|pitch' scripts/{rig,sensors,inertial,continuous_smoke,world_setup}.py src/stream_audit.py
 CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests/test_continuous.py::test_wait_for_map_and_physics tests/test_continuous.py::test_changes_and_stalls tests/test_plan_clock.py::test_hash_and_std_are_pixel_equivalent
@@ -102,6 +157,8 @@ Dünya adı ve fizik ayarı hazır olmadan ilk actor kimliği tahsis edilmiş mi
 - P2 davranışa etkisi bulunmayan sayaç adı ya da rapor ayrıntısı.
 
 #### R-02 · Algı, açık sözlük, maske, BEV ve M23
+
+İnceleme dosyaları · [src/mask_link.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/mask_link.py) · [src/surround.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/surround.py) · [scripts/trajectory_tracker.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/trajectory_tracker.py)
 
 ```bash
 grep -nE 'backproject|align|fuse|support|mask_run|wait_stream|cache|to_body|project_path' src/{surround,evidence,mask_link,vision,vcu}.py scripts/{astra_bench,continuous_worker,trajectory_tracker}.py
@@ -116,6 +173,8 @@ Merkez pikselde sabit 10 m eksenel derinliği her kamerada ayrı projekte et. Ö
 
 #### R-03 · GRU, M12 ve M26
 
+İnceleme dosyaları · [src/astra_policy.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/astra_policy.py) · [src/future_world.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/future_world.py)
+
 ```bash
 grep -nE 'hidden|action|refine|fingerprint|world_veto|topk|step|receipt' src/{astra_policy,future_world}.py scripts/{continuous_policy,continuous_worker}.py
 CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests/test_astra.py::test_veto_same_memory tests/test_astra.py::test_eight_knot_scoring tests/test_astra.py::test_raw_recheck tests/test_astra.py::test_world_binding_and_no_geometry_bypass
@@ -128,6 +187,8 @@ Rota başı sıfır durumunu ve veto sonrası tek ilerlemeyi iki farklı rotanı
 - P2 işlevsel talebi değiştirmeyen seri gösterim farkı.
 
 #### R-04 · M03, M06 ve altı alanlı semantik
+
+İnceleme dosyaları · [src/intent_json.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/intent_json.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_intern.py)
 
 ```bash
 grep -nE 'SCHEMA|parse\(|decode\(|event|CONFLICT|stationary|blind|risk|ttft' src/{intent_json,astra_policy}.py scripts/{astra_intern,experiment_arms}.py
@@ -142,6 +203,8 @@ Bozuk tırnak, yinelenen anahtar, yanlış enum, sonda ikinci nesne ve skor ile 
 
 #### R-05 · M05, Flow, DiT, Geo ve havuz
 
+İnceleme dosyaları · [src/generation.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/generation.py) · [scripts/astra_flow.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_flow.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_intern.py)
+
 ```bash
 grep -nE 'driving_command|navigation|planner|latents|4:40:5|horizon|permutation|screen|token' scripts/{astra_flow,astra_intern,astra_bench,continuous_policy}.py src/{generation,evidence,astra_policy}.py
 CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests/test_continuous.py::test_nav_schema_and_producer_conventions tests/test_continuous.py::test_context_no_valid_token_is_truncated tests/test_astra.py::test_alignment tests/test_astra.py::test_no_selection
@@ -154,6 +217,8 @@ Aynı kamera ve geçmiş üzerinde sol/düz/sağ değişimini üç tüketicide i
 - P2 doğru çalışan bir eşlemenin açıklama veya görselleştirme açığı.
 
 #### R-06 · Seçici, kuyruk riski, M32, M24 ve M35
+
+İnceleme dosyaları · [src/options_head.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/options_head.py) · [src/scoring.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/scoring.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/experiment_arms.py)
 
 ```bash
 grep -nE 'manager|router|family|bilinear|trust|features|mask|act\(|legacy' src/{options_head,astra_policy,scoring}.py scripts/experiment_arms.py
@@ -168,6 +233,8 @@ Aynı girdide gizli durum değişince logit farklarının adaylar arasında vary
 
 #### R-07 · Guardian, M14-B, M28, M29, M22 ve M15
 
+İnceleme dosyaları · [src/guardian.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/guardian.py) · [src/writer.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/writer.py) · [scripts/m15_bridge.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/m15_bridge.py)
+
 ```bash
 grep -nE 'apply_control|apply_ackermann|authority|writer|expires|BRK|jerk|delta|prev|release' scripts/{m15_bridge,trajectory_tracker,continuous_policy,vcu_fixture}.py src/{guardian,writer,control,vcu,longitudinal,release}.py
 CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests/test_vcu.py tests/test_plan_clock.py tests/test_smoke_evidence.py
@@ -180,6 +247,8 @@ En son tehlike ölçümü ile BRK yazımı arasındaki her beklemeyi sırala. Ac
 - P2 sınır içinde kalan tanı sapması. Belgelenmiş kavrama penceresini yeni PID bileti yapma.
 
 #### R-08 · Eşzamanlama, plan yaşı, GPU ve bellek
+
+İnceleme dosyaları · [scripts/continuous_runtime.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/continuous_runtime.py) · [scripts/async_pipeline.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/async_pipeline.py)
 
 ```bash
 grep -nE 'pending|ready_ns|capture_ns|age|wait\(|killpg|device|allocated|reserved|STALE_DROP' scripts/{async_pipeline,continuous_runtime,continuous_worker,trajectory_tracker,smoke_evidence}.py src/generation.py
@@ -197,6 +266,8 @@ Plan yaşı ve duvar gecikmesini farklı eksenlerde yeniden hesapla. İlk beklem
 
 #### R-09 · Matematik, veri tipi ve yükleyici
 
+İnceleme dosyaları · [src/frozen.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/frozen.py) · [src/vcu.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/vcu.py) · [src/dynamics.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/dynamics.py)
+
 ```bash
 grep -nE 'load_state_dict|strict|dtype|shape|scale|float32|bfloat16|2\.86|sign|clip' src/{frozen,astra_policy,future_world,surround,dynamics}.py scripts/{astra_intern,astra_flow,continuous_policy,trajectory_tracker}.py
 CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests/test_drive.py::Boundary::test_camera_sign tests/test_astra.py::test_precision tests/test_astra.py::test_token
@@ -209,6 +280,8 @@ Başlık anahtarlarını beklenen ağ ile karşılaştır. Gerçek inferans önc
 - P2 belgeli sayısal tolerans içinde, davranışa yansımayan fark.
 
 #### R-10 · Sıfır etkisiz bileşen ve saldırgan karşı olgu
+
+İnceleme dosyaları · [scripts/source_audit.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/source_audit.py) · [scripts/replay_keyframes.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/replay_keyframes.py)
 
 ```bash
 grep -nE 'intervention|delta_|changed_choice|reference|no_m|fingerprint|assert' scripts/{replay_keyframes,experiment_arms,continuous_policy,source_audit}.py tests/test_audit_evidence.py
@@ -223,6 +296,8 @@ Aynı sensör baytları, RNG, önceki GRU ve poz dondurulur. Tek değişkeni oyn
 
 #### R-11 · Hakemler, 11 kol, veri ve düşük bütçe
 
+İnceleme dosyaları · [scripts/event_judge.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/event_judge.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/experiment_arms.py) · [scripts/eval_stats.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/eval_stats.py)
+
 ```bash
 grep -nE 'visibility|cut_in|bumper_crossing|lead_resume|ARMS|Reference|section|beta|draws|active_lower_bound|tier' scripts/{event_judge,judge_fixture,experiment_arms,run_antigravity,eval_stats}.py
 CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests/test_eval_stats.py tests/test_continuous.py::test_evaluator_footprints_and_line_crossing tests/test_continuous.py::test_factorial_uses_paired_target_pixels tests/test_audit_evidence.py::test_session_split_keeps_holdouts_and_rejects_content_duplicates
@@ -235,6 +310,9 @@ Başlangıçta kutu kesişimi, gerçek koridor girişi ve tampon işaret değiş
 - P2 keşifsel alt grubun biçimsel rapor sorunu.
 
 ##### Bağımsız muadil denetimi · CM-01–12, W, D ve S
+
+Dal ve iş istasyonu klasörünü kendi brifingindeki deney tablosundan eşleştir. `$TROOT/CM-05/` içindeki `reports/astra/cm_05.json` kaydının `artifacts` alanı örneğin `$CM/single-05/` altındaki ham reddi ve `$CM/moving-05/` altındaki izdüşümlü denemeyi ayrı tutar. Tablodaki JSON bağlantısı kanıtın kaydedildiği commit’i gösterir. Koşu kodunu doğrularken varsa `runs[].key.commit` kullan. Çalıştırma kimliği yoksa dalın son commit’ini koşu kimliği gibi sunma.
+
 
 **Yeni görev sınırı.** Deney tabloları aynı başlangıçtan çıkan bağımsız sürümleri gösterir. Başlık başına yeni sonuçları kendi raporunda ‘aynı girdi’, ‘kontrol tezgâhı’ veya ‘kapalı kısa kesit’ olarak etiketle. İlgili rol için dosya ve komut çıktısı olmadan geçti işareti koyma. Kör aşamada başka elemanın rapor ve commit açıklamalarını açma. Aşağıdaki komutlar yalnız kaynak ve ölçüm verisi okur. İnceleme sırasında dal değiştirme.
 
@@ -262,6 +340,8 @@ Raporu kendi yetkili tur dosyanda aşağıdaki alanlarla tut. Ölçüm yapılmad
 | CM, W, D veya S | … | … | … | … | … | … | … |
 
 #### R-12 · Yeniden üretim, kaldığı yerden devam ve tez
+
+İnceleme dosyaları · [scripts/verify_prefix.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/verify_prefix.py) · [scripts/run_antigravity.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/run_antigravity.py) · [sync_pack/traceability_matrix.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/sync_pack/traceability_matrix.csv)
 
 ```bash
 grep -nE 'complete.json|sha256|flock|resume|steps|ticks|tier|proof' scripts/{run_antigravity,verify_prefix,run_benchmark_suite}.py

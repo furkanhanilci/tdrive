@@ -247,16 +247,133 @@
       "auto_tag": false
     },
     "sha256": {
-      "aethra/DUM-E/DUM-E_BRIEFING.md": "ab9f750582a27d52d78f1c0b9215c267a236ad0a35ee3d161997bb9d23cfe0fb",
-      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "11d4c26992496b0b457af75a5cf0f2fa9413d41dc698648d007cc153ad007480",
-      "aethra/EDITH/EDITH_BRIEFING.md": "66e1e9e76534d673a1e170ced9143f3522808de7ea37024ef8f98805d66cf342",
-      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "0182b053f292dfe29f6f311d40333ea29d97725848f05bef7757223654c0d402",
-      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "63b2c02be821ca164fe529b5d6a2f893879bf417d2085360a5f56ba46e5492b7",
-      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "433f9987cb7032c5b795952e104853c1e148b3685ee27a55f932656cfe2c9fcd",
-      "aethra/JARVIS/JARVIS_BRIEFING.md": "dc5f7f9dc023e8cb3c70e94b142be2376ee8fadb0b0bb61429084fbb8094f520",
-      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "bcc8d288fc86542699497874e8884156a040eafae9fddb0a3656515ff52b7365",
-      "aethra/README.md": "35f97884c12340e3e6110c1d70f0312c1414e92e144ce752664fe17b5fbf9397",
+      "aethra/DUM-E/DUM-E_BRIEFING.md": "0f6e39e366e51bc23774417081111c35bb4aac27a72116e870e5515ad5ff70cb",
+      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "ff48685e389df9ee5429e85d59ddd0c619954d5a65a4394f2bd0d26a67d6b9ad",
+      "aethra/EDITH/EDITH_BRIEFING.md": "4c8c3f0dd6d46f26048d8075cc3b42215587cbaad212f6fb02b9e064d80d0deb",
+      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "46597cc2c59796f4788377b48d34da2afa55ce8c3a66856ef63e4908b2abfcad",
+      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "43554d0b584252c5a392821e4bb6e86d823bc30d00e85bc407b0ab0ed210bf1f",
+      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "95201c4afb69aff0856123053137d1f5ca762776f9591751a0561ff60627bc13",
+      "aethra/JARVIS/JARVIS_BRIEFING.md": "50d4c38f94a0be5dcbf06e10e8ff88ebad6907f7ffa03dd68c730b5c1f01225a",
+      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "132f50eb302c57e5a55e3d30be7943a8d300cda31ae9b27f852e2a3545cef8f0",
+      "aethra/README.md": "22a198cdc6806e59ed8dbbd892926bead84c43223c1713612e1b7be555ef59fc",
       "sync_pack/traceability_matrix.csv": "8b6a1dd379dbd783941d325c15256d3a9e922e7276d358d50c4ae32f12b7ab4c"
+    },
+    "navigation": {
+      "workstation_root": "$HOME/Desktop/FH/Academic/Thesis",
+      "local_paths_relative_to_root": {
+        "development": "Astra-Runner",
+        "manual": "Astra-Runner/aethra",
+        "thesis": "v4_thesis_worktree/sync_pack",
+        "thesis_manual": "v4_thesis_worktree/sync_pack/aethra",
+        "legacy": "V4-Astra",
+        "runtime": "tdrive",
+        "environment": "tdrive/configs/environment.json",
+        "model_store": "tdrive/models",
+        "checkpoints": "tdrive/outputs/checkpoints",
+        "local_runtime": "Astra-Runner/.local",
+        "legacy_inputs": "V4-Astra/.local/queue_start",
+        "archive": "Astra-Results/f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "raw_ready": "Astra-Results/f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663/continuous/ready",
+        "raw_full": "Astra-Results/f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663/continuous/ready/gate/full-100-82d54c4ba4c4",
+        "other_prefixes": "Astra-Results/f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663/continuous/ready/finalcheck",
+        "queue_packets": "Astra-Results/f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663/evidence/queue",
+        "cm_artifacts": "Astra-Results/cm-4857ebc",
+        "old_baseline": "urban_v2",
+        "original_integration": "TAUDRIVE_Entegrasyon"
+      },
+      "external_cache": "/media/$USER/DATADRIVE1/taudrive_models/CM-4857ebc",
+      "github": {
+        "repository": "https://github.com/furkanhanilci/tdrive",
+        "development": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner",
+        "manual": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra",
+        "thesis": "https://github.com/furkanhanilci/tdrive/tree/thesis/fbe-xelatex/sync_pack",
+        "thesis_manual": "https://github.com/furkanhanilci/tdrive/tree/thesis/fbe-xelatex/sync_pack/aethra",
+        "handoff": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json",
+        "thesis_handoff": "https://github.com/furkanhanilci/tdrive/blob/thesis/fbe-xelatex/sync_pack/ANTIGRAVITY_HANDOFF.json",
+        "traceability": "https://github.com/furkanhanilci/tdrive/blob/thesis/fbe-xelatex/sync_pack/traceability_matrix.csv",
+        "thesis_integrity": "https://github.com/furkanhanilci/tdrive/blob/thesis/fbe-xelatex/sync_pack/SHA256SUMS",
+        "frozen": "https://github.com/furkanhanilci/tdrive/tree/d280f8bd7c40f93fb483775c8996b4dd1e676bc6",
+        "snapshot": "https://github.com/furkanhanilci/tdrive/tree/da20f29ac4ef2ee4140251c1df0652ad16be28e1",
+        "experiment_parent": "https://github.com/furkanhanilci/tdrive/tree/4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+        "legacy": "https://github.com/furkanhanilci/tdrive/tree/V4-Astra"
+      },
+      "repository_paths": {
+        "README.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/README.md",
+        "ASTRA_RUNBOOK.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/ASTRA_RUNBOOK.md",
+        "scripts/env": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/env",
+        "src/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/src",
+        "scripts/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/scripts",
+        "configs/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/configs",
+        "tests/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/tests",
+        "manifests/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/manifests",
+        "docs/research/current_phase/v4_onay/V4-Astra.pdf": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/V4-Astra.pdf",
+        "docs/research/current_phase/v4_onay/atlas.pdf": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/atlas.pdf",
+        "docs/research/current_phase/v4_onay/baglantilar.csv": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/baglantilar.csv",
+        "docs/research/current_phase/v4_onay/PROTOKOL.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/PROTOKOL.md",
+        "docs/research/current_phase/v4_onay/v1_depolar.csv": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/v1_depolar.csv",
+        "docs/audit/ALTERNATIVE_MODELS_PLAN.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/ALTERNATIVE_MODELS_PLAN.md",
+        "docs/audit/FULL_MODULE_AUDIT.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/FULL_MODULE_AUDIT.md",
+        "docs/audit/DEEP_RESEARCH_DOSSIER.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/DEEP_RESEARCH_DOSSIER.md",
+        "docs/audit/TEST_ENGINEERING_PLAN.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/TEST_ENGINEERING_PLAN.md",
+        "docs/audit/references.bib": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/references.bib",
+        "reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json",
+        "records/qualification.json": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/records/qualification.json",
+        "reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md",
+        "reports/pre_antigravity/SELF_AUDIT_AND_DISCOVERIES.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/SELF_AUDIT_AND_DISCOVERIES.md",
+        "reports/pre_antigravity/OPEN_QUESTIONS_RESOLUTION.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/OPEN_QUESTIONS_RESOLUTION.md",
+        "reports/pre_antigravity/SPEEDUP_AND_METHODOLOGY_LOG.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/SPEEDUP_AND_METHODOLOGY_LOG.md",
+        "reports/pre_antigravity/LOW_BUDGET_EVAL_METHODOLOGY.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/LOW_BUDGET_EVAL_METHODOLOGY.md",
+        "scripts/eval_stats.py": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/eval_stats.py",
+        "scripts/verify_prefix.py": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/verify_prefix.py",
+        "reports/astra/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/astra",
+        "reports/benchmarks/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/benchmarks",
+        "reports/ablations/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/ablations",
+        "reports/tests/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/tests",
+        "reports/development_actions/": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/reports/development_actions",
+        "reports/audit/prior_audits/INDEX.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/audit/prior_audits/INDEX.md",
+        "scenarios_manifest.json": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scenarios_manifest.json",
+        "v2_6h_core_ids.json": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/v2_6h_core_ids.json",
+        "reports/pre_antigravity/checks/branch_map.csv": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/checks/branch_map.csv",
+        "docs/audit/PRE_ANTIGRAVITY_BENCHMARK_REPORT.md": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/audit/PRE_ANTIGRAVITY_BENCHMARK_REPORT.md",
+        "reports/pre_antigravity/ready/verified.json": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/verified.json",
+        "reports/pre_antigravity/ready/full-100-82d54c4ba4c4.csv": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/full-100-82d54c4ba4c4.csv",
+        "reports/pre_antigravity/ready/probes.csv": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/probes.csv",
+        "reports/pre_antigravity/ready/actors5.jsonl": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/actors5.jsonl",
+        "reports/pre_antigravity/ready/artifacts.sha256": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/artifacts.sha256",
+        "reports/pre_antigravity/topology.txt": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/topology.txt",
+        "reports/pre_antigravity/ready/current_tests.log": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/current_tests.log",
+        "reports/pre_antigravity/ready/current_bench.log": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/current_bench.log",
+        "reports/pre_antigravity/ready/current_legacy.log": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/current_legacy.log",
+        "reports/pre_antigravity/ready/clean.log": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/clean.log",
+        "reports/pre_antigravity/ready/sensor_checkpoint.json": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/sensor_checkpoint.json",
+        "reports/pre_antigravity/ready/source_audit.csv": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/reports/pre_antigravity/ready/source_audit.csv"
+      },
+      "people": {
+        "EDITH": {
+          "briefing": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/EDITH/EDITH_BRIEFING.md",
+          "instructions": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/EDITH/EDITH_DENETIM_YONERGESI.md",
+          "report_directory": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra/EDITH/reports",
+          "local_reports": "$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/EDITH/reports/"
+        },
+        "FRIDAY": {
+          "briefing": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/FRIDAY/FRIDAY_BRIEFING.md",
+          "instructions": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md",
+          "report_directory": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra/FRIDAY/reports",
+          "local_reports": "$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/FRIDAY/reports/"
+        },
+        "JARVIS": {
+          "briefing": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/JARVIS/JARVIS_BRIEFING.md",
+          "instructions": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md",
+          "report_directory": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra/JARVIS/reports",
+          "local_reports": "$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/JARVIS/reports/"
+        },
+        "DUM-E": {
+          "briefing": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/DUM-E/DUM-E_BRIEFING.md",
+          "instructions": "https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md",
+          "report_directory": "https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/aethra/DUM-E/reports",
+          "local_reports": "$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/DUM-E/reports/"
+        }
+      }
     }
   },
   "blockers": [
@@ -392,7 +509,16 @@
         "limits": "Risk measure mean. Each of 32 neighbor trajectories supplies one occupancy duration over 8 knots. Reduce per actor, then take the maximum over actors. Fractional CVaR90 uses 3.2 worst samples. In the paired replay only, all compared measures use a common 1.5 denominator for feature 2 to accommodate mean plus population standard deviation. The full M26 veto remains fixed. The original replay is a separate control. This tests inference sensitivity with the same frozen selector. It cannot estimate a retrained policy. At rest all 18 costs tied. The synthetic crossing tests separation of costs only. The legacy one-step replay command is not a delivered VCU command.",
         "automatic_promotion": false,
         "validation": "single_frame_replay",
-        "frame": 3307
+        "frame": 3307,
+        "paths": {
+          "worktree": "CM-01",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-01",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/a76dba3cb4a108425f2c90e4b95c0935032430a0/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/a76dba3cb4a108425f2c90e4b95c0935032430a0/reports/astra/cm_01.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/a76dba3cb4a108425f2c90e4b95c0935032430a0/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-02",
@@ -404,7 +530,16 @@
         "limits": "Risk measure max. Each of 32 neighbor trajectories supplies one occupancy duration over 8 knots. Reduce per actor, then take the maximum over actors. Fractional CVaR90 uses 3.2 worst samples. In the paired replay only, all compared measures use a common 1.5 denominator for feature 2 to accommodate mean plus population standard deviation. The full M26 veto remains fixed. The original replay is a separate control. This tests inference sensitivity with the same frozen selector. It cannot estimate a retrained policy. At rest all 18 costs tied. The synthetic crossing tests separation of costs only. The legacy one-step replay command is not a delivered VCU command.",
         "automatic_promotion": false,
         "validation": "single_frame_replay",
-        "frame": 3307
+        "frame": 3307,
+        "paths": {
+          "worktree": "CM-02",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-02",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/c18d74d513243b1881aaa9488e56f0aee21d7392/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/c18d74d513243b1881aaa9488e56f0aee21d7392/reports/astra/cm_02.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/c18d74d513243b1881aaa9488e56f0aee21d7392/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-03",
@@ -416,7 +551,16 @@
         "limits": "Risk measure mean_plus_std_beta1. Each of 32 neighbor trajectories supplies one occupancy duration over 8 knots. Reduce per actor, then take the maximum over actors. Fractional CVaR90 uses 3.2 worst samples. In the paired replay only, all compared measures use a common 1.5 denominator for feature 2 to accommodate mean plus population standard deviation. The full M26 veto remains fixed. The original replay is a separate control. This tests inference sensitivity with the same frozen selector. It cannot estimate a retrained policy. At rest all 18 costs tied. The synthetic crossing tests separation of costs only. The legacy one-step replay command is not a delivered VCU command.",
         "automatic_promotion": false,
         "validation": "single_frame_replay",
-        "frame": 3307
+        "frame": 3307,
+        "paths": {
+          "worktree": "CM-03",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-03",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/11c1a5c1f584c6a71138c41c1a788e388904e44c/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/11c1a5c1f584c6a71138c41c1a788e388904e44c/reports/astra/cm_03.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/11c1a5c1f584c6a71138c41c1a788e388904e44c/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-04",
@@ -440,7 +584,19 @@
           0.0,
           0.0
         ],
-        "native_failed": false
+        "native_failed": false,
+        "paths": {
+          "worktree": "CM-04",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-04",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/e58e927f3fb314961b9a4004676ed6942dae4ece/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/e58e927f3fb314961b9a4004676ed6942dae4ece/reports/astra/cm_04.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/e58e927f3fb314961b9a4004676ed6942dae4ece/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": [
+            "https://github.com/furkanhanilci/tdrive/tree/8bd0f595c26b88444a6f5f64621944cf49c1f705",
+            "https://github.com/furkanhanilci/tdrive/tree/d3c02d428dd6764fbe098eec23d544c4ca733a85"
+          ]
+        }
       },
       {
         "id": "CM-05",
@@ -464,7 +620,18 @@
           0.0,
           0.0
         ],
-        "native_failed": true
+        "native_failed": true,
+        "paths": {
+          "worktree": "CM-05",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-05",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/64f8d97ce812068d06353f17522d4352bbb16457/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/64f8d97ce812068d06353f17522d4352bbb16457/reports/astra/cm_05.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/64f8d97ce812068d06353f17522d4352bbb16457/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": [
+            "https://github.com/furkanhanilci/tdrive/tree/d1d923334f436b32f4465942e5d05404c4be7e19"
+          ]
+        }
       },
       {
         "id": "CM-06",
@@ -488,7 +655,18 @@
           0.0,
           0.0
         ],
-        "native_failed": false
+        "native_failed": false,
+        "paths": {
+          "worktree": "CM-06",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-06",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/5447f2514feddf05f818e0c5c52755c6c4d28a94/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/5447f2514feddf05f818e0c5c52755c6c4d28a94/reports/astra/cm_06.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/5447f2514feddf05f818e0c5c52755c6c4d28a94/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": [
+            "https://github.com/furkanhanilci/tdrive/tree/412c3564aad5e5899af724823c2f7acbbc9beb8a"
+          ]
+        }
       },
       {
         "id": "CM-07",
@@ -510,7 +688,16 @@
         "delta_mib": [
           0.0,
           0.25
-        ]
+        ],
+        "paths": {
+          "worktree": "CM-07",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-07",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/bd1b8438deb52e44cdd859dfde7143d016dcf47d/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/bd1b8438deb52e44cdd859dfde7143d016dcf47d/reports/astra/cm_07.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/bd1b8438deb52e44cdd859dfde7143d016dcf47d/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-08",
@@ -532,7 +719,16 @@
         "delta_mib": [
           0.0,
           0.0
-        ]
+        ],
+        "paths": {
+          "worktree": "CM-08",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-08",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/9b775ffe35940f88308f410f6acbddea76af15b4/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/9b775ffe35940f88308f410f6acbddea76af15b4/reports/astra/cm_08.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/9b775ffe35940f88308f410f6acbddea76af15b4/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-09",
@@ -544,7 +740,16 @@
         "limits": "Only the archived scene with aligned tracks was scored. Uses radar, lamp estimates and tracks unavailable to the image-only comparisons. Never a driving fallback. No invented class probabilities or M06 comparison.",
         "automatic_promotion": false,
         "validation": "offline_rule_label",
-        "frame": 3307
+        "frame": 3307,
+        "paths": {
+          "worktree": "CM-09",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-09",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/7305a85c9dcdf5087a4092d1d321bede923145a1/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/7305a85c9dcdf5087a4092d1d321bede923145a1/reports/astra/cm_09.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/7305a85c9dcdf5087a4092d1d321bede923145a1/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-10",
@@ -556,7 +761,16 @@
         "limits": "Pure Pursuit lateral tracking only. Same initial ego frame, sine reference, longitudinal QP and M15 Ackermann interface as fixture baseline. No actor, brake, navigation or perception validation. No NVML time series on this fixture.",
         "automatic_promotion": false,
         "validation": "closed_loop_lateral_fixture",
-        "ticks": 100
+        "ticks": 100,
+        "paths": {
+          "worktree": "CM-10",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-10",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/dfaaf4e3e80c08bbf028f43f4e9c1ecf65d7c67d/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/dfaaf4e3e80c08bbf028f43f4e9c1ecf65d7c67d/reports/astra/cm_10.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/dfaaf4e3e80c08bbf028f43f4e9c1ecf65d7c67d/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-11",
@@ -568,7 +782,16 @@
         "limits": "Stanley lateral tracking only. Same initial ego frame, sine reference, longitudinal QP and M15 Ackermann interface as fixture baseline. No actor, brake, navigation or perception validation. No NVML time series on this fixture.",
         "automatic_promotion": false,
         "validation": "closed_loop_lateral_fixture",
-        "ticks": 100
+        "ticks": 100,
+        "paths": {
+          "worktree": "CM-11",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-11",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/8ff23f1b67aa1dc9eb743f3a2ecc2eefb215556f/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/8ff23f1b67aa1dc9eb743f3a2ecc2eefb215556f/reports/astra/cm_11.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/8ff23f1b67aa1dc9eb743f3a2ecc2eefb215556f/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "CM-12",
@@ -580,7 +803,16 @@
         "limits": "LQR lateral tracking only. Same initial ego frame, sine reference, longitudinal QP and M15 Ackermann interface as fixture baseline. No actor, brake, navigation or perception validation. No NVML time series on this fixture. The first trial failed M15 authorization at sequence zero. Imported the discrete Riccati solver before the ready handshake and repeated all four arms. No deadline change.",
         "automatic_promotion": false,
         "validation": "closed_loop_lateral_fixture",
-        "ticks": 100
+        "ticks": 100,
+        "paths": {
+          "worktree": "CM-12",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-12",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/e98efa943a94cdb105c2d31dbb4a56a4f77ab29a/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/e98efa943a94cdb105c2d31dbb4a56a4f77ab29a/reports/astra/cm_12.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/e98efa943a94cdb105c2d31dbb4a56a4f77ab29a/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "W1",
@@ -592,7 +824,16 @@
         "limits": "Inverse-distance mass on the same 32 neighbors, exact ties shared. Both replays use the same adapted selector, frozen veto and BEV. Single stationary frame, original single-tick interface. No future ground truth for trajectory error.",
         "automatic_promotion": false,
         "validation": "single_frame_replay",
-        "frame": 3307
+        "frame": 3307,
+        "paths": {
+          "worktree": "CM-W1",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-w1",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/8bb369b5cebbae808dccc88f61661775d4e03d46/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/8bb369b5cebbae808dccc88f61661775d4e03d46/reports/astra/cm_w1.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/8bb369b5cebbae808dccc88f61661775d4e03d46/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "D1",
@@ -614,7 +855,16 @@
         "delta_mib": [
           0.0,
           0.0
-        ]
+        ],
+        "paths": {
+          "worktree": "CM-D1",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-d1",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/baf4923f81c8f53c1513466f967ee176011aca85/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/baf4923f81c8f53c1513466f967ee176011aca85/reports/astra/cm_d1.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/baf4923f81c8f53c1513466f967ee176011aca85/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "D2",
@@ -636,7 +886,16 @@
         "delta_mib": [
           0.0,
           0.0
-        ]
+        ],
+        "paths": {
+          "worktree": "CM-D2",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-d2",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/51b878f49d4551c50d8269fb5072d6f8391dd444/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/51b878f49d4551c50d8269fb5072d6f8391dd444/reports/astra/cm_d2.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/51b878f49d4551c50d8269fb5072d6f8391dd444/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "D3",
@@ -658,7 +917,16 @@
         "delta_mib": [
           0.0,
           0.0
-        ]
+        ],
+        "paths": {
+          "worktree": "CM-D3",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-d3",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/eaad96780324cfefe153c0d6e1670a73d3768a99/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/eaad96780324cfefe153c0d6e1670a73d3768a99/reports/astra/cm_d3.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/eaad96780324cfefe153c0d6e1670a73d3768a99/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "S1",
@@ -680,7 +948,16 @@
         "delta_mib": [
           0.0,
           0.0
-        ]
+        ],
+        "paths": {
+          "worktree": "CM-S1",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-s1",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/dfc3682ccf60c7a16a162e1922b4768f92e7ce08/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/dfc3682ccf60c7a16a162e1922b4768f92e7ce08/reports/astra/cm_s1.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/dfc3682ccf60c7a16a162e1922b4768f92e7ce08/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       },
       {
         "id": "S3",
@@ -702,7 +979,16 @@
         "delta_mib": [
           0.0,
           0.0
-        ]
+        ],
+        "paths": {
+          "worktree": "CM-S3",
+          "branch_url": "https://github.com/furkanhanilci/tdrive/tree/exp/cm-s3",
+          "guide_url": "https://github.com/furkanhanilci/tdrive/blob/927bf89ce477d89ec9b775c3566aa8c6763632cf/CM.md",
+          "evidence_url": "https://github.com/furkanhanilci/tdrive/blob/927bf89ce477d89ec9b775c3566aa8c6763632cf/reports/astra/cm_s3.json",
+          "test_url": "https://github.com/furkanhanilci/tdrive/blob/927bf89ce477d89ec9b775c3566aa8c6763632cf/tests/test_cm.py",
+          "raw_root": "Astra-Results/cm-4857ebc",
+          "execution_trees": []
+        }
       }
     ],
     "aliases": {
