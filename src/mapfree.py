@@ -15,6 +15,13 @@ def ridge(im):
     v=cv2.cvtColor(roi,cv2.COLOR_BGRA2GRAY).astype('f')
     left,right=np.roll(v,5,axis=1),np.roll(v,-5,axis=1)
     return v-np.maximum(left,right)
+def extend(road,far=80.):
+    """Continue at the last heading. Interpolation past the end would hold y, a lane running straight ahead."""
+    x=np.arange(road[-1,0]+1.,far+1.)
+    slope=(road[-1,1]-road[-2,1])/(road[-1,0]-road[-2,0])
+    return np.vstack((road,np.c_[x,road[-1,1]+slope*(x-road[-1,0])]))
+
+
 class Corridor:
     def __init__(self):self.last=None
     def read(self,im,pose,aim,enabled=True):
@@ -55,7 +62,7 @@ class Corridor:
                 b=np.interp(d,prev[:,0],prev[:,1])
                 b+=np.clip((y-np.interp(x,d,b))/max(x,10),-.08,.08)*d*.18
         self.last=[to_world(pose,x,y) for x,y in zip(d,b)]
-        return np.c_[d,b],support,ok
+        return extend(np.c_[d,b]),support,ok
 
 def points3(raw):
     if not raw:return np.empty((0,4))
