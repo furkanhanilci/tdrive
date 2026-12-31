@@ -49,8 +49,11 @@ Ara raporlar [ayrı klasörde](aerthra_governance_reports/README.md).
 | D-019 · yeni P2 | **Açık.** Aktörsüz yolda 9 adım BRK. Kaynağı radar olabilir, doğrulanmadı. | `uzun600d`, 534–542. adımlar. |
 | D-020 · yeni P1 | Düzeltildi. Gönderim hata verirse aynı karedeki acil fren `STALE_DROP` ile engelleniyordu. | Dört noktada hata enjeksiyonu, canlıda 3/3 aynı karede 0,95. |
 | D-021 · yeni P2 | Kısmen. PhysX 0,5 m/s altında her frende tekeri kilitliyor. MRC freni önceden bırakıyor. | Canlı tezgâhta jerk 200–204'ten 76–151'e indi. Olağan Ackermann duruşu açık. |
-| D-022 · yeni P1 | **Açık.** Plan yaşının darboğazı Flow değil, iz hazırlığı. Flow 1,62 s, son karar 2,00 s. | `uzun600g`. `uzun600f` koşusunda beş plan düştü, 105 adım bayat plan duruşu. |
-| D-023 · yeni P2 | **Açık.** Kazanç değişikliği 1.200 adımın birinde bir adım geç uygulandı. | `uzun600f`, 422. adım, `gains_read`. |
+| D-022 · yeni P1 | Düzeltildi. İz hazırlığı diğer algı işlerini bekliyordu, artık paralel. | 54 karede çıktı bit düzeyinde aynı. Teslim yaşı 22/24'ten 17/18 adıma indi. |
+| D-023 · yeni P2 | Düzeltildi. Fren bırakma kazancı bazen bir adım geç uygulanıyordu. | Canlı tezgâhta 900 adımda geç kalan 0. |
+| D-024 · yeni P1 | Düzeltildi. Öğrenilmiş modellere eğitimde görmedikleri ivme sıçramaları giriyordu (12,3'e karşı en çok 2,83 m/s²). | İmkânsız Flow planı 3'ten 0'a indi. Ortalama hız artışı kanıtlanmadı. |
+| D-025 · yeni P1 | **Açık.** Sıcak RTF 0,54–0,56'dan 0,49–0,52'ye indi, hedef ≥0,50. | [Rapor 05](aerthra_governance_reports/05_2026-12-31_plan_yasi_ve_ivme.md), `n4` 0,494. |
+| D-026 · yeni P2 | **Açık.** İki sürüşte tepe hız 52 km/sa. | `n1` ve `n5`. |
 | Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aerthra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
 
 600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:
