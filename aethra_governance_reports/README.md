@@ -14,3 +14,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [08](08_2027-01-01_denetim_talimatlari.md) | Denetim talimatlarına yanıt, B-06 onarımı, sarsıntı ve viraj ayrımı | NO-GO sürüyor |
 | [09](09_2027-01-01_kontrol_ve_m06.md) | Control katmanı geçmişi ve M06'nın karara etkisi | NO-GO sürüyor |
 | [10](10_2027-01-01_m11_carla_egitimi.md) | M11 CARLA eğitimi, plan gecikmesi, B-06 canlı sınaması | İki deney olumsuz, B-06 kapandı |
+| [11](11_2027-01-01_koridor_ve_lamba.md) | Koridor hatası, şerit katmanı denemeleri, hayalet lamba ve kırmızı ışık algısı | Bir hata düzeldi, üç açık bulgu |
