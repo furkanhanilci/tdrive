@@ -24,6 +24,7 @@ Tarih ve numara yerel özel arşivdeki 09 numaralı oturumun İstanbul saatine v
 | 31 Aralık · 83 · 14.16 | Dış denetim metninden sonra doğrudan verilen son hız ifadesi “50-50 kmh”. | Açık yolda tek nominal seyir hedefi 50 km/sa. Tolerans ve kesintisiz kabul süresi istemde tanımlanmadı. |
 | 31 Aralık · 84 · 14.17 | Bütün kararlar karşılaştırılacak. Zaman kısıtı yok. | 3 Ocak'a geri sayım yok. Kapsam, test sayısı veya güvenlik koşulları bu gerekçeyle düşürülemez. |
 | 31 Aralık · 85 · 14.21 | 65,4 saatin karşılaştırma tahmini olduğu açıklanıyor. Kapsam kaybını en aza indiren yöntemler araştırılacak. | Alıntıdaki 40 ve 50, dondurulmuş kümenin iki ayrı hedefidir. Eğitim önerisi ile mevcut yetkiyi ayır. Öncelik aynı 462 sürüşü hızlandırmak. |
+| 31 Aralık · ölçüt açıklaması | Ölçümler kolay erişime göre seçilmeyecek. Aynı sonuç tekrar edilmeyebilir. | [Ölçüm planı](../KARSILASTIRMA_METRIKLERI.md) önce bilimsel iddiayı, gerekli deney ve kanıtı belirler. Kesit önerileri tam rota planını değiştirmedi. |
 
 ## Denetçiye verilecek net yanıtlar
 

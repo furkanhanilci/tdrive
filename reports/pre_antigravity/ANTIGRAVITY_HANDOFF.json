@@ -247,17 +247,18 @@
       "auto_tag": false
     },
     "sha256": {
-      "aethra/DUM-E/DUM-E_BRIEFING.md": "67e7f7316195b1d5c81f04bb370b4612ea2e274b2a9af0fbfda7f433b7c477f3",
+      "aethra/DUM-E/DUM-E_BRIEFING.md": "22ca97bd314367bb5d0d2b5392f21188d253efecd70afbc1944bd61ca620f329",
       "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "eed1bfcdd7f722ad975a677ac55a7ef12bce7b568d0e01c48019633bb0b74156",
-      "aethra/EDITH/EDITH_BRIEFING.md": "93db6471bc6508453a74961715dcbc7714b60344e225812274144a592ff140ad",
+      "aethra/EDITH/EDITH_BRIEFING.md": "c3379b863e3a287e5cb2329dadb1abb3d0d1b1bdc05867093f8915402298c39e",
       "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "1d283968ea60e7cf90d6c3210d1dc0770c368263b6016410277f3ae8778b0623",
-      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "3329b8ef64ccfba9a3745a58ca32f910152dab00aafe07493c5f33933f21fcc8",
+      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "37d314fb87288cb13ed00f60e3d897524049087475f984322670aac64791dd14",
       "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "0bd31292fdc0aaaf902762e78580c3e5bb137b8c33f806f64468a7a8a538b273",
-      "aethra/JARVIS/JARVIS_BRIEFING.md": "daf38923c7333119b10def38bc60be9b71d5d9baa1f1d569bb55b056c27bf91e",
+      "aethra/JARVIS/JARVIS_BRIEFING.md": "51d45f7c2a55391ba29b0e1d49f78d4b0dff61ca07499314e1f9280e50965d32",
       "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "88aa50e32266f634d339e916848145489793e5fdc57e30e29b0add3ee7f9d017",
       "aethra/README.md": "14dca5df797f7a92d1d36045a3edca90b63400ea955ec18c260b0e86132dd7cc",
       "sync_pack/traceability_matrix.csv": "8b6a1dd379dbd783941d325c15256d3a9e922e7276d358d50c4ae32f12b7ab4c",
-      "Denetim/SHA256SUMS": "3436eccb1c69154015332d9094233ae82210c06ce31fd1e1847750d9865074f9"
+      "Denetim/SHA256SUMS": "c3994ff181802d9509ac622cb0350a7c928e3bc946d8d8ea176894951fa6cda3",
+      "docs/KARSILASTIRMA_METRIKLERI.md": "3cc879c5b4939ca56f8fb89e85660470e30e1ba4b93733248d73c9ec60197464"
     },
     "navigation": {
       "workstation_root": "$HOME/Desktop/FH/Academic/Thesis",
@@ -353,7 +354,8 @@
         "tests/test_review_contract.py": "https://github.com/furkanhanilci/tdrive/blob/main/tests/test_review_contract.py",
         "docs/gecmis/06_KARAR_KRONOLOJISI.md": "https://github.com/furkanhanilci/tdrive/blob/main/docs/gecmis/06_KARAR_KRONOLOJISI.md",
         "reports/pre_antigravity/KARSILASTIRMA_SURESI.md": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/KARSILASTIRMA_SURESI.md",
-        "reports/pre_antigravity/review_0d854fd.json": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/review_0d854fd.json"
+        "reports/pre_antigravity/review_0d854fd.json": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/review_0d854fd.json",
+        "docs/KARSILASTIRMA_METRIKLERI.md": "https://github.com/furkanhanilci/tdrive/blob/main/docs/KARSILASTIRMA_METRIKLERI.md"
       },
       "people": {
         "EDITH": {
@@ -987,7 +989,8 @@
     "scope_reduction_authorized": false,
     "archived_drive_commit": "82d54c4ba4c4a7f35df7ca58f07b92228c455e0e",
     "reviewed_commit": "0d854fdcb352ef8845e973149b4f6bb600bb920b",
-    "offline_evidence": "reports/pre_antigravity/review_0d854fd.json"
+    "offline_evidence": "reports/pre_antigravity/review_0d854fd.json",
+    "comparison_metrics": "docs/KARSILASTIRMA_METRIKLERI.md"
   },
   "additional_open": [
     {

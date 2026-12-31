@@ -1,5 +1,7 @@
 # τDRIVE · V4-Astra
 
+[Karşılaştırma ölçütleri](docs/KARSILASTIRMA_METRIKLERI.md) · Tam rota, olay ve bileşen bazında gerekli kanıtlar, mevcut araçların kapsamı ve eksikler.
+
 **Zaman kısıtı yok. Nominal seyir hedefi 50 km/sa.** Dondurulmuş 40 ve 50 km/sa tarifleri ayrı korunur. 65,44 saat yalnız ilerideki karşılaştırmaların tahminidir. [Kararların tarih sırası](docs/gecmis/06_KARAR_KRONOLOJISI.md) · [Hızlandırma hesabı](reports/pre_antigravity/KARSILASTIRMA_SURESI.md).
 
 **[Güncel durum ve yapılacaklar](DURUM.md) · [Çalıştırma ve doğrulama](ASTRA_RUNBOOK.md) · [Geçmiş çalışmalar](docs/gecmis/README.md)**

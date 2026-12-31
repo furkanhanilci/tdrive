@@ -77,3 +77,21 @@ def test_sensor_timing_requires_matched_frame_and_monotonic_clock():
     other["input"]["frame"] = 51
     with pytest.raises(ValueError, match="another frame"):
         timing(rows)
+
+
+def test_measurement_plan_covers_the_registered_design():
+    from generate_scenarios import FAMILIES
+
+    contract = HANDOFF["current_contract"]
+    path = contract["comparison_metrics"]
+    assert path in HANDOFF["review"]["sha256"]
+    text = (ROOT / path).read_text()
+    plan = json.loads((ROOT / "v2_6h_core_ids.json").read_text())
+    assert len(plan["arms"]) == contract["arms"] == 11
+    for arm in plan["arms"]:
+        assert text.count(f"| `{arm}` |") == 1
+    assert len(FAMILIES) == 13
+    for package in FAMILIES:
+        assert f"`{package}`" in text
+    for key in ("KANIT EKSİK", "UYGULANMAZ", "MARUZİYET YOK"):
+        assert key in text

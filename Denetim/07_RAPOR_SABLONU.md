@@ -71,6 +71,12 @@ sha256sum "$O/A.sha256"
 | … | … | … | … | … |
 ```
 
+**Yalnız B aşamasında** [ölçüm planı](../docs/KARSILASTIRMA_METRIKLERI.md) ile karşılaştır. B raporuna her iddia için şu satırı ekle. Ölçütü hesaplamak pahalıysa gereken veri ve hakemi açık yaz. Ölçüm yapılamadığında ucuz bir vekile PASS verme.
+
+| İddia ve kol | Kaynak protokol ve sürüm | Birincil sonuç ve tamamlayıcı ölçüler | Birim, payda, n, ufuk | Kod ve ham kanıt | Durum ve çıkarım sınırı |
+|---|---|---|---|---|---|
+| … | … | … | … | … | … |
+
 `$O/SONUC.md` ilk satırında ön kararı ve kritik sebebini belirt. Açık P0/P1/P2 sayıları, doğrulanamayan riskler, ilk kez bulunan kusurlar, değişen yorumlar, muadil deneylerinin kapsamı ve kalan en küçük doğrulama adımlarını listele. P0/P1 için dosya ve satır, ihlal edilen kural ve tekrar komutu zorunludur. Tüm PASS satırlarında gerçek çıktı alıntısı, örnek sayısı ve ilgili kesit olmalıdır. Planlanmış bir testi yapılmış gibi sunma.
 
 ```bash

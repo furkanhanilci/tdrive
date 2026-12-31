@@ -1,5 +1,7 @@
 # Karşılaştırma sürüşlerini kapsamı koruyarak hızlandırma
 
+[Ölçüm planı](../../docs/KARSILASTIRMA_METRIKLERI.md) süre optimizasyonundan önce gelir. Bir öneri zorunlu bir ölçümün paydasını, ufkunu veya kanıt türünü değiştiriyorsa aynı sonuç olarak sunulamaz. Kısaltılmış koşu tam rotanın yerini alamaz.
+
 31 Aralık 2026 · Plan ve arşiv analizi · **NO-GO** · Hiçbir kampanya başlatılmadı.
 
 **Proje için zaman kısıtı yok.** Öncelik B seçkisindeki aynı 42 senaryonun 11 kolda, aynı fizik adımı, sensörler, olaylar ve önceden belirlenmiş sürelerle tamamlanmasıdır. Eğitim, devreye alma ve ön güvenlik doğrulaması ayrı işlerdir. 6–8 saat bir mühendislik hedefidir. Bu süre dolunca rotayı bitirme, zor örnekleri çıkarma veya kol sayısını düşürme.
