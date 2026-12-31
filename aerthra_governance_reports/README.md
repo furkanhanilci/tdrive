@@ -7,3 +7,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [01](01_2026-12-31_devreye_alma.md) | V4-Astra devreye alma turu | NO-GO sürüyor |
 | [02](02_2026-12-31_benchmark_plani_gorus.md) | Genişletilmiş benchmark planı üzerine görüş | Taslak, birlikte karar verilecek |
 | [03](03_2026-12-31_viraj_kok_neden.md) | Viraj sorununun kök neden incelemesi | Teşhis, kod değişmedi |
+| [04](04_2026-12-31_inceleme_yaniti.md) | Bağımsız incelemeye yanıt, onarımlar, VLM ve disk kararı | NO-GO sürüyor |

@@ -7,6 +7,7 @@
 
 **Proje için zaman kısıtı ve bağlayıcı teslim tarihi yok.** 3 Ocak 2027 tarihsel planlama notudur. Süre gerekçesiyle kapsam daraltma, doğrulamayı erken bitirme veya eşikleri gevşetme. Deney başına kaynak sınırları ve gerçek zaman ölçütleri yürürlükte.
 
+- **Hız ölçütü (son karar, aşağıdaki maddeyi yorumlar).** Sabit 50 km/sa şart değil. Koşul izin verdiğinde 50'ye çıkılmalı ve o hızda güvenli kalınmalı. Güvenlik gerekçesiyle yavaş gitmek başarı sayılmaz.
 - **Hız.** Son “50–50” talimatı açık ve güvenli yolda **50 km/sa** nominal seyir hedefidir (13,889 m/s). 20–50 kısa hareket kontrolü, 40–50 eski çalışma bandıydı. Kilitli karşılaştırmada 960 tarif 40 ve 960 tarif 50 km/sa hedefli kalır. Ayrı raporla. Güvenli yavaşlama, kalkış ve gerçek duruş zorunluluklarını koru. Hedef, M11 yolu, M14-B isteği, M15 komutu ve ölçülen hız farklıdır. Tolerans, uygun kesit ve asgari seyir süresi önceden sayısallaşmadan kabul verme.
 - **Donanım ve yetki.** Altı RGB kamera, radar, GNSS/IMU ve seyrek NAV korunur. LiDAR, HD harita, yoğun rota, aktör ve ışık gerçeği sürüşe giremez. Ayrı hakem ve uyaran yalıtılır. Yalnız ayrıcalıklı RB-1 açıkça etiketlenir. Modül çıkarma, pasifleştirme, sessiz ikame ve tam yeniden yazım yasak. Tasarımda beklenen fakat canlı kanıtı eksik bir düğümü kapsamdan düşürme. M07/M08/Geo → M09/M10 → M11 → M12. M13 veto ve güvenlik, M22 yetki, yalnız M15 yazım. Normal Ackermann, tehditte aynı karede gaz 0 ve BRK 0,95. Yeni vites PID taraması yok.
 - **Eğitim.** Bu inceleme eğitim izni vermez. Yetkili onarımda M03/M06 bağlantısı ve M11 çevresindeki küçük uyarlama için önce eğitimsiz kontrol, sonra gerekçeli kısa A/B. 28 eğitim günlüğü (24 oturum), 7 ayrı doğrulama günlüğü. Uyum yalnız eğitimde. Sekiz kalibrasyon kaydı, 1.920 tarif ve saklı haritalar ayar ve seçim dışı. Hedefli uyarlama 60–90 dk planlanır, modül başı en çok 90, tur toplamı en çok 120 dk. Tek VLM, kuantizasyon yok, ağlar BF16/FP16, M11 ve sayısal kontrol FP32/FP64. Başlangıç ağırlıklarını koru.
@@ -45,6 +46,11 @@ Ara raporlar [ayrı klasörde](aerthra_governance_reports/README.md).
 | D-017 · yeni P1 | **Açık.** Tam V4 boş yolda hızı koruyamıyor. Flow, kamera koridorundaki viraj kaymasının yaklaşık 0,42'sini, DiT 0,69'unu dönüyor. Plan şeritten 1 m sapınca M13 reddediyor ve araç duruyor. | Dört sürüş, 39 ve 42 plan. Kök neden incelemesi: Flow ağırlıkla ego geçmişini uzatıyor, M11'de şerit girdisi yok. [Rapor 03](aerthra_governance_reports/03_2026-12-31_viraj_kok_neden.md). |
 | D-018 · yeni P2 | **Açık.** Bir Geo planının reddi 24,9 m'deki noktadan geldi. Kamera koridoru 4,5–22 m arasını ölçüyor. | Tek olay. 73 sahnede koridorun P95 hatası 20 m'de 0,42, 25 m'de 0,74, 30 m'de 1,70 m. Eşik değiştirilmedi. |
 | D-019 · yeni P2 | **Açık.** Aktörsüz yolda 9 adım BRK. Kaynağı radar olabilir, doğrulanmadı. | `uzun600d`, 534–542. adımlar. |
+| D-020 · yeni P1 | Düzeltildi. Gönderim hata verirse aynı karedeki acil fren `STALE_DROP` ile engelleniyordu. | Dört noktada hata enjeksiyonu, canlıda 3/3 aynı karede 0,95. |
+| D-021 · yeni P2 | Kısmen. PhysX 0,5 m/s altında her frende tekeri kilitliyor. MRC freni önceden bırakıyor. | Canlı tezgâhta jerk 200–204'ten 76–151'e indi. Olağan Ackermann duruşu açık. |
+| D-022 · yeni P1 | **Açık.** Plan yaşının darboğazı Flow değil, iz hazırlığı. Flow 1,62 s, son karar 2,00 s. | `uzun600g`. `uzun600f` koşusunda beş plan düştü, 105 adım bayat plan duruşu. |
+| D-023 · yeni P2 | **Açık.** Kazanç değişikliği 1.200 adımın birinde bir adım geç uygulandı. | `uzun600f`, 422. adım, `gains_read`. |
+| Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aerthra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
 
 600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:
 
