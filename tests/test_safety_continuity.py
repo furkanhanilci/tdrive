@@ -195,7 +195,19 @@ class Vehicle:
         # First-order brake/drive response. 0.95 brake settles near the recorded -7.3 m/s².
         wanted = 7.7*self.pedal if self.pedal < 0 else 3.5*self.pedal
         self.a += .35*(wanted-self.a)
-        self.v = max(0., self.v+.05*self.a)
+        # Measured coast-down of the MKZ (src/release.py). Without it a released car never rests.
+        self.v = max(0., self.v+.05*(self.a-(.227*self.v+.04 if self.pedal == 0 else 0.)))
+
+
+class Proxy:
+    """A fresh CARLA client proxy drops a raw command equal to the default control."""
+    def __init__(self, ego):
+        self.ego = ego
+
+    def apply_control(self, c):
+        default = dict(throttle=0., steer=0., brake=0., gear=0)
+        if dict(default, **vars(c)) != default:
+            self.ego.apply_control(c)
 
 
 class World:
@@ -206,7 +218,7 @@ class World:
         return SimpleNamespace(frame=self.frame)
 
     def get_actor(self, _):
-        return self.ego
+        return Proxy(self.ego)
 
     def tick(self):
         if not self.ego.congested:
@@ -345,3 +357,98 @@ def test_follower_does_not_accelerate_past_the_target(follow, tmp_path):
     fast = straight_plan(10, v, path=np.c_[v*t+t*t, np.zeros((8, 2))].tolist())
     d = follow.decide(tick(tmp_path/'a', 10, v, fast))
     assert d['vcu']['speed'] <= 50/3.6 and abs(d['vcu']['acceleration']) < .5
+
+
+# --- A command that never reached the vehicle must not block the emergency stop ---
+
+@pytest.mark.parametrize('broken', ['apply_ackermann_controller_settings', 'apply_ackermann_control',
+                                    'get_ackermann_controller_settings', 'tick'])
+def test_halt_brakes_the_same_frame_when_dispatch_fails(rig, broken):
+    ego, world, end = rig(8.)
+    send(end, world, 0, **BRK)                                        # the next command also reconfigures gains
+    owner = world if broken == 'tick' else ego
+    real = getattr(owner, broken)
+
+    def fail(*_):
+        setattr(owner, broken, real)
+        raise RuntimeError('rpc')
+    setattr(owner, broken, fail)
+    frame = world.frame
+    with pytest.raises(RuntimeError, match='rpc'):
+        send(end, world, 1, **cruise(8.))
+    log = end.halt('rpc')
+    assert log[0]['next_frame'] == frame+1 and log[0]['readback'][2] == .95 and ego.v < .1
+
+
+def test_halt_survives_one_more_transport_failure(rig):
+    ego, world, end = rig(8.)
+    real = ego.apply_control
+    fails = []
+
+    def flaky(c):
+        if not fails:
+            fails.append(1)
+            raise RuntimeError('rpc')
+        real(c)
+    ego.apply_control = flaky
+    end.halt('worker')
+    assert fails and ego.v < .1
+
+
+def test_a_failed_frame_still_refuses_a_second_ordinary_command(rig):
+    ego, world, end = rig(8.)
+    real, ego.apply_ackermann_control = ego.apply_ackermann_control, lambda c: (_ for _ in ()).throw(RuntimeError('rpc'))
+    with pytest.raises(RuntimeError, match='rpc'):
+        send(end, world, 0, **cruise(8.))
+    ego.apply_ackermann_control = real
+    with pytest.raises(RuntimeError, match='STALE_DROP'):
+        send(end, world, 1, **cruise(8.))
+
+
+# --- What M22 authorised and what M15 physically sent are both on record ---
+
+def test_receipt_separates_the_authorised_request_from_the_sent_payload(rig):
+    ego, world, end = rig(8.)
+    send(end, world, 0, **BRK)
+    r = send(end, world, 1, **cruise(3.))
+    assert r['authorised'] == dict(speed=3., acceleration=1., steer=0., jerk=4., steer_speed=.65)
+    assert r['sent']['speed'] == 3. and r['sent']['acceleration'] == ego.q.acceleration
+    assert r['nominal_gains'] is False and r['gains'] == r['gains_read']
+    r = send(end, world, 2, **BRK)
+    assert r['authorised'] == r['sent'] == dict(throttle=0., steer=0., brake=.95)
+
+
+# --- Controlled stop: PhysX locks the wheels below .5 m/s at any brake above zero ---
+
+def stop_brake(follow, folder, frame, v, ax):
+    d = follow.decide(tick(folder/str(frame), frame, v, straight_plan(frame, v), marked=False, ax=ax))
+    assert_controlled = d['emergency'] is False and d['fallback'] and d['cmd'][0] == 0.
+    assert assert_controlled
+    return d['cmd'][2]
+
+
+def test_controlled_stop_releases_before_wheel_lock_and_holds_at_rest(follow, tmp_path):
+    speeds = [2., 1.5, 1.2, 1.0, .8, .6, .5, .3, .1]
+    brakes = [stop_brake(follow, tmp_path, 10+i, v, -2.) for i, v in enumerate(speeds)]
+    assert brakes[:3] == [.45]*3 and brakes == sorted(brakes, reverse=True)
+    assert brakes[-3:] == [0.]*3
+    assert stop_brake(follow, tmp_path, 10+len(speeds), .01, 0.) == .45
+
+
+def test_controlled_stop_brakes_again_when_the_released_car_gains_speed(follow, tmp_path):
+    speeds = [.55, .57, .50, .61, .55, .40]                           # .57 is only the release rebound
+    assert [stop_brake(follow, tmp_path, 10+i, v, 0.) for i, v in enumerate(speeds)] == [0.]*3+[.45]*3
+
+
+def test_controlled_stop_never_coasts_forever(follow, tmp_path):
+    brakes = [stop_brake(follow, tmp_path, 10+i, .3, 0.) for i in range(25)]
+    assert brakes == [0.]*20+[.45]*5
+
+
+def test_bridge_accepts_a_released_controlled_stop_but_no_throttle(rig):
+    ego, world, end = rig(.9)
+    send(end, world, 0, fallback='x', cmd=[0., 0., .1])
+    r = send(end, world, 1, fallback='x', cmd=[0., 0., 0.])
+    assert r['interface'] == 'MRC' and r['readback'][0] == 0. and r['readback'][2] == 0.
+    with pytest.raises(ValueError):
+        send(end, world, 2, fallback='x', cmd=[.1, 0., 0.])

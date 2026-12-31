@@ -19,7 +19,9 @@ class Endpoint:
         self.writer=Writer(episode)
         self.ego=ego
         self.world=world
+        # last: frame already simulated. issued: frame an ordinary command was tried on.
         self.last=-1
+        self.issued=-1
         if len(gains)!=6 or not all(math.isfinite(x) and x>=0 for x in gains):
             raise ValueError('gains')
         self.nominal=tuple(gains)
@@ -63,17 +65,25 @@ class Endpoint:
     def halt(self,reason,limit=200):
         """Last resort of the runner. Raw braking to rest, then the caller ends the episode."""
         log=[]
+        failures=0
         while (not log or self.speed()>=.1) and len(log)<limit:
             frame=self.world.get_snapshot().frame
             d=dict(frame=frame,gate_start=time.monotonic_ns(),emergency=True,reference='HALT-'+str(frame),
                    cmd=[0.,self.ego.get_control().steer,.95])
-            log.append(dict(self.send(self.writer.number,d,frame),reason=reason))
+            try:
+                log.append(dict(self.send(self.writer.number,d,frame),reason=reason))
+                failures=0
+            except Exception:
+                failures+=1
+                if failures>3:raise
         return log
 
     def send(self,n,d,frame):
         import carla
         if (type(frame) is not int or frame<=self.last or d['frame']!=frame or
-                self.world.get_snapshot().frame!=frame or type(d['emergency']) is not bool):
+                self.world.get_snapshot().frame!=frame or type(d['emergency']) is not bool or
+                # Until the tick only BRK may replace a command whose dispatch failed.
+                frame<=self.issued and not d['emergency']):
             raise RuntimeError('STALE_DROP')
         brk=d['emergency']
         stop=d.get('fallback') is not None and not brk
@@ -84,10 +94,13 @@ class Endpoint:
             ref=d['reference']
         elif stop:
             gas,steer,want=d.get('cmd',(1.,0.,0.))
-            if gas!=0 or not 0<want<.95 or 'vcu' in d:raise ValueError('MRC')
+            # Zero brake only for the terminal release, never to coast at speed.
+            if gas!=0 or not 0<=want<.95 or want==0 and self.speed()>=1.1 or 'vcu' in d:raise ValueError('MRC')
             brake=min(.95,max(want,self.brake-.1) if self.brake>want else min(want,self.brake+.1))
             cmd=(0.,steer,brake)
-            payload=carla.VehicleControl(throttle=0.,steer=steer,brake=brake)
+            # A fresh proxy drops a command equal to its all-zero default. gear=1 is ignored in
+            # automatic mode and only makes the zero-brake release differ from that default.
+            payload=carla.VehicleControl(throttle=0.,steer=steer,brake=brake,gear=1)
             ref=d['reference']
         else:
             q=request(**d['vcu'])
@@ -98,13 +111,16 @@ class Endpoint:
             bound=0. if slowing and not self.slowing else abs(acc)
             # M22's normalized tuple is a projection. The reference binds ALL five SI fields.
             cmd=(max(0.,acc)/3.5,q['steer']/.55,max(0.,-acc)/6.5)
+            asked=q
+            sent=dict(q,acceleration=max(.0002,bound))
             ref=d['reference']+'-'+hashlib.sha256(struct.pack('<5d',*q.values())).hexdigest()
-            payload=carla.VehicleAckermannControl(**dict(q,acceleration=max(.0002,bound)))
+            payload=carla.VehicleAckermannControl(**sent)
+        if brk or stop:asked=sent=dict(zip(('throttle','steer','brake'),cmd))
         auth=self.writer.send(n,d['gate_start'],cmd,not (brk or stop),receipt=ref,gen_id=frame)
         if not auth['accepted'] or auth['ratio'] is not None or tuple(auth['cmd'])!=cmd:
             raise RuntimeError(auth)
         if time.monotonic_ns()>=d['gate_start']+50_000_000:raise TimeoutError('expired dispatch')
-        self.last=frame
+        self.issued=frame
         if brk or stop:
             # Sticky state is per client proxy, not the simulator actor. A new
             # proxy prevents suppressing BRK after an intervening VCU frame.
@@ -114,9 +130,10 @@ class Endpoint:
             self.ego.apply_ackermann_control(payload)
         # Commands are asynchronous RPCs and tick() can overtake them under sensor load.
         # One synchronous query on the same connection proves arrival before physics moves.
-        self.ego.get_ackermann_controller_settings()
-        sent=time.monotonic_ns()
+        active=self.ego.get_ackermann_controller_settings()
+        applied=time.monotonic_ns()
         nxt=self.world.tick()
+        self.last=frame
         c=self.ego.get_control()
         self.raw=brk or stop
         self.slowing=self.raw or slowing
@@ -129,8 +146,10 @@ class Endpoint:
                 or (brk or stop) and max(abs(x-y) for x,y in zip(cmd,actual))>1e-5):
             raise RuntimeError(('M15 readback',actual,cmd))
         return dict(next_frame=nxt,writer=auth,readback=actual,m22_auth_ts=auth['issued'],
-                    m15_write_ts=auth['written'],apply_ts=sent,fast_ms=(sent-d['gate_start'])/1e6,
-                    interface='BRK' if brk else 'MRC' if stop else 'Ackermann',reference=ref,gains=self.gains)
+                    m15_write_ts=auth['written'],apply_ts=applied,fast_ms=(applied-d['gate_start'])/1e6,
+                    interface='BRK' if brk else 'MRC' if stop else 'Ackermann',reference=ref,gains=self.gains,
+                    authorised=asked,sent=sent,gains_read=[getattr(active,k) for k in KEYS],
+                    nominal_gains=tuple(self.gains)==self.nominal)
 
 
 def mkz_blueprint(world):

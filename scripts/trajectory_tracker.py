@@ -19,6 +19,31 @@ from vision import Tracker,radar_points,to_world,to_body
 STOP_BRAKE=.45
 
 
+class Stop:
+    """Brake level of a controlled stop.
+
+    PhysX locks the wheels below .5 m/s at any brake above zero, one -10 m/s2 tick.
+    Release above that, coast to rest and hold. A car that rolls on or gains speed is
+    braked until rest, so the stop always ends.
+    """
+    def __init__(self):
+        self.low=None
+        self.ticks=0
+
+    def step(self,v):
+        level=STOP_BRAKE*min(1.,max(0.,(v-.6)/.5))
+        if level:
+            if self.low is None:return level
+        elif self.low is None:
+            self.low=v
+        self.low=min(self.low,v)
+        self.ticks+=1
+        if v<=.05 or self.ticks>20 or v>self.low+.1:
+            self.ticks=21
+            return STOP_BRAKE
+        return 0.
+
+
 class Follow:
     def __init__(self):
         self.last=None
@@ -29,6 +54,7 @@ class Follow:
         self.lon=Longitudinal()
         self.delta=0.
         self.braking=False
+        self.stop=Stop()
 
     def decide(self,folder):
         m=json.loads((folder/'input.json').read_bytes())
@@ -70,15 +96,17 @@ class Follow:
             try:
                 q=self.follow(m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead)
                 self.braking=False
+                self.stop=Stop()
                 return dict(result,**q)
             except ValueError as exc:
                 reason=str(exc)
         self.lon.prev=None
         self.braking=reason in ('threat','predicted overlap')
         if self.braking:
+            self.stop=Stop()
             return dict(result,emergency=True,brake_reason=reason,
                         cmd=[0.,m['previous_steer'],.95],reference='BRK-'+str(f))
-        return dict(result,fallback=reason,cmd=[0.,m['previous_steer'],STOP_BRAKE],reference='MRC-'+str(f))
+        return dict(result,fallback=reason,cmd=[0.,m['previous_steer'],self.stop.step(v)],reference='MRC-'+str(f))
 
     def follow(self,m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead):
         """Track the authorised M11 path. ValueError names why it is not admissible now."""
