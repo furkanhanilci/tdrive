@@ -1,12 +1,14 @@
 # AETHRA / EDITH · Denetim yönergesi
 
+**31 Aralık 2026 · Güncel talimat.** Zaman kısıtı yok. Nominal seyir hedefi 50 km/sa. Kilitli 40 ve 50 km/sa tariflerini değiştirme. 65,44 saat ilerideki karşılaştırma sürüşlerine ait tahmindir. Tek dal `main`. Kör incelemede geçmiş bulguları açmadan kendi brifinginin geçerli kararlarını esas al.
+
 Önce `EDITH_BRIEFING.md` ile çalışma sınırlarını öğren. Yetkili olduğun raporlar aşağıdadır.
 
-**Çalışma kökü** `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/` · [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/main) · [manuel planlar](https://github.com/furkanhanilci/tdrive/tree/main/aethra) · [devir kaydı](https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [tez kopyası](https://github.com/furkanhanilci/tdrive/tree/main/aethra)
+**Çalışma kökü** `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/` · [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/main) · [manuel planlar](https://github.com/furkanhanilci/tdrive/tree/main/aethra) · [devir kaydı](https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [tez aktarımı](https://github.com/furkanhanilci/tdrive/tree/main/sync_pack)
 
 **EDITH** · [Brifing](https://github.com/furkanhanilci/tdrive/blob/main/aethra/EDITH/EDITH_BRIEFING.md) · [Yönerge](https://github.com/furkanhanilci/tdrive/blob/main/aethra/EDITH/EDITH_DENETIM_YONERGESI.md) · [Kendi rapor klasörün](https://github.com/furkanhanilci/tdrive/tree/main/aethra/EDITH/reports)
 
-Tek rapor hedefin `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/EDITH/reports/`. Tez kopyasına ve muadil dallarına rapor yazma.
+Tek rapor hedefin `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/EDITH/reports/`. sync_pack/ dizinine veya arşive rapor yazma.
 
 - `aethra/EDITH/reports/tur1_denetim.md` · Derin denetim
 - `aethra/EDITH/reports/tur1_final_oy.md` · Final oyu
@@ -499,7 +501,7 @@ Aşağıdaki işlem kurulumun parçası değildir. Yalnız ayrı canlı deneme i
 set -eu
 source scripts/env
 nvidia-smi
-export R=$(mktemp -d "$PWD/.local/results/smoke.XXXXXXXX")
+R=$(mktemp -d /tmp/astra-smoke.XXXXXXXX) && export R
 mkdir -p "$R/ready"
 bash scripts/world >"$R/world.log" 2>&1 & WORLD=$!
 trap 'kill -INT "$WORLD" 2>/dev/null || true' EXIT

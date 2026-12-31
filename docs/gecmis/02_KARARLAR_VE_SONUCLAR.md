@@ -1,5 +1,7 @@
 # 02 · Mühendislik kararları ve deney sonuçları
 
+Tarihsel kayıt. [Son kararlar ve geçerlilik sırası](06_KARAR_KRONOLOJISI.md) · Zaman kısıtı yok. Güncel nominal seyir hedefi 50 km/sa.
+
 ## Bir sonuç hangi soruyu yanıtlıyor?
 
 | Soru | Uygulanan işlem | Gözlenen sonuç ve sınır |

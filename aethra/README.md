@@ -1,8 +1,10 @@
 # AETHRA · Manuel çalışma sırası
 
+**31 Aralık 2026 · Güncel talimat.** Zaman kısıtı yok. Nominal seyir hedefi 50 km/sa. Kilitli 40 ve 50 km/sa tariflerini değiştirme. 65,44 saat ilerideki karşılaştırma sürüşlerine ait tahmindir. Tek dal `main`. Kör incelemede geçmiş bulguları açmadan kendi brifinginin geçerli kararlarını esas al.
+
 **Başlangıç durumu NO-GO.** Bu dizin yalnız insan tarafından başlatılan, klasör tabanlı inceleme içindir. Kurulumda görev ve rapor yoktur. Her geçişte yeni bir oturum aç. İlgili satırdaki iki dosyayı sırayla ver. Diğer brifingler gerekmiyor. Kaynak ve telemetri inceleme girdisidir. Önceki raporlar sadece ilgili satır izin veriyorsa açılır.
 
-**Çalışma kökü** `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/` · [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/main) · [manuel planlar](https://github.com/furkanhanilci/tdrive/tree/main/aethra) · [devir kaydı](https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [tez kopyası](https://github.com/furkanhanilci/tdrive/tree/main/aethra)
+**Çalışma kökü** `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/` · [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/main) · [manuel planlar](https://github.com/furkanhanilci/tdrive/tree/main/aethra) · [devir kaydı](https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [tez aktarımı](https://github.com/furkanhanilci/tdrive/tree/main/sync_pack)
 
 Geliştirme kökü `main` dalıdır. Tez aktarım dizini `sync_pack/` aynı dalda yer alır. Aşağıdaki yollar geliştirme köküne göredir. Örnek tur 1 için yazılmıştır. Sonraki manuel turda `tur1` yerine `tur2` gibi artan bir sayı kullan. Önceki raporu ezme.
 

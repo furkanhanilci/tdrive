@@ -195,9 +195,9 @@ V = `.local/runtime/outputs/v2/vision`, C = `.local/runtime/outputs/checkpoints`
 |M29|Eski yol · güncel VCU içinde bağımsız tanılama kanıtlanmadı|R-07|
 |M30|Birleşik · dünya yanıtı içinde aktör geleceği|R-03|
 |M31|Birleşik · örtü hesabı, tam 3B iddiası açık|R-02|
-|M32|Canlı kapsam dışında · bağımsız kalibrasyon kanıtı yok|R-06|
-|M33|Canlı kapsam dışında · ayrı OOD kararı gösterilmedi|R-06|
-|M34|Canlı kapsam dışında · bağımsız toparlanma gösterilmedi|R-07|
+|M32|Canlı kanıt açık · bağımsız kalibrasyon kanıtı yok|R-06|
+|M33|Canlı kanıt açık · ayrı OOD kararı gösterilmedi|R-06|
+|M34|Canlı kanıt açık · bağımsız toparlanma gösterilmedi|R-07|
 |M35|Birleşik · M11 başlığının kaynak güveni|R-06|
 
 ## Tablodan uygulamaya

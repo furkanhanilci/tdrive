@@ -1,5 +1,7 @@
 # V4-Astra | Bağımsız ön denetim
 
+**31 Aralık 2026 · Güncel talimat.** Zaman kısıtı yok. Nominal seyir hedefi 50 km/sa. Kilitli 40 ve 50 km/sa tariflerini değiştirme. 65,44 saat ilerideki karşılaştırma sürüşlerine ait tahmindir. Tek dal `main`. Kör incelemede geçmiş bulguları açmadan [03 · kurallar](03_KIRMIZI_CIZGILER_VE_KAPILAR.md) belgesini esas al.
+
 Bu paketi AETHRA başlamadan önce başka bir terminalde tek bir incelemeci kullanır. Amaç, sürüş kararının nereden geldiğini ve raporlanan her ölçümün hangi kanıta dayandığını bağımsız olarak sınamaktır. Paketin okunması hiçbir iş başlatmaz. Otomatik koşucu, oy sistemi veya başka bir brifing bağımlılığı yoktur.
 
 **Başka terminaldeki incelemeciye verilecek tek satır**

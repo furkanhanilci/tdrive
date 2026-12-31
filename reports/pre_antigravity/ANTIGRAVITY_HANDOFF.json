@@ -1,5 +1,5 @@
 {
-  "version": "manual_folder_handoff_v3",
+  "version": "manual_folder_handoff_v4",
   "date": "2026-12-31",
   "decision": "NO_GO",
   "allow_bulk": false,
@@ -87,7 +87,7 @@
     "started": false,
     "entry": "aethra/README.md",
     "documentation_snapshot": "da20f29ac4ef2ee4140251c1df0652ad16be28e1",
-    "thesis_mirror": "aethra/",
+    "thesis_mirror": null,
     "traceability_template": "sync_pack/traceability_matrix.csv",
     "roles": {
       "R-01": "Dünya, sensör ve kalibrasyon",
@@ -211,7 +211,7 @@
     "rubric": [
       {
         "id": "R1",
-        "requirement": "250–300 adım kesintisiz kalkış, 20–50 km/sa seyir, 0 M15 reddi ve sonlu canlı zincir. M11 dağılımı, %100 Geo yasağı, M06 ve kritik modül pertürbasyonları."
+        "requirement": "250–300 adım kesintisiz kalkış ve nominal 50 km/sa seyir. Ön kayıtlı tolerans ve süreyle ölçülen hız, 0 M15 reddi, sonlu canlı zincir, M11 dağılımı, %100 Geo yasağı, M06 ve kritik modül pertürbasyonları."
       },
       {
         "id": "R2",
@@ -227,7 +227,7 @@
       },
       {
         "id": "R5",
-        "requirement": "Gerçek değeri bilinen sentetik testlerin tamamı, pilot ρ̂ ve λ̂, ortak rastgelelik, varyans hesabı, erken durdurma, 6–8 saat fizibilitesi."
+        "requirement": "Sentetik testler, pilot ρ̂ ve λ̂, ortak rastgelelik, varyans hesabı, erken durdurma denetimi ve 6–8 saat hedefinin dürüst fizibilitesi. 462 sürüşün süresini ayrıca göster. Takvim baskısıyla kapsam daraltma yok."
       },
       {
         "id": "R6",
@@ -235,7 +235,7 @@
       },
       {
         "id": "R7",
-        "requirement": "Değişmez taban, 61 satır, soy ağacı, izlenebilirlik, iki dal eşlemesi, 4–8 vaka, CSV/JSONL, altı alanlı ham JSON, ön/BEV PNG ve yerel MP4."
+        "requirement": "Değişmez taban, arşivde 61 satır, soy ağacı, tek main üzerindeki sync_pack/ izlenebilirliği, 4–8 vaka, CSV/JSONL, altı alanlı ham JSON, ön/BEV PNG ve yerel MP4."
       }
     ],
     "closure": {
@@ -247,16 +247,17 @@
       "auto_tag": false
     },
     "sha256": {
-      "aethra/DUM-E/DUM-E_BRIEFING.md": "6c85032ba3e4fd4435c865b3e18fad4456cbc5da277e80d82aac7e95d3f3dd64",
-      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "aa8da12b7c9f530bba779a0ac6215faeb5d4c63f532d10b985a269f34d582194",
-      "aethra/EDITH/EDITH_BRIEFING.md": "1b1d7af64332d9a54d5d039714e79f8a131887629e3393bb657f447fe1204c4b",
-      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "482650a4d1fcecdd576bd942344a2a03b2ed84dda8e825dec72a59b74a3460f9",
-      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "f6e833d3c11e85766080d4b16432c8d543d0d18582b998db0b5269750fd6d8a6",
-      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "4f2298c40337cea18603386e5fc9fb072cf15c82ada2763e07d9efa8d3d973b9",
-      "aethra/JARVIS/JARVIS_BRIEFING.md": "11bb587940f9e3d07b1a6d9c37f6e0add5f83d6fb33e2fb0ca545020d1ec66fc",
-      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "412b7ce15244cf0b6f3139adff7b5fb85eb15ea9069366f6b3821f2b6e8020b0",
-      "aethra/README.md": "c2b1ea423eda2e26ea3c7c743c19ff42d26dd33d2b5a5bd36a5d154f29123468",
-      "sync_pack/traceability_matrix.csv": "8b6a1dd379dbd783941d325c15256d3a9e922e7276d358d50c4ae32f12b7ab4c"
+      "aethra/DUM-E/DUM-E_BRIEFING.md": "67e7f7316195b1d5c81f04bb370b4612ea2e274b2a9af0fbfda7f433b7c477f3",
+      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "eed1bfcdd7f722ad975a677ac55a7ef12bce7b568d0e01c48019633bb0b74156",
+      "aethra/EDITH/EDITH_BRIEFING.md": "93db6471bc6508453a74961715dcbc7714b60344e225812274144a592ff140ad",
+      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "1d283968ea60e7cf90d6c3210d1dc0770c368263b6016410277f3ae8778b0623",
+      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "3329b8ef64ccfba9a3745a58ca32f910152dab00aafe07493c5f33933f21fcc8",
+      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "0bd31292fdc0aaaf902762e78580c3e5bb137b8c33f806f64468a7a8a538b273",
+      "aethra/JARVIS/JARVIS_BRIEFING.md": "daf38923c7333119b10def38bc60be9b71d5d9baa1f1d569bb55b056c27bf91e",
+      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "88aa50e32266f634d339e916848145489793e5fdc57e30e29b0add3ee7f9d017",
+      "aethra/README.md": "14dca5df797f7a92d1d36045a3edca90b63400ea955ec18c260b0e86132dd7cc",
+      "sync_pack/traceability_matrix.csv": "8b6a1dd379dbd783941d325c15256d3a9e922e7276d358d50c4ae32f12b7ab4c",
+      "Denetim/SHA256SUMS": "3436eccb1c69154015332d9094233ae82210c06ce31fd1e1847750d9865074f9"
     },
     "navigation": {
       "workstation_root": "$HOME/Desktop/FH/Academic/Thesis",
@@ -346,7 +347,13 @@
         "reports/pre_antigravity/ready/current_legacy.log": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ready/current_legacy.log",
         "reports/pre_antigravity/ready/clean.log": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ready/clean.log",
         "reports/pre_antigravity/ready/sensor_checkpoint.json": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ready/sensor_checkpoint.json",
-        "reports/pre_antigravity/ready/source_audit.csv": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ready/source_audit.csv"
+        "reports/pre_antigravity/ready/source_audit.csv": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ready/source_audit.csv",
+        "DURUM.md": "https://github.com/furkanhanilci/tdrive/blob/main/DURUM.md",
+        "scripts/review_evidence.py": "https://github.com/furkanhanilci/tdrive/blob/main/scripts/review_evidence.py",
+        "tests/test_review_contract.py": "https://github.com/furkanhanilci/tdrive/blob/main/tests/test_review_contract.py",
+        "docs/gecmis/06_KARAR_KRONOLOJISI.md": "https://github.com/furkanhanilci/tdrive/blob/main/docs/gecmis/06_KARAR_KRONOLOJISI.md",
+        "reports/pre_antigravity/KARSILASTIRMA_SURESI.md": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/KARSILASTIRMA_SURESI.md",
+        "reports/pre_antigravity/review_0d854fd.json": "https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/review_0d854fd.json"
       },
       "people": {
         "EDITH": {
@@ -377,13 +384,13 @@
     }
   },
   "blockers": [
-    "Hedef bant yalnız son dört karede. Aynı nominal hedefte ham M11 yol uzunluğunu, M14-B hız isteğini, M15 ve gerçek hızı hizala. → 250–300 ardışık adım, `v_ref` ve `v_actual`, bant süresi ve kesintisiz en uzun 20–50 km/sa kesiti, dönüş, şerit, fren, M15 reddi ve temas. Tepe tek başına yeterli olamaz.",
+    "100 adımda hedef 50 km/sa, ölçülen tepe 21,66 km/sa. 20 km/sa üstü 4 kare, 50 ve üzeri 0. → 250–300 adımda hedef, M11 yolu, M14-B isteği, M15 ve gerçek hız. Ön kayıtlı seyir hatası, süre, en uzun kesintisiz kesit, dönüş, şerit, fren, ret ve temas.",
     "İki dönüş karesinde `brake=1,0`. Yazarın gönderdiği arayüz ile bir sonraki tick'in gerçek pedallarını ayır. → Birinci ve ikinci kesmede aynı karede 0,95, bırakmada istemsiz 1,0 yok, takip eden 20 örneğin tamamında hız, ivme, jerk ve aşım. Kesme gecikirse ret.",
     "Beş seçimin beşi Flow. Boş sahnede M26, BEV, M03, M06, M24, DiT tekil etkisi eşik altında. → Dinamik araç, kırmızı ışık ve örtülü yaya ile eş karede tekil müdahale. Değişen girdi, maske, logit, ilk seçim, son seçim, istenen ve gerçekleşen eylem, olumsuz örnek ve maruziyet n. Kaynak kotası yasak.",
     "Birleşik plan P95 2.050 ms. Görüntü zamanı, hesap bitişi, teslim ve kullanım arasında biriken yaşı ayır. → Sistem-1 Flow/DiT için P95 hedef bandı 300–500 ms veya altı. 300 ve 500 ms üstü oranları ayrı. Sistem-2 M03 yaşını, TTFT ve tam çıkarımı ayrıca ver. Kaynak başına STALE_DROP sayısı, paydası ve bağımsız saat kanıtı.",
     "`Reference.command` içinde rb1 özel PID'dir. → Gerçek harita destekli CARLA BehaviorAgent bağlantısı, ayrıcalık etiketi, RB-2 ile aynı VCU, aynı acil kesme ve olay hakemi. Harita erişimi öteki kollara taşmayacak.",
     "Kısa kesit kilidi tamamlanmış çıktıyı yeniden tanıyor. → Küçük, orta, büyük ve maraton katmanlarında gerçek devam/kesinti kanıtı, dünya ve bellek sıfırlama, çift sayım yok, tepe ve MiB/dk eğimi, temiz kapanış.",
-    "42×11 sıcak tahmin 65,44 saat. → Kalıcı işçi, asimetrik PPI++/CRN/GST, önceden seçili kesitler, ortak rastgelelik, pozitif örnekleme desteği, pilot ve belirsizlikle 6–8 saat. 6 saat hedefi için yaklaşık 10,91×, 8 saat için 8,18× toplam hız veya iş azaltma gerek."
+    "42 × 11 için 65,44 saat sıcak karşılaştırma tahmini. → Önce aynı 462 sürüşte sensör, üretici ve kurulum sürelerini iyileştir. 6–8 saat verimlilik hedefi. PPI++/CRN/GST otomatik tasarruf sağlamaz. Kapsamı süreye göre kesme."
   ],
   "commands": {
     "preflight": [
@@ -404,7 +411,7 @@
     ],
     "live_smoke_only": [
       "source scripts/env",
-      "export R=$(mktemp -d \"$PWD/.local/results/smoke.XXXXXXXX\")",
+      "R=$(mktemp -d /tmp/astra-smoke.XXXXXXXX) && export R",
       "mkdir -p \"$R/ready\"",
       "bash scripts/world >\"$R/world.log\" 2>&1 & WORLD=$!",
       "trap 'kill -INT \"$WORLD\" 2>/dev/null || true' EXIT",
@@ -419,7 +426,11 @@
       "trap - EXIT",
       "nvidia-smi"
     ],
-    "notes": "Manual reference only. No run authorized by this package. Use the development checkout for code paths. Never start a campaign from the thesis mirror."
+    "notes": "Manual reference only. No run authorized by this package. Use the development checkout for code paths. Never start a campaign from the thesis mirror.",
+    "offline_review": [
+      "source scripts/env",
+      "CUDA_VISIBLE_DEVICES=\"\" \"$PY\" scripts/review_evidence.py"
+    ]
   },
   "historical_limits": [
     "PhysX MKZ engagement documented. Keep raw and SG peaks. No PID search.",
@@ -947,5 +958,62 @@
     "external_archive": ".local/results/cm-4857ebc",
     "safety_note": "Keep native CM-05 rejection separate. Projection is an intervention. No dynamic safety, accuracy, budget or full-route claim."
   },
-  "workspace_note": "main is the only active branch. Experiment branch names identify historical records. No drive was rerun for this migration."
+  "workspace_note": "main only. code_commit is historical. review.closure defines requirements, not achieved counts. No deployment, campaign, training or automatic review authorized.",
+  "current_contract": {
+    "decision_history": "docs/gecmis/06_KARAR_KRONOLOJISI.md",
+    "project_deadline": null,
+    "time_limit": false,
+    "nominal_cruise_kmh": 50,
+    "acceptance_tolerance_kmh": null,
+    "sustained_duration_s": null,
+    "frozen_targets_kmh": [
+      40,
+      50
+    ],
+    "rgb_cameras": 6,
+    "lidar": false,
+    "allow_module_removal": false,
+    "training_logs": 28,
+    "training_sessions": 24,
+    "validation_logs": 7,
+    "max_ft_module_min": 90,
+    "max_ft_round_min": 120,
+    "training_started": false,
+    "active_branch": "main",
+    "comparison_budget_note": "reports/pre_antigravity/KARSILASTIRMA_SURESI.md",
+    "comparison_only_hours_estimate": 65.437,
+    "routes": 42,
+    "arms": 11,
+    "scope_reduction_authorized": false,
+    "archived_drive_commit": "82d54c4ba4c4a7f35df7ca58f07b92228c455e0e",
+    "reviewed_commit": "0d854fdcb352ef8845e973149b4f6bb600bb920b",
+    "offline_evidence": "reports/pre_antigravity/review_0d854fd.json"
+  },
+  "additional_open": [
+    {
+      "id": "N-01",
+      "priority": "P0",
+      "related": [
+        "D-005"
+      ],
+      "summary": "predicted overlap before authorized command"
+    },
+    {
+      "id": "N-02",
+      "priority": "P1",
+      "related": [
+        "D-007",
+        "D-013"
+      ],
+      "summary": "delivery vs tracking age and stale failures"
+    },
+    {
+      "id": "N-03",
+      "priority": "P1",
+      "related": [
+        "D-010"
+      ],
+      "summary": "two smoke restrictions and missing dynamic scenarios"
+    }
+  ]
 }

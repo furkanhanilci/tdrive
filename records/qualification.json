@@ -1,5 +1,5 @@
 {
-  "branch": "v4-astra-continuous-runner",
+  "branch": "main",
   "stage": "v2_pre_antigravity_frozen / prefix review only",
   "frozen": false,
   "deployment": false,
@@ -96,5 +96,7 @@
     "contacts": [],
     "plan_count": 5,
     "ready": false
-  }
+  },
+  "historical_branch": "v4-astra-continuous-runner",
+  "review_note": "NO-GO. Historical gate results retained. See DURUM.md and reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json for the current contract and additional open findings."
 }

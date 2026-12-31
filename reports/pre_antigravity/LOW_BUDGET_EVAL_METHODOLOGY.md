@@ -1,5 +1,7 @@
 # Antigravity • düşük bütçeli değerlendirme protokolü
 
+**Geçmiş protokol.** [Güncel hesap ve optimizasyon sırası](KARSILASTIRMA_SURESI.md) · [Yürürlükteki kararlar](../../DURUM.md). Takvim kısıtı yok. 65,44 saat yalnız karşılaştırma tahmini. 6–8 saat hedefi örnek sayısını değiştirmez.
+
 **Durum** 2026-12-30. Tasarım ve sentetik testler. Tez üstünlüğü veya kampanya sonucu çıkarılamaz.
 
 ## Hedef ve örnekleme

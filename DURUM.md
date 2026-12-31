@@ -1,6 +1,20 @@
 # V4-Astra · Güncel durum ve aksiyon defteri
 
-**31 Aralık 2026 · main · NO-GO.** Tek çalışma kökü `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner`. Dosya düzeni ve çalışma ortamı birleştirildi. Bir sonraki ortak çalışma D-005, D-006 ve D-011. AETHRA beklemede. Bu düzenleme sırasında sürüş, kampanya, ağırlık eğitimi veya PID taraması yapılmadı.
+**31 Aralık 2026 · main · NO-GO.** Tek çalışma kökü `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner`. Dosya düzeni ve çalışma ortamı birleştirildi. İlk iş N-01, D-005, D-006 ve D-011 için güvenli komut sürekliliğidir. AETHRA beklemede. Bu düzenleme sırasında sürüş, kampanya, ağırlık eğitimi veya PID taraması yapılmadı.
+
+<!-- guncel-karar-baslangic -->
+## Geçerli kararlar · 31 Aralık 2026
+
+**Proje için zaman kısıtı ve bağlayıcı teslim tarihi yok.** 3 Ocak 2027 tarihsel planlama notudur. Süre gerekçesiyle kapsam daraltma, doğrulamayı erken bitirme veya eşikleri gevşetme. Deney başına kaynak sınırları ve gerçek zaman ölçütleri yürürlükte.
+
+- **Hız.** Son “50–50” talimatı açık ve güvenli yolda **50 km/sa** nominal seyir hedefidir (13,889 m/s). 20–50 kısa hareket kontrolü, 40–50 eski çalışma bandıydı. Kilitli karşılaştırmada 960 tarif 40 ve 960 tarif 50 km/sa hedefli kalır. Ayrı raporla. Güvenli yavaşlama, kalkış ve gerçek duruş zorunluluklarını koru. Hedef, M11 yolu, M14-B isteği, M15 komutu ve ölçülen hız farklıdır. Tolerans, uygun kesit ve asgari seyir süresi önceden sayısallaşmadan kabul verme.
+- **Donanım ve yetki.** Altı RGB kamera, radar, GNSS/IMU ve seyrek NAV korunur. LiDAR, HD harita, yoğun rota, aktör ve ışık gerçeği sürüşe giremez. Ayrı hakem ve uyaran yalıtılır. Yalnız ayrıcalıklı RB-1 açıkça etiketlenir. Modül çıkarma, pasifleştirme, sessiz ikame ve tam yeniden yazım yasak. Tasarımda beklenen fakat canlı kanıtı eksik bir düğümü kapsamdan düşürme. M07/M08/Geo → M09/M10 → M11 → M12. M13 veto ve güvenlik, M22 yetki, yalnız M15 yazım. Normal Ackermann, tehditte aynı karede gaz 0 ve BRK 0,95. Yeni vites PID taraması yok.
+- **Eğitim.** Bu inceleme eğitim izni vermez. Yetkili onarımda M03/M06 bağlantısı ve M11 çevresindeki küçük uyarlama için önce eğitimsiz kontrol, sonra gerekçeli kısa A/B. 28 eğitim günlüğü (24 oturum), 7 ayrı doğrulama günlüğü. Uyum yalnız eğitimde. Sekiz kalibrasyon kaydı, 1.920 tarif ve saklı haritalar ayar ve seçim dışı. Hedefli uyarlama 60–90 dk planlanır, modül başı en çok 90, tur toplamı en çok 120 dk. Tek VLM, kuantizasyon yok, ağlar BF16/FP16, M11 ve sayısal kontrol FP32/FP64. Başlangıç ağırlıklarını koru.
+- **Teknik eşikler.** OOM ve yabancı yazıcı 0. Hızlı hat P95 ≤25 ms. Sıcak RTF hedefi ≥0,50, taban 0,25. NVML v2 kapanış artışı kart başına ≤64 MiB, projeden kalan işçi ve simülatör 0. Başlangıç, sıcak ve kapanış ayrı ölçülür.
+- **Kapsam.** Tek geliştirme dalı `main`. Tez aktarımı aynı dalda `sync_pack/`. Bağımsız Denetim salt okunur. AETHRA manuel ve beklemede. Eski otomasyon, deney dalı zinciri ve geniş dış model taraması açılmaz. Tam sistem, sekiz ablasyon ve iki referans korunur. 42 × 11 için 65,44 saat, sistem hazır olduktan sonraki karşılaştırma sürüşlerinin sıcak duvar süresi tahminidir. Eğitim, devreye alma, kurulum, tekrar ve teslim süresi bu hesapta yok. Öncelik 462 sürüşü korumak. 6–8 saat verimlilik hedefi, örnek azaltma yetkisi vermez.
+<!-- guncel-karar-son -->
+
+[Karar kronolojisi ve yetki sınırları](docs/gecmis/06_KARAR_KRONOLOJISI.md) · [Karşılaştırma süresi ve hızlandırma planı](reports/pre_antigravity/KARSILASTIRMA_SURESI.md) · [CPU tekrar sonuçları](reports/pre_antigravity/review_0d854fd.json)
 
 ## Bugün ne değişti?
 
@@ -15,10 +29,26 @@
 ## Kanıt ayrımı
 
 - [100 adımlık sürüş](reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md) üreticisi `82d54c4`, rapor kesiti `da20f29`, bağımsız inceleme kesiti `346bfd3`. Arada çok kısa yol parçalarının reddi eklendi. Bu sonuçlar yeni çalışma ağacında alınmış değildir.
-- 100/100 yazım, 0 M15 reddi, 0 temas, 10,485 m. Ortalama 7,65 ve tepe 21,66 km/sa. 20 km/sa üzeri yalnız 4 kare. Sürekli hızlı sürüş kanıtı açık.
+- 100/100 yazım, 0 M15 reddi, 0 temas, 10,485 m. Ortalama 7,65 ve tepe 21,66 km/sa. 100/100 nominal hedef 50 km/sa. En yüksek VCU hız isteği 26,87 km/sa. Ölçümde 20 km/sa üzeri yalnız 4 kare, 50 ve üzeri 0 kare. Sürekli hızlı sürüş kanıtı açık.
 - Hızlı P95 14,645 ms. Sıcak RTF 0,534, soğuk RTF 0,143. GPU 0/1 tepe 17.225,63 / 16.733,44 MiB. Kapanış 0 / −32 MiB. Bu kayıt maraton belleğini sınamıyor.
 - Hareketli seyirde 63 kare, en yüksek ivme 3,00 m/s², jerk P95 5,19 ve tepe 6,59 m/s³. İlk kavramada üç ham ihlal görünür kalır. Araç tezgâhı vites kaynaklı darbeyi destekler. Fren bırakma ayrı bir sorundur.
 - İlk denetimde 0 P0 bildirildi, 11 P1 ve 3 P2 kaydedildi. 68 × 6 kapsam hücresi ve 14 bulgunun komut alanı boş. İki inceleme bağımsız kör oy oluşturmaz. Önem dereceleri ilk raporun atamasıdır. Kanıt gelene dek hiçbir madde kapatılmadı.
+
+## İlk 14 kayda ek doğrulamalar · kapanış yok
+
+İlk rapordaki 0 P0 geçmiş beyanıdır. Aşağıdaki sınıflar yeniden inceleme önceliğidir. N-02 ve N-03 önceki bulgularla örtüşür. 17 bağımsız kök neden iddiası yok.
+
+| Kayıt | Kanıt ve sınırı | Sonraki kontrol |
+|---|---|---|
+| N-01 · P0 açık | 7607. kare, 10,915 km/sa. Aynı ilk takip durumunda engelsiz VCU, 2,0–2,2 m BRK 0,95, 2,3–3,7 m arası 0,1 m adımda 15/15 `predicted overlap`, 3,8–4,1 m VCU. Tanımlı boşluk x−2,46 m. | D-005 ile birlikte ilk öncelik. Kontrol kaybında aynı karede yetkili güvenlik isteği ve M15 geri okuması doğrulanmadan hızlı koşuya geçme. |
+| N-02 · P1 açık | İlk plan 0, sonraki teslimler 21/21/23/21 adım. `scripts/async_pipeline.py:40–46` içinde 24 kabul, sentetik 25 ret. `scripts/trajectory_tracker.py:60–65` olağan takip için 0 ≤ yaş < 48. | D-007/013. Teslim ve kullanım ayrı. Yaklaşık 35 adım bir tahmin. Kayıtlı 1,97–2,07 s duvar teslimi değişmeden 20 Hz olsaydı yaklaşık 39–42 adım ederdi. Canlı gerçek zamanlı test yapılmadı. Sınırı büyütme. |
+| N-03 · P1 açık | `scripts/run_antigravity.py:55–80` yalnız general-medium-52, en çok 100 adım ve bitmiş işi doğrulama. `scripts/continuous_smoke.py:88–93` sadece ilk olayın clear olmasını kontrol ediyor. | D-010. Her iki kısıtın yanında aktör kurma, tetik, hakem, negatif kontrol ve yarıda kesilen sürüşün doğrulaması gerekli. Filtreyi tek başına kaldırma. |
+
+**Komut kaybının yolu.** `src/longitudinal.py:68–83` boşluğu çözümden sonra sınayıp istisna üretiyor. `scripts/trajectory_tracker.py` BRK eşiği dışında hatayı komuta çevirmeden çıkıyor. `scripts/async_pipeline.py:113–119` takip çıktısını yazım bloğundan önce bekliyor. Dolayısıyla takipçi bu denemelerde istek döndürmüyor. Deney gerçek sınıflarla, yapay sabit engelle ve yazıcısız yapıldı. Fiziksel çarpışma veya gerçek fren pedalı gözlemi sayılamaz. Ayrı düz yol çözücü taramasında sıfır ivme, BRK sınırının 0,001 m dışı ve 1 km/sa aralıkla 3–27 km/sa bulundu. Dış tahmin olan yaklaşık 4–25 için birebir aynı deney tanımı yok.
+
+**Karar yolu.** `scripts/continuous_policy.py:92–95` ve `src/astra_policy.py:23–59,130` semantik riski altı geometrik ivmenin yalnız ikisine taşır. M11'e doğrudan risk girişi yok. Dolaylı yol var. M03/M06'nın 0/86 istek farkı bu iki karedeki sonuçtur. Bütün durumlarda etkisizlik çıkarılamaz. M24 için 23/1.564 indeks farkı aynı ailede kaldı. M32, M33, M34 ve GTRS için bağımsız canlı kullanım gösterilmedi. Gereken görev, birleştirme, öğretmen kullanımı ve eksik entegrasyon ayrı ayrı işaretlenecek.
+
+**Tekrar.** Depo kökünde `source scripts/env` ardından `CUDA_VISIBLE_DEVICES='' "$PY" scripts/review_evidence.py`. Yerel arşiv zorunlu. Orijinal sürüş özetinin 80 dosya sağlaması, yedi doğrulama çıktısı ve 55 satırlık karşı-olgu tekrarı eşleşti. Bu 55 satır, aşağıdaki 86 müdahale ile aynı örneklem değildir.
 
 ## Ortak onarım sırası
 
@@ -27,13 +57,13 @@
 | 1 · D-005 P1 | Koridor veya plan geçerliliği kaybolduğunda takip istisna ile çıkabiliyor. | `scripts/trajectory_tracker.py`, `async_pipeline.py` ve M15 üzerinde son geçerli makbuz, istisna ve güvenli durumu aynı kareyle eşleştir. Sahte sürücü ekleme. |
 | 1 · D-006 P1 | Önceki acil planın fren talebi, yeni plan gelene kadar tehlike kalksa da sürüyor. | Yeni tehdit, süren tehdit, kalkmış tehdit ve bayat planı ayrıştır. Gerçek tehditte aynı karede 0,95 fren korunmalı. |
 | 1 · D-011 P1 | Bırakma denemesinde sıfır tabanlı 84 ve 92. adımda fiilî fren 1,0 okundu. 84. adım yaklaşık −7,11 m/s². | `scripts/m15_bridge.py` üzerinden komut, Ackermann isteği ve geri okuma ayrımı. İki bağımsız bırakmanın ardından 20 kesintisiz örnek al. Yeni vites PID taraması açma. |
-| 2 · D-009 P1 | RB-1 özel takipçi kullanıyor. | Gerçek harita destekli ayrıcalıklı referansı etiketle. RB-2 ve tam kolla aynı araç, VCU, fren ve kayıt protokolünü doğrula. |
-| 2 · D-010 P1 | `scripts/run_antigravity.py` tek sahne ve 100 adım ile sınırlı. | 250–300 adımda hedef ve gerçek hız, dinamik aktör, dört ölçek ve kesintiden devam testlerini ayır. |
-| 3 · D-007 P1 | Altı işte 0/24 önbellek isabeti. İncelenen geçmiş kareler ortak değil. | Gerçekten paylaşılan ve ayrık karelerle sınama yap. İzler ile üretici sürelerini ayır. İsabetsizliği tek başına hata sayma. |
-| 3 · D-008 P1 | 49–66. adımlarda hız talebi 18/18 kez giriş hızının altında. Fiilî hız yükseliyor. | Kaynak plan, hız, geçilen yay, tazelik ve teslimi eşleştir. İstek ile ölçümü ayrı tut. |
-| 3 · D-013 P2 | Yakalama nesli kontrolü planın kullanım yaşını tek başına sınırlamıyor. | Simülasyon P95 2.050 ms. Soğuk ilk 22 kullanım ayrılınca duvar P95 3.870,36 ms, 78 kullanımda dört yeni plan. Sistem-1 ve M03 yaşları ile bayat paket retlerini ayrı ölç. |
+| 2 · D-007 P1 | Altı işte 0/24 önbellek isabeti. İncelenen geçmiş kareler ortak değil. | Gerçekten paylaşılan ve ayrık karelerle sınama yap. İzler ile üretici sürelerini ayır. İsabetsizliği tek başına hata sayma. |
+| 2 · D-008 P1 | 49–66. adımlarda hız talebi 18/18 kez giriş hızının altında. Fiilî hız yükseliyor. | Kaynak plan, hız, geçilen yay, tazelik ve teslimi eşleştir. İstek ile ölçümü ayrı tut. |
+| 2 · D-013 P2 | Yakalama nesli kontrolü planın kullanım yaşını tek başına sınırlamıyor. | Simülasyon P95 2.050 ms. Soğuk ilk 22 kullanım ayrılınca duvar P95 3.870,36 ms, 78 kullanımda dört yeni plan. Sistem-1 ve M03 yaşları ile bayat paket retlerini ayrı ölç. |
+| 3 · D-009 P1 | RB-1 özel takipçi kullanıyor. | Gerçek harita destekli ayrıcalıklı referansı etiketle. RB-2 ve tam kolla aynı araç, VCU, fren ve kayıt protokolünü doğrula. |
+| 3 · D-010 P1 | `scripts/run_antigravity.py` tek sahne ve 100 adım ile sınırlı. | 250–300 adımda hedef ve gerçek hız, dinamik aktör, dört ölçek ve kesintiden devam testlerini ayır. |
 | 4 · D-001 P1 | 86 eşli uyaranın 44'ünde M03 ve 52'sinde M06 riski değişti. Her ikisinde seçim ve istek farkı 0. | Dururken sıfırlanan geometrik profil ve doygunluğu incele. Dinamik aktörde M05, M03 ve M06 etkisini ayrı ayrı son yazıma izle. |
-| 4 · D-002 P1 | M35 nötrken 1.564 geçerli eşte Flow seçimi 1.470'ten 375'e düşüyor. | Aynı hız, yollar, bellek ve aktörler korunarak kaynak etiketlerini değiştir. Seçim kotası koyma. |
+| 4 · D-002 P1 | 1.600 sentetik havuzun 36’sı seçim üretmedi. 1.564 geçerli eşte tam kol Flow/DiT/Geo sayıları 1.470/5/89. M35 nötrken 375/369/820. | Aynı hız, yollar, bellek ve aktörler korunarak kaynak etiketlerini değiştir. Seçim kotası koyma. |
 | 4 · D-003 P1 | M24 çıkarılınca 23/1.564 seçim değişti. Aile değişmedi. | En yüksek seçenek, tam dağılım ve indeks farkını ayrı ölç. Sabit en yüksek sınıfı sabit vektör sayma. |
 | 4 · D-004 P1 | 21 doğrulama seçiminin tamamı aynı aileden. Yedi günlükte üçer tohum var. | Oturum bazında oracle kaybı, kaynak maskesi, veto, yazım ve aday niteliğini karşılaştır. Eğitim için 28 günlük 24 bağımsız oturumu temsil ediyor. Kalibrasyonun epoch seçimindeki rolünü ayrıca incele. |
 | 4 · D-012 P2 | Sabit geri bildirimin değiştirilmesi 83/86 isteği değiştirdi, seçim değişmedi. | Eğitim ve çıkarım sırasında iki alanın anlamı ve ölçeği eşleşmeden değişiklik yapma. |
@@ -51,7 +81,11 @@ R1–R7 için kanıtlı kapanış, P0 ve P1 temizliği, dört bağımsız oy bek
 - `scenarios_manifest.json` → `f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663`
 - 1.920 senaryo ve 960 saklı harita tarifi eğitim veya ayar için kullanılamaz. Tek VLM, kuantizasyonsuz BF16/FP16, seçici ve fizik FP32/FP64. Hızlı P95 ≤25 ms, sıcak RTF hedefi ≥0,50, alt sınır 0,25. Kapanış artışı kart başına ≤64 MiB.
 
-## Bu düzenlemeden sonra yeniden çalıştırılan kontroller
+## Karar ve süre incelemesindeki kontroller · 31 Aralık 2026
+
+[CPU testleri](reports/tests/karar/current.log) 120 geçiş (116 önceki, 4 yeni). [Benchmark](reports/tests/karar/bench.log) 13 geçiş. [Tarihsel testler](reports/tests/karar/legacy.log) tek sıralı çalıştırmada 351 geçiş, 189 uyarı ve 59 alt test. Toplam 484 test ve 59 alt test. Bunlar yazılım kontrolleridir. Hazırlık oyu veya yeni sürüş sayılmaz. Yeni kontroller, denetçi metinlerinin ve R1–R7 kapılarının aynı kalmasını, karşılaştırma hesabını ve zaman damgası eşleşmesini sınar.
+
+## Önceki dizin birleşimi sırasında alınan sonuçlar
 
 | Kontrol | Sonuç |
 |---|---|

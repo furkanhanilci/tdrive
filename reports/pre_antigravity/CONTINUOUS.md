@@ -1,6 +1,8 @@
 # Sürekli yürütme · Ön doğrulama
 
-Bu dalın çıkış noktası 0b114ca. Sürüş kodunun tarihsel etiketi v4-astra-baseline-frozen korunur. Yeni deneylerin tabanı ancak doğrulandıktan sonra v4-astra-continuous-base olacaktır. Eski v1 planındaki deney dalı başlangıcı bu noktada geçersizdir. Hiçbir deney dalı mevcut geliştirme HEAD'inden üretilmez.
+**Geçmiş protokol.** [Güncel hesap ve optimizasyon sırası](KARSILASTIRMA_SURESI.md) · [Yürürlükteki kararlar](../../DURUM.md). Takvim kısıtı yok. 65,44 saat yalnız karşılaştırma tahmini. 6–8 saat hedefi örnek sayısını değiştirmez.
+
+Tarihsel kesit 0b114ca üzerinden gelişti. Tek aktif dal main. Eski dal ve etiket üretme planı yürürlükten kalktı. Komutlar geçmiş eşzamanlı kontrolü açıklar, yeni koşu izni vermez.
 
 ## Tekrar üretim
 
@@ -8,7 +10,7 @@ Yerel `.local/runtime` ortamı, imzaları denetlenen yerel model önbellekleri v
 
 ```bash
 source scripts/env
-export R="$PWD/.local/results/$(sha256sum scenarios_manifest.json | cut -d' ' -f1)/repeat-$(date +%s)"
+R=$(mktemp -d /tmp/astra-smoke.XXXXXXXX) && export R
 mkdir -p "$R"/{phase0,phase1}
 CUDA_VISIBLE_DEVICES='' "$PY" -m pytest tests -q
 "$PY" scripts/benchmark_tests.py

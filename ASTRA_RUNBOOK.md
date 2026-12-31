@@ -1,5 +1,7 @@
 # V4-Astra çalışma kılavuzu
 
+Önce [güncel kararları](DURUM.md) kontrol et. Zaman kısıtı yok. 50 km/sa açık yol hedefidir. Güvenlik bulguları açıkken canlı hızı yükseltme. Yeni sürüş çıktısına depo dışında benzersiz dizin ayır. `.local/results/` geçmiş kanıtların okuma konumudur.
+
 Çalışma kökü `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner`. Komutları burada çalıştırın. [Durum kaydı](DURUM.md) karar ve sınırları tutar. Tez ve geliştirme dosyaları aynı Git geçmişini izler.
 
 ## İş istasyonu

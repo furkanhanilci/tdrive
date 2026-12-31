@@ -1,5 +1,7 @@
 # 01 · İlk tasarımdan tek çalışma ağacına
 
+Tarihsel kayıt. [Son kararlar ve geçerlilik sırası](06_KARAR_KRONOLOJISI.md) · Zaman kısıtı yok. Güncel nominal seyir hedefi 50 km/sa.
+
 Tarihler çalışma ve Git kayıtlarına dayanır. İlk kampanyalardaki sayılar dönem raporlarından gelir. Tarihi bir commit'in oluşturulduğu tarih, sürüşün gerçekleştiği tarih sayılmamalıdır.
 
 ## Eylül ve Kasım 2026 · Araştırma sorusu

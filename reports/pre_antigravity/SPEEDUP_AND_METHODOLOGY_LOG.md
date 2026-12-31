@@ -1,5 +1,7 @@
 # Performans günlüğü | 30 Aralık 2026
 
+**Geçmiş protokol.** [Güncel hesap ve optimizasyon sırası](KARSILASTIRMA_SURESI.md) · [Yürürlükteki kararlar](../../DURUM.md). Takvim kısıtı yok. 65,44 saat yalnız karşılaştırma tahmini. 6–8 saat hedefi örnek sayısını değiştirmez.
+
 Ana veri [doğrulanmış önekler](ready/verified.json) ve [önceki denemelerdir](ready/prior_prefixes.json). Her satır bir geliştirme denemesidir. Ayrı oturumların kare sayacı ve asenkron karar anları farklıdır. Bir teknik için bağımsız hızlanma katsayısı veya bilimsel üstünlük çıkarılamaz.
 
 | Uygulama | Sınıf | Sıcak RTF | Tepe km/sa | Hızlı P95 ms |

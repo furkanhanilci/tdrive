@@ -1,5 +1,7 @@
 # 05 · İstemlerin konu dizini
 
+Tarihsel kayıt. [Son kararlar ve geçerlilik sırası](06_KARAR_KRONOLOJISI.md) · Zaman kısıtı yok. Güncel nominal seyir hedefi 50 km/sa.
+
 Bu sayfa kararların Türkçe özetidir. Özgün soru ve yanıtların tam metni yalnız cihazda `docs/gecmis/ozel/` altında bulunur. `README.md` dosyasında oturumlar ayrı ayrı, `PROMPTLAR.md` içinde erişilebilen tüm kullanıcı metinleri sıralıdır. Her kararın gerekçesini görmek için zaman damgasını ilgili konuşmada arayın.
 
 | Aşama | Talep | Sonraki açıklama veya bugünkü karşılığı |
@@ -16,6 +18,6 @@ Bu sayfa kararların Türkçe özetidir. Özgün soru ve yanıtların tam metni 
 | AETHRA | Otomatik orkestrasyon yerine klasör tabanlı denetim | Dört görev klasörü korunuyor. Başlatma kararı bekliyor. |
 | Muadiller | Hazır, kolay veya orta zorlukta seçeneklere dön | Sınırlı denemeler ayrı kanıt düzeyleriyle saklandı. |
 | Bağımsız kontrol | AETHRA'dan önce ayrı inceleme | Denetim raporu ve yeniden hesaplama 14 açık maddeye bağlandı. |
-| Son karar | Eski sürüm ve dal karmaşasını kaldır | Tek kök, tek main, ayrık geçmiş belgeleri ve özel konuşmalar. Hata onarımları sonraki ortak adım. |
+| Dizin kararı | Eski sürüm ve dal karmaşasını kaldır | Tek kök, tek main, ayrık geçmiş belgeleri ve özel konuşmalar. Hata onarımları sonraki ortak adım. |
 
 Kaynak kapsamı bu cihazda tanımlanabilen proje oturumlarıyla sınırlıdır. Silinmiş sohbetler, başka cihazlardaki geçmiş ve özgün dosyası olmayan kesitler yeniden üretilmedi. Kayıtlarda geçen eski konumları tarihsel bilgi olarak okuyun.

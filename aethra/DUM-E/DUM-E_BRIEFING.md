@@ -1,12 +1,24 @@
 # AETHRA / DUM-E · Teknik brifing
 
+<!-- guncel-karar-baslangic -->
+## Geçerli kararlar · 31 Aralık 2026
+
+**Proje için zaman kısıtı ve bağlayıcı teslim tarihi yok.** 3 Ocak 2027 tarihsel planlama notudur. Süre gerekçesiyle kapsam daraltma, doğrulamayı erken bitirme veya eşikleri gevşetme. Deney başına kaynak sınırları ve gerçek zaman ölçütleri yürürlükte.
+
+- **Hız.** Son “50–50” talimatı açık ve güvenli yolda **50 km/sa** nominal seyir hedefidir (13,889 m/s). 20–50 kısa hareket kontrolü, 40–50 eski çalışma bandıydı. Kilitli karşılaştırmada 960 tarif 40 ve 960 tarif 50 km/sa hedefli kalır. Ayrı raporla. Güvenli yavaşlama, kalkış ve gerçek duruş zorunluluklarını koru. Hedef, M11 yolu, M14-B isteği, M15 komutu ve ölçülen hız farklıdır. Tolerans, uygun kesit ve asgari seyir süresi önceden sayısallaşmadan kabul verme.
+- **Donanım ve yetki.** Altı RGB kamera, radar, GNSS/IMU ve seyrek NAV korunur. LiDAR, HD harita, yoğun rota, aktör ve ışık gerçeği sürüşe giremez. Ayrı hakem ve uyaran yalıtılır. Yalnız ayrıcalıklı RB-1 açıkça etiketlenir. Modül çıkarma, pasifleştirme, sessiz ikame ve tam yeniden yazım yasak. Tasarımda beklenen fakat canlı kanıtı eksik bir düğümü kapsamdan düşürme. M07/M08/Geo → M09/M10 → M11 → M12. M13 veto ve güvenlik, M22 yetki, yalnız M15 yazım. Normal Ackermann, tehditte aynı karede gaz 0 ve BRK 0,95. Yeni vites PID taraması yok.
+- **Eğitim.** Bu inceleme eğitim izni vermez. Yetkili onarımda M03/M06 bağlantısı ve M11 çevresindeki küçük uyarlama için önce eğitimsiz kontrol, sonra gerekçeli kısa A/B. 28 eğitim günlüğü (24 oturum), 7 ayrı doğrulama günlüğü. Uyum yalnız eğitimde. Sekiz kalibrasyon kaydı, 1.920 tarif ve saklı haritalar ayar ve seçim dışı. Hedefli uyarlama 60–90 dk planlanır, modül başı en çok 90, tur toplamı en çok 120 dk. Tek VLM, kuantizasyon yok, ağlar BF16/FP16, M11 ve sayısal kontrol FP32/FP64. Başlangıç ağırlıklarını koru.
+- **Teknik eşikler.** OOM ve yabancı yazıcı 0. Hızlı hat P95 ≤25 ms. Sıcak RTF hedefi ≥0,50, taban 0,25. NVML v2 kapanış artışı kart başına ≤64 MiB, projeden kalan işçi ve simülatör 0. Başlangıç, sıcak ve kapanış ayrı ölçülür.
+- **Kapsam.** Tek geliştirme dalı `main`. Tez aktarımı aynı dalda `sync_pack/`. Bağımsız Denetim salt okunur. AETHRA manuel ve beklemede. Eski otomasyon, deney dalı zinciri ve geniş dış model taraması açılmaz. Tam sistem, sekiz ablasyon ve iki referans korunur. 42 × 11 için 65,44 saat, sistem hazır olduktan sonraki karşılaştırma sürüşlerinin sıcak duvar süresi tahminidir. Eğitim, devreye alma, kurulum, tekrar ve teslim süresi bu hesapta yok. Öncelik 462 sürüşü korumak. 6–8 saat verimlilik hedefi, örnek azaltma yetkisi vermez.
+<!-- guncel-karar-son -->
+
 **Yetkin.** Birincil onarım ve test uygulayıcısısın. Sadece bu turdaki EDITH raporunda konum, kural ve çalışan komutla ispatlanmış P0/P1 üzerinde çalışırsın. Önce canlı yeniden üretim ve kalıcı kırmızı test, sonra küçük yama ve yeşil tekrar gerekir. P2, kapsam genişletme ve ağır eğitim yasak. Hızlı kalibrasyon da onay, 28/7 ve A/B gerektirir. Finalde bağımsız oy verirsin.
 
-**Çalışma kökü** `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/` · [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/main) · [manuel planlar](https://github.com/furkanhanilci/tdrive/tree/main/aethra) · [devir kaydı](https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [tez kopyası](https://github.com/furkanhanilci/tdrive/tree/main/aethra)
+**Çalışma kökü** `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/` · [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/main) · [manuel planlar](https://github.com/furkanhanilci/tdrive/tree/main/aethra) · [devir kaydı](https://github.com/furkanhanilci/tdrive/blob/main/reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) · [tez aktarımı](https://github.com/furkanhanilci/tdrive/tree/main/sync_pack)
 
 **DUM-E** · [Brifing](https://github.com/furkanhanilci/tdrive/blob/main/aethra/DUM-E/DUM-E_BRIEFING.md) · [Yönerge](https://github.com/furkanhanilci/tdrive/blob/main/aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md) · [Kendi rapor klasörün](https://github.com/furkanhanilci/tdrive/tree/main/aethra/DUM-E/reports)
 
-Tek rapor hedefin `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/DUM-E/reports/`. Tez kopyasına ve muadil dallarına rapor yazma.
+Tek rapor hedefin `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner/aethra/DUM-E/reports/`. sync_pack/ dizinine veya arşive rapor yazma.
 
 Çalışma sırası EDITH → DUM-E → FRIDAY kör, birleşik ve onarım → JARVIS kör, birleşik ve onarım → FRIDAY Peer-Check → dört bağımsız oy. Kendi yönergen `DUM-E_UYGULAMA_YONERGESI.md`. Sadece o an izin verilen adımı uygula. Diğer kişilerin görevlerine kendiliğinden geçme.
 
@@ -248,9 +260,9 @@ V = `.local/runtime/outputs/v2/vision`, C = `.local/runtime/outputs/checkpoints`
 |M29|Eski yol · güncel VCU içinde bağımsız tanılama kanıtlanmadı|R-07|
 |M30|Birleşik · dünya yanıtı içinde aktör geleceği|R-03|
 |M31|Birleşik · örtü hesabı, tam 3B iddiası açık|R-02|
-|M32|Canlı kapsam dışında · bağımsız kalibrasyon kanıtı yok|R-06|
-|M33|Canlı kapsam dışında · ayrı OOD kararı gösterilmedi|R-06|
-|M34|Canlı kapsam dışında · bağımsız toparlanma gösterilmedi|R-07|
+|M32|Canlı kanıt açık · bağımsız kalibrasyon kanıtı yok|R-06|
+|M33|Canlı kanıt açık · ayrı OOD kararı gösterilmedi|R-06|
+|M34|Canlı kanıt açık · bağımsız toparlanma gösterilmedi|R-07|
 |M35|Birleşik · M11 başlığının kaynak güveni|R-06|
 
 ## 2. Geçmiş ölçümlerin okuma kılavuzu · da20f29
@@ -295,7 +307,7 @@ Aktörlü hakem 5/5 aile. Çarpışma, şerit değişimi, kırmızı geçişi ve
 
 ## 3. Kapsam, değişmez sınırlar ve başarı kapıları
 
-BUÜ FBE YL Tezi · 3 Ocak 2027. CARLA 0.9.15, Lincoln MKZ 2020, 50 ms fizik adımı, altı RGB, radar ve eş zamanlı atalet/konum ölçümleri. Görülmüş Town03, Town04, Town05, Town10HD_Opt ile saklı Town01, Town02, Town06, Town07. Her grupta 960, toplam 1.920 kapalı tarif. `scenarios_manifest.json` SHA-256 `f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663`. Simülatör gerçeği yalnız senaryo ve hakem süreçlerinde. Tek istisna ayrı etiketli RB-1 koludur.
+BUÜ FBE yüksek lisans tezi. CARLA 0.9.15, Lincoln MKZ 2020, 50 ms fizik adımı, altı RGB, radar ve eş zamanlı atalet/konum ölçümleri. Görülmüş Town03, Town04, Town05, Town10HD_Opt ile saklı Town01, Town02, Town06, Town07. Her grupta 960, toplam 1.920 kapalı tarif. `scenarios_manifest.json` SHA-256 `f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663`. Simülatör gerçeği yalnız senaryo ve hakem süreçlerinde. Tek istisna ayrı etiketli RB-1 koludur.
 
 | Kol | İzin ve sözleşme |
 |---|---|
@@ -393,9 +405,9 @@ Olası A/B doğrulaması ayrı bir yürütme kararı gerektirir. İzinli gelişt
 
 250–300 adımlık telemetriyi kullan. v_ref ve v_actual, Flow/DiT/Geo ilk ve son seçimleri, M11 veto ve yeni karar sayısı, M06 tetiklenmesi ile gerçek |Δsteer| ve |Δaccel| ayrı. Sistem-1 Flow ve DiT yaşları ile Sistem-2 M03 bağlam yaşını ayrı kaynak damgalarından hesapla. Her birine medyan/P95, STALE_DROP pay/payda, saat alanı ve uygulama nesli yaz. Özgün zamanı yenilemek yasak.
 
-### Altı saatlik tasarım
+### Karşılaştırmaların duvar süresi
 
-42 × 11 eşit planın yalnız sıcak tahmini 65,44 saat. Hedef 6, izinli bant 6–8 saattir. İşçileri kalıcı tut, rota başında durumları sıfırla. Üç ana kolu tabakalı ana sette, sekiz müdahaleyi yüksek sinyalli eşlenik CRN çekirdeğinde, önceden belirlenmiş 60–90 s kritik kesitlerle değerlendir. Kesit başarısı tam rota başarısı sayılmaz. Bütçeye yükleme, harita, kapanış ve yeniden deneme ekle. Ön-test 8–12 bağımsız izinli pilot rota ile vekil korelasyonu ρ̂ ve λ̂ ölçer. Testten katsayı uydurma. Destek veya varyans kazancı yoksa ham tasarıma dön, imkânsız bütçeyi açıkça bildir.
+Öncelik 42 × 11 karşılaştırmayı aynen korumaktır. Kol başına 228.720 adım × 50 ms ve 11 kol için toplam 34,9433 simülasyon saati. Ortak sıcak RTF 0,534 varsayımıyla 65,44 duvar saati. Hazırlık ve tekrarlar ayrıca eklenir. 6–8 saat için 5,824–4,368 etkin RTF gerekir. Kalıcı işçi, her tekrar için dünya ve bellek sıfırlama, sensör teslimi ve plan yaşı birlikte incelenir. 8–12 izinli pilotta vekil korelasyonu ve maliyet ölçülür. 60–90 s kritik kesit ancak ayrı bir tanı deneyidir. Birincil sürüşleri kısaltma. İkincil örnekleme tasarımı sonuçlardan önce ayrıca kaydedilmelidir.
 
 `scripts/eval_stats.py` için hedef PPI++/IPW-PPI, CRN + kontrol değişkenleri, ön kayıtlı GST, tabakalı Hájek/IPW, çapraz sadakat ve iki aşamalı sözde simülasyon (arXiv:2506.04218). Her birimin seçim olasılığı pozitif ve kaydedilmiş olmalı. Seçimli kesitleri 1.920 rotaya doğrudan genişletme. Ham, tasarım ağırlıklı ve varyans azaltılmış sonuç ile n_eff birlikte. Harita içinde ortak yol kesitlerini blok al. 10.000 tekrar, seed 307 ve %95 GA. Görülmüş/saklı 960/960 ayrı. Comfortably Stuck (arXiv:2610.21741) pasiflik kontrolü için konforlu hareketli örnek / tüm örnek yerel alt sınırını hareketli skor yanında göster. Hareket yoksa hareketli skor tanımsız. Bu hedef listesi mevcut kodun tamamını uyguladığı iddiası taşımaz.
 
@@ -403,13 +415,13 @@ Olası A/B doğrulaması ayrı bir yürütme kararı gerektirir. İzinli gelişt
 
 | Kapı | Gerekli kanıt |
 |---|---|
-| R1 | 250–300 adım kesintisiz kalkış, 20–50 km/sa seyir, 0 M15 reddi ve sonlu canlı zincir. M11 dağılımı, %100 Geo yasağı, M06 ve kritik modül pertürbasyonları. |
+| R1 | 250–300 adım kesintisiz kalkış ve nominal 50 km/sa seyir. Ön kayıtlı tolerans ve süreyle ölçülen hız, 0 M15 reddi, sonlu canlı zincir, M11 dağılımı, %100 Geo yasağı, M06 ve kritik modül pertürbasyonları. |
 | R2 | Hassasiyet, hız, bellek ve kapanış sınırları, iki yaş hattı, altı fizik görünümü, tekrarlı BRK ve sarılmasız dönüş. |
 | R3 | Manifest ve veri ayrıklığı, doğru harita erişim etiketi, ortak VCU ve karşılaştırma bütçeleri. |
 | R4 | Sekiz müdahalenin ayrı izolasyonu, bağımlı yeniden hesaplama, hareketli ve pasiflik alt sınırı. |
-| R5 | Gerçek değeri bilinen sentetik testlerin tamamı, pilot ρ̂ ve λ̂, ortak rastgelelik, varyans hesabı, erken durdurma, 6–8 saat fizibilitesi. |
+| R5 | Sentetik testler, pilot ρ̂ ve λ̂, ortak rastgelelik, varyans hesabı, erken durdurma denetimi ve 6–8 saat hedefinin dürüst fizibilitesi. 462 sürüşün süresini ayrıca göster. Takvim baskısıyla kapsam daraltma yok. |
 | R6 | Aktörlü beş kontrolün tekrarında 5/5. Temas, ışık, şerit, dur-kalk, eş-poz piksel örtüsü ve negatif kontroller. |
-| R7 | Değişmez taban, 61 satır, soy ağacı, izlenebilirlik, iki dal eşlemesi, 4–8 vaka, CSV/JSONL, altı alanlı ham JSON, ön/BEV PNG ve yerel MP4. |
+| R7 | Değişmez taban, arşivde 61 satır, soy ağacı, tek main üzerindeki sync_pack/ izlenebilirliği, 4–8 vaka, CSV/JSONL, altı alanlı ham JSON, ön/BEV PNG ve yerel MP4. |
 
 R-01…R-12 üzerinde açık P0=0, P1=0, bağlayıcı itiraz yok ve aynı commit için her rol ve kapıda dört bağımsız, kanıtlı PASS oyu gerekir. Hazırlık etiketi ayrı bir sonraki adımdır. Bu kurulumda veya otomatik olarak basılmaz. Yeni tur ancak manuel kararla açılır.
 
@@ -441,13 +453,15 @@ R-01…R-12 üzerinde açık P0=0, P1=0, bağlayıcı itiraz yok ve aynı commit
 
 | Kimlik | Gözlem ve bağımsız sınama | Kapanış için gereken |
 |---|---|---|
-| A01 · R-01/05/07 | Hedef bant yalnız son dört karede. Aynı nominal hedefte ham M11 yol uzunluğunu, M14-B hız isteğini, M15 ve gerçek hızı hizala. | 250–300 ardışık adım, `v_ref` ve `v_actual`, bant süresi ve kesintisiz en uzun 20–50 km/sa kesiti, dönüş, şerit, fren, M15 reddi ve temas. Tepe tek başına yeterli olamaz. |
+| A01 · R-01/05/07 | 100 adımda hedef 50 km/sa, ölçülen tepe 21,66 km/sa. 20 km/sa üstü 4 kare, 50 ve üzeri 0. | 250–300 adımda hedef, M11 yolu, M14-B isteği, M15 ve gerçek hız. Ön kayıtlı seyir hatası, süre, en uzun kesintisiz kesit, dönüş, şerit, fren, ret ve temas. |
 | A02 · R-07 | İki dönüş karesinde `brake=1,0`. Yazarın gönderdiği arayüz ile bir sonraki tick'in gerçek pedallarını ayır. | Birinci ve ikinci kesmede aynı karede 0,95, bırakmada istemsiz 1,0 yok, takip eden 20 örneğin tamamında hız, ivme, jerk ve aşım. Kesme gecikirse ret. |
 | A03 · R-02–06/10 | Beş seçimin beşi Flow. Boş sahnede M26, BEV, M03, M06, M24, DiT tekil etkisi eşik altında. | Dinamik araç, kırmızı ışık ve örtülü yaya ile eş karede tekil müdahale. Değişen girdi, maske, logit, ilk seçim, son seçim, istenen ve gerçekleşen eylem, olumsuz örnek ve maruziyet n. Kaynak kotası yasak. |
 | A04 · R-04/05/08 | Birleşik plan P95 2.050 ms. Görüntü zamanı, hesap bitişi, teslim ve kullanım arasında biriken yaşı ayır. | Sistem-1 Flow/DiT için P95 hedef bandı 300–500 ms veya altı. 300 ve 500 ms üstü oranları ayrı. Sistem-2 M03 yaşını, TTFT ve tam çıkarımı ayrıca ver. Kaynak başına STALE_DROP sayısı, paydası ve bağımsız saat kanıtı. |
 | A05 · R-07/11 | `Reference.command` içinde rb1 özel PID'dir. | Gerçek harita destekli CARLA BehaviorAgent bağlantısı, ayrıcalık etiketi, RB-2 ile aynı VCU, aynı acil kesme ve olay hakemi. Harita erişimi öteki kollara taşmayacak. |
 | A06 · R-08/12 | Kısa kesit kilidi tamamlanmış çıktıyı yeniden tanıyor. | Küçük, orta, büyük ve maraton katmanlarında gerçek devam/kesinti kanıtı, dünya ve bellek sıfırlama, çift sayım yok, tepe ve MiB/dk eğimi, temiz kapanış. |
-| A07 · R-11/12 | 42×11 sıcak tahmin 65,44 saat. | Kalıcı işçi, asimetrik PPI++/CRN/GST, önceden seçili kesitler, ortak rastgelelik, pozitif örnekleme desteği, pilot ve belirsizlikle 6–8 saat. 6 saat hedefi için yaklaşık 10,91×, 8 saat için 8,18× toplam hız veya iş azaltma gerek. |
+| A07 · R-11/12 | 42 × 11 için 65,44 saat sıcak karşılaştırma tahmini. | Önce aynı 462 sürüşte sensör, üretici ve kurulum sürelerini iyileştir. 6–8 saat verimlilik hedefi. PPI++/CRN/GST otomatik tasarruf sağlamaz. Kapsamı süreye göre kesme. |
+
+**Sonraki teknik ihbarlar · yalnız B bölümünde değerlendir.** İlk yedi başlık alt sınırdır. N-01 için kayıtlı 7607. kareye sabit engel eklenince 2,3–3,7 m aralığında takip istisnasını ve M15 öncesi komut kaybını incele. N-02 için teslim sınırı 24 adım ile kullanım sınırı 48 adımın altını ayrı sına. N-03 için hem scripts/run_antigravity.py içindeki tek rota ve 100 adım sınırını hem scripts/continuous_smoke.py içindeki ilk olay filtresini ve aktör kurulumunu izle. Bunları D-005/007/010/013 ile ilişkilendir. Sayıları bağımsız kusurlar gibi toplama. Kökten `source scripts/env` sonrası `CUDA_VISIBLE_DEVICES='' "$PY" scripts/review_evidence.py` arşiv varsa yazıcısız CPU tekrarıdır. Süre hesabı için reports/pre_antigravity/KARSILASTIRMA_SURESI.md içindeki yöntemleri de ayrı sınayabilirsin.
 
 Bir sorunun kapatılması diğerini otomatik kapatmaz. Örneğin yeni planlar daha sık geldiyse M11 seçim payları farklı bir payda kazanır. Hız yükselince maske yaşı ve fren mesafesi değişir. A01, A03 ve A04 sonuçları aynı kaynak nesilleriyle birlikte okunur. Fizik, kaynak veya güvenlikte gerileme varsa hız kazanımını terfi sayma.
 
