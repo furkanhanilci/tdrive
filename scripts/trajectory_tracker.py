@@ -15,6 +15,9 @@ from mapfree import Corridor
 from vcu import plan_request,project_path
 from vision import Tracker,radar_points,to_world,to_body
 
+# No admissible M11 path: hold steering and brake gently. This can only stop the car.
+STOP_BRAKE=.45
+
 
 class Follow:
     def __init__(self):
@@ -25,6 +28,7 @@ class Follow:
         self.lat=Lateral()
         self.lon=Longitudinal()
         self.delta=0.
+        self.braking=False
 
     def decide(self,folder):
         m=json.loads((folder/'input.json').read_bytes())
@@ -57,11 +61,33 @@ class Follow:
         if red is not None and red<gap:gap,lead=red,0.
         result=dict(frame=f,gate_start=t,speed=v,ax=acc,plan_frame=d['frame'],age_ms=age*50,
                     signal=color,reference=d['reference'],emergency=False)
-        if gap<max(.8,.25*v+(v*v-lead*lead)/11.+.65) or d['emergency']:
-            self.lon.prev=None
-            return dict(result,emergency=True,cmd=[0.,m['previous_steer'],.95],reference='BRK-'+str(f))
-        if not ok or not 0<=age<48 or not d['attempts'][-1]['accepted']:
-            raise ValueError(('corridor or STALE_DROP',ok,age))
+        limit=max(.8,.25*v+(v*v-lead*lead)/11.+.65)
+        if self.braking and v>.1:
+            # Slowing down shrinks the limit by itself. Release needs a cleared gap.
+            limit+=1.+.25*v
+        reason='threat' if gap<limit else None
+        if reason is None:
+            try:
+                q=self.follow(m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead)
+                self.braking=False
+                return dict(result,**q)
+            except ValueError as exc:
+                reason=str(exc)
+        self.lon.prev=None
+        self.braking=reason in ('threat','predicted overlap')
+        if self.braking:
+            return dict(result,emergency=True,brake_reason=reason,
+                        cmd=[0.,m['previous_steer'],.95],reference='BRK-'+str(f))
+        return dict(result,fallback=reason,cmd=[0.,m['previous_steer'],STOP_BRAKE],reference='MRC-'+str(f))
+
+    def follow(self,m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead):
+        """Track the authorised M11 path. ValueError names why it is not admissible now."""
+        d,origin=plan['decision'],plan['origin']
+        if d['emergency'] or d.get('fallback'):
+            raise ValueError('no_path: '+str(d.get('fallback') or 'emergency plan'))
+        if not ok:raise ValueError('lane_missing')
+        if not 0<=age<48:raise ValueError(f'STALE_DROP plan age {age}')
+        if not d['attempts'][-1]['accepted']:raise ValueError('no_path: rejected')
         p,times=project_path(d['path'],origin,pose,age*.05)
         # Guard the near-time lane envelope again, including late paths.
         if np.max(abs(p[:4,1]-np.interp(p[:4,0],*road.T)))>=1.:
@@ -77,7 +103,7 @@ class Follow:
         if max(self.lon.prev)>3.5*radius or min(self.lon.prev)<-6.5*radius:
             want,clearance=self.lon.track(p,v,acc,gap,lead,radius=float(radius),times=times)
         self.delta=delta
-        return dict(result,vcu=plan_request(v,self.lon.prev,delta,m['target_kmh']/3.6),
+        return dict(vcu=plan_request(v,self.lon.prev,delta,m['target_kmh']/3.6),
                     qp=dict(want=want,ay=ay,clearance=clearance),attempts=d['attempts'])
 
 

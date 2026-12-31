@@ -13,6 +13,10 @@ from continuous_runtime import wait
 from generation import publish
 
 
+class StaleDelivery(RuntimeError):
+    """A finished plan older than the delivery limit. It is archived and never followed."""
+
+
 def submit(root,proc,clips,meta,archive):
     folder=root/str(meta['frame'])
     folder.mkdir()
@@ -43,7 +47,7 @@ def collect(job,frame,out,media,archive):
     evidence['delivery']=dict(age_ticks=age,received_ns=time.monotonic_ns(),packets=packets)
     archive(archive_frame,out,media,folder,src,fid,evidence)
     if not 0<=age<=24:
-        raise RuntimeError(('STALE_DROP delivery',age))
+        raise StaleDelivery(('STALE_DROP delivery',age))
     return dict(decision=decision,origin=src['hist'][-1,:3].tolist(),
                 tracks=evidence['forecast'].get('tracks',[])),packets
 
@@ -87,7 +91,22 @@ def run(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,st
     arm=os.environ.get('ASTRA_ARM','full')
     if arm.startswith('rb'):
         raise ValueError('reference requires synchronous policy')
+    log=dict(stale_drops=[],lost=[],mrc_ticks=0,brk_ticks=0)
+    try:
+        loop(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,started,manifest,archive,out,media,arm,log)
+    except Exception as exc:
+        # The runner itself failed. Brake to rest through M15, keep the original cause.
+        try:
+            publish(out/'halt.json',dict(cause=repr(exc),**log,log=writer.halt(repr(exc))))
+        except Exception as second:
+            exc.add_note('halt failed: '+repr(second)) if hasattr(exc,'add_note') else None
+        raise
+
+
+def loop(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,started,manifest,archive,out,media,arm,log):
     pending=None
+    planners={k:p for k,p in proc.items() if k!='follow'}
+    follower={'follow':proc['follow']}
     for n in range(args.ticks):
         tick_start=time.monotonic_ns()
         past=clips[-1]
@@ -97,11 +116,22 @@ def run(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,st
             pending=submit(root,proc,clips,meta,archive)
             wait(proc,pending[1],time.monotonic()+240)
         if pending and all(p.exists() for p in pending[1]):
-            plan,packets=collect(pending,frame,out,media,archive)
+            try:
+                plan,packets=collect(pending,frame,out,media,archive)
+            except StaleDelivery as exc:
+                log['stale_drops'].append(dict(frame=pending[2]['frame'],age_ticks=exc.args[0][1],tick=n))
             pending=None
         if not n:
             warm=time.monotonic_ns()
-        elif not pending:
+            down=[]
+        else:
+            down=[k for k,p in planners.items() if p.poll() is not None]
+        if down:
+            # No new plans can arrive. The current one may only be used until it expires.
+            log['lost']=down
+            if np.linalg.norm(past['hist'][-1,3:5])<.1:
+                raise RuntimeError(('worker exited',*down))
+        elif n and not pending:
             pending=submit(root,proc,clips,meta,archive)
         folder=root/('tick-'+str(n))
         folder.mkdir()
@@ -110,7 +140,7 @@ def run(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,st
         state=dict(hist=past['hist'][-1].tolist(),**{k:past[k] for k in ('frame','a','vy','r')})
         publish(folder/'input.json',dict(meta,state=state,plan=plan,gate_ns=time.monotonic_ns()))
         print(json.dumps(str(folder)),file=proc['follow'].stdin,flush=True)
-        wait(proc,[folder/'follow.json'],time.monotonic()+1)
+        wait(follower,[folder/'follow.json'],time.monotonic()+1)
         d=json.loads((folder/'follow.json').read_bytes())
         try:
             receipt=writer.send(n,d,frame)
@@ -118,6 +148,8 @@ def run(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,st
             publish(out/'write_failure.json',dict(decision=d,elapsed_ms=(time.monotonic_ns()-d['gate_start'])/1e6))
             raise
         tick_end=time.monotonic_ns()
+        log['mrc_ticks']+=receipt['interface']=='MRC'
+        log['brk_ticks']+=receipt['interface']=='BRK'
         snap,next_meta,next_health=observe(receipt['next_frame'])
         clips.append(snap)
         wall=time.monotonic_ns()
@@ -133,9 +165,10 @@ def run(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,st
         if contacts:raise RuntimeError('collision')
         meta,health=next_meta,next_health
     end=time.monotonic_ns()
+    if log['lost']:raise RuntimeError(('worker exited',*log['lost']))
     if pending:
         wait(proc,pending[1],time.monotonic()+30)
     elapsed=(time.monotonic_ns()-started)/1e9
     publish(out/'prefix.json',dict(id=args.case,ticks=args.ticks,wall_s=elapsed,rtf=args.ticks*.05/elapsed,
-                warm_rtf=args.ticks*.05e9/(end-warm),tail_inflight=bool(pending),
+                warm_rtf=args.ticks*.05e9/(end-warm),tail_inflight=bool(pending),**log,
                 scope='async_prefix_without_dynamic_actors'))

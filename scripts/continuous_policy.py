@@ -77,7 +77,8 @@ class Episode:
             # No wait for M03, planners, forecast or QP. Lateral command is held.
             publish(folder/'decision.json',dict(frame=frame,gate_start=checked,emergency=True,
                     cmd=[0.,meta['previous_steer'],.95],reference='BRK-'+str(frame)))
-            publish(folder/'forecast.json',dict(frame=frame,brk=True))
+            # The follower must keep seeing the camera threat while no path exists.
+            publish(folder/'forecast.json',dict(frame=frame,brk=True,tracks=tracks))
             return
         if self.reference:
             if not detected:
@@ -154,7 +155,13 @@ class Episode:
             self.lon.prev=warm
             publish(folder/'abstain.json',dict(frame=frame,events=events,reasons=rejected,
                                                veto=self.agent.world_veto))
-            raise RuntimeError('M11 abstained or invalid state advance')
+            if path is not None:raise RuntimeError('M11 invalid state advance')
+            # Recorded failure, no substitute path. M13 may only stop the vehicle.
+            publish(folder/'decision.json',dict(frame=frame,gate_start=start,checked_ns=checked,emergency=False,
+                    fallback='M11 abstained',cmd=[0.,meta['previous_steer'],.45],reference='MRC-'+str(frame),
+                    attempts=events,rejected=rejected,world_veto=self.agent.world_veto,
+                    gru_steps=self.agent.step,state=state,risk=risk,signal=color,speed=speed,ax=a))
+            return
         self.delta=accepted['delta']
         q=plan_request(speed,self.lon.prev,self.delta,meta['target_kmh']/3.6)
         publish(folder/'decision.json',dict(frame=frame,gate_start=start,checked_ns=checked,
