@@ -234,23 +234,32 @@ Başlangıçta kutu kesişimi, gerçek koridor girişi ve tampon işaret değiş
 - P1 hatalı olay, eşleşmeyen müdahale, kesit kümelenmesi kaybı, belirsizlik veya bütçe hesabı kusuru.
 - P2 keşifsel alt grubun biçimsel rapor sorunu.
 
-##### Bağımsız muadil denetimi · W1–W3, D1–D3, S1–S3
+##### Bağımsız muadil denetimi · CM-01–12, W, D ve S
 
-Bu ek planın ölçümü henüz başlamadı. Salt-okunur denetimde sözleşmeyi ve kanıtı kontrol et. Eğitimi, canlı koşuyu veya aday kurulumunu bu yönergeyle başlatma. Bilinen yedi açığı ve diğer on bir sürüş kolunu bu kıyasla kapatma.
+**Yeni görev sınırı.** Deney tabloları aynı başlangıçtan çıkan bağımsız sürümleri gösterir. Başlık başına yeni sonuçları kendi raporunda ‘aynı girdi’, ‘kontrol tezgâhı’ veya ‘kapalı kısa kesit’ olarak etiketle. İlgili rol için dosya ve komut çıktısı olmadan geçti işareti koyma. Kör aşamada başka elemanın rapor ve commit açıklamalarını açma. Aşağıdaki komutlar yalnız kaynak ve ölçüm verisi okur. İnceleme sırasında dal değiştirme.
 
-1. **Ön kayıt.** `scripts/session_split.py::partition` ile oturum kimliği ve içerik özetlerini kontrol et. Aynı sürüşten farklı kesitler bağımsız tekrar sayılmaz. Sadece 28 eğitim günlüğünde yöntem uyumu, yalnız ayrık 7 günlükte değerlendirme yapılır. 1.920 senaryodan, saklı haritalardan, eski kalibrasyon kümesinden ve raporlanmış test karelerinden veri çekme. `scripts/world_memory.py` içindeki geçmiş bölme döngüsünü yeniden çalıştırma.
-2. **Ucuz uyum sınavı.** Eğitimden sabit sekiz örnek seç. D için dönüşüm ve altı sınıfı, S için seçenek ayrımını ve hatalı JSON reddini, W için ağırlık toplamını ve [18,8] risk sırasını kontrol et. Her hücre ayrı süreçte, tek aktif modelle çalışır. Ağırlık revizyonu, işlemci, ortam, tohum 307, girdi ve etiket özeti doğrulanmadan skor tablosu açma. Sürüm çakışmasında çekirdek ortamı değiştirme. Engeli ve son başarılı adımı yaz.
-3. **Eşlenmiş örnekler.** D ve S için en çok 84 ortak ön kare hedefle. Her doğrulama günlüğünde ayrı olaylardan en çok 12 kare seç. Önce tehlike, örtülme, park/kuyruk, geçiş, kavşak ve açık yol gruplarını belirle. Aynı olaydan ardışık kareyle kotayı doldurma. Kimlikleri, görüntü özetini, geçerli etiket maskelerini ve sınıf desteğini aday yanıtlarından önce kilitle. Bağımsız insan etiketlerini uyuşmazlık çözümüyle sabitle. S için altı alan ve yanlış açık paydası, D için gerçek 2B kutular gereklidir. Etiket yoksa bütün kollarda aynı eksiği bildir. W için izinli doğrulama günlüklerinin uygun sürekli aktör izlerini kullan. Örnek seçiminde sekiz ufuk boyunca görünür kalma şartının doğurduğu yanlılığı ve dışlanan sayıları belirt.
-4. **Tek değişken.** Her tabloda aynı veri, aynı referans ve üç ayrı muadil bulunur. `src/evidence.py::FrameCache` anahtarı model kimliğini içermez. Her D hücresinde yeni önbellek ve aynı yardımcı uzman kullan. S kolunda `src/intent_json.py::parse` ile hataları say, şemayı bozana ücretsiz tekrar verme. W kolunda örnek bankasını, GRU durumunu ve M13'ü sabitle. Aynı girdiyi sırayla işleyip önceki kolun durumunu aktarmak eşli deney sayılmaz.
-5. **Rapor.** W için ADE düşüşü, D için yaya/bisikletli geri çağırma artışı ve S için makro F1 artışı birincildir. Sınıfsız hücreleri ayrı göster. Desteksiz birincil ölçüte sıfır yazma. Cevap vermeyen adayı paydadan çıkarma. W için son konum hatası ve kaçırılmış kritik risk, D için yanlış pozitif/kare, S için tehlikeli yanlış açık ve şema hatası artarsa otomatik geçiş yok. Karşılaştırmayı yalnız ilgili modülün tabanına göre yap. Bağımsız oturum sayısı, ham eşli fark ve oturum kümeli 10.000 tekrarlı aralıkları tohum 307 ile ver. Dokuz karşılaştırma tek ailede Holm düzeltmesine tabidir. Eksik kollar aile boyutunu küçültmez. Bu ölçekte sonuçlar keşifseldir. Nadir güvenlik olayları ve kuyruk üstünlüğü için yeterli güç varsayma.
-6. **Süre ve kaynak.** D ve S için en fazla 2 × 4 × 84 = 672 puanlanan görüntü işlemi planlanır. Sekiz uyum örneğini ve ısınmayı ayrı maliyetlendir. W için üç yöntemin kurulumunu ve dört geçişin örnek sayısını ayrı topla. Toplam süreye veri hazırlığı, etiketleme, transfer, yükleme, temizlik ve kalan ana kampanyayı da ekle. 6–8 saat hedefi doğrulanmış sayılmaz. Pilot tahmini aşarsa sonuç görmeden kapsamı yeniden kayda al veya sığmayan kolu gerekçesiyle açık bırak. 11 ana kolu sessizce kısaltma.
-7. **Karar sınırı.** Sürüşe yazma kapalı. Tam sistem için P95 ≤25 ms, sıcak RTF ≥0,50, OOM=0 ve kart başına kapanış ≤+64 MiB canlı doğrulama gerektirir. Tek başına çevrimdışı çıkarım süresiyle bu kapılara PASS verme. S için M08 uyumu ve birlikte bellek ölçümü ayrı kanıt gerektirir. Gizli ikinci gövde veya eski modelin bellekte kalması kıyası geçersiz kılar. Yeni bir üretici veya sinerji taraması ekleme.
+```bash
+git merge-base 4857ebc exp/cm-05
+git diff --name-only 4857ebc exp/cm-05 -- src scripts tests
+git show exp/cm-05:reports/astra/cm_05.json
+git show exp/cm-07:scripts/cm_ground.py
+git show exp/cm-12:scripts/cm_fixture.py
+```
+
+1. R-12 her dalın tam kimliğini devir kaydıyla, `git show <dal>:<dosya> | sha256sum` özetini beklenen değerle karşılaştırır. Dondurulmuş kök ve manifest korunmalı. `artifacts` anahtarlarını çalışma ağacı dışındaki `Astra-Results/cm-4857ebc/` altında yeniden özetle. Erişilemeyen veriyi eksik işaretle. Geçmişte eksik çalışma ağacı dosyaları testleri düşürdü. Tam içerikle son testi ve dosya bütünlüğünü doğrula.
+2. R-03 ve R-06, `scripts/cm_risk.py`, `scripts/policy_replay.py` ile `src/astra_policy.py` üzerinde aile/indeks permütasyonunu takip eder. `scripts/cm_weight.py` için eşleşme sayısı sıfır ve birden çok tam eşleşme durumlarını ayır. Sabit M26 veto maskesi, GRU başlangıcı, aktörler, hız ve yol hash değerlerini karşılaştır. Sentetik puan farklılığını gerçek müdahale diye yazma.
+3. R-05, R-07 ve R-10, `src/cm_layout.py`, `src/cm_projection.py`, `scripts/continuous_policy.py`, `scripts/run_antigravity.py` ile CM-06 içindeki `src/cm_frenet.py` yollarını inceler. Ham yolları, ilk iki nokta arasındaki işareti, tekil yol sayısını, konum değişimi tepesini, M11 kaynağını ve sıralı M15 onayını takip et. Projeksiyonun yolu ne kadar değiştirdiğini ve dur-kalkta aile kimliğini kontrol et. Ham ret gizlenirse P0.
+4. R-01, R-02 ve R-09, `scripts/cm_detect.py` içinde kanal sırası, BF16 parametreler, kutu ekseni, eşik ve eğitim sayaçlarını kontrol eder. R-04 ve R-08, `scripts/cm_semantic.py`, `scripts/cm_monitor.py`, `scripts/cm_ground.py` içinde görsel token sayısı, gerçek seçenek olasılığı, sahne özeti ve nesil kimliğiyle M06'ya kadar iz sürer. CM-09 için yalnız ilk dosya geçerli. Kimlik karışması, ikinci aktif ağır model veya sahte olasılık P0.
+5. R-07 ve R-11, `scripts/cm_lateral.py` ve `scripts/cm_fixture.py` üzerinde ortak referansla aracın durumunu, kontrol başlangıç zamanını, takip hatası birimini, yazıcı sırasını ve geri okumayı eşleştirir. Kasıtlı farklı hız veya farklı VCU P0. Yalnız tezgâh verisinden toplam sürüş kazancı çıkarılması P1.
+6. Salt-okunur denetimde mevcut kayıtları incele. İlgili dalın kendi temiz laboratuvar ortamında `source scripts/env` ardından `CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider tests` ile başla. R-11 aynı ortak kare ve bağımsız etiket olmadan sıralama yapmaz. R-12 eğitim, kampanya, gizli ikinci model ve otomatik terfi bulunmadığını kontrol eder. Eski 61 satırlık arşiv ve toplam 11 ana kol ayrı tutulur.
+
+**Gelecekteki etiketli kıyas.** Geliştirme günlüklerinden en fazla 7 × 12 ortak ön kare üzerinde, eşli kimlik ve içerik denetiminden sonra değerlendirme yapılabilir. Doğrulama örneklerini ayar için kullanma. Her yanlış, eksik veya ayrıştırılamayan çıktı paydada kalır. Oturum seviyesinde eşlenmiş farkları ve belirsizliği yaz. Yeni eğitim, günlük değişimi veya tüm kampanyayı başlatma yetkisi verilmedi.
 
 Raporu kendi yetkili tur dosyanda aşağıdaki alanlarla tut. Ölçüm yapılmadıysa gözlem yerine `PLANLANDI` veya `KOŞULAMADI` ve gerekçe yaz.
 
 | Modül / kod | Revizyon ve veri özeti | Oturum / örnek / eksik | Ana metrik, taban, Δ, aralık | Güvenlik karşı ölçütü | Sıcak P95 / soğuk yük | Tepe / kalıntı MiB | Kayıt ve karar |
 |---|---|---|---|---|---|---|---|
-| W, D veya S | … | … | … | … | … | … | … |
+| CM, W, D veya S | … | … | … | … | … | … | … |
 
 #### R-12 · Yeniden üretim, kaldığı yerden devam ve tez
 

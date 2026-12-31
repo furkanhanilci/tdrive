@@ -28,14 +28,29 @@ Geliştirme kökü `v4-astra-continuous-runner` dalıdır. Tez dalındaki `sync_
 - Onuncu adımın dört satırı aynı aşamadır. Dört oy birbirinden bağımsız hazırlanır. Tüm oylar kapanmadan içerik açılmaz. Açık P0/P1, bağlayıcı CONTEST, eksik kanıt veya R1–R7'de 4/4 dışı sonuç NO-GO üretir. Karar manuel verilir. Etiket ve kampanya bu paketin görevi değildir.
 - İlk temiz oturum için geliştirme kökünde `cat aethra/EDITH/EDITH_BRIEFING.md aethra/EDITH/EDITH_DENETIM_YONERGESI.md` çalıştır. Komut yalnız metni gösterir. Dosyaları okuyacak kişiye başlangıç SHA'sını ve inceleme iznini ayrıca bildir.
 
-## Sınırlı muadil planı · henüz koşulmadı
+## Ayrı dallarda muadil denetimi · kısa doğrulama
 
-Ana 11 sürüş kolu korunur. Ek kıyas **üç başlıkta üçer muadil** içerir. Her satırın kendi referansı ayrıdır. Aynı anda tek değişken değişir. Altı dış ağırlık ve üç risk kestirim yöntemi, üç ayrı tabloda değerlendirilir.
+Ana sürüş kodu değişmedi. Deneyler aynı `4857ebcb13bf14e59f996682c9a11b759c5a10a6` kökünden ayrıldı. Üçer seçenekli dört CM grubu eski W, D ve S planını tamamlar. S2 ile CM-08 aynı adaydır. W2 ve W3 için izinli oturumlara ve 16 bileşenli artığa uyumlu hazır ağırlık bulunamadı. Yeni eğitim yasak olduğundan bu iki kol **koşulamadı**. Başka veriyle eğitilmiş bir ormanı bunların yerine koyma.
 
-| Sıra | Modül | Karşılaştırma | Öncelikli soru |
-|---|---|---|---|
-| 1 | M26 → M11 | W1 mesafe ağırlığı, W2 rastgele eşikler, W3 yeniden örneklemeli orman | Risk tahmini iyileşince aynı 18 yolun veto ve seçim dağılımı değişiyor mu? |
-| 2 | Ana nesne tespiti | D1 yakın sürüm, D2 küçük gövde, D3 klasik geniş gövde | Yaya ve bisikletli yakalama artışı yanlış alarm pahasına mı geliyor? |
-| 3 | M03 → M06 | S1, S2, S3 tek ön görüntülü semantik kıyas | Tehlikede yanlış açık kararı ve geçersiz yanıt azalıyor mu? |
+18 ayrı dalda yalnız entegrasyon dumanı alındı. Dalları otomatik birleştirme, yeni kampanya, eğitim veya oylama başlatma. Ana 11 kolun sonuçlarına deney kollarını katma. NO-GO ve yedi açık madde korunur. Her satırın `CM.md` dosyasıyla `reports/astra/cm_<son ek>.json` kaydı ilgili daldadır. Örnek olarak CM-05 için `git show exp/cm-05:reports/astra/cm_05.json` kullan. Kimliğin tamamı ve dosya özeti devir kaydındadır. Satırlardaki test sayıları ortak regresyonları tekrar içerir, toplanmaz.
 
-Her brifing değişkenleri ve sabit katalog revizyonlarını, her yönergenin R-11 bölümü eşli ölçümü açıklar. Tam sürüş, dış model kurulumu veya toplu tarama başlatılmaz. Bu güncelleme eski geniş muadil yasağını yalnız bu dokuz hücre için daraltır. 61 satırlık arşiv ve birleşim matrisi açılmaz. Yedi açık ve NO-GO sürer.
+| Kod | Dal | İncelenecek commit | Deney | Kanıt sınırı | Test |
+|---|---|---|---|---|---:|
+| CM-01 | `exp/cm-01` | `a76dba3cb4a1` | Ortalama | 3307 · komut eşit | 119 |
+| CM-02 | `exp/cm-02` | `c18d74d51324` | Maksimum | 3307 · komut eşit | 119 |
+| CM-03 | `exp/cm-03` | `11c1a5c1f584` | Ortalama + σ | 3307 · komut eşit | 119 |
+| CM-04 | `exp/cm-04` | `e58e927f3fb3` | Flow | 18 yol, izdüşümlü 60/60 · P95 14.79 ms · sıcak 0.547 · tepe 12.12 km/sa | 119 |
+| CM-05 | `exp/cm-05` | `64f8d97ce812` | DiT | 18 yol, izdüşümlü 60/60 · P95 15.37 ms · sıcak 0.524 · tepe 10.39 km/sa · ham 0/60 | 119 |
+| CM-06 | `exp/cm-06` | `5447f2514fed` | Frenet beşinci derece | 18 yol, izdüşümlü 60/60 · P95 16.41 ms · sıcak 0.519 · tepe 16.64 km/sa | 119 |
+| CM-07 | `exp/cm-07` | `bd1b8438deb5` | 3B semantik | 3 görüntü · kart 0 tepe 8292.50 MiB | 118 |
+| CM-08 | `exp/cm-08` | `9b775ffe3594` | 2,2B semantik · S2 | 3 görüntü · kart 0 tepe 5646.50 MiB | 119 |
+| CM-09 | `exp/cm-09` | `7305a85c9dcd` | Kural etiketi | 3307 · olasılık yok | 118 |
+| CM-10 | `exp/cm-10` | `dfaaf4e3e80c` | Ön bakış | Tezgâh 100/100 · RMS 0.0665 m | 118 |
+| CM-11 | `exp/cm-11` | `8ff23f1b67aa` | Ön aks takibi | Tezgâh 100/100 · RMS 0.0412 m | 118 |
+| CM-12 | `exp/cm-12` | `e98efa943a94` | LQR | Tezgâh 100/100 · RMS 0.0239 m | 118 |
+| W1 | `exp/cm-w1` | `8bb369b5cebb` | Ters mesafe | 3307 · komut eşit | 118 |
+| D1 | `exp/cm-d1` | `baf4923f81c8` | Algı 1 | 3 görüntü · kart 0 tepe 1088.50 MiB | 118 |
+| D2 | `exp/cm-d2` | `51b878f49d45` | Algı 2 | 3 görüntü · kart 0 tepe 1052.50 MiB | 118 |
+| D3 | `exp/cm-d3` | `eaad96780324` | Algı 3 | 3 görüntü · kart 0 tepe 1252.50 MiB | 118 |
+| S1 | `exp/cm-s1` | `dfc3682ccf60` | 2B semantik | 3 görüntü · kart 0 tepe 5186.50 MiB | 118 |
+| S3 | `exp/cm-s3` | `927bf89ce477` | E2B semantik | 3 görüntü · kart 0 tepe 11508.50 MiB | 118 |

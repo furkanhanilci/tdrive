@@ -255,25 +255,44 @@ BUÜ FBE YL Tezi · 3 Ocak 2027. CARLA 0.9.15, Lincoln MKZ 2020, 50 ms fizik ad�
 
 Tüm kollarda aynı Ackermann VCU kazançları, aynı araç, aynı acil fren ve altı ölçüm görünümü. Referansın ham pedalı doğrudan yazamaz. Karşılaştırmayı rota, uyaran ve rastgele akış kimlikleriyle eşleştir. Uygun olmayan olayı, önleyici başarıyı ve altyapı kesintisini ayrı tut.
 
-### Tez için sınırlı muadil kıyası · 3 × 3
+### Ayrı dallarda muadil denetimi · kısa doğrulama
 
-**Planlandı, koşulmadı.** Üç modülün her birinde mevcut uygulamaya karşı üç alternatif ölçülecek. Altı yayımlanmış ağırlık ile üç öğrenilmiş risk kestirim yöntemi var. Her modülde bir referans ve üç tekil değişim, toplam 12 ölçüm hücresi. Adayları birbirleriyle birleştirme. Ana 11 sürüş kolu ve yedi açık madde korunur. Sonuçlar modül düzeyinde raporlanır. Bu plan sürüş kodunu değiştirme, denetim başlatma veya modeli otomatik terfi ettirme yetkisi vermez.
+Ana sürüş kodu değişmedi. Deneyler aynı `4857ebcb13bf14e59f996682c9a11b759c5a10a6` kökünden ayrıldı. Üçer seçenekli dört CM grubu eski W, D ve S planını tamamlar. S2 ile CM-08 aynı adaydır. W2 ve W3 için izinli oturumlara ve 16 bileşenli artığa uyumlu hazır ağırlık bulunamadı. Yeni eğitim yasak olduğundan bu iki kol **koşulamadı**. Başka veriyle eğitilmiş bir ormanı bunların yerine koyma.
 
-**Öncelik sırası.** Önce M26 için hazır sayısal örnekleri kullan. M11 kararındaki değişimi izleyerek planlama savını doğrudan sına. Sonra ana algılayıcıyı aynı ön görüntüde karşılaştır. En son M03 için altı alanlı semantik sınavı yap. Yeni uçtan uca üretici, farklı kamera dizilimi, ek algılayıcı gövdesi veya eğitim gerektiren M08 bağlam dönüşümü bu dar kapsamı aşar. Autoware, eski 15'li taramanın tümü ve 16'lı sinerji matrisi açılmaz. `reports/pre_antigravity/checks/branch_map.csv` dosyasındaki 61 tarihsel satır ile bellek hesapları arşivdir. Yeni seçim listesi aşağıdadır.
+18 ayrı dalda yalnız entegrasyon dumanı alındı. Dalları otomatik birleştirme, yeni kampanya, eğitim veya oylama başlatma. Ana 11 kolun sonuçlarına deney kollarını katma. NO-GO ve yedi açık madde korunur. Her satırın `CM.md` dosyasıyla `reports/astra/cm_<son ek>.json` kaydı ilgili daldadır. Örnek olarak CM-05 için `git show exp/cm-05:reports/astra/cm_05.json` kullan. Kimliğin tamamı ve dosya özeti devir kaydındadır. Satırlardaki test sayıları ortak regresyonları tekrar içerir, toplanmaz.
+
+| Kod | Dal | İncelenecek commit | Deney | Kanıt sınırı | Test |
+|---|---|---|---|---|---:|
+| CM-01 | `exp/cm-01` | `a76dba3cb4a1` | Ortalama | 3307 · komut eşit | 119 |
+| CM-02 | `exp/cm-02` | `c18d74d51324` | Maksimum | 3307 · komut eşit | 119 |
+| CM-03 | `exp/cm-03` | `11c1a5c1f584` | Ortalama + σ | 3307 · komut eşit | 119 |
+| CM-04 | `exp/cm-04` | `e58e927f3fb3` | Flow | 18 yol, izdüşümlü 60/60 · P95 14.79 ms · sıcak 0.547 · tepe 12.12 km/sa | 119 |
+| CM-05 | `exp/cm-05` | `64f8d97ce812` | DiT | 18 yol, izdüşümlü 60/60 · P95 15.37 ms · sıcak 0.524 · tepe 10.39 km/sa · ham 0/60 | 119 |
+| CM-06 | `exp/cm-06` | `5447f2514fed` | Frenet beşinci derece | 18 yol, izdüşümlü 60/60 · P95 16.41 ms · sıcak 0.519 · tepe 16.64 km/sa | 119 |
+| CM-07 | `exp/cm-07` | `bd1b8438deb5` | 3B semantik | 3 görüntü · kart 0 tepe 8292.50 MiB | 118 |
+| CM-08 | `exp/cm-08` | `9b775ffe3594` | 2,2B semantik · S2 | 3 görüntü · kart 0 tepe 5646.50 MiB | 119 |
+| CM-09 | `exp/cm-09` | `7305a85c9dcd` | Kural etiketi | 3307 · olasılık yok | 118 |
+| CM-10 | `exp/cm-10` | `dfaaf4e3e80c` | Ön bakış | Tezgâh 100/100 · RMS 0.0665 m | 118 |
+| CM-11 | `exp/cm-11` | `8ff23f1b67aa` | Ön aks takibi | Tezgâh 100/100 · RMS 0.0412 m | 118 |
+| CM-12 | `exp/cm-12` | `e98efa943a94` | LQR | Tezgâh 100/100 · RMS 0.0239 m | 118 |
+| W1 | `exp/cm-w1` | `8bb369b5cebb` | Ters mesafe | 3307 · komut eşit | 118 |
+| D1 | `exp/cm-d1` | `baf4923f81c8` | Algı 1 | 3 görüntü · kart 0 tepe 1088.50 MiB | 118 |
+| D2 | `exp/cm-d2` | `51b878f49d45` | Algı 2 | 3 görüntü · kart 0 tepe 1052.50 MiB | 118 |
+| D3 | `exp/cm-d3` | `eaad96780324` | Algı 3 | 3 görüntü · kart 0 tepe 1252.50 MiB | 118 |
+| S1 | `exp/cm-s1` | `dfc3682ccf60` | 2B semantik | 3 görüntü · kart 0 tepe 5186.50 MiB | 118 |
+| S3 | `exp/cm-s3` | `927bf89ce477` | E2B semantik | 3 görüntü · kart 0 tepe 11508.50 MiB | 118 |
+
+#### Ne ölçüldü ve nerede durulmalı?
+
+- **CM-01–03 · R-03, R-06, R-10.** Her aktör ve aday için 32 komşunun her birinde sekiz zamanda örtüşme oranı alınır. Ortalama, maksimum ve μ + σ (β=1, nüfus sapması) ile en kötü %10 ortalamasını aynı örneklerde hesapla. 3 tam ve dördüncüden 0,2 örnek gerekir. Aktörler arası en yüksek maliyet kullanılır. Özellik 2 için ortak 1,5 ölçeği var. M26 veto maskesi değişmez. Özgün seçiciyi ayrı tut. Bu deney aynı öğrenilmiş politikaya farklı çıkarım girdisi verir, eğitim hedefini sınamaz. Üç aktörlü durağan kayıtta 18 yolun maliyeti eşitti. Yapay kesişmede en büyük mutlak skor farkları sırasıyla 0,089844 / 0,046875 / 0,040055. Aynı minimumu paylaşan yolların sırası karar üstünlüğü sayılmaz.
+- **CM-04–06 · R-05, R-06, R-07, R-08.** Tek kaynak ve aynı seçiciyle M26, BEV, M11, artık, veto ve M15 zincirini kontrol et. 6 adaylık doğal sayı ve 18 adaylık eşit sayı ayrı tablolardır. Ham CM-05 başlangıcında altı yolun tümü geri adım attı. En kötü boyuna adım −1,183 m. Ret kaydı korunur. `CM_PROJECT=1` ileri artımların negatif olmamasını en küçük karelerle sağlar, duruşta yanal konumu korur ve yönü tekrar hesaplar. Kendi başına bir müdahaledir. Üç dalın 18 aday deneyinde açık tutuldu. 60 adımda en büyük yol noktası kayması Flow için 0,053 m, DiT için 1,171 m, polinom için 0,00014 m oldu. Sonuncuda duruşta üç sıfır hızlı çözüm çakıştığından 18 yuvanın ilk üç anahtar karede 16, son karede 18 farklı yolu vardı. Aynı bütçe aynı çeşitlilik anlamına gelmez. Ham DiT başarısı diye yazma. 12 karelik denemeler tamamen durgundu. 60 karede yalnız hareket başlangıcı gözlendi. Sabit kesitteki tepe hızı, dinamik güvenliği ve 250–300 adım seyir hedefini kanıtlamaz. Tamamlanma dosyasındaki NO_GO soğuk süre hesabını da koru. Ortak yükleyicideki sözcük ayrıştırma ve video/görüntü sınıf uyarılarını incele.
+- **CM-07–09 · R-02, R-04, R-05, R-08.** 3307, 3194 ve 3889 görüntülerinde CM-07, CM-08, S1 ve S3 altı alan üretti. CM-08 için tek örneğin yassı veya parçalı görsel token sayısı birebir eşlenir. S3 doğrudan dikkat yoluyla çalıştı. 3307 üzerinde aynı örtü ve beş ufuk ile M06 tabanı CONFLICT/1,000, CM-07 VERIFIED/0,228, diğer üçü CONFLICT/1,000. Yanlış güven azalması ihtimalini bağımsız incele. CM-09 yalnız 3307 için hizalı iz, radar ve ön kamera kullandı. Bu farklı girdili deterministik referans ana hatta bağlanamaz, ondan M06 olasılığı türetilmez. İlk alan seçim süresini ilk token süresi gibi sunma. M08 gövde değişimi yapılmadı.
+- **CM-10–12 · R-07, R-09, R-11.** Yanal denetim yuvası M14 düzeyindedir. M15 tek yazıcıdır. Aynı sinüs izi, 40 km/sa hedef, aynı boyuna denetim ve Ackermann geri okumasıyla her kolda 100 komut izlendi. Referans RMS 0,0716 m. İlk CM-12 koşusunda çözücü içe aktarımı yetki süresini tüketti. Hazır sinyalinden önceye alındı ve dört koşu tekrarlandı. Süre sınırı uzatılmadı. Algı ve dinamik fren bu tezgâhta sınanmaz.
+- **W1, D1–D3, S1–S3 · R-01–06 ve R-11.** W1'de durağan örnekte risk farkı sıfır. D kollarında üç aynı görüntü için özgün piksel koordinatlarındaki kutular saklandı. D3 yalnız dört sabit normalizasyon eğitim sayacını dışarıda bıraktı. Bunlar bağımsız etiket veya gerçek güzergâh başarısı sağlamaz. D ve S için tepe bellek kart genelindeki örneklenmiş değerdir. Ayrılmış ve kullanılan tensörler dal kaydında ayrıca yer alır.
 
 #### W · M26 → M11 karar etkisi · R-03, R-05, R-06, R-10
 
-`scripts/world_memory.py::examples` her örnekte [x,y,vx,vy,kırılgan aktör bayrağı,ego hızı,ego x₂,ego y₂] ile sekiz yarım saniyelik (Δx,Δy) artık üretir. Eksenler ileri ve sağ, konum metre, hız m/s. `src/future_world.py::Response` ölçekli sekiz boyutlu sorgu için eşit ağırlıklı 32 yakın iz kullanır. Değişecek tek parça bu izlerin koşullu ağırlığıdır. İzinli eğitim örnekleri üzerinde üç muadil kurulur. Hedef her örneğin 16 bileşenli artığıdır. Yeni bir sürüş kuralı eklenmez.
-
-| Kod | Aynı bankadan hesaplama | Neyin etkisini ayırır? |
-|---|---|---|
-| W1 | Aynı 32 komşuya ters mesafe ağırlığı ver. Tam eşleşme varsa kütleyi yalnız o eşleşmeler arasında eşit böl. | Uzak komşular veto sınırını kaydırıyor mu? Yeniden eğitim gerekmez. |
-| W2 | Çok çıktılı, rastgele bölünmeli ağaç topluluğu. Her düğümde rastgele eşik adayları, tüm eğitim kümesi, yeniden örnekleme yok. | Doğrusal mesafeye sığmayan aktör ve manevra etkileşimlerini yakalıyor mu? |
-| W3 | Çok çıktılı rastgele orman. Yerine koyarak örneklenmiş eğitim kümeleri ve en iyi eşik bölünmesi. | Aynı kapasitede daha seçici bölünme, nadir kesişmeleri daha iyi ayırıyor mu? |
-
-W2 ve W3 için başlangıç tasarımı 64 ağaç, derinlik en çok 12, yaprak başına en az 32 örnek, bölünme başına 4 özellik, tohum 307. [Koşullu orman dağılımı](https://jmlr.org/papers/v7/meinshausen06a.html) fikrini sekiz adımlı bütün izlere uyarla. Her ağaçta sorguyla aynı yaprağa düşen eğitim izlerine toplam bir birim ağırlık dağıt. Ağaçlar üzerinde ortalama al. İki yöntemde de yaprak üyeliğini aynı 28 eğitim günlüğü üzerinden hesapla. En yüksek ağırlıklı 32 izi seç, eşitlikte sabit örnek kimliği kullan ve yeniden normalize et. Atılan kütleyi raporla. İzleri tek bir ortalama yola indirip çarpışma riskini ikili hale getirme.
-
-Referans ve W1–W3 için kazanç, nominal hareket, çarpışma zarfı ve aktörler arası maksimum sabit kalır. `reports/astra/world_fit.json` tarihsel olarak 89.823 eğitim ve 18.527 doğrulama örneği, kazanç 0,5 ve ADE 0,742 m bildirir. Bu yeni muadil sonucu değildir. Eski betik ayrıca kalibrasyon kümesi okur ve dosyaların üzerine yazar. Bu betiğin `main` işlevini çalıştırma. Mevcut kazancı sabit tut, yeni öğrenmeyi 28 günlük eğitimle sınırla ve çıktıları ayrı sakla.
+`scripts/world_memory.py::examples` her örnekte [x,y,vx,vy,kırılgan aktör bayrağı,ego hızı,ego x₂,ego y₂] ile sekiz yarım saniyelik (Δx,Δy) artık üretir. Eksenler ileri ve sağ, konum metre, hız m/s. `src/future_world.py::Response` ölçekli sekiz boyutlu sorgu için eşit ağırlıklı 32 yakın iz kullanır. W1 aynı 32 komşuya ters mesafe ağırlığı verir. Tam eşleşme varsa yalnız eşleşen örnekler eşit pay alır. W2 rastgele bölünmeli ağaç ve W3 yeniden örneklemeli orman aynı hedef için eğitilmiş kontrol noktası gerektirir. Bu ikisi için hazır varlık bulunmadı. Eski eğitim betiğini çalıştırma, kazancı 0,5 değerinde koru.
 
 **İki ayrı sınav.** Kayıtlı ego hareketi ile koşullu tahmin sınavında birincil ölçüt aktör başına sekiz zamanın ortalama konum hatası (ADE, düşük iyi). Son konum hatası, p95 hata ve aktör sınıfı eşlik eder. Kayıttaki gerçekleşmiş ego konumu yalnız bu çevrimdışı tanımın parçasıdır. Karar tekrarında gelecek gerçek ego pozu yasak. Her adayın kendi dördüncü noktası kullanılır. Eşlenmiş 6 Flow + 6 DiT + 6 Geo yolu, aynı izler ve sabit GRU başlangıcı gerekir. Bu kayıtlar yoksa karar etkisi ölçülemedi yaz. Seçilmemiş karşı-olgusal yolda gerçek çarpışma olmuş gibi etiket üretme.
 
@@ -302,7 +321,7 @@ Birincil ölçüt olay sınıflarının makro F1 değeridir. Altı alanın tam d
 | S2 | [2504.05299](https://arxiv.org/abs/2504.05299) | `be92141c8d0ceb98596a923c308ac2bbb4a7c466` | 4285.40 | 2,2B talimat sürümü. Tek ön karede doğruluk ve TTFT dengesini ölç. |
 | S3 | [2607.02770](https://arxiv.org/abs/2607.02770) | `4adf15748de9e1a0097b6274cee9c15836c41c37` | 9771.69 | E2B talimat sürümü. Etkin parametre sayısıyla bellek hesabı yapma. Gömme tabloları dahil. |
 
-Kodlar sabittir. Sayılar katalogdaki parametre sayısı × 2 / 2²⁰ hesabıdır. Bunlar tepe VRAM tahmini yerine kullanılamaz. Revizyonlar 31 Aralık 2026 tarihinde doğrulanan açık katalog üst verisidir. Ağırlık indirme, yerel çalışma ve donanım uyumu henüz doğrulanmadı. Kimlik kontrolü için devir kaydında yayımlayıcı/depo dizgesinin büyük-küçük harfe duyarlı UTF-8 SHA-256 değeri bulunur. Dosya özetleri edinme sırasında ayrıca kaydedilir. Önce lisans, sabit sürüm, işlemci uyumu ve ağırlık anahtarları kontrol edilir. Erişilemeyen adayı başkasıyla değiştirme. Kodu ve somut engeli raporla.
+Tablodaki iki baytlık hesap yalnız parametre muhasebesidir. Ölçülen bellek değerleri yukarıda ve ilgili deney dalının JSON kaydında bulunur. Her denemede tek model yüklüydü. Ayrı denemelerde ölçülen tepeleri eşzamanlı yük kanıtı sayma.
 
 #### İkinci aşamaya geçiş önerisi
 

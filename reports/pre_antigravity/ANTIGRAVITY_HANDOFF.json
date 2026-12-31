@@ -1,5 +1,5 @@
 {
-  "version": "manual_folder_handoff_v2",
+  "version": "manual_folder_handoff_v3",
   "date": "2026-12-31",
   "decision": "NO_GO",
   "allow_bulk": false,
@@ -13,9 +13,9 @@
   "scopes": {
     "v1_pre_antigravity": "design history",
     "v2_pre_antigravity_frozen": "definition lock only, 480 sensor inspections, no completed dynamic runs",
-    "v2b_astra_live_alternatives": "61 rows retained for future journal work, no external models run",
+    "v2b_astra_live_alternatives": "Original 61 rows archived. Separate limited smoke branches tracked below.",
     "v3_antigravity_final": "independent blind review not started",
-    "limited_module_comparison": "3 modules x 3 alternatives plus a separate reference per module, offline only, planned"
+    "limited_module_comparison": "CM-01 through CM-12 plus W1, D1-D3, S1 and S3. S2 is CM-08. W2 and W3 blocked."
   },
   "gates": {
     "speed_integrity": "unverified",
@@ -247,15 +247,15 @@
       "auto_tag": false
     },
     "sha256": {
-      "aethra/DUM-E/DUM-E_BRIEFING.md": "fbc61d1b7de65f4d5101c8ee97beadb29e823d2a1ffcc045560e8a275fa70693",
-      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "c6c33281a99d42de69e75f1e07b4040e296aec71b4a2cd7d69ab6bb62858064d",
-      "aethra/EDITH/EDITH_BRIEFING.md": "2a51e9265e507309a51687e8043600205197202582a29295da207b54e0490e63",
-      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "d751aabac81e2d909a0f43dfe31590dfaca03c7fc913e6f32f8e4b5302a8934b",
-      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "3698dac8be915200e9453df800498dfaf4d0aff7ede24c0e84c969acf94f3e32",
-      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "eda5a9f7d28801cff88c69141d7359f1e49d84a648d733d404338e973a16c6b7",
-      "aethra/JARVIS/JARVIS_BRIEFING.md": "918147d143d4f96668a81d02bfed9bbb64d6a7ee6761e047ccbe867f3121bdf2",
-      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "ffdc33b53a3d4da6b8bb0060fd6b811e76b325af800c3fcc5b946d0af0054043",
-      "aethra/README.md": "9cd5090a19dff51cbd54a0d1001bb9565b8d9a8ac8919232e2ba31b40f2575b5",
+      "aethra/DUM-E/DUM-E_BRIEFING.md": "ab9f750582a27d52d78f1c0b9215c267a236ad0a35ee3d161997bb9d23cfe0fb",
+      "aethra/DUM-E/DUM-E_UYGULAMA_YONERGESI.md": "11d4c26992496b0b457af75a5cf0f2fa9413d41dc698648d007cc153ad007480",
+      "aethra/EDITH/EDITH_BRIEFING.md": "66e1e9e76534d673a1e170ced9143f3522808de7ea37024ef8f98805d66cf342",
+      "aethra/EDITH/EDITH_DENETIM_YONERGESI.md": "0182b053f292dfe29f6f311d40333ea29d97725848f05bef7757223654c0d402",
+      "aethra/FRIDAY/FRIDAY_BRIEFING.md": "63b2c02be821ca164fe529b5d6a2f893879bf417d2085360a5f56ba46e5492b7",
+      "aethra/FRIDAY/FRIDAY_DENETIM_YONERGESI.md": "433f9987cb7032c5b795952e104853c1e148b3685ee27a55f932656cfe2c9fcd",
+      "aethra/JARVIS/JARVIS_BRIEFING.md": "dc5f7f9dc023e8cb3c70e94b142be2376ee8fadb0b0bb61429084fbb8094f520",
+      "aethra/JARVIS/JARVIS_DENETIM_YONERGESI.md": "bcc8d288fc86542699497874e8884156a040eafae9fddb0a3656515ff52b7365",
+      "aethra/README.md": "35f97884c12340e3e6110c1d70f0312c1414e92e144ce752664fe17b5fbf9397",
       "sync_pack/traceability_matrix.csv": "8b6a1dd379dbd783941d325c15256d3a9e922e7276d358d50c4ae32f12b7ab4c"
     }
   },
@@ -309,63 +309,12 @@
     "Three unrelated system zombies at prior inspection. Recheck ownership."
   ],
   "benchmark_plan": {
-    "state": "planned_only",
-    "started": false,
-    "offline_only": true,
+    "state": "partial_integration_no_quality_ranking",
+    "started": true,
+    "offline_only": false,
     "main_arms": 11,
     "full_factorial": false,
     "automatic_promotion": false,
-    "families": [
-      {
-        "module": "M26",
-        "baseline": "uniform 32 neighbors",
-        "candidates": {
-          "W1": "inverse distance, K=32",
-          "W2": "random split leaf distribution",
-          "W3": "bootstrap optimal split leaf distribution"
-        },
-        "primary": "ADE_m",
-        "direction": "lower",
-        "fixed_gain": 0.5,
-        "forest": {
-          "trees": 64,
-          "max_depth": 12,
-          "min_samples_leaf": 32,
-          "max_features": 4
-        },
-        "trace": [
-          "feature_2_first4",
-          "veto_all8",
-          "M11_initial",
-          "M11_final"
-        ]
-      },
-      {
-        "module": "DET",
-        "baseline": "current main detector",
-        "candidates": [
-          "D1",
-          "D2",
-          "D3"
-        ],
-        "primary": "pedestrian_cyclist_recall",
-        "direction": "higher",
-        "score_threshold": 0.3,
-        "iou": 0.5
-      },
-      {
-        "module": "M03",
-        "baseline": "current front semantic head",
-        "candidates": [
-          "S1",
-          "S2",
-          "S3"
-        ],
-        "primary": "event_macro_f1",
-        "direction": "higher",
-        "m08_swap": false
-      }
-    ],
     "catalog": [
       {
         "id": "D1",
@@ -416,24 +365,354 @@
         "two_byte_mib": 9771.69
       }
     ],
-    "revision_note": "Public metadata only. Hash input is UTF-8 publisher/repository, case sensitive, no newline. Check downloaded file hashes separately.",
+    "revision_note": "Pinned checkpoints in branch evidence. Catalog values are parameter-only estimates in MiB.",
     "design": {
       "seed": 307,
-      "train_logs": 28,
-      "validation_logs": 7,
-      "max_front_frames_per_log": 12,
-      "max_scored_front_frames_per_arm": 84,
-      "bootstrap_cluster": "drive_session",
-      "bootstrap_draws": 10000,
-      "holm_family": 9,
-      "inference": "exploratory",
-      "writes_to_vehicle": false,
+      "full_campaign_started": false,
+      "validation_frame_limit_for_future_offline_review": 84,
+      "inference": "integration smoke only",
       "archive_rows_unchanged": 61
     },
     "followup_proposal": {
       "max_shortlisted_per_family": 1,
       "authorized": false,
       "requires_shared_context_compatibility": true
-    }
+    },
+    "training": false,
+    "manual_review_started": false,
+    "root_commit": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+    "branches": [
+      {
+        "id": "CM-01",
+        "branch": "exp/cm-01",
+        "commit": "a76dba3cb4a108425f2c90e4b95c0935032430a0",
+        "file": "reports/astra/cm_01.json",
+        "sha256": "830d250e934e99931c8c0f615dfdda4584a0f124196d1f9dd958f335daa6ccc7",
+        "tests": 119,
+        "limits": "Risk measure mean. Each of 32 neighbor trajectories supplies one occupancy duration over 8 knots. Reduce per actor, then take the maximum over actors. Fractional CVaR90 uses 3.2 worst samples. In the paired replay only, all compared measures use a common 1.5 denominator for feature 2 to accommodate mean plus population standard deviation. The full M26 veto remains fixed. The original replay is a separate control. This tests inference sensitivity with the same frozen selector. It cannot estimate a retrained policy. At rest all 18 costs tied. The synthetic crossing tests separation of costs only. The legacy one-step replay command is not a delivered VCU command.",
+        "automatic_promotion": false,
+        "validation": "single_frame_replay",
+        "frame": 3307
+      },
+      {
+        "id": "CM-02",
+        "branch": "exp/cm-02",
+        "commit": "c18d74d513243b1881aaa9488e56f0aee21d7392",
+        "file": "reports/astra/cm_02.json",
+        "sha256": "63fa7a612d71473ae6d32f88e11b988a8120fb848a68d056cca426fa0e27b195",
+        "tests": 119,
+        "limits": "Risk measure max. Each of 32 neighbor trajectories supplies one occupancy duration over 8 knots. Reduce per actor, then take the maximum over actors. Fractional CVaR90 uses 3.2 worst samples. In the paired replay only, all compared measures use a common 1.5 denominator for feature 2 to accommodate mean plus population standard deviation. The full M26 veto remains fixed. The original replay is a separate control. This tests inference sensitivity with the same frozen selector. It cannot estimate a retrained policy. At rest all 18 costs tied. The synthetic crossing tests separation of costs only. The legacy one-step replay command is not a delivered VCU command.",
+        "automatic_promotion": false,
+        "validation": "single_frame_replay",
+        "frame": 3307
+      },
+      {
+        "id": "CM-03",
+        "branch": "exp/cm-03",
+        "commit": "11c1a5c1f584c6a71138c41c1a788e388904e44c",
+        "file": "reports/astra/cm_03.json",
+        "sha256": "1217d8ccbdfba140bd6b50d4a7764adfa88061c11abb19dfd42bad8638af0678",
+        "tests": 119,
+        "limits": "Risk measure mean_plus_std_beta1. Each of 32 neighbor trajectories supplies one occupancy duration over 8 knots. Reduce per actor, then take the maximum over actors. Fractional CVaR90 uses 3.2 worst samples. In the paired replay only, all compared measures use a common 1.5 denominator for feature 2 to accommodate mean plus population standard deviation. The full M26 veto remains fixed. The original replay is a separate control. This tests inference sensitivity with the same frozen selector. It cannot estimate a retrained policy. At rest all 18 costs tied. The synthetic crossing tests separation of costs only. The legacy one-step replay command is not a delivered VCU command.",
+        "automatic_promotion": false,
+        "validation": "single_frame_replay",
+        "frame": 3307
+      },
+      {
+        "id": "CM-04",
+        "branch": "exp/cm-04",
+        "commit": "e58e927f3fb314961b9a4004676ed6942dae4ece",
+        "file": "reports/astra/cm_04.json",
+        "sha256": "a72d2efa5efc9d13ad176841ffbfb7afb80d77813de3df5309a75cc134913610",
+        "tests": 119,
+        "limits": "Run in an isolated lab with the repository simulator environment. M03 retained. Use a fresh external output root for each setting. CM_SIZE selects 6 or 18. CM_PROJECT=1 explicitly fits forward increments before forecasting, never bypasses a veto and is a different intervention from native generation. The 12-tick integration check did not move. Dynamic scenarios, sustained speed, efficacy and comfort remain unverified. Parent stack tokenizer and video/image loader warnings require review.",
+        "automatic_promotion": false,
+        "validation": "short_static_actor_free_prefix",
+        "ticks": 60,
+        "p95_ms": 14.79051785,
+        "warm_rtf": 0.5467724823665806,
+        "peak_kmh": 12.120697479567207,
+        "nvml_mib": [
+          17043.625,
+          19156.75
+        ],
+        "delta_mib": [
+          0.0,
+          0.0
+        ],
+        "native_failed": false
+      },
+      {
+        "id": "CM-05",
+        "branch": "exp/cm-05",
+        "commit": "64f8d97ce812068d06353f17522d4352bbb16457",
+        "file": "reports/astra/cm_05.json",
+        "sha256": "65bd9af11ac71c7e6c1b005ec64c55ce5f5d0021a6777ffc0f673e813603cb82",
+        "tests": 119,
+        "limits": "Run in an isolated lab with the repository simulator environment. M03 retained. Use a fresh external output root for each setting. CM_SIZE selects 6 or 18. CM_PROJECT=1 explicitly fits forward increments before forecasting, never bypasses a veto and is a different intervention from native generation. The 12-tick integration check did not move. Dynamic scenarios, sustained speed, efficacy and comfort remain unverified. Parent stack tokenizer and video/image loader warnings require review. Native mode failed on 6/6 reverse paths at startup. Only the projected variant completed. Keep the failure in every table.",
+        "automatic_promotion": false,
+        "validation": "short_static_actor_free_prefix",
+        "ticks": 60,
+        "p95_ms": 15.373011349999999,
+        "warm_rtf": 0.5239465946175176,
+        "peak_kmh": 10.387252507360726,
+        "nvml_mib": [
+          5240.5,
+          19674.5625
+        ],
+        "delta_mib": [
+          0.0,
+          0.0
+        ],
+        "native_failed": true
+      },
+      {
+        "id": "CM-06",
+        "branch": "exp/cm-06",
+        "commit": "5447f2514feddf05f818e0c5c52755c6c4d28a94",
+        "file": "reports/astra/cm_06.json",
+        "sha256": "f4febf89f70eea7a40558a44fdc470219d3657f3151668e51b862dbbb0a023b8",
+        "tests": 119,
+        "limits": "Run in an isolated lab with the repository simulator environment. M03 retained. Use a fresh external output root for each setting. CM_SIZE selects 6 or 18. CM_PROJECT=1 explicitly fits forward increments before forecasting, never bypasses a veto and is a different intervention from native generation. The 12-tick integration check did not move. Dynamic scenarios, sustained speed, efficacy and comfort remain unverified. Parent stack tokenizer and video/image loader warnings require review. Geo slot uses measured corridor, cubic velocity profile and quintic lateral transition. Count unique paths separately at rest.",
+        "automatic_promotion": false,
+        "validation": "short_static_actor_free_prefix",
+        "ticks": 60,
+        "p95_ms": 16.4123793,
+        "warm_rtf": 0.5188644744303516,
+        "peak_kmh": 16.63585762518202,
+        "nvml_mib": [
+          5058.5,
+          19133.25
+        ],
+        "delta_mib": [
+          0.0,
+          0.0
+        ],
+        "native_failed": false
+      },
+      {
+        "id": "CM-07",
+        "branch": "exp/cm-07",
+        "commit": "bd1b8438deb52e44cdd859dfde7143d016dcf47d",
+        "file": "reports/astra/cm_07.json",
+        "sha256": "aff28e252d20ad805a23db13190b1bbdaea87c6e72b55ccf92b1799ad38227f9",
+        "tests": 118,
+        "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Constrained six-field decoding. First field choice latency differs from TTFT. Only frame 3307 has a paired M06 replay. No M08 context swap.",
+        "automatic_promotion": false,
+        "validation": "three_archived_images",
+        "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+        "nvml_mib": [
+          8292.5,
+          1488.3125
+        ],
+        "reserved_mib": 7330.0,
+        "allocated_mib": 7284.228515625,
+        "delta_mib": [
+          0.0,
+          0.25
+        ]
+      },
+      {
+        "id": "CM-08",
+        "branch": "exp/cm-08",
+        "commit": "9b775ffe35940f88308f410f6acbddea76af15b4",
+        "file": "reports/astra/cm_08.json",
+        "sha256": "0b567583c0f96265ba80fad741b61b4350e878fff9d078b26416974ddc0d791b",
+        "tests": 119,
+        "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Constrained six-field decoding. First field choice latency differs from TTFT. Only frame 3307 has a paired M06 replay. No M08 context swap. Two alignment failures preceded the single-sample token adapter. It accepts flattened or tiled image tokens only with exact element agreement. Requires num2words 0.5.14.",
+        "automatic_promotion": false,
+        "validation": "three_archived_images",
+        "revision": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+        "nvml_mib": [
+          5646.5,
+          1487.25
+        ],
+        "reserved_mib": 4684.0,
+        "allocated_mib": 4656.82763671875,
+        "delta_mib": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "CM-09",
+        "branch": "exp/cm-09",
+        "commit": "7305a85c9dcdf5087a4092d1d321bede923145a1",
+        "file": "reports/astra/cm_09.json",
+        "sha256": "e826ee002891e18bc11ceabdb2781e95f21c415bf73968d3494c58c8f60af1e8",
+        "tests": 118,
+        "limits": "Only the archived scene with aligned tracks was scored. Uses radar, lamp estimates and tracks unavailable to the image-only comparisons. Never a driving fallback. No invented class probabilities or M06 comparison.",
+        "automatic_promotion": false,
+        "validation": "offline_rule_label",
+        "frame": 3307
+      },
+      {
+        "id": "CM-10",
+        "branch": "exp/cm-10",
+        "commit": "dfaaf4e3e80c08bbf028f43f4e9c1ecf65d7c67d",
+        "file": "reports/astra/cm_10.json",
+        "sha256": "53e27a55d67ff9a7cc88f616eb188fe84293e45c823690e3bfe5d1f2a4971a5a",
+        "tests": 118,
+        "limits": "Pure Pursuit lateral tracking only. Same initial ego frame, sine reference, longitudinal QP and M15 Ackermann interface as fixture baseline. No actor, brake, navigation or perception validation. No NVML time series on this fixture.",
+        "automatic_promotion": false,
+        "validation": "closed_loop_lateral_fixture",
+        "ticks": 100
+      },
+      {
+        "id": "CM-11",
+        "branch": "exp/cm-11",
+        "commit": "8ff23f1b67aa1dc9eb743f3a2ecc2eefb215556f",
+        "file": "reports/astra/cm_11.json",
+        "sha256": "32c4845b0f9dbdd8775ad27fc9886c1902a4976c394fb7362dd8c9da28fd0df7",
+        "tests": 118,
+        "limits": "Stanley lateral tracking only. Same initial ego frame, sine reference, longitudinal QP and M15 Ackermann interface as fixture baseline. No actor, brake, navigation or perception validation. No NVML time series on this fixture.",
+        "automatic_promotion": false,
+        "validation": "closed_loop_lateral_fixture",
+        "ticks": 100
+      },
+      {
+        "id": "CM-12",
+        "branch": "exp/cm-12",
+        "commit": "e98efa943a94cdb105c2d31dbb4a56a4f77ab29a",
+        "file": "reports/astra/cm_12.json",
+        "sha256": "0c21e0248a79666723dd737046b86f25547f47b87af8eaac2a8e9933167f57c5",
+        "tests": 118,
+        "limits": "LQR lateral tracking only. Same initial ego frame, sine reference, longitudinal QP and M15 Ackermann interface as fixture baseline. No actor, brake, navigation or perception validation. No NVML time series on this fixture. The first trial failed M15 authorization at sequence zero. Imported the discrete Riccati solver before the ready handshake and repeated all four arms. No deadline change.",
+        "automatic_promotion": false,
+        "validation": "closed_loop_lateral_fixture",
+        "ticks": 100
+      },
+      {
+        "id": "W1",
+        "branch": "exp/cm-w1",
+        "commit": "8bb369b5cebbae808dccc88f61661775d4e03d46",
+        "file": "reports/astra/cm_w1.json",
+        "sha256": "05a5700b5d5cc54398fe87dc150d2933cdc95982a78ede19fd849bd303783fa6",
+        "tests": 118,
+        "limits": "Inverse-distance mass on the same 32 neighbors, exact ties shared. Both replays use the same adapted selector, frozen veto and BEV. Single stationary frame, original single-tick interface. No future ground truth for trajectory error.",
+        "automatic_promotion": false,
+        "validation": "single_frame_replay",
+        "frame": 3307
+      },
+      {
+        "id": "D1",
+        "branch": "exp/cm-d1",
+        "commit": "baf4923f81c8f53c1513466f967ee176011aca85",
+        "file": "reports/astra/cm_d1.json",
+        "sha256": "8e06de6df0d4b7e8cd8f7f6ec29477ad7af4624b2816ea630a98b31ab88f586b",
+        "tests": 118,
+        "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Boxes in original pixel coordinates at confidence 0.30. No tracking or actuator interface.",
+        "automatic_promotion": false,
+        "validation": "three_archived_images",
+        "revision": "5650961749fa93567c0d46fc7f43ea4f9e914107",
+        "nvml_mib": [
+          1088.5,
+          1487.25
+        ],
+        "reserved_mib": 126.0,
+        "allocated_mib": 94.67431640625,
+        "delta_mib": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "D2",
+        "branch": "exp/cm-d2",
+        "commit": "51b878f49d4551c50d8269fb5072d6f8391dd444",
+        "file": "reports/astra/cm_d2.json",
+        "sha256": "4500363a374113b9359e1911ee80c34ae497485a1a04dfa5d4328a5f33d302a8",
+        "tests": 118,
+        "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Boxes in original pixel coordinates at confidence 0.30. No tracking or actuator interface.",
+        "automatic_promotion": false,
+        "validation": "three_archived_images",
+        "revision": "f79e65b5fbb33ceb9d3ebba042955d7410c608f8",
+        "nvml_mib": [
+          1052.5,
+          1487.25
+        ],
+        "reserved_mib": 90.0,
+        "allocated_mib": 74.8076171875,
+        "delta_mib": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "D3",
+        "branch": "exp/cm-d3",
+        "commit": "eaad96780324cfefe153c0d6e1670a73d3768a99",
+        "file": "reports/astra/cm_d3.json",
+        "sha256": "bbb606b142b9e7499516c6c10bd1b650934fd84d8d0964e48ca39212d6583b4b",
+        "tests": 118,
+        "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Boxes in original pixel coordinates at confidence 0.30. No tracking or actuator interface. First load rejected an unsupported config and then four frozen batch-normalization counters. Only these exact training counters are allowed.",
+        "automatic_promotion": false,
+        "validation": "three_archived_images",
+        "revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+        "nvml_mib": [
+          1252.5,
+          1487.5
+        ],
+        "reserved_mib": 292.0,
+        "allocated_mib": 231.697265625,
+        "delta_mib": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "S1",
+        "branch": "exp/cm-s1",
+        "commit": "dfc3682ccf60c7a16a162e1922b4768f92e7ce08",
+        "file": "reports/astra/cm_s1.json",
+        "sha256": "68095c172b6f79b154bb0aa17c433cff1ec4666fb4db963793ae5232a3457f30",
+        "tests": 118,
+        "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Constrained six-field decoding. First field choice latency differs from TTFT. Only frame 3307 has a paired M06 replay. No M08 context swap.",
+        "automatic_promotion": false,
+        "validation": "three_archived_images",
+        "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "nvml_mib": [
+          5186.5,
+          1487.5
+        ],
+        "reserved_mib": 4224.0,
+        "allocated_mib": 4197.896484375,
+        "delta_mib": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "S3",
+        "branch": "exp/cm-s3",
+        "commit": "927bf89ce477d89ec9b775c3566aa8c6763632cf",
+        "file": "reports/astra/cm_s3.json",
+        "sha256": "74b38f7ec30ecf05989a6b7e0b6c67201d3ecfddd0364e27487c1f2aad40e7f2",
+        "tests": 118,
+        "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Constrained six-field decoding. First field choice latency differs from TTFT. Only frame 3307 has a paired M06 replay. No M08 context swap. Initial attention backend was unsupported by the audio component. Retried with eager attention.",
+        "automatic_promotion": false,
+        "validation": "three_archived_images",
+        "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+        "nvml_mib": [
+          11508.5,
+          1493.5
+        ],
+        "reserved_mib": 10548.0,
+        "allocated_mib": 10509.66845703125,
+        "delta_mib": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "aliases": {
+      "S2": "CM-08"
+    },
+    "blocked": {
+      "W2": "No matching pretrained 28-session residual estimator located. Training not authorized.",
+      "W3": "No matching pretrained 28-session residual estimator located. Training not authorized."
+    },
+    "external_archive": "Astra-Results/cm-4857ebc",
+    "safety_note": "Keep native CM-05 rejection separate. Projection is an intervention. No dynamic safety, accuracy, budget or full-route claim."
   }
 }
