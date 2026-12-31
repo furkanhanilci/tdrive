@@ -16,3 +16,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [10](10_2027-01-01_m11_carla_egitimi.md) | M11 CARLA eğitimi, plan gecikmesi, B-06 canlı sınaması | İki deney olumsuz, B-06 kapandı |
 | [11](11_2027-01-01_koridor_ve_lamba.md) | Koridor hatası, şerit katmanı denemeleri, hayalet lamba ve kırmızı ışık algısı | Bir hata düzeldi, üç açık bulgu |
 | [12](12_2027-01-01_ogrenilmis_lamba.md) | RT-DETR lamba çıktısının bağlanması | Yakalama iyileşti, durma mesafesi açık |
+| [13](13_2027-01-01_durma_yeri_ve_sam3.md) | Kırmızıda durma yeri, Grounding DINO ve SAM 3 ölçümü | Çözüm yok, ekleme yapılmadı |
