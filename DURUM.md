@@ -55,7 +55,7 @@ Ara raporlar [ayrı klasörde](aerthra_governance_reports/README.md).
 | D-025 · yeni P1 | **Açık.** Sıcak RTF 0,54–0,56'dan 0,49–0,52'ye indi, hedef ≥0,50. | [Rapor 05](aerthra_governance_reports/05_2026-12-31_plan_yasi_ve_ivme.md), `n4` 0,494. |
 | D-026 · yeni P2 | **Açık.** İki sürüşte tepe hız 52 km/sa. | `n1` ve `n5`. |
 | D-027 · yeni P1 | Düzeltildi. Hızlanma istendiğinde CARLA'daki eski yavaşlama isteği sürüyordu. | Tezgâhta gerçekleşen hızlanma oranı 0,17'den 0,38'e çıktı. [Rapor 06](aerthra_governance_reports/06_2026-12-31_hizlanma_ve_viraj.md). |
-| D-028 · yeni P1 | **Açık.** Seçilen planlar virajı yeterince dönmüyor, M13 haklı olarak durduruyor. | 19 duruşun 14'ü. NAVSIM ile M11 şerit uyarlaması denendi, işe yaramadı: [Rapor 07](aerthra_governance_reports/07_2026-12-31_m11_serit_uyarlamasi.md). [Rapor 06](aerthra_governance_reports/06_2026-12-31_hizlanma_ve_viraj.md). |
+| D-028 · yeni P1 | **Açık.** Seçilen planlar virajı yeterince dönmüyor, M13 haklı olarak durduruyor. | 19 duruşun 14'ü. NAVSIM ile M11 şerit uyarlaması denendi, işe yaramadı: [Rapor 07](aerthra_governance_reports/07_2026-12-31_m11_serit_uyarlamasi.md). Kullanıcı, M11 katmanı için Town03/04/05/10HD'de manifest dışı yollardan CARLA eğitim verisini onayladı. Bu haritalarda 960 rota kavşak dışı 673 şeridin 669'undan geçiyor, bu yüzden veri üretilmedi. Başka harita kararı bekleniyor. [Rapor 06](aerthra_governance_reports/06_2026-12-31_hizlanma_ve_viraj.md). |
 | Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aerthra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
 
 600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:
