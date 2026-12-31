@@ -29,6 +29,8 @@
 
 ## Devreye alma turu · `V4_aethra` dalı
 
+Ara raporlar [ayrı klasörde](aerthra_governance_reports/README.md).
+
 31 Aralık 2026. **NO-GO sürüyor.** Aşağıdaki satırlar eski N ve D kayıtlarının özgün metnini değiştirmez, üzerine sonuç ekler. Dal adı AETHRA kampanyasının başladığı anlamına gelmez. Kanıtın yerel kopyası `.local/results/devreye_alma_20261231`.
 
 | Kayıt | Bu daldaki durum | Kanıt |
@@ -40,8 +42,8 @@
 | D-015 · yeni | Düzeltildi. Sensör yükünde ham komutların 32/320'si kendi adımına yetişmiyordu, BRK dahil. | `tick` öncesi senkron doğrulama ile 0/320. Ek maliyet P95 0,77 ms. |
 | D-016 · yeni | Düzeltildi. 50 hedefinde araç 52,5–56,2 km/sa gidiyordu. CARLA eski gaz isteğini saklıyordu. | Düz yol tezgâhı 2/2 deneme, son 5 s 49,99–50,22 km/sa. Kazanç değişmedi. Tam V4 bu hızı henüz tutmadı. |
 | D-008 | Kısmen. D-016 bir nedenini açıklıyor. 49–66. adımlar yeniden ölçülmedi. | Eşleştirme açık. |
-| D-017 · yeni P1 | **Açık.** Tam V4 boş yolda hızı koruyamıyor. Flow, kamera koridorundaki viraj kaymasının yaklaşık 0,42'sini, DiT 0,69'unu dönüyor. Plan şeritten 1 m sapınca M13 reddediyor ve araç duruyor. | Dört sürüş, 39 ve 42 plan. Komut ve kamera açısı teşhisi 4 sahneyle sonuçsuz. |
-| D-018 · yeni P2 | **Açık.** Bir Geo planının reddi 24,9 m'deki noktadan geldi. Kamera koridoru 4,5–22 m arasını ölçüyor. | Tek olay. Eşik değiştirilmedi. |
+| D-017 · yeni P1 | **Açık.** Tam V4 boş yolda hızı koruyamıyor. Flow, kamera koridorundaki viraj kaymasının yaklaşık 0,42'sini, DiT 0,69'unu dönüyor. Plan şeritten 1 m sapınca M13 reddediyor ve araç duruyor. | Dört sürüş, 39 ve 42 plan. Kök neden incelemesi: Flow ağırlıkla ego geçmişini uzatıyor, M11'de şerit girdisi yok. [Rapor 03](aerthra_governance_reports/03_2026-12-31_viraj_kok_neden.md). |
+| D-018 · yeni P2 | **Açık.** Bir Geo planının reddi 24,9 m'deki noktadan geldi. Kamera koridoru 4,5–22 m arasını ölçüyor. | Tek olay. 73 sahnede koridorun P95 hatası 20 m'de 0,42, 25 m'de 0,74, 30 m'de 1,70 m. Eşik değiştirilmedi. |
 | D-019 · yeni P2 | **Açık.** Aktörsüz yolda 9 adım BRK. Kaynağı radar olabilir, doğrulanmadı. | `uzun600d`, 534–542. adımlar. |
 
 600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:
