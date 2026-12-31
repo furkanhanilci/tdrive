@@ -1,4 +1,0 @@
-model,precision,effective_views,latency_ms_per_scene,macro_f1_0_4s,status
-M05_AutoE2E_HorizonReasoningHead,fp32,BEV_visual_history_896d,0.022,0.8653,MEASURED_GPU1
-Qwen-Drive-1.0-4B (planner-rl),bf16_sdpa,3_cam_x_4_frames,2215.0,,LATENCY_MEASURED_GPU1_VQA_AWAITING_LABELED_SET
-Qwen3.5-27B / Qwen3.8-27B,N/A,N/A,,,NOT_DOWNLOADED_27B_EXCEEDS_SINGLE_24GB_VRAM

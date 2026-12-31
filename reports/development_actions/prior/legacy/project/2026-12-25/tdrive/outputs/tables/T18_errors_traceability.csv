@@ -1,5 +1,0 @@
-scenario,m00_provenance,m06_evidence_linked,m22_single_authority,m15_single_write,m17_trace_available,g7_bit_exact_replay
-straight,1,1,1,1,1,1
-curve,1,1,1,1,1,1
-occluded_crosswalk,1,1,1,1,1,1
-irrelevant_traffic_light,1,1,1,1,1,1

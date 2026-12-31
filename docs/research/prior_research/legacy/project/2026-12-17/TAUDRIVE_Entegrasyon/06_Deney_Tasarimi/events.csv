@@ -1,1 +1,0 @@
-run_id,frame,sim_s,wall_ns,event,track_id,claim_id,status,age_ms,candidate_id,reference_id,auth_id,speed_mps,accel_mps2,clearance_m,lateral_error_m,solver_ms,override

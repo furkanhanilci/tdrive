@@ -1,5 +1,0 @@
-method,dataset,seeds,eval_episodes_total,mean_cost,var_90,cvar_90,tail_n_90,cvar_95,tail_n_95,progress_pct,collision_episode_pct
-Mean_PPO,NAVSIM_mini_test_12_logs,"0,1,2",2391,27.5275,112.2816,180.2715,241,223.6799,121,96.03,23.55
-Fixed_Penalty,NAVSIM_mini_test_12_logs,"0,1,2",2391,28.7227,113.47,182.4124,242,226.2821,120,96.01,24.55
-Lagrange_Mean,NAVSIM_mini_test_12_logs,"0,1,2",2391,11.4435,36.756,95.365,240,132.1054,120,76.97,15.18
-CVaR_PPO,NAVSIM_mini_test_12_logs,"0,1,2",2391,17.9303,69.0933,138.7023,240,180.3923,120,85.78,19.2

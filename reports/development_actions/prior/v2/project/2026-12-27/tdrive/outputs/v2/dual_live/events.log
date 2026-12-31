@@ -1,33 +1,0 @@
-Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 683/723 [00:00<00:00, 6826.80it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 6940.16it/s]
-ready
-outputs/v2/dual_live/clear_1_v2/12093.npz CLEAR 4024.752379
-outputs/v2/dual_live/clear_1_v2/12214.npz CLEAR 627.849893
-outputs/v2/dual_live/clear_1_v2/12154.npz CLEAR 655.79123
-outputs/v2/dual_live/clear_1_v2/12274.npz CLEAR 636.920026
-outputs/v2/dual_live/clear_1_v2/12334.npz CLEAR 626.632802
-outputs/v2/dual_live/clear_1_v2/12394.npz CLEAR 661.970434
-outputs/v2/dual_live/clear_1_v2/12454.npz CLEAR 629.967764
-outputs/v2/dual_live/clear_1_v2/12514.npz CLEAR 664.031501
-outputs/v2/dual_live/clear_1_v2/12574.npz CLEAR 645.129525
-outputs/v2/dual_live/lead_brake_1_v2/12603.npz VEHICLE 644.319083
-outputs/v2/dual_live/lead_brake_1_v2/12664.npz VEHICLE 648.567308
-outputs/v2/dual_live/lead_brake_1_v2/12724.npz VEHICLE 624.865932
-outputs/v2/dual_live/lead_brake_1_v2/12784.npz VEHICLE 623.800661
-outputs/v2/dual_live/lead_brake_1_v2/12844.npz VEHICLE 659.58832
-outputs/v2/dual_live/lead_brake_1_v2/12904.npz VEHICLE 650.808478
-outputs/v2/dual_live/lead_brake_1_v2/12964.npz VEHICLE 647.458446
-outputs/v2/dual_live/lead_brake_1_v2/13024.npz VEHICLE 648.894361
-outputs/v2/dual_live/lead_brake_1_v2/13084.npz VEHICLE 656.526001
-outputs/v2/dual_live/lead_brake_1_v2/13144.npz VEHICLE 626.595848
-outputs/v2/dual_live/lead_brake_1_v2/13204.npz VEHICLE 629.062813
-outputs/v2/dual_live/cut_in_1_v2/13225.npz VEHICLE 689.845739
-outputs/v2/dual_live/cut_in_1_v2/13286.npz VEHICLE 630.477477
-outputs/v2/dual_live/cut_in_1_v2/13346.npz VEHICLE 941.167568
-outputs/v2/dual_live/cut_in_1_v2/13406.npz VEHICLE 828.465602
-outputs/v2/dual_live/cut_in_1_v2/13466.npz VEHICLE 678.212623
-outputs/v2/dual_live/cut_in_1_v2/13526.npz VEHICLE 648.825561
-outputs/v2/dual_live/cut_in_1_v2/13586.npz VEHICLE 628.589904
-outputs/v2/dual_live/cut_in_1_v2/13646.npz VEHICLE 636.300399
-outputs/v2/dual_live/cut_in_1_v2/13706.npz VEHICLE 630.478533
-outputs/v2/dual_live/cut_in_1_v2/13766.npz VEHICLE 650.456046
-outputs/v2/dual_live/cut_in_1_v2/13826.npz VEHICLE 627.924516

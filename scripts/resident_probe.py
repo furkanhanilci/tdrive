@@ -18,7 +18,7 @@ def run(world,out):
         proc={}
         try:
             for role,env,gpu,cores,script in [('flow','qwen_drive',0,'0-3','flow'),('heads','recogdrive','0,1','4-7','intern'),('vision','recogdrive',1,'8-11','bench')]:
-                proc[role]=subprocess.Popen(['taskset','-c',cores,f'../tdrive/envs/{env}/bin/python','-u',f'scripts/astra_{script}.py',role],
+                proc[role]=subprocess.Popen(['taskset','-c',cores,f'.local/runtime/envs/{env}/bin/python','-u',f'scripts/astra_{script}.py',role],
                     env=dict(environment(gpu),ASTRA_BARRIER=str(barrier)),
                     stdout=stack.enter_context((out/(role+'.log')).open('x')),
                     stderr=stack.enter_context((barrier/(role+'.err')).open('x')))

@@ -1,5 +1,0 @@
-step,t_s,image,ego_x,ego_y,ego_yaw_rad,ego_speed_mps,m06_status,m13_source,m22_source,m05_class,throttle,brake
-20,1.0,/home/otonom/Desktop/FH/Academic/Thesis/tdrive/outputs/carla_g17_frames/C8_tauDRIVE_Full_step020.png,222.863,-367.628,-0.0046,1.226,UNKNOWN,corrected,primary_acados,LEAD_CLOSE,0.771,0.0
-42,2.1,/home/otonom/Desktop/FH/Academic/Thesis/tdrive/outputs/carla_g17_frames/C8_tauDRIVE_Full_step042.png,225.681,-367.598,0.0118,3.738,CONTRADICTED,corrected,primary_acados,LEAD_CLOSE,0.554,0.0
-65,3.25,/home/otonom/Desktop/FH/Academic/Thesis/tdrive/outputs/carla_g17_frames/C8_tauDRIVE_Full_step065.png,229.75,-367.406,0.0305,2.678,CONTRADICTED,original,primary_acados,LEAD_CLOSE,0.0,0.102
-95,4.75,/home/otonom/Desktop/FH/Academic/Thesis/tdrive/outputs/carla_g17_frames/C8_tauDRIVE_Full_step095.png,231.944,-367.405,-0.003,1.086,CONTRADICTED,corrected,primary_acados,CLEAR_FLOWING,0.333,0.0

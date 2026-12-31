@@ -1,5 +1,0 @@
-scenario,m00_provenance,m06_status_present,m22_authorized,m15_single_write,m17_trace_available,g16_exact_and_solver_ok
-straight,1,1,1,1,1,1
-curve,1,1,1,1,1,1
-occluded_crosswalk,1,1,1,1,1,1
-irrelevant_traffic_light,1,1,1,1,1,1

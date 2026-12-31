@@ -1,23 +1,0 @@
-/home/otonom/Desktop/FH/Academic/Thesis/tdrive/envs/recogdrive/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
-  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
-[ReCogDrive-2B-RL] Loading InternVL-2B backbone from /home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_vlm_2b on cuda:0...
-FlashAttention2 is not installed.
-Loading weights:   0%|          | 0/685 [00:00<?, ?it/s]Loading weights: 100%|██████████| 685/685 [00:00<00:00, 8374.65it/s]
-[transformers] The tokenizer you are loading from '/home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_vlm_2b' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
-[ReCogDrive-2B-RL] Loading Diffusion Planner DiT from /home/otonom/Desktop/FH/Academic/Thesis/tdrive/models/recogdrive_2b_rl/ReCogDrive_Diffusion_Planner_2B_RL.ckpt...
-[ReCogDrive-2B-RL] Loaded 347/347 DiT tensors (missing=0, unexpected=0)
-ddim2_42_carla_20195.json 2771.3179150014184
-ddim2_42_carla_20335.json 64.14685799973086
-ddim2_42_carla_20365.json 65.61464502010494
-ddim2_42_carla_20395.json 63.639978994615376
-ddim2_42_carla_20415.json 64.10824198974296
-ddim2_42_carla_20445.json 65.77717297477648
-ddim2_42_carla_20475.json 63.315526000224054
-ddim2_42_carla_20505.json 63.72374203056097
-ddim2_42_carla_20535.json 70.11540100211278
-ddim2_42_carla_20565.json 64.49815700761974
-ddim2_42_carla_20595.json 65.0427260552533
-ddim2_42_carla_20615.json 63.62988497130573
-ddim2_42_carla_20645.json 63.99210594827309
-ddim2_42_carla_20675.json 62.99821397988126
-ddim2_42_carla_20695.json 62.75559001369402

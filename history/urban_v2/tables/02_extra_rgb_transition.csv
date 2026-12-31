@@ -1,8 +1,0 @@
-group,key,n,v_peak,jerk95,jerk_peak,extreme,extreme_pct,outside
-extra_rgb,total,9583,16.34738,52.89323,431.33517,129,1.34613,83
-extra_rgb,m15,9226,16.34738,43.54642,168.82841,23,0.2493,0
-extra_rgb,emergency,357,12.87819,352.49317,431.33517,106,29.69188,83
-extra_rgb,near_shift,3,0.0,0.0,0.0,0,0.0,0
-extra_rgb,no_shift,9580,16.34738,52.93883,431.33517,129,1.34656,83
-extra_rgb,initial_constraint,75,3.34975,358.71351,424.35566,72,96.0,75
-extra_rgb,launch,5050,1.78745,77.91233,424.35566,104,2.05941,77

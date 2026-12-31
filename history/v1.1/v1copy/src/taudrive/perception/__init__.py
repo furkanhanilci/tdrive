@@ -1,1 +1,0 @@
-"""TAUDRIVE perception components."""

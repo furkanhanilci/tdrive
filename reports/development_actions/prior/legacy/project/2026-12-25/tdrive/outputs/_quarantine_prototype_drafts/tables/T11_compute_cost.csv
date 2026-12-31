@@ -1,5 +1,0 @@
-profile,mode,n_cycles,queue_ms,execution_ms,consumption_wait_ms,e2e_p95_ms,planner_calls_per_12,semantic_calls_per_12,dropped_requests,risk_index
-P0,sync_source,6,0.5,4795.86,1.5,5025.0,12,12,0,0.14
-P1,async_source,6,2.0,2970.82,4.2,3015.73,12,6,2,0.21
-P2,async_compact,6,2.0,2604.59,4.2,2644.05,12,12,0,0.17
-P3,conditional_compact,6,2.0,2616.51,3.1,2740.54,5,12,0,0.19

@@ -9,12 +9,12 @@ from astra_policy import Selector,features,geometry
 from options_head import Options
 
 def examples():
-    cfg=Path('../tdrive/configs')
+    cfg=Path('.local/runtime/configs')
     root=Path(json.loads((cfg/'environment.json').read_text())['dataset_root'])/'navsim_logs/mini'
     index=json.loads((cfg/'split_manifest.json').read_text())['navsim_mini']['logs']
     from session_split import partition
     index, _ = partition(index)
-    pool=Path('../tdrive/outputs/v2/pool')
+    pool=Path('.local/runtime/outputs/v2/pool')
     for m in index:
         if m['split']=='test':continue
         b=(root/(m['log']+'.pkl')).read_bytes()

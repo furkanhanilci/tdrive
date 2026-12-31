@@ -1,0 +1,37 @@
+{
+  "id": "10",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-10.txt": "ead00c115d4cca8bd4d6dc137111b5b2259e052602f11e8e715995f262e15524",
+    "lat2/after": "76f34c0df5ae6bcdd59c3650d5e0c92775cf8a34138effe5523190c9ea94e350",
+    "lat2/before": "76f34c0df5ae6bcdd59c3650d5e0c92775cf8a34138effe5523190c9ea94e350",
+    "lat2/base.jsonl": "3fc5c376fe47e15f5b3498cb52399638a385cedfaa9ada244f93d9eadde26921",
+    "lat2/10.jsonl": "3bdbee1a38b12bee8bd9cbad772c4566a40b09bf309281ff87242604515d3248"
+  },
+  "tests": 118,
+  "scope": "CARLA lateral fixture",
+  "closed_delta_mib": [
+    0.0,
+    0.0
+  ],
+  "runs": [
+    {
+      "arm": "base",
+      "ticks": 100,
+      "cte_rms_m": 0.07159995660341345,
+      "p95_ms": 3.876372849999999,
+      "peak_kmh": 39.81452184455547
+    },
+    {
+      "arm": "10",
+      "ticks": 100,
+      "cte_rms_m": 0.06645813369880794,
+      "p95_ms": 2.45500015,
+      "peak_kmh": 39.9064053316211
+    }
+  ],
+  "limits": "Pure Pursuit lateral tracking only. Same initial ego frame, sine reference, longitudinal QP and M15 Ackermann interface as fixture baseline. No actor, brake, navigation or perception validation. No NVML time series on this fixture."
+}

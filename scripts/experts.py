@@ -6,7 +6,7 @@ from PIL import Image
 import torch
 from transformers import AutoImageProcessor,AutoModelForObjectDetection,AutoModelForDepthEstimation
 
-root=Path('../tdrive/outputs/v2')
+root=Path('.local/runtime/outputs/v2')
 group=Path('records')
 files=[Path('.local/photos')/(f.stem+'.png') for f in sorted(Path('records/photos').glob('*.json'))]
 assert files

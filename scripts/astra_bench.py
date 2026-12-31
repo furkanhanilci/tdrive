@@ -5,7 +5,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-base=Path('../tdrive/outputs/v2/vision')
+base=Path('.local/runtime/outputs/v2/vision')
 def build(tag,imgs,dtype,prompts=None,resident=None):
     cached=resident is not None and tag in resident
     if cached:model,proc=resident[tag]
@@ -108,9 +108,9 @@ def semantic(dtype,stack,resident=None):
     if resident is not None and 'm05' in resident:
         head,cls,ck=resident['m05']
     else:
-        sys.path.insert(0,str(Path('../tdrive').resolve()))
+        sys.path.insert(0,str(Path('.local/runtime').resolve()))
         from workers.auto_e2e_bridge import build_upstream_horizon_head
-        ck=torch.load('../tdrive/outputs/checkpoints/m05_autoe2e_navsim.pt',map_location='cpu',weights_only=True)
+        ck=torch.load('.local/runtime/outputs/checkpoints/m05_autoe2e_navsim.pt',map_location='cpu',weights_only=True)
         head,_=build_upstream_horizon_head()
         cls=torch.nn.Linear(ck['out_dim'],len(ck['class_names']))
         head.load_state_dict(ck['head_state'])

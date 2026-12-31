@@ -1,7 +1,5 @@
-# Deney girişleri
+# Yürütme ve sınamalar
 
-[Kurulum ve sıra](../ASTRA_RUNBOOK.md). Ortam için env, çevrimdışı derleme için world_memory.py ve adapt_options.py. Birincil deney [live_tick.py](live_tick.py) ile başlar.
+[Çalışma kılavuzu](../ASTRA_RUNBOOK.md) ve [açık işler](../DURUM.md) geçerlidir. [Kısa kesit seçimi](run_antigravity.py) → [sürüş](continuous_smoke.py) → [işçiler](continuous_runtime.py) → [karar](continuous_policy.py) → [takip](trajectory_tracker.py) → [M15](m15_bridge.py). [Kayıt istatistikleri](eval_stats.py) ayrı değerlendirilir.
 
-[resident_probe.py](resident_probe.py) üç süreç açar. astra_bench.py algı ve M26, astra_flow.py Qwen-Drive, astra_intern.py InternVL ve DiT çalıştırır. [policy_replay.py](policy_replay.py) CPU kararını hesaplar. [audit_tick.py](audit_tick.py) geri okumayı inceler. [actuator_replay.py](actuator_replay.py) yalnız fizik tezgâhıdır.
-
-run.py ve matrix.py eski kıyas altyapısıdır. Bu komutların çıktıları V4 sürüş kanıtına girmez.
+[live_tick.py](live_tick.py) tek müdahale, [policy_replay.py](policy_replay.py) yazıcısız tekrar, [actuator_replay.py](actuator_replay.py) fizik tezgâhıdır. Bunların sayıları sürekli sürüşle toplanmaz. Uyarlama betikleri yerel ağırlıklara yazabileceğinden rutin doğrulamada çalıştırılmaz.

@@ -90,7 +90,7 @@ def workers(world, out):
         t=None
         try:
             for name,env,gpu,cores in specs:
-                cmd=[f'../tdrive/envs/{env}/bin/python','-u','scripts/continuous_worker.py',name] if env else [
+                cmd=[f'.local/runtime/envs/{env}/bin/python','-u','scripts/continuous_worker.py',name] if env else [
                     os.environ['PY'],'-u','scripts/trajectory_tracker.py' if name=='follow' else 'scripts/continuous_policy.py']
                 child=environment(gpu)
                 for key in ('ASTRA_BARRIER','ASTRA_GEAR','ASTRA_INPUT_DIR','R','CARLA_PORT','CARLA'):

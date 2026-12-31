@@ -7,7 +7,7 @@ from PIL import Image
 from transformers import AutoImageProcessor,AutoModelForObjectDetection
 
 torch.set_num_threads(1)
-path=Path('../tdrive/outputs/v2/vision/rtdetr')
+path=Path('.local/runtime/outputs/v2/vision/rtdetr')
 proc=AutoImageProcessor.from_pretrained(path,local_files_only=True)
 model=AutoModelForObjectDetection.from_pretrained(path,local_files_only=True).to('cuda').eval()
 labels={'person':1,'bicycle':2,'car':3,'motorcycle':4,'bus':6,'truck':8,'traffic light':10}

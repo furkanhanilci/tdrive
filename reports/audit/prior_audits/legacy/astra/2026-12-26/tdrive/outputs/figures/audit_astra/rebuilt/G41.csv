@@ -1,6 +1,0 @@
-method,urban_completion_pct,collisions_per_100km
-C0_BasicAgent,73.46,313.27
-C1_BehaviorAgent,76.08,391.5
-C3_Classical_NMPC,75.11,597.1
-C6_Dual_Heuristic,73.96,203.89
-C8_tauDRIVE_Full,74.84,322.74

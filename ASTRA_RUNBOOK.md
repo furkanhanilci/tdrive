@@ -1,41 +1,42 @@
-# V4-Astra deney tekrarı
+# V4-Astra çalışma kılavuzu
 
-İş istasyonunda V4-Astra, tdrive, urban_v2 ve thesis_v3 aynı üst dizinde. Python ortamı tdrive/.venv, iki model ortamı tdrive/envs/qwen_drive ve tdrive/envs/recogdrive. scripts/env içindeki Bench2Drive Python ve CARLA yolları tdrive/configs/environment.json içinden okunur. tdrive/outputs/checkpoints, outputs/v2/vision, outputs/v2/pool ve models ile vendor içindeki Qwen-Drive ve ReCogDrive kodları gereklidir. Ham ağırlıklar ve özel veri setleri Git dışında. Tarihsel denemeler için urban_v2/archive_tests ve TAUDRIVE_Entegrasyon içerikleri .local içinde kopya olarak kullanılır.
+Çalışma kökü `$HOME/Desktop/FH/Academic/Thesis/Astra-Runner`. Komutları burada çalıştırın. [Durum kaydı](DURUM.md) karar ve sınırları tutar. Tez ve geliştirme dosyaları aynı Git geçmişini izler.
 
-## Hazırlık ve CPU doğrulaması
+## İş istasyonu
 
-Dünya ve model işçileri kapalı olmalıdır. Çalışma kopyasında deney çıktıları önceden varsa yeniden üretim için temiz ayrı çalışma ağacı kullanın. Uyarlama betikleri iki JSON raporunu yeniden yazar. Hiçbir komut tarihsel ağırlıklara yazmaz.
+`scripts/env` kökü seçer ve `.local/runtime/configs/environment.json` üzerinden Python ile CARLA konumlarını okur. Ana Python `.local/runtime/.venv/bin/python`. İki üretici ortamı `.local/runtime/envs/` üzerinden dış diske bağlanır. Donanım iki RTX A5000, kart başına 24.564 MiB. Sistemdeki diğer kullanıcıların süreçlerini durdurmayın.
+
+| Yerel konum | İçerik |
+|---|---|
+| `.local/runtime/` | Python, yapılandırma, veri bölümleri, ek paketler, model önbelleği bağlantıları |
+| `.local/runtime/outputs/` | M05 ve M11 ağırlıkları, `v2/vision` ve `v2/pool` girdileri |
+| `.local/` | M26, seçenek başlıkları, algı ağırlıkları, derlenmiş kontrol, `queue_start` ve `trial2` kayıtları |
+| `.local/regression/` | Dondurulmuş testlerin makineye özgü verilerle çalıştırılabilen kopyası |
+| `.local/results/<manifest SHA-256>/continuous/ready/` | Ham kayıt, video, telemetri ve karar paketleri |
+| `.local/results/cm-4857ebc/` | Bileşen karşılaştırmalarının ham çıktıları |
+| `.local/recovery/` | Git paketi, önceki çalışma ağaçları, yerel değişiklik listesi ve geri alma kayıtları |
+| `docs/gecmis/ozel/` | Yerel sohbet ve istemler. Paylaşıma kapalıdır. |
+
+Git klonu tek başına model önbelleğini, lisanslı verileri, CARLA'yı, ortamları veya çalışma istasyonundaki özel kayıtları taşımaz. Dış disk ve ResearchLab bağlantıları gereklidir. Eski sürüm klasörlerini yeniden oluşturmayın.
+
+## Yerel doğrulama
 
 ```bash
+cd "$HOME/Desktop/FH/Academic/Thesis/Astra-Runner"
 source scripts/env
-bash scripts/astra_models
+git branch --show-current
+git rev-parse 'v4-astra-baseline-frozen^{commit}'
+sha256sum scenarios_manifest.json
 sha256sum -c manifests/astra_models.sha256
-gcc -O3 -fPIC -shared history/urban_v2/profile/outputs/v2/compiled/steer.c -lm -o .local/steer.so
-"$PY" -c 'from residency import inventory; assert not inventory()'
-"$PY" scripts/session_split.py | diff reports/astra/session_split.json -
-CUDA_VISIBLE_DEVICES='' "$PY" scripts/world_memory.py
-CUDA_VISIBLE_DEVICES='' "$PY" scripts/adapt_options.py
-CUDA_VISIBLE_DEVICES='' "$PY" -m pytest tests -q
+python3 -c 'import csv; [print(x["sha256"], " "+x["path"]) for x in csv.DictReader(open("manifests/models.csv"))]' | sha256sum -c -
+CUDA_VISIBLE_DEVICES='' "$PY" -m pytest -q -p no:cacheprovider tests
+CUDA_VISIBLE_DEVICES='' "$PY" scripts/benchmark_tests.py
 bash scripts/legacy_tests
-python3 scripts/source_audit.py
 python3 scripts/preflight.py HEAD
 ```
 
-## Tek müdahale ve fizik tekrarı
+Sıralı eski testler geçici yerel TCP portu ve derleme dizini kullanır. Birden fazla eski test paketini aynı anda çalıştırmayın. İmza beklenenleri [durum kaydında](DURUM.md) yer alır. Bir uyumsuzlukta çalışmayı durdurun. Ölçüm dosyalarını, kabul eşiklerini veya beklenen özetleri değiştirmeyin.
 
-İlk terminalde `bash scripts/world` ile yalnızca 28940 portundaki dünyayı açın. Diğer GPU işleri kapalı olmalı. İkinci terminalde aşağıdaki bloğu çalıştırın.
+## Deney sınırı
 
-```bash
-source scripts/env
-W=$(pgrep -f '^/[^ ]*/CarlaUE4-Linux-Shipping .*carla-rpc-port=28940 ')
-test "$(wc -w <<< "$W")" = 1
-N="repeat_$(date +%s)"
-P="reports/astra/$N"
-CUDA_VISIBLE_DEVICES='' "$CPY" -u scripts/live_tick.py "$W" "$P"
-CUDA_VISIBLE_DEVICES='' "$PY" scripts/audit_tick.py "$P"
-"$PY" scripts/joint_summary.py "$P"
-ASTRA_GEAR=pilot3 CUDA_VISIBLE_DEVICES='' "$CPY" scripts/actuator_replay.py "$N" slew
-"$PY" scripts/release_metrics.py "$P"_*_slew.csv
-```
-
-Kuyruk profili otomatik vitesle 240 karelik hazırlık üst sınırında 11,8 m/s hız önkoşuluna gelir. Karar anında simülasyon bekler. Üç işçi, ortak kare, tek yazım ve geri okuma vardır. Fizik tekrarı thesis_v3/records/trial2 altındaki iki kayıtla ve tarihsel pilot3 oranıyla çalışır. Eylem dosyası yoksa deney başarısız olur. Üreticisiz sürüşe geçilmez. İlk terminalde Ctrl+C ile yalnız açtığınız simülatörü durdurun. Sonda `"$PY" -c 'from residency import inventory; assert not inventory()'` çalıştırın. Uzun süreli P1/P3 hizmeti ve kabul edilmiş üretim profili bulunmuyor.
+[Mevcut 100 adımın kanıtı](reports/pre_antigravity/ready/verified.json) ve [devir kaydı](reports/pre_antigravity/ANTIGRAVITY_HANDOFF.json) çevrimdışı okunabilir. `scripts/run_antigravity.py` kısa kesit yürütücüsüdür. Halen belirli tek senaryo ve 100 adım sınırı vardır. [Sürekli koşu notları](reports/pre_antigravity/CONTINUOUS.md) önceki deney komutlarını belgeler. Eski `live_tick.py` tek müdahaledir. [Plan ve fiilî koşu ayrımı](DURUM.md) kapanmadan kampanya, eğitim veya AETHRA başlatılmaz.

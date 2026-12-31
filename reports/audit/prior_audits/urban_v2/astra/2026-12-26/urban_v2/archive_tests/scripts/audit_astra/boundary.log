@@ -1,9 +1,0 @@
-[TAUDRIVE SERVER] Loaded real NAVSIM-trained M05 AutoE2E checkpoint!
-[TAUDRIVE SERVER] Loaded real NAVSIM-trained M11 CVaR-PPO checkpoint!
-age  m06_status    m14_reason            m22_source  brake
-0    CONTRADICTED  unaccepted_reference  m22_none    0.5      7
-499  CONTRADICTED  unaccepted_reference  m22_none    0.5      7
-500  CONTRADICTED  unaccepted_reference  m22_none    0.5      7
-501  STALE         unaccepted_reference  m22_none    0.5      7
-800  STALE         unaccepted_reference  m22_none    0.5      7
-dtype: int64

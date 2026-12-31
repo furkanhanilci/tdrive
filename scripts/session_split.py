@@ -40,6 +40,6 @@ def partition(rows):
 
 
 if __name__=='__main__':
-    doc=json.loads(Path('../tdrive/configs/split_manifest.json').read_text())
+    doc=json.loads(Path('.local/runtime/configs/split_manifest.json').read_text())
     _,result=partition(doc['navsim_mini']['logs'])
     print(json.dumps(result,indent=2))

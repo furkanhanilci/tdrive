@@ -1,4 +1,0 @@
-variant,n_valid_horizons,macro_f1_mean,brier,ece,notes
-M05_compact_raw,1184,0.8653,0.1182,0.0993,Trained AutoE2E HorizonReasoningHead (GPU)
-M05_compact_calibrated,1184,0.8653,0.1091,0.0084,Platt calibration fit on separate calibration split
-M05_horizon_shuffle_neg_ctrl,1184,0.1262,,,Negative control confirming horizon temporal specificity

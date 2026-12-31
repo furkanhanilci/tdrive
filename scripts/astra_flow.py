@@ -7,7 +7,7 @@ import os
 
 from PIL import Image
 from astra_bench import measure,log,barrier,finish
-root=Path('../tdrive').resolve()
+root=Path('.local/runtime').resolve()
 sys.path[:0]=[str(root/'vendor/Qwen-Drive-1.0/src')]
 from qwen_drive import InferenceMode,QwenDriveForPlanning
 from qwen_drive.scene import CAMERA_VIEWS,CameraFrame,DrivingScene

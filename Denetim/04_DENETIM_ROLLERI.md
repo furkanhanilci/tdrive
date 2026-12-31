@@ -15,18 +15,18 @@
 
 | Rol | Denetlenen sınır | Başlangıç dosyaları |
 |---|---|---|
-|R-01|Dünya, sensör ve kalibrasyon|[scripts/world_setup.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/world_setup.py) · [scripts/sensors.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/sensors.py) · [scripts/rig.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/rig.py) · [scripts/inertial.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/inertial.py)|
-|R-02|Algı, maske, BEV ve zaman telafisi|[src/mask_link.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/mask_link.py) · [src/surround.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/surround.py) · [scripts/trajectory_tracker.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/trajectory_tracker.py)|
-|R-03|GRU, artık ve dünya|[src/astra_policy.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/astra_policy.py) · [src/future_world.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/future_world.py)|
-|R-04|Semantik ve çatışma|[src/intent_json.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/intent_json.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_intern.py)|
-|R-05|Damıtma, üretim ve havuz|[src/generation.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/generation.py) · [scripts/astra_flow.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_flow.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_intern.py)|
-|R-06|Risk, seçim ve yönlendirme|[src/options_head.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/options_head.py) · [src/scoring.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/scoring.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/experiment_arms.py)|
-|R-07|Fizik, yetki ve VCU|[src/guardian.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/guardian.py) · [src/writer.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/writer.py) · [scripts/m15_bridge.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/m15_bridge.py)|
-|R-08|Asenkronluk, kartlar ve yaş|[scripts/continuous_runtime.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/continuous_runtime.py) · [scripts/async_pipeline.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/async_pipeline.py)|
-|R-09|Matematik ve yükleme|[src/frozen.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/frozen.py) · [src/vcu.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/vcu.py) · [src/dynamics.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/dynamics.py)|
-|R-10|Nedensellik ve gizli baypas|[scripts/source_audit.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/source_audit.py) · [scripts/replay_keyframes.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/replay_keyframes.py)|
-|R-11|Hakem, kıyas, veri ve istatistik|[scripts/event_judge.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/event_judge.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/experiment_arms.py) · [scripts/eval_stats.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/eval_stats.py)|
-|R-12|Git, devam ve tez izi|[scripts/verify_prefix.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/verify_prefix.py) · [scripts/run_antigravity.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/run_antigravity.py) · [sync_pack/traceability_matrix.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/sync_pack/traceability_matrix.csv)|
+|R-01|Dünya, sensör ve kalibrasyon|[scripts/world_setup.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/world_setup.py) · [scripts/sensors.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/sensors.py) · [scripts/rig.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/rig.py) · [scripts/inertial.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/inertial.py)|
+|R-02|Algı, maske, BEV ve zaman telafisi|[src/mask_link.py](https://github.com/furkanhanilci/tdrive/blob/main/src/mask_link.py) · [src/surround.py](https://github.com/furkanhanilci/tdrive/blob/main/src/surround.py) · [scripts/trajectory_tracker.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/trajectory_tracker.py)|
+|R-03|GRU, artık ve dünya|[src/astra_policy.py](https://github.com/furkanhanilci/tdrive/blob/main/src/astra_policy.py) · [src/future_world.py](https://github.com/furkanhanilci/tdrive/blob/main/src/future_world.py)|
+|R-04|Semantik ve çatışma|[src/intent_json.py](https://github.com/furkanhanilci/tdrive/blob/main/src/intent_json.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/astra_intern.py)|
+|R-05|Damıtma, üretim ve havuz|[src/generation.py](https://github.com/furkanhanilci/tdrive/blob/main/src/generation.py) · [scripts/astra_flow.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/astra_flow.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/astra_intern.py)|
+|R-06|Risk, seçim ve yönlendirme|[src/options_head.py](https://github.com/furkanhanilci/tdrive/blob/main/src/options_head.py) · [src/scoring.py](https://github.com/furkanhanilci/tdrive/blob/main/src/scoring.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/experiment_arms.py)|
+|R-07|Fizik, yetki ve VCU|[src/guardian.py](https://github.com/furkanhanilci/tdrive/blob/main/src/guardian.py) · [src/writer.py](https://github.com/furkanhanilci/tdrive/blob/main/src/writer.py) · [scripts/m15_bridge.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/m15_bridge.py)|
+|R-08|Asenkronluk, kartlar ve yaş|[scripts/continuous_runtime.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/continuous_runtime.py) · [scripts/async_pipeline.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/async_pipeline.py)|
+|R-09|Matematik ve yükleme|[src/frozen.py](https://github.com/furkanhanilci/tdrive/blob/main/src/frozen.py) · [src/vcu.py](https://github.com/furkanhanilci/tdrive/blob/main/src/vcu.py) · [src/dynamics.py](https://github.com/furkanhanilci/tdrive/blob/main/src/dynamics.py)|
+|R-10|Nedensellik ve gizli baypas|[scripts/source_audit.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/source_audit.py) · [scripts/replay_keyframes.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/replay_keyframes.py)|
+|R-11|Hakem, kıyas, veri ve istatistik|[scripts/event_judge.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/event_judge.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/experiment_arms.py) · [scripts/eval_stats.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/eval_stats.py)|
+|R-12|Git, devam ve tez izi|[scripts/verify_prefix.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/verify_prefix.py) · [scripts/run_antigravity.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/run_antigravity.py) · [sync_pack/traceability_matrix.csv](https://github.com/furkanhanilci/tdrive/blob/main/sync_pack/traceability_matrix.csv)|
 
 ## Bölüm A · Önce sistemin tamamı
 
@@ -60,7 +60,7 @@ Her rol için aşağıdaki komutlara ek olarak okunan satır aralığı, beklene
 
 #### R-01 · Sensör, kalibrasyon ve dünya
 
-İnceleme dosyaları · [scripts/world_setup.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/world_setup.py) · [scripts/sensors.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/sensors.py) · [scripts/rig.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/rig.py) · [scripts/inertial.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/inertial.py)
+İnceleme dosyaları · [scripts/world_setup.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/world_setup.py) · [scripts/sensors.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/sensors.py) · [scripts/rig.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/rig.py) · [scripts/inertial.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/inertial.py)
 
 ```bash
 grep -nE 'RIG|fov|image_size|frame|repeat_review|inertial|pitch' scripts/{rig,sensors,inertial,continuous_smoke,world_setup}.py src/stream_audit.py
@@ -75,7 +75,7 @@ Dünya adı ve fizik ayarı hazır olmadan ilk actor kimliği tahsis edilmiş mi
 
 #### R-02 · Algı, açık sözlük, maske, BEV ve M23
 
-İnceleme dosyaları · [src/mask_link.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/mask_link.py) · [src/surround.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/surround.py) · [scripts/trajectory_tracker.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/trajectory_tracker.py)
+İnceleme dosyaları · [src/mask_link.py](https://github.com/furkanhanilci/tdrive/blob/main/src/mask_link.py) · [src/surround.py](https://github.com/furkanhanilci/tdrive/blob/main/src/surround.py) · [scripts/trajectory_tracker.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/trajectory_tracker.py)
 
 ```bash
 grep -nE 'backproject|align|fuse|support|mask_run|wait_stream|cache|to_body|project_path' src/{surround,evidence,mask_link,vision,vcu}.py scripts/{astra_bench,continuous_worker,trajectory_tracker}.py
@@ -90,7 +90,7 @@ Merkez pikselde sabit 10 m eksenel derinliği her kamerada ayrı projekte et. Ö
 
 #### R-03 · GRU, M12 ve M26
 
-İnceleme dosyaları · [src/astra_policy.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/astra_policy.py) · [src/future_world.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/future_world.py)
+İnceleme dosyaları · [src/astra_policy.py](https://github.com/furkanhanilci/tdrive/blob/main/src/astra_policy.py) · [src/future_world.py](https://github.com/furkanhanilci/tdrive/blob/main/src/future_world.py)
 
 ```bash
 grep -nE 'hidden|action|refine|fingerprint|world_veto|topk|step|receipt' src/{astra_policy,future_world}.py scripts/{continuous_policy,continuous_worker}.py
@@ -105,7 +105,7 @@ Rota başı sıfır durumunu ve veto sonrası tek ilerlemeyi iki farklı rotanı
 
 #### R-04 · M03, M06 ve altı alanlı semantik
 
-İnceleme dosyaları · [src/intent_json.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/intent_json.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_intern.py)
+İnceleme dosyaları · [src/intent_json.py](https://github.com/furkanhanilci/tdrive/blob/main/src/intent_json.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/astra_intern.py)
 
 ```bash
 grep -nE 'SCHEMA|parse\(|decode\(|event|CONFLICT|stationary|blind|risk|ttft' src/{intent_json,astra_policy}.py scripts/{astra_intern,experiment_arms}.py
@@ -120,7 +120,7 @@ Bozuk tırnak, yinelenen anahtar, yanlış enum, sonda ikinci nesne ve skor ile 
 
 #### R-05 · M05, Flow, DiT, Geo ve havuz
 
-İnceleme dosyaları · [src/generation.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/generation.py) · [scripts/astra_flow.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_flow.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/astra_intern.py)
+İnceleme dosyaları · [src/generation.py](https://github.com/furkanhanilci/tdrive/blob/main/src/generation.py) · [scripts/astra_flow.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/astra_flow.py) · [scripts/astra_intern.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/astra_intern.py)
 
 ```bash
 grep -nE 'driving_command|navigation|planner|latents|4:40:5|horizon|permutation|screen|token' scripts/{astra_flow,astra_intern,astra_bench,continuous_policy}.py src/{generation,evidence,astra_policy}.py
@@ -135,7 +135,7 @@ Aynı kamera ve geçmiş üzerinde sol/düz/sağ değişimini üç tüketicide i
 
 #### R-06 · Seçici, kuyruk riski, M32, M24 ve M35
 
-İnceleme dosyaları · [src/options_head.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/options_head.py) · [src/scoring.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/scoring.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/experiment_arms.py)
+İnceleme dosyaları · [src/options_head.py](https://github.com/furkanhanilci/tdrive/blob/main/src/options_head.py) · [src/scoring.py](https://github.com/furkanhanilci/tdrive/blob/main/src/scoring.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/experiment_arms.py)
 
 ```bash
 grep -nE 'manager|router|family|bilinear|trust|features|mask|act\(|legacy' src/{options_head,astra_policy,scoring}.py scripts/experiment_arms.py
@@ -150,7 +150,7 @@ Aynı girdide gizli durum değişince logit farklarının adaylar arasında vary
 
 #### R-07 · Guardian, M14-B, M28, M29, M22 ve M15
 
-İnceleme dosyaları · [src/guardian.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/guardian.py) · [src/writer.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/writer.py) · [scripts/m15_bridge.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/m15_bridge.py)
+İnceleme dosyaları · [src/guardian.py](https://github.com/furkanhanilci/tdrive/blob/main/src/guardian.py) · [src/writer.py](https://github.com/furkanhanilci/tdrive/blob/main/src/writer.py) · [scripts/m15_bridge.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/m15_bridge.py)
 
 ```bash
 grep -nE 'apply_control|apply_ackermann|authority|writer|expires|BRK|jerk|delta|prev|release' scripts/{m15_bridge,trajectory_tracker,continuous_policy,vcu_fixture}.py src/{guardian,writer,control,vcu,longitudinal,release}.py
@@ -165,7 +165,7 @@ En son tehlike ölçümü ile BRK yazımı arasındaki her beklemeyi sırala. Ac
 
 #### R-08 · Eşzamanlama, plan yaşı, GPU ve bellek
 
-İnceleme dosyaları · [scripts/continuous_runtime.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/continuous_runtime.py) · [scripts/async_pipeline.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/async_pipeline.py)
+İnceleme dosyaları · [scripts/continuous_runtime.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/continuous_runtime.py) · [scripts/async_pipeline.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/async_pipeline.py)
 
 ```bash
 grep -nE 'pending|ready_ns|capture_ns|age|wait\(|killpg|device|allocated|reserved|STALE_DROP' scripts/{async_pipeline,continuous_runtime,continuous_worker,trajectory_tracker,smoke_evidence}.py src/generation.py
@@ -183,7 +183,7 @@ Plan yaşı ve duvar gecikmesini farklı eksenlerde yeniden hesapla. İlk beklem
 
 #### R-09 · Matematik, veri tipi ve yükleyici
 
-İnceleme dosyaları · [src/frozen.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/frozen.py) · [src/vcu.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/vcu.py) · [src/dynamics.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/src/dynamics.py)
+İnceleme dosyaları · [src/frozen.py](https://github.com/furkanhanilci/tdrive/blob/main/src/frozen.py) · [src/vcu.py](https://github.com/furkanhanilci/tdrive/blob/main/src/vcu.py) · [src/dynamics.py](https://github.com/furkanhanilci/tdrive/blob/main/src/dynamics.py)
 
 ```bash
 grep -nE 'load_state_dict|strict|dtype|shape|scale|float32|bfloat16|2\.86|sign|clip' src/{frozen,astra_policy,future_world,surround,dynamics}.py scripts/{astra_intern,astra_flow,continuous_policy,trajectory_tracker}.py
@@ -198,7 +198,7 @@ Başlık anahtarlarını beklenen ağ ile karşılaştır. Gerçek inferans önc
 
 #### R-10 · Sıfır etkisiz bileşen ve saldırgan karşı olgu
 
-İnceleme dosyaları · [scripts/source_audit.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/source_audit.py) · [scripts/replay_keyframes.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/replay_keyframes.py)
+İnceleme dosyaları · [scripts/source_audit.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/source_audit.py) · [scripts/replay_keyframes.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/replay_keyframes.py)
 
 ```bash
 grep -nE 'intervention|delta_|changed_choice|reference|no_m|fingerprint|assert' scripts/{replay_keyframes,experiment_arms,continuous_policy,source_audit}.py tests/test_audit_evidence.py
@@ -213,7 +213,7 @@ Aynı sensör baytları, RNG, önceki GRU ve poz dondurulur. Tek değişkeni oyn
 
 #### R-11 · Hakemler, 11 kol, veri ve düşük bütçe
 
-İnceleme dosyaları · [scripts/event_judge.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/event_judge.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/experiment_arms.py) · [scripts/eval_stats.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/eval_stats.py)
+İnceleme dosyaları · [scripts/event_judge.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/event_judge.py) · [scripts/experiment_arms.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/experiment_arms.py) · [scripts/eval_stats.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/eval_stats.py)
 
 ```bash
 grep -nE 'visibility|cut_in|bumper_crossing|lead_resume|ARMS|Reference|section|beta|draws|active_lower_bound|tier' scripts/{event_judge,judge_fixture,experiment_arms,run_antigravity,eval_stats}.py
@@ -228,7 +228,7 @@ Başlangıçta kutu kesişimi, gerçek koridor girişi ve tampon işaret değiş
 
 #### R-12 · Yeniden üretim, kaldığı yerden devam ve tez
 
-İnceleme dosyaları · [scripts/verify_prefix.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/verify_prefix.py) · [scripts/run_antigravity.py](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/scripts/run_antigravity.py) · [sync_pack/traceability_matrix.csv](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/sync_pack/traceability_matrix.csv)
+İnceleme dosyaları · [scripts/verify_prefix.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/verify_prefix.py) · [scripts/run_antigravity.py](https://github.com/furkanhanilci/tdrive/blob/main/scripts/run_antigravity.py) · [sync_pack/traceability_matrix.csv](https://github.com/furkanhanilci/tdrive/blob/main/sync_pack/traceability_matrix.csv)
 
 ```bash
 grep -nE 'complete.json|sha256|flock|resume|steps|ticks|tier|proof' scripts/{run_antigravity,verify_prefix,run_benchmark_suite}.py

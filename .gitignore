@@ -32,11 +32,11 @@
 /records/**/*.gz
 **/CarlaUE4/
 **/node_modules/
-/history/urban_v2/profile/experiments/g0_maps/nuplan-maps-v1.0.json
-/history/urban_v2/profile/experiments/g0_maps/sg-one-north/9.17.1964/map.gpkg
-/history/urban_v2/profile/experiments/g0_maps/us-ma-boston/9.12.1817/map.gpkg
-/history/urban_v2/profile/experiments/g0_maps/us-nv-las-vegas-strip/9.15.1915/map.gpkg
-/history/urban_v2/profile/experiments/g0_maps/us-pa-pittsburgh-hazelwood/9.17.1937/map.gpkg
+/validation/regression/experiments/g0_maps/nuplan-maps-v1.0.json
+/validation/regression/experiments/g0_maps/sg-one-north/9.17.1964/map.gpkg
+/validation/regression/experiments/g0_maps/us-ma-boston/9.12.1817/map.gpkg
+/validation/regression/experiments/g0_maps/us-nv-las-vegas-strip/9.15.1915/map.gpkg
+/validation/regression/experiments/g0_maps/us-pa-pittsburgh-hazelwood/9.17.1937/map.gpkg
 **/.mypy_cache/
 **/.ruff_cache/
 **/.cache/
@@ -51,3 +51,6 @@
 *.onnx.data
 *.log
 !reports/**/*.log
+
+# Private, local conversation archive
+/docs/gecmis/ozel/

@@ -2,4 +2,4 @@
 source "$(dirname "$0")/env"
 export HF_HUB_OFFLINE=1 HF_MODULES_CACHE="$ROOT/.local/modules" TOKENIZERS_PARALLELISM=false
 export CUDA_VISIBLE_DEVICES=0
-exec ../tdrive/envs/recogdrive/bin/python -u scripts/brain.py
+exec .local/runtime/envs/recogdrive/bin/python -u scripts/brain.py

@@ -10,7 +10,7 @@ from control import Writer
 from release import Transfer
 
 def trial(w,items,sc,arm,output):
-    source=Path('../thesis_v3/records/trial2')/f'Town04_107_307_156_50_{sc}_full.json.gz'
+    source=Path('.local/trial2')/f'Town04_107_307_156_50_{sc}_full.json.gz'
     with gzip.open(source) as f:_,samples=json.load(f)
     brk=[i for i,r in enumerate(samples) if r['info']['emergency']]
     start=road(w,107,156)[0]

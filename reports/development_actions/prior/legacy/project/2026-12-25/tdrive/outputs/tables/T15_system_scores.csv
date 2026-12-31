@@ -1,6 +1,0 @@
-method,n_towns_urban,n_routes_urban,urban_driving_score_mean,ds_ci95_low,ds_ci95_high,urban_completion_pct,urban_success_pct,m17_trace_ok_pct,status
-C0_BasicAgent,8.0,24.0,68.9,54.31,81.4,73.46,66.67,0.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
-C1_BehaviorAgent,8.0,24.0,71.49,58.63,82.76,76.08,70.83,0.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
-C3_Classical_NMPC,8.0,24.0,66.88,57.55,73.76,75.11,91.67,100.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
-C6_Dual_Heuristic,8.0,24.0,68.34,61.37,72.89,73.96,95.83,100.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23
-C8_tauDRIVE_Full,8.0,24.0,69.63,62.35,74.48,74.84,95.83,100.0,MEASURED_LIVE_CARLA_0_9_15_FULL_M00_M23

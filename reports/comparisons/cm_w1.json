@@ -1,0 +1,28 @@
+{
+  "id": "W1",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-W1.txt": "467e3ab77b0fef73595ea124850c3b8c94659d43eae2ac52f2d13454e705278e",
+    "W1.jsonl": "c93a7ad7e882e1d9ea28c07f4fd44deeaf8acad2438713558934ce1b050e5af6"
+  },
+  "tests": 118,
+  "scope": "offline",
+  "frame": 3307,
+  "max_risk_diff": 0.0,
+  "commands": [
+    [
+      0.04630676610243271,
+      0.01574022254202662,
+      0.0
+    ],
+    [
+      0.04630676610243271,
+      0.01574022254202662,
+      0.0
+    ]
+  ],
+  "limits": "Inverse-distance mass on the same 32 neighbors, exact ties shared. Both replays use the same adapted selector, frozen veto and BEV. Single stationary frame, original single-tick interface. No future ground truth for trajectory error."
+}

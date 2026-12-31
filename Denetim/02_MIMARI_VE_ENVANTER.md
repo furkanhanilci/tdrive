@@ -1,6 +1,6 @@
 # 02 | V4-Astra nasıl karar verir?
 
-[Başlangıç](README.md) · [Kaynak kodu](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/src) · [Yürütme ve kayıt](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner/scripts) · [Onaylı düğüm bağlantıları](https://github.com/furkanhanilci/tdrive/blob/v4-astra-continuous-runner/docs/research/current_phase/v4_onay/baglantilar.csv)
+[Başlangıç](README.md) · [Kaynak kodu](https://github.com/furkanhanilci/tdrive/tree/main/src) · [Yürütme ve kayıt](https://github.com/furkanhanilci/tdrive/tree/main/scripts) · [Onaylı düğüm bağlantıları](https://github.com/furkanhanilci/tdrive/blob/main/docs/research/current_phase/v4_onay/baglantilar.csv)
 
 **Tezin sınadığı iddia.** Harita geometrisi verilmeyen bir sürücü, birden fazla uzmanla seçenek üretebilir ve belirsizlik altında bunların riskini değerlendirebilir. Sistemin değeri her uzmanın ürettiği yeni bilginin son seçim ve araç hareketi üzerindeki etkisine bağlıdır. Aynı işçinin sürekli çağrılması veya aynı telemetri alanının dolması bu etkiyi göstermez.
 
@@ -67,18 +67,18 @@ Hareketsiz araçla çelişen açık iddia veya örtü altında iyimser niyet ça
 
 ### Yapılandırma ve yükleme zinciri
 
-`scripts/env` dosyasındaki çalışma tanımında `../tdrive/.venv/bin/python`, `../tdrive/configs/environment.json` içindeki değerlendirme yorumlayıcısı ve CARLA kökü seçilir. `scripts/continuous_runtime.py:80–96` işçilerin ayrı yorumlayıcılarını belirler. `configs/map.json` eski pedal kalibrasyonu içerir. Normal VCU yolunun etkin PID ayarı `scripts/m15_bridge.py::GAINS` içindedir. `src/`, `scripts/`, `configs/`, `tests/` altında takip edilen etkin bir YAML bulunmadı. Hayali YAML yolu verme. CLI, `ASTRA_ARM`, `ASTRA_PIPELINE`, `ASTRA_REPLAY`, `ASTRA_INPUT_DIR` ve süreçte gerçekten okunan değeri eşleştir.
+`scripts/env` dosyasındaki çalışma tanımında `.local/runtime/.venv/bin/python`, `.local/runtime/configs/environment.json` içindeki değerlendirme yorumlayıcısı ve CARLA kökü seçilir. `scripts/continuous_runtime.py:80–96` işçilerin ayrı yorumlayıcılarını belirler. `configs/map.json` eski pedal kalibrasyonu içerir. Normal VCU yolunun etkin PID ayarı `scripts/m15_bridge.py::GAINS` içindedir. `src/`, `scripts/`, `configs/`, `tests/` altında takip edilen etkin bir YAML bulunmadı. Hayali YAML yolu verme. CLI, `ASTRA_ARM`, `ASTRA_PIPELINE`, `ASTRA_REPLAY`, `ASTRA_INPUT_DIR` ve süreçte gerçekten okunan değeri eşleştir.
 
 Ağırlık adındaki özel isimler yerine aşağıdaki çözümleyicileri kullan. Dosyaları kopyalama. İncelenen sürümde gerçek yolu, boyutu ve SHA-256 değerini yerelde doğrula, paylaşılacak raporda yalnız modül kodu ve özetini kullan.
 
 | Modül | Çözümleme noktası | Özel kontrol |
 |---|---|---|
-| DET, DEP, SSD | `scripts/astra_bench.py:8–43` altında `../tdrive/outputs/v2/vision/<tag>` ve `ssd.pth` | Görüntü boyutu, yüklenen anahtar ve kırpma geri ölçeği |
+| DET, DEP, SSD | `scripts/astra_bench.py:8–43` altında `.local/runtime/outputs/v2/vision/<tag>` ve `ssd.pth` | Görüntü boyutu, yüklenen anahtar ve kırpma geri ölçeği |
 | TXT, SAM | `.local/dino` ve `.local/sam`, `scripts/astra_bench.py::build` | Yerel bağın hedefi, maske dolgu kutuları ve gerçek görüntü sayısı |
-| M03 ve M08 | `src/frozen.py:13–16`, `../tdrive/models/` altında VLM_DIR ve CKPT_PATH | Paylaşımlı gövde, tek örnek, eksik başlık, maske ve zaman katsayıları |
-| M05 | `scripts/astra_bench.py:113–126`, `../tdrive/outputs/checkpoints/m05_*.pt` | Gerçek dosyayı yükleme satırından seç. Ortalama, standart sapma, iki başlık ve beş ufuk |
-| M07 | `scripts/astra_flow.py:34–39`, `../tdrive/models/<model_dir>/planner-rl` | BF16, geçmiş sırası, aile başına altı örnek |
-| M11 ve M12 | `src/astra_policy.py:117–131`, `../tdrive/outputs/checkpoints/m11_cvar_ppo_navsim.pt` | CPU FP32, seçici ve artık başlığı |
+| M03 ve M08 | `src/frozen.py:13–16`, `.local/runtime/models/` altında VLM_DIR ve CKPT_PATH | Paylaşımlı gövde, tek örnek, eksik başlık, maske ve zaman katsayıları |
+| M05 | `scripts/astra_bench.py:113–126`, `.local/runtime/outputs/checkpoints/m05_*.pt` | Gerçek dosyayı yükleme satırından seç. Ortalama, standart sapma, iki başlık ve beş ufuk |
+| M07 | `scripts/astra_flow.py:34–39`, `.local/runtime/models/<model_dir>/planner-rl` | BF16, geçmiş sırası, aile başına altı örnek |
+| M11 ve M12 | `src/astra_policy.py:117–131`, `.local/runtime/outputs/checkpoints/m11_cvar_ppo_navsim.pt` | CPU FP32, seçici ve artık başlığı |
 | M24 ve M35 | `.local/options.pt` ve `reports/astra/options_fit.json` | Özet ve strict yükleme |
 | M26 | `.local/m26.npz` ve `reports/astra/world_fit.json` | Özet, bellek ölçeği, aday bağlama |
 | M14-A | `.local/steer.so` ve `src/dynamics.py` | Derlenmiş arayüz, fizik birimleri, sembol ve hata dönüşü |
@@ -87,7 +87,7 @@ Ağırlık adındaki özel isimler yerine aşağıdaki çözümleyicileri kullan
 
 Aşağıdaki tekil anahtarlar onay envanterindeki 39 numaralı ve 29 yardımcı düğümü kapsar. Birinci sorumlu satırda, enine denetimler R-09 (matematik), R-10 (nedensellik), R-11 (karşılaştırma) ve R-12 (izlenebilirlik) kapsamındadır. S her fizik adımında, K anahtar karede, B her iki sınırda, D değerlendirme/eğitim/deney yolunda, X bağımsız canlı çağrısı doğrulanmamış anlamına gelir. X için en yakın kod temas noktası verilmiştir. D ve X aktif sürüş iddiası taşımaz.
 
-V = `../tdrive/outputs/v2/vision`, C = `../tdrive/outputs/checkpoints`. Test sütunundaki dosyayı depo kökünde 01 belgesindeki ortamla `CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider DOSYA` ile çağır. Dosya adı ilgili sözleşmeye yönelik test ailesidir. Bir modülün değerlendirmeye etkisini tek başına göstermez.
+V = `.local/runtime/outputs/v2/vision`, C = `.local/runtime/outputs/checkpoints`. Test sütunundaki dosyayı depo kökünde 01 belgesindeki ortamla `CUDA_VISIBLE_DEVICES="" "$PY" -m pytest -q -p no:cacheprovider DOSYA` ile çağır. Dosya adı ilgili sözleşmeye yönelik test ailesidir. Bir modülün değerlendirmeye etkisini tek başına göstermez.
 
 |Kimlik ve işlev|Katman ve rol|Kaynak|Girdi → çıktı|Eksen/birim|Ağırlık veya ayar|Sınır|Test dosyası|
 |---|---|---|---|---|---|---|---|

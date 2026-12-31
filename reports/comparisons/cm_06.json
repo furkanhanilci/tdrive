@@ -1,0 +1,217 @@
+{
+  "id": "06",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-06.txt": "a9e04ab74b1f8e5eb63de74192c3ff446f2223d78785220793e1e2d6ebad74ef",
+    "single-06/prefix/cm06-60-412c3564aad5/complete.json": "515d9c758b6e0b9eee99a0e0489d504d3abc3000cd841af3440d925512ee0ab1",
+    "single-06/prefix/cm06-60-412c3564aad5/ticks.jsonl": "dc63070d3fbc97b7ffb273039b073d46ec510838c5e94f55728a9f460df9c637",
+    "single-06/prefix/cm06-60-412c3564aad5/77.json": "4bc08b948762f9e56da3926154eb2d601fdf2c956c3b4fdaf42615c2715237b2",
+    "single-06/prefix/cm06-60-412c3564aad5/98.json": "6277c3090ec2d472282579848495dffe9230c760d3eaca5dc21c1f82b8e8e798",
+    "single-06/prefix/cm06-60-412c3564aad5/76.json": "ad28136b42f2f2908c912446429a50ddf34a5111e7ada4a24472f142669761de",
+    "single-06/prefix/cm06-60-412c3564aad5/nvml.jsonl": "2dda72800732ac1756d8d70a8033be14c61c6dee84a430b00aaeac95cdbbfb45",
+    "single-06/prefix/cm06-60-412c3564aad5/release.json": "6a69d41b1575e3058c48019da3479eff6bff6073e1f3e4c40b9aa15f3ef83929",
+    "single-06/after": "859ca8ff6061ac243658340ee50f0c155b821229f5a6b250ebe6516de4a45d60",
+    "single-06/before": "859ca8ff6061ac243658340ee50f0c155b821229f5a6b250ebe6516de4a45d60",
+    "single-06/prefix/cm06-60-412c3564aad5/prefix.json": "f75898fb29af2f8308b79f3d1d5867a166170ffa00c9ddfedacab15b8bab2b30",
+    "equal-06/prefix/cm06-12-412c3564aad5/complete.json": "51de5824c2dee319de08808e6e17289cdd64844ebfd6237c78f6d442426a30e9",
+    "equal-06/prefix/cm06-12-412c3564aad5/ticks.jsonl": "3eb61df08549f5b86657028ec2cd65aabfb4e644c91bfdedec0e5bd7bab83ce3",
+    "equal-06/prefix/cm06-12-412c3564aad5/76.json": "ff9f4736b3b99306054555b6087098fad77de5033804ed8b888e6e30310441a1",
+    "equal-06/prefix/cm06-12-412c3564aad5/nvml.jsonl": "a8ceef18ef34046419566a7c056b0f76edc589f8955aad1330ecc3b5f5ced6c3",
+    "equal-06/prefix/cm06-12-412c3564aad5/release.json": "ddeef776a5fd8840e12fc3107562d1675ea9ae72b7bd127c9cb7a5230ef0610f",
+    "equal-06/after": "201ae138b3360a966f1494efd75882aec90fedd26f83114bd573ef787a77b69d",
+    "equal-06/before": "201ae138b3360a966f1494efd75882aec90fedd26f83114bd573ef787a77b69d",
+    "equal-06/prefix/cm06-12-412c3564aad5/prefix.json": "a478b6cbb8ce918c696cae1692a5ae194b2abbbe702edb41c0bf123671b96694",
+    "moving-06/prefix/cm06-60-412c3564aad5/complete.json": "89d36161fc5660048916a0af65328d20288857faa4edc03a4400c6087f52f706",
+    "moving-06/prefix/cm06-60-412c3564aad5/ticks.jsonl": "89be4167bf0d95cae36dd463eda63db3699773f4bead39fafd9c5699c62723c8",
+    "moving-06/prefix/cm06-60-412c3564aad5/111.json": "0299c9e238beddbd1c62d082133e05da482af21bd08279abe6fb2056671adfd2",
+    "moving-06/prefix/cm06-60-412c3564aad5/91.json": "cbdd072e705fb6e963c43b458454074c912fb2128ad9dff43193ded22e174b5f",
+    "moving-06/prefix/cm06-60-412c3564aad5/90.json": "6f9115ffe7d51fbd074fab0a02be810c5de52a882edd5917db39cf59043dcef6",
+    "moving-06/prefix/cm06-60-412c3564aad5/128.json": "8c41c57d2fb7db3c79827dd59306ca8709b445290a2d8c3b8fa2c62c38ed7e47",
+    "moving-06/prefix/cm06-60-412c3564aad5/nvml.jsonl": "1b9b0c583ae448975dd1d177d26fcf49e4bc48b82f96f6994e632523944b8e43",
+    "moving-06/prefix/cm06-60-412c3564aad5/release.json": "761a8348c39e9f7652dab0af6ebaaf836a5dcd5765f9c5aa37e3713f132dfefa",
+    "moving-06/after": "d7c977b9ff110ae9da48d0165e4764faaaea951b2eaa3a04e00ea0819ee84bd1",
+    "moving-06/before": "d7c977b9ff110ae9da48d0165e4764faaaea951b2eaa3a04e00ea0819ee84bd1",
+    "moving-06/prefix/cm06-60-412c3564aad5/prefix.json": "f9c311c8d84b1f037ebffe6c8632e500059739d90d2341854e1f69030e3efe94"
+  },
+  "tests": 119,
+  "scope": "CARLA static short prefix",
+  "runs": [
+    {
+      "label": "single-06",
+      "key": {
+        "pipeline": true,
+        "arm": "cm06",
+        "ticks": 60,
+        "commit": "412c3564aad5e5899af724823c2f7acbbc9beb8a",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52",
+        "candidate_count": 6,
+        "projection": "0"
+      },
+      "unique_counts": [
+        4,
+        4,
+        4
+      ],
+      "max_projection_m": 0.0,
+      "p95_ms": 17.3373621,
+      "contacts": 0,
+      "peak_kmh": 19.642863614122493,
+      "distance_m": 4.717439153005336,
+      "nvml_mib": [
+        5058.5,
+        19125.75
+      ],
+      "release": {
+        "initial_mib": [
+          699.375,
+          8372.625
+        ],
+        "final_mib": [
+          699.375,
+          8014.9375
+        ],
+        "delta_mib": [
+          0.0,
+          -357.6875
+        ],
+        "codes": {
+          "heads": 0,
+          "vision": 0,
+          "cpu": 0,
+          "follow": 0
+        }
+      },
+      "closed_delta_mib": [
+        0.0,
+        0.0
+      ],
+      "id": "general-medium-52",
+      "ticks": 60,
+      "wall_s": 20.969025821,
+      "rtf": 0.14306816280399487,
+      "warm_rtf": 0.5196246344710901,
+      "tail_inflight": true,
+      "scope": "async_prefix_without_dynamic_actors"
+    },
+    {
+      "label": "equal-06",
+      "key": {
+        "pipeline": true,
+        "arm": "cm06",
+        "ticks": 12,
+        "commit": "412c3564aad5e5899af724823c2f7acbbc9beb8a",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52",
+        "candidate_count": 18,
+        "projection": "1"
+      },
+      "unique_counts": [
+        16
+      ],
+      "max_projection_m": 1.2262919037973045e-05,
+      "p95_ms": 16.699929049999994,
+      "contacts": 0,
+      "peak_kmh": 2.8678629673839086e-07,
+      "distance_m": 0.0,
+      "nvml_mib": [
+        5058.5,
+        19030.4375
+      ],
+      "release": {
+        "initial_mib": [
+          699.375,
+          8375.3125
+        ],
+        "final_mib": [
+          699.375,
+          8364.3125
+        ],
+        "delta_mib": [
+          0.0,
+          -11.0
+        ],
+        "codes": {
+          "heads": 0,
+          "vision": 0,
+          "cpu": 0,
+          "follow": 0
+        }
+      },
+      "closed_delta_mib": [
+        0.0,
+        0.0
+      ],
+      "id": "general-medium-52",
+      "ticks": 12,
+      "wall_s": 16.917670777,
+      "rtf": 0.03546587517329603,
+      "warm_rtf": 0.49950459093046135,
+      "tail_inflight": true,
+      "scope": "async_prefix_without_dynamic_actors"
+    },
+    {
+      "label": "moving-06",
+      "key": {
+        "pipeline": true,
+        "arm": "cm06",
+        "ticks": 60,
+        "commit": "412c3564aad5e5899af724823c2f7acbbc9beb8a",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52",
+        "candidate_count": 18,
+        "projection": "1"
+      },
+      "unique_counts": [
+        16,
+        16,
+        16,
+        18
+      ],
+      "max_projection_m": 0.000138390485997329,
+      "p95_ms": 16.4123793,
+      "contacts": 0,
+      "peak_kmh": 16.63585762518202,
+      "distance_m": 4.3331959702972735,
+      "nvml_mib": [
+        5058.5,
+        19133.25
+      ],
+      "release": {
+        "initial_mib": [
+          699.375,
+          8381.5
+        ],
+        "final_mib": [
+          699.375,
+          8165.0
+        ],
+        "delta_mib": [
+          0.0,
+          -216.5
+        ],
+        "codes": {
+          "heads": 0,
+          "vision": 0,
+          "cpu": 0,
+          "follow": 0
+        }
+      },
+      "closed_delta_mib": [
+        0.0,
+        0.0
+      ],
+      "id": "general-medium-52",
+      "ticks": 60,
+      "wall_s": 22.115716053,
+      "rtf": 0.13565014095906017,
+      "warm_rtf": 0.5188644744303516,
+      "tail_inflight": true,
+      "scope": "async_prefix_without_dynamic_actors"
+    }
+  ],
+  "limits": "Run in an isolated lab with the repository simulator environment. M03 retained. Use a fresh external output root for each setting. CM_SIZE selects 6 or 18. CM_PROJECT=1 explicitly fits forward increments before forecasting, never bypasses a veto and is a different intervention from native generation. The 12-tick integration check did not move. Dynamic scenarios, sustained speed, efficacy and comfort remain unverified. Parent stack tokenizer and video/image loader warnings require review. Geo slot uses measured corridor, cubic velocity profile and quintic lateral transition. Count unique paths separately at rest."
+}

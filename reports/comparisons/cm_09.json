@@ -1,0 +1,29 @@
+{
+  "id": "09",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-09.txt": "2f5d967e5b2b175da1b25d3f13331072c74ed87b784e31daf47075b610215baa",
+    "09.json": "a491f6d8768ea5b6124fc22691f0815ab449253500c95bd2d128aa9cf09b3bdb"
+  },
+  "tests": 118,
+  "scope": "offline",
+  "result": {
+    "arm": "CM-09",
+    "inputs": "tracks+radar+front",
+    "writes": 0,
+    "rows": [
+      {
+        "frame": 3307,
+        "raw": "{\"event\": \"occlusion\", \"lead\": \"parked\", \"pedestrian\": \"hidden\", \"signal\": \"unknown\", \"intent\": \"observe\", \"risk\": \"medium\"}",
+        "ms": 15.30437998007983,
+        "image_sha256": "e88ba00b5e778504bba8c4afa19b56cd392b0b6aa2d6f3045071706edd2809f6",
+        "actors": 3,
+        "shadow": true
+      }
+    ]
+  },
+  "limits": "Only the archived scene with aligned tracks was scored. Uses radar, lamp estimates and tracks unavailable to the image-only comparisons. Never a driving fallback. No invented class probabilities or M06 comparison."
+}

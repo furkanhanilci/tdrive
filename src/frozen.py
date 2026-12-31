@@ -10,7 +10,7 @@ import torch
 from transformers import AutoModel, AutoTokenizer
 from transformers.feature_extraction_utils import BatchFeature
 
-ROOT = Path(__file__).resolve().parents[2] / "tdrive"
+ROOT = Path(__file__).resolve().parents[1] / ".local" / "runtime"
 VENDOR_RECOG = ROOT / "vendor" / "recogdrive"
 VLM_DIR = ROOT / "models" / "recogdrive_vlm_2b"
 CKPT_PATH = ROOT / "models" / "recogdrive_2b_rl" / "ReCogDrive_Diffusion_Planner_2B_RL.ckpt"

@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export ROOT="$PWD" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-export PY="$ROOT/../tdrive/.venv/bin/python"
-E="$ROOT/../tdrive/configs/environment.json"
+export PY="$ROOT/.local/runtime/.venv/bin/python"
+E="$ROOT/.local/runtime/configs/environment.json"
 export CPY=$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))["benchmark_envs"]["Bench2Drive"])' "$E")
 export CARLA=$(python3 -c 'import sys,json;print(json.load(open(sys.argv[1]))["carla_root"])' "$E")
 export PYTHONPATH="$PWD/src:$PWD/scripts:$CARLA/PythonAPI/carla"

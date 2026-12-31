@@ -1,7 +1,7 @@
 #!/bin/bash
 source "$(dirname "$0")/env"
-test -d .local/regression || cp -a ../urban_v2/archive_tests .local/regression
-test -d .local/TAUDRIVE_Entegrasyon || cp -a ../urban_v2/TAUDRIVE_Entegrasyon .local/
+test -d .local/regression || { echo "Eksik yerel regresyon verisi" >&2; exit 1; }
+test -d .local/TAUDRIVE_Entegrasyon || { echo "Eksik kaynak sabitlemeleri" >&2; exit 1; }
 cd .local/regression
 export PYTHONPATH="$PWD:$PWD/src" CUDA_VISIBLE_DEVICES=""
 export LD_LIBRARY_PATH="$("$PY" -c 'import taudrive._acados_init as a;print(a._LIB_DIR)'):${LD_LIBRARY_PATH:-}"

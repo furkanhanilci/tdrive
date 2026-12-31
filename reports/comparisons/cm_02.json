@@ -1,0 +1,121 @@
+{
+  "id": "02",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-02.txt": "804c5fe79c1d9edeb50bb98da4ef5a51453545bf8e14b20cdceb0bc20973a469",
+    "policy-02.json": "be6382adc3bada53d8870097818e4a9a4e1a83b14ceaaaa1af90183989478019",
+    "cross-02.json": "2d6c45c194f505c975ac48b7de2608b335e7104c8eb6e4636dde401c8b175c29"
+  },
+  "tests": 119,
+  "scope": "offline",
+  "real_frame": 3307,
+  "input_sha256": "5b1849439b9213f42933e62368bf080b5e3cf15d2d5c42d19a01de8416547994",
+  "actors": 3,
+  "replay": {
+    "unmodified": {
+      "cmd": [
+        0.04630676610243271,
+        0.01574022254202662,
+        0.0
+      ],
+      "veto": [],
+      "attempts": [
+        {
+          "source": "flow",
+          "index": 4,
+          "remaining": 12,
+          "accepted": true,
+          "receipt": "34e808fbeeb7f6e91dacb5af544214e6585e8769c76c99e9d16059ff2c21381b",
+          "delta_mse": 3.477273257614911,
+          "peak_m": 2.819700261238241,
+          "residual_scale": 0.12412666864324837,
+          "refined": true,
+          "raw_rechecked": false,
+          "dy_max": 0.058870615740968045,
+          "options": [
+            0.3943013548851013,
+            0.1792159527540207,
+            0.426482617855072
+          ],
+          "trust": [
+            0.6706398725509644,
+            0.12146681547164917,
+            0.20789332687854767
+          ]
+        }
+      ]
+    },
+    "cvar90": {
+      "cmd": [
+        0.04630676610243271,
+        0.01574022254202662,
+        0.0
+      ],
+      "veto": [],
+      "attempts": [
+        {
+          "source": "flow",
+          "index": 4,
+          "remaining": 12,
+          "accepted": true,
+          "receipt": "34e808fbeeb7f6e91dacb5af544214e6585e8769c76c99e9d16059ff2c21381b",
+          "delta_mse": 3.477273257614911,
+          "peak_m": 2.819700261238241,
+          "residual_scale": 0.12412666864324837,
+          "refined": true,
+          "raw_rechecked": false,
+          "dy_max": 0.058870615740968045,
+          "options": [
+            0.3943013548851013,
+            0.1792159527540207,
+            0.426482617855072
+          ],
+          "trust": [
+            0.6706398725509644,
+            0.12146681547164917,
+            0.20789332687854767
+          ]
+        }
+      ]
+    },
+    "max": {
+      "cmd": [
+        0.04630676610243271,
+        0.01574022254202662,
+        0.0
+      ],
+      "veto": [],
+      "attempts": [
+        {
+          "source": "flow",
+          "index": 4,
+          "remaining": 12,
+          "accepted": true,
+          "receipt": "34e808fbeeb7f6e91dacb5af544214e6585e8769c76c99e9d16059ff2c21381b",
+          "delta_mse": 3.477273257614911,
+          "peak_m": 2.819700261238241,
+          "residual_scale": 0.12412666864324837,
+          "refined": true,
+          "raw_rechecked": false,
+          "dy_max": 0.058870615740968045,
+          "options": [
+            0.3943013548851013,
+            0.1792159527540207,
+            0.426482617855072
+          ],
+          "trust": [
+            0.6706398725509644,
+            0.12146681547164917,
+            0.20789332687854767
+          ]
+        }
+      ]
+    }
+  },
+  "tied_minima": 18,
+  "synthetic_max_cost_diff": 0.046875,
+  "limits": "Risk measure max. Each of 32 neighbor trajectories supplies one occupancy duration over 8 knots. Reduce per actor, then take the maximum over actors. Fractional CVaR90 uses 3.2 worst samples. In the paired replay only, all compared measures use a common 1.5 denominator for feature 2 to accommodate mean plus population standard deviation. The full M26 veto remains fixed. The original replay is a separate control. This tests inference sensitivity with the same frozen selector. It cannot estimate a retrained policy. At rest all 18 costs tied. The synthetic crossing tests separation of costs only. The legacy one-step replay command is not a delivered VCU command."
+}

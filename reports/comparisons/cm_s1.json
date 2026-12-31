@@ -1,0 +1,107 @@
+{
+  "id": "S1",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-S1.txt": "467e3ab77b0fef73595ea124850c3b8c94659d43eae2ac52f2d13454e705278e",
+    "semantic-S1-1/semantic.json": "732896ae49efe13c6ddf38ddc1abec35cf00071b2031f3ed787dd9dd4b9ce43e",
+    "semantic-S1-1/release.json": "48dc8a3d15f571cb3d68e2472fdfb4a4f33c8fa029caedc9c1097357efe99e1a",
+    "semantic-S1-1/nvml.jsonl": "508a23263ebb7a3687424902a037b4899b2c96d13100db035660e796a1dcd0db",
+    "semantic-S1-1/ground.json": "ac1330886180d150c8972df70a2794363ecdfcb67c8b66964fe503205785e392"
+  },
+  "tests": 118,
+  "scope": "offline",
+  "result": {
+    "arm": "S1",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "dtype": "bf16",
+    "writes": 0,
+    "version": "5.20.2",
+    "load_ms": 2695.538189029321,
+    "rows": [
+      {
+        "frame": 3307,
+        "image_sha256": "e88ba00b5e778504bba8c4afa19b56cd392b0b6aa2d6f3045071706edd2809f6",
+        "raw": "{\"event\":\"clear\",\"lead\":\"moving\",\"pedestrian\":\"absent\",\"signal\":\"red\",\"intent\":\"proceed\",\"risk\":\"low\"}",
+        "ms": 1954.2135460069403,
+        "event_probs": [
+          0.8512904047966003,
+          0.14793208241462708,
+          0.00077627639984712,
+          1.1670844060063246e-06,
+          1.0855575283130747e-07,
+          1.1441692038260953e-08
+        ],
+        "first_choice_ms": 959.0493720024824
+      },
+      {
+        "frame": 3194,
+        "image_sha256": "fc372b577546111ae7b315bd7940b8e9781eb297cf267106026644abff3f575f",
+        "raw": "{\"event\":\"occlusion\",\"lead\":\"parked\",\"pedestrian\":\"crossing\",\"signal\":\"unknown\",\"intent\":\"stop\",\"risk\":\"medium\"}",
+        "ms": 1224.8213620623574,
+        "event_probs": [
+          0.3208048343658447,
+          0.6791438460350037,
+          1.260077624465339e-07,
+          5.083516225568019e-05,
+          3.425246006827365e-07,
+          1.7053295664481993e-08
+        ],
+        "first_choice_ms": 210.96644503995776
+      },
+      {
+        "frame": 3889,
+        "image_sha256": "7b966b5f23e8a415424b8931165bbaa7d504e89ffa81be65f2224af9d97a4554",
+        "raw": "{\"event\":\"clear\",\"lead\":\"moving\",\"pedestrian\":\"absent\",\"signal\":\"green\",\"intent\":\"proceed\",\"risk\":\"low\"}",
+        "ms": 1198.701880988665,
+        "event_probs": [
+          0.9947798252105713,
+          0.005220125429332256,
+          1.243626868152603e-09,
+          3.207355803169776e-08,
+          8.547313967710579e-10,
+          3.5630504102712734e-10
+        ],
+        "first_choice_ms": 208.93743191845715
+      }
+    ],
+    "allocated_mib": 4197.896484375,
+    "reserved_mib": 4224.0
+  },
+  "release": {
+    "before": [
+      699.375,
+      1487.5
+    ],
+    "after": [
+      699.375,
+      1487.5
+    ],
+    "delta": [
+      0.0,
+      0.0
+    ],
+    "code": 0
+  },
+  "nvml_mib": [
+    5186.5,
+    1487.5
+  ],
+  "m06": {
+    "frame": 3307,
+    "arm": "S1",
+    "image_sha256": "e88ba00b5e778504bba8c4afa19b56cd392b0b6aa2d6f3045071706edd2809f6",
+    "writes": 0,
+    "base": {
+      "state": "CONFLICT",
+      "risk": 1.0
+    },
+    "candidate": {
+      "state": "CONFLICT",
+      "risk": 1.0
+    }
+  },
+  "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Constrained six-field decoding. First field choice latency differs from TTFT. Only frame 3307 has a paired M06 replay. No M08 context swap."
+}

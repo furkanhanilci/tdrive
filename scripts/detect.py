@@ -4,7 +4,7 @@ from pathlib import Path
 import torch,torchvision
 from torchvision.models.detection import ssdlite320_mobilenet_v3_large
 
-root=Path('../tdrive/outputs/v2/vision')
+root=Path('.local/runtime/outputs/v2/vision')
 weights=root/'ssd.pth'
 if hashlib.sha256(weights.read_bytes()).hexdigest()!='a79551df90c79834bcd3bb3845ef9d966b5449a3a9b2833ae8404778ca5d65d2':
     raise ValueError('SSDLite checkpoint mismatch')

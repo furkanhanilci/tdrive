@@ -1,0 +1,217 @@
+{
+  "id": "04",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-04.txt": "51d929284b2ce76d2591eadce0522a675be6e76eaf791f314181b79ea54b4b7c",
+    "single-04/prefix/cm04-60-8bd0f595c26b/complete.json": "7c1d3a5a14e3adcf68022cc5f7292356755bf7fad10a1aa265da744515d8a836",
+    "single-04/prefix/cm04-60-8bd0f595c26b/ticks.jsonl": "941fcf878ac3f620ead0a0a1a2b97c1685b302543b95089e191db69b4e92ff6f",
+    "single-04/prefix/cm04-60-8bd0f595c26b/77.json": "58974b306c4533657dfce8b0c1bc7a6712b22877b8d57647c59802a4d27c658e",
+    "single-04/prefix/cm04-60-8bd0f595c26b/98.json": "24fb0898c4ff2460c9969b33dce16f0c5e5b5ce7c58fc62e4db0881172bf25c9",
+    "single-04/prefix/cm04-60-8bd0f595c26b/76.json": "e7f5f36e1a7e84e57038209ed0e95f2713d1ddf3475adea88fe9e5d825323aaf",
+    "single-04/prefix/cm04-60-8bd0f595c26b/nvml.jsonl": "8657eeadad42d69c3d6528495b143eb8a578cbebb23384864c42024187362a60",
+    "single-04/prefix/cm04-60-8bd0f595c26b/release.json": "b5d458f3a8082539ad055cbeb686bb5896447b82602ce373aad0b6661ccb7005",
+    "single-04/after": "76f34c0df5ae6bcdd59c3650d5e0c92775cf8a34138effe5523190c9ea94e350",
+    "single-04/before": "76f34c0df5ae6bcdd59c3650d5e0c92775cf8a34138effe5523190c9ea94e350",
+    "single-04/prefix/cm04-60-8bd0f595c26b/prefix.json": "6ea9ea812ec8399228e8cb3ba0796ad43e4ceefb56e471438d1962dcffa82db9",
+    "equal-04/prefix/cm04-12-d3c02d428dd6/complete.json": "0140044d6b1cddb47a27508ec95a6a93771d44273f86c4063c0af4316cb541e8",
+    "equal-04/prefix/cm04-12-d3c02d428dd6/ticks.jsonl": "014dd948915ecac212cf22d3035bc45db3d847b16ed29f20b1722653593a3e93",
+    "equal-04/prefix/cm04-12-d3c02d428dd6/76.json": "cfa79402475e449057d317dfcb25a84f350b11d4c6953199758bf1b976a01fc3",
+    "equal-04/prefix/cm04-12-d3c02d428dd6/nvml.jsonl": "ffd56ec0ccdd17a2aea2290f0f7cd935fde4af1d6042a4b9629723c30c5c2931",
+    "equal-04/prefix/cm04-12-d3c02d428dd6/release.json": "274c7f5975f491de00a6cd95920d289ebf8a12784227116ea487bd2a264554cf",
+    "equal-04/after": "201ae138b3360a966f1494efd75882aec90fedd26f83114bd573ef787a77b69d",
+    "equal-04/before": "201ae138b3360a966f1494efd75882aec90fedd26f83114bd573ef787a77b69d",
+    "equal-04/prefix/cm04-12-d3c02d428dd6/prefix.json": "7a895f13dba3e68f1d012fbca018f727d1d99a0ac07d34ea7d950cbe3b2a16e5",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/complete.json": "5a2d19bccdb98c25742ae814d7789cad7cb7733a5aeb212a37a130fd5c1571cb",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/ticks.jsonl": "d43098fac4150e47d823bcbca4f93a30942835bb1059399cf2be383122753a1d",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/114.json": "d7df3068b3268e945238ad3c4baaa1f41961ea99bdbe0cd12a4bdf9c79f7a6a0",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/136.json": "453ffaf49295d49a283fb9c2f7d1032acee81d16e712b9186c6240bfed8321b8",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/113.json": "fcee4a83fe7d1c5a2851203a14c2c11187d3fab4f6ee1d406a915bb602795e71",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/nvml.jsonl": "95e3ceb9cbb72856b603a30904691157407bfe92900800c3cc24f79c70987904",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/release.json": "d3de6ab0f71b62c3dd3fd1991b9d33d1a26be0d41cc0d9bd8e1cf601a277db02",
+    "moving-04/after": "d7c977b9ff110ae9da48d0165e4764faaaea951b2eaa3a04e00ea0819ee84bd1",
+    "moving-04/before": "d7c977b9ff110ae9da48d0165e4764faaaea951b2eaa3a04e00ea0819ee84bd1",
+    "moving-04/prefix/cm04-60-d3c02d428dd6/prefix.json": "9301296e18805e574be1d6633f81166fc26be2562d1a212b98b94d71be9c1887"
+  },
+  "tests": 119,
+  "scope": "CARLA static short prefix",
+  "runs": [
+    {
+      "label": "single-04",
+      "key": {
+        "pipeline": true,
+        "arm": "cm04",
+        "ticks": 60,
+        "commit": "8bd0f595c26b88444a6f5f64621944cf49c1f705",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52",
+        "candidate_count": 6
+      },
+      "unique_counts": [
+        6,
+        6,
+        6
+      ],
+      "max_projection_m": null,
+      "p95_ms": 15.42714425,
+      "contacts": 0,
+      "peak_kmh": 9.598717681302025,
+      "distance_m": 2.6213046824305657,
+      "nvml_mib": [
+        17043.625,
+        19171.5625
+      ],
+      "release": {
+        "initial_mib": [
+          699.375,
+          8420.4375
+        ],
+        "final_mib": [
+          699.375,
+          7941.75
+        ],
+        "delta_mib": [
+          0.0,
+          -478.6875
+        ],
+        "codes": {
+          "flow": 0,
+          "heads": 0,
+          "vision": 0,
+          "cpu": 0,
+          "follow": 0
+        }
+      },
+      "closed_delta_mib": [
+        0.0,
+        0.0
+      ],
+      "id": "general-medium-52",
+      "ticks": 60,
+      "wall_s": 31.060543182,
+      "rtf": 0.09658556137996131,
+      "warm_rtf": 0.5388118197077697,
+      "tail_inflight": true,
+      "scope": "async_prefix_without_dynamic_actors"
+    },
+    {
+      "label": "equal-04",
+      "key": {
+        "pipeline": true,
+        "arm": "cm04",
+        "ticks": 12,
+        "commit": "d3c02d428dd6764fbe098eec23d544c4ca733a85",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52",
+        "candidate_count": 18,
+        "projection": "1"
+      },
+      "unique_counts": [
+        18
+      ],
+      "max_projection_m": 0.048503400393012076,
+      "p95_ms": 17.372435249999995,
+      "contacts": 0,
+      "peak_kmh": 2.8673196441781457e-07,
+      "distance_m": 0.0,
+      "nvml_mib": [
+        17043.625,
+        19028.4375
+      ],
+      "release": {
+        "initial_mib": [
+          699.375,
+          8375.3125
+        ],
+        "final_mib": [
+          699.375,
+          8364.3125
+        ],
+        "delta_mib": [
+          0.0,
+          -11.0
+        ],
+        "codes": {
+          "flow": 0,
+          "heads": 0,
+          "vision": 0,
+          "cpu": 0,
+          "follow": 0
+        }
+      },
+      "closed_delta_mib": [
+        0.0,
+        0.0
+      ],
+      "id": "general-medium-52",
+      "ticks": 12,
+      "wall_s": 30.438614347,
+      "rtf": 0.019711803998697316,
+      "warm_rtf": 0.5096952224663807,
+      "tail_inflight": true,
+      "scope": "async_prefix_without_dynamic_actors"
+    },
+    {
+      "label": "moving-04",
+      "key": {
+        "pipeline": true,
+        "arm": "cm04",
+        "ticks": 60,
+        "commit": "d3c02d428dd6764fbe098eec23d544c4ca733a85",
+        "manifest": "f5f7796bbf4bddd05d626f89957f6c07984b43b6ef067190703d60cc49b9b663",
+        "case": "general-medium-52",
+        "candidate_count": 18,
+        "projection": "1"
+      },
+      "unique_counts": [
+        18,
+        18,
+        18
+      ],
+      "max_projection_m": 0.052775031253895266,
+      "p95_ms": 14.79051785,
+      "contacts": 0,
+      "peak_kmh": 12.120697479567207,
+      "distance_m": 2.8171378154611255,
+      "nvml_mib": [
+        17043.625,
+        19156.75
+      ],
+      "release": {
+        "initial_mib": [
+          699.375,
+          8394.3125
+        ],
+        "final_mib": [
+          699.375,
+          8196.8125
+        ],
+        "delta_mib": [
+          0.0,
+          -197.5
+        ],
+        "codes": {
+          "flow": 0,
+          "heads": 0,
+          "vision": 0,
+          "cpu": 0,
+          "follow": 0
+        }
+      },
+      "closed_delta_mib": [
+        0.0,
+        0.0
+      ],
+      "id": "general-medium-52",
+      "ticks": 60,
+      "wall_s": 31.936914393,
+      "rtf": 0.09393518619499279,
+      "warm_rtf": 0.5467724823665806,
+      "tail_inflight": true,
+      "scope": "async_prefix_without_dynamic_actors"
+    }
+  ],
+  "limits": "Run in an isolated lab with the repository simulator environment. M03 retained. Use a fresh external output root for each setting. CM_SIZE selects 6 or 18. CM_PROJECT=1 explicitly fits forward increments before forecasting, never bypasses a veto and is a different intervention from native generation. The 12-tick integration check did not move. Dynamic scenarios, sustained speed, efficacy and comfort remain unverified. Parent stack tokenizer and video/image loader warnings require review."
+}

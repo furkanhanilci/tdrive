@@ -1,1 +1,0 @@
-"""TAUDRIVE grounding components."""

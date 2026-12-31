@@ -34,7 +34,7 @@ def examples(frames):
         yield np.c_[inp[ok],err[ok].reshape(ok.sum(),16)]
 
 def main():
-    cfg=Path('../tdrive/configs')
+    cfg=Path('.local/runtime/configs')
     root=Path(json.loads((cfg/'environment.json').read_text())['dataset_root'])/'navsim_logs/mini'
     index=json.loads((cfg/'split_manifest.json').read_text())['navsim_mini']['logs']
     from session_split import partition

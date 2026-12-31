@@ -26,7 +26,7 @@ if __name__=='__main__':
             env['ASTRA_INPUT_DIR']=str(root.parent/'queue_start')
             env.pop('ASTRA_BARRIER',None)
             try:
-                subprocess.run(['../tdrive/envs/recogdrive/bin/python',__file__,'--child'],env=env,check=True,timeout=300)
+                subprocess.run(['.local/runtime/envs/recogdrive/bin/python',__file__,'--child'],env=env,check=True,timeout=300)
             finally:
                 time.sleep(3)
                 after=memory()

@@ -154,7 +154,7 @@ def run(world,out):
             start('control',py,None,'12-15',[__file__,'control'])
             for role,env,gpu,cores,script in [('flow','qwen_drive',0,'0-3','flow'),
                      ('heads','recogdrive','0,1','4-7','intern'),('vision','recogdrive',1,'8-11','bench')]:
-                start(role,f'../tdrive/envs/{env}/bin/python',gpu,cores,[f'scripts/astra_{script}.py',role])
+                start(role,f'.local/runtime/envs/{env}/bin/python',gpu,cores,[f'scripts/astra_{script}.py',role])
             names={v.pid:k for k,v in processes.items()}
             names[world]='carla'
             allowed={'carla':{1},'flow':{0},'heads':{0,1},'vision':{1},'copy':{0,1}}

@@ -14,7 +14,7 @@ def probe(name,world=None):
     profile=Profile(roles,offline=world is None)
     print(json.dumps(dict(profile=name,roles=sorted(roles),dtype=profile.dtype)),flush=True)
     with exclusive(world):
-        with subprocess.Popen([f'../tdrive/envs/{env}/bin/python','-u','scripts/'+script,name],
+        with subprocess.Popen([f'.local/runtime/envs/{env}/bin/python','-u','scripts/'+script,name],
                               env=environment(gpu)) as p:
             try:
                 while p.poll() is None:

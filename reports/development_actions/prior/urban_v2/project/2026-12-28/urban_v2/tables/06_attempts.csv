@@ -1,6 +1,0 @@
-path,frames,failure
-records/Town05/Town05_33_233_96_40_clear_classic.failed.1798442713433306519.gz,1,"RuntimeError: time-out of 40000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:28760"
-records/loo0/Town04_18_218_156_40_van_only_full_tactical.failed.1798443214678177466.gz,20,"RuntimeError: rig_missing_stream [19, 19, 0, 19, 19, 19, 20]"
-records/main0/Town04_18_218_156_50_occluded_ped_full.failed.1798426871267500422.gz,20,"RuntimeError: rig_missing_stream [19, 0, 19, 19, 19, 19, 20]"
-records/v1fast/Town04_18_218_156_50_clear_v1.failed.1798425983844213095.gz,620,"AssertionError: [608, 608, 610, 0, 611, 611, 619]"
-records/phase1/invalid01/p1_50_clear_31.json.gz,620,right rear missing

@@ -1,4 +1,0 @@
-variant,split,n_scenes,n_horizons,macro_f1_mean,f1_0s,f1_1s,f1_2s,f1_3s,f1_4s,brier,ece,notes
-M05_AutoE2E_Compact_Raw,NAVSIM_mini_test_12_logs,1610,8050,0.533,0.5649,0.5578,0.5413,0.5114,0.4897,0.2024,0.0922,Real upstream AutoE2E HorizonReasoningHead trained strictly on 35 NAVSIM train logs
-M05_AutoE2E_Compact_PlattCal,NAVSIM_mini_test_12_logs,1610,8050,0.533,0.5649,0.5578,0.5413,0.5114,0.4897,0.1945,0.035,Platt calibration fit strictly on 8 separate NAVSIM calibration logs
-M05_Horizon_Shuffle_NegCtrl,NAVSIM_mini_test_12_logs,1610,8050,0.1586,0.1619,0.1649,0.1519,0.1526,0.1615,,,Horizon-shuffled negative control confirming temporal specificity

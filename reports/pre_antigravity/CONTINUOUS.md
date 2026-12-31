@@ -4,18 +4,18 @@ Bu dalın çıkış noktası 0b114ca. Sürüş kodunun tarihsel etiketi v4-astra
 
 ## Tekrar üretim
 
-Kardeş tdrive ortamı, imzaları denetlenen yerel model önbellekleri ve 28940 üzerinde yalnız bu deneye ait CARLA 0.9.15 gerekir. R değişkeni sürüm ağacının dışında, yazılabilir ve tekil bir çıktı dizini olmalı. Önceki paketlere yazmamak için komutlar yeni dizin bekler.
+Yerel `.local/runtime` ortamı, imzaları denetlenen yerel model önbellekleri ve 28940 üzerinde yalnız bu deneye ait CARLA 0.9.15 gerekir. R değişkeni sürüm ağacının dışında, yazılabilir ve tekil bir çıktı dizini olmalı. Önceki paketlere yazmamak için komutlar yeni dizin bekler.
 
 ```bash
 source scripts/env
-export R="$PWD/../Astra-Results/$(sha256sum scenarios_manifest.json | cut -d' ' -f1)/repeat-$(date +%s)"
+export R="$PWD/.local/results/$(sha256sum scenarios_manifest.json | cut -d' ' -f1)/repeat-$(date +%s)"
 mkdir -p "$R"/{phase0,phase1}
 CUDA_VISIBLE_DEVICES='' "$PY" -m pytest tests -q
 "$PY" scripts/benchmark_tests.py
 bash scripts/legacy_tests
 "$CPY" scripts/audit_routes.py
 python3 scripts/audit_bibliography.py
-CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 ../tdrive/envs/recogdrive/bin/python scripts/audit_loaders.py
+CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 .local/runtime/envs/recogdrive/bin/python scripts/audit_loaders.py
 "$PY" scripts/audit_vision.py
 CUDA_VISIBLE_DEVICES='' "$PY" scripts/audit_speed.py
 CUDA_VISIBLE_DEVICES='' "$PY" scripts/check_continuity.py

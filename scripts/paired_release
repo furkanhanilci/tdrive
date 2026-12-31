@@ -8,7 +8,7 @@ shift 3
 [[ $group =~ ^[a-zA-Z0-9_]+$ && $mode =~ ^[01]$ && $ASTRA_GEAR =~ ^(pilot3|auto)$ ]]
 export ASTRA_TRANSFER=$mode DRIVE_SOCKET=".local/$group.sock" ASTRA_SHM="/dev/shm/tdrive-$UID-$group-$$"
 if [[ ${REUSE_PILOT:-0} = 1 ]]; then
-    exec 8<../thesis_v3/.local/tick.lock
+    exec 8>>.local/tick.lock
     flock -n 8
     if ss -ntH state established | grep -Eq ':2884[01] '; then echo 'simulation busy'; exit 2; fi
     export CARLA_PORT=28840

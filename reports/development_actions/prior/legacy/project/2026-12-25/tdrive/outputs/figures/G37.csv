@@ -1,6 +1,0 @@
-method,lat_rmse_m,max_lat_accel_mps2,p95_jerk_mps3
-C0_BasicAgent,0.646,3.842,68.073
-C1_BehaviorAgent,0.637,3.104,49.045
-C3_Classical_NMPC,0.735,6.858,79.915
-C6_Dual_Heuristic,0.727,6.521,87.173
-C8_tauDRIVE_Full,0.729,6.575,83.127

@@ -1,0 +1,344 @@
+{
+  "id": "D3",
+  "base": "4857ebcb13bf14e59f996682c9a11b759c5a10a6",
+  "run_type": "integration_smoke_only",
+  "training": false,
+  "promotion": false,
+  "artifacts": {
+    "full-D3.txt": "b33dc5ff592ca8f075351f0189cc2ba747ff83f0a76152bb1076dd14a3bb5b9d",
+    "semantic-D3-3/detection.json": "73174bf4a64e6e0982e500f6ddfc6ff0bacd49af65e9485a0a8880c6c52fa665",
+    "semantic-D3-3/release.json": "48dc8a3d15f571cb3d68e2472fdfb4a4f33c8fa029caedc9c1097357efe99e1a",
+    "semantic-D3-3/nvml.jsonl": "3529daabf4734294d85d3168901a671fe5dac9785fc01246ff2c32e086b2da67"
+  },
+  "tests": 118,
+  "scope": "offline",
+  "result": {
+    "arm": "D3",
+    "revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+    "dtype": "bf16",
+    "writes": 0,
+    "ignored_training_counters": [
+      "model.backbone.model.layer1.0.downsample.1.num_batches_tracked",
+      "model.backbone.model.layer2.0.downsample.1.num_batches_tracked",
+      "model.backbone.model.layer3.0.downsample.1.num_batches_tracked",
+      "model.backbone.model.layer4.0.downsample.1.num_batches_tracked"
+    ],
+    "version": "5.20.2",
+    "load_ms": 884.2231780290604,
+    "rows": [
+      {
+        "frame": 3307,
+        "image_sha256": "e88ba00b5e778504bba8c4afa19b56cd392b0b6aa2d6f3045071706edd2809f6",
+        "boxes": [
+          {
+            "xyxy": [
+              504.9609375,
+              273.8232421875,
+              552.5390625,
+              312.5830078125
+            ],
+            "score": 0.989228367805481,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              538.18359375,
+              272.63671875,
+              556.81640625,
+              301.11328125
+            ],
+            "score": 0.4999934434890747,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              567.978515625,
+              269.208984375,
+              579.521484375,
+              291.884765625
+            ],
+            "score": 0.3698883354663849,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              571.142578125,
+              270.46142578125,
+              583.857421875,
+              290.63232421875
+            ],
+            "score": 0.7061594724655151,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              567.978515625,
+              269.67041015625,
+              579.521484375,
+              291.42333984375
+            ],
+            "score": 0.5148422718048096,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              527.2265625,
+              274.515380859375,
+              545.2734375,
+              286.578369140625
+            ],
+            "score": 0.30337172746658325,
+            "label": "car"
+          },
+          {
+            "xyxy": [
+              575.2734375,
+              270.59326171875,
+              587.2265625,
+              290.50048828125
+            ],
+            "score": 0.3825277090072632,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              556.142578125,
+              270.06591796875,
+              568.857421875,
+              295.24658203125
+            ],
+            "score": 0.4120401442050934,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              583.623046875,
+              271.9775390625,
+              593.876953125,
+              289.1162109375
+            ],
+            "score": 0.3393116295337677,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              579.228515625,
+              270.59326171875,
+              590.771484375,
+              290.50048828125
+            ],
+            "score": 0.5992065072059631,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              551.77734375,
+              271.1865234375,
+              565.72265625,
+              298.3447265625
+            ],
+            "score": 0.4122886657714844,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              506.015625,
+              274.482421875,
+              551.484375,
+              311.923828125
+            ],
+            "score": 0.8795274496078491,
+            "label": "car"
+          },
+          {
+            "xyxy": [
+              575.478515625,
+              271.318359375,
+              587.021484375,
+              289.775390625
+            ],
+            "score": 0.6627275943756104,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              582.7734375,
+              272.373046875,
+              594.7265625,
+              288.720703125
+            ],
+            "score": 0.5870091915130615,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              520.78125,
+              275.33935546875,
+              544.21875,
+              298.41064453125
+            ],
+            "score": 0.487151175737381,
+            "label": "car"
+          },
+          {
+            "xyxy": [
+              567.392578125,
+              269.3408203125,
+              580.107421875,
+              291.7529296875
+            ],
+            "score": 0.7522073984146118,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              547.822265625,
+              272.43896484375,
+              562.177734375,
+              301.31103515625
+            ],
+            "score": 0.3510016202926636,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              559.716796875,
+              269.67041015625,
+              572.783203125,
+              295.64208984375
+            ],
+            "score": 0.3798663914203644,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              559.716796875,
+              269.3408203125,
+              572.783203125,
+              291.7529296875
+            ],
+            "score": 0.40066248178482056,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              563.84765625,
+              270.791015625,
+              576.15234375,
+              294.521484375
+            ],
+            "score": 0.3219446837902069,
+            "label": "car"
+          },
+          {
+            "xyxy": [
+              567.59765625,
+              270.1318359375,
+              579.90234375,
+              290.9619140625
+            ],
+            "score": 0.4048703610897064,
+            "label": "truck"
+          }
+        ],
+        "ms": 611.1474849749357
+      },
+      {
+        "frame": 3194,
+        "image_sha256": "fc372b577546111ae7b315bd7940b8e9781eb297cf267106026644abff3f575f",
+        "boxes": [
+          {
+            "xyxy": [
+              644.0625,
+              71.71875,
+              960,
+              514.6875
+            ],
+            "score": 0.9922221302986145,
+            "label": "truck"
+          },
+          {
+            "xyxy": [
+              544.8046875,
+              357.242431640625,
+              565.1953125,
+              364.163818359375
+            ],
+            "score": 0.4241015911102295,
+            "label": "snowboard"
+          },
+          {
+            "xyxy": [
+              527.578125,
+              251.54296875,
+              567.421875,
+              364.39453125
+            ],
+            "score": 0.9995306730270386,
+            "label": "person"
+          },
+          {
+            "xyxy": [
+              645.9375,
+              71.71875,
+              959.0625,
+              514.6875
+            ],
+            "score": 0.4466417729854584,
+            "label": "bus"
+          }
+        ],
+        "ms": 56.49582005571574
+      },
+      {
+        "frame": 3889,
+        "image_sha256": "7b966b5f23e8a415424b8931165bbaa7d504e89ffa81be65f2224af9d97a4554",
+        "boxes": [
+          {
+            "xyxy": [
+              386.54296875,
+              112.4560546875,
+              412.20703125,
+              124.8486328125
+            ],
+            "score": 0.8060780167579651,
+            "label": "bird"
+          },
+          {
+            "xyxy": [
+              267.1875,
+              272.109375,
+              681.5625,
+              533.671875
+            ],
+            "score": 0.9989153146743774,
+            "label": "car"
+          }
+        ],
+        "ms": 57.87753697950393
+      }
+    ],
+    "allocated_mib": 231.697265625,
+    "reserved_mib": 292.0
+  },
+  "release": {
+    "before": [
+      699.375,
+      1487.5
+    ],
+    "after": [
+      699.375,
+      1487.5
+    ],
+    "delta": [
+      0.0,
+      0.0
+    ],
+    "code": 0
+  },
+  "nvml_mib": [
+    1252.5,
+    1487.5
+  ],
+  "limits": "Single offline BF16 process. Three BGRA captures converted to RGB. Cold and warm samples mixed. No accuracy claim without labels. Boxes in original pixel coordinates at confidence 0.30. No tracking or actuator interface. First load rejected an unsupported config and then four frozen batch-normalization counters. Only these exact training counters are allowed."
+}

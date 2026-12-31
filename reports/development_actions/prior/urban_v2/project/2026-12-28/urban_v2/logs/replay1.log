@@ -1,9 +1,0 @@
-[TAUDRIVE SERVER] Loaded real NAVSIM-trained M05 AutoE2E checkpoint!
-[TAUDRIVE SERVER] Loaded real NAVSIM-trained M11 CVaR-PPO checkpoint!
-Town04_107_307_156_40_clear_full.json.gz 336 612 0
-Traceback (most recent call last):
-  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/replay.py", line 59, in <module>
-    run(sorted((BASE/'records'/('main'+tag)).glob('*_full.json.gz')),tag)
-  File "/home/otonom/Desktop/FH/Academic/Thesis/urban_v2/replay.py", line 45, in run
-    diff=max(abs(i-k) for i,k in zip(a['cmd'],r['cmd']))
-TypeError: 'NoneType' object is not iterable

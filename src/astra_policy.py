@@ -1,14 +1,13 @@
 """CPU planning integration. Explicit simulation clock, no motor or simulator handle."""
 from pathlib import Path
-import sys,hashlib,struct
+import hashlib,struct
 from dataclasses import dataclass
 import numpy as np
 import torch
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'history/urban_v2/profile/src'))
-from taudrive.policy.ppo_cvar import HybridRiskPolicy,HybridPPOConfig
-from taudrive.policy.residual import Profile as Residual
+from policy_core.ppo_cvar import HybridRiskPolicy,HybridPPOConfig
+from policy_core.residual import Profile as Residual
 
 @dataclass(frozen=True)
 class Evidence:
@@ -116,7 +115,7 @@ def refine(selected):
 
 class Selector:
     def __init__(self,adapted=False):
-        ck=torch.load(ROOT.parent/'tdrive/outputs/checkpoints/m11_cvar_ppo_navsim.pt',map_location='cpu',weights_only=True)
+        ck=torch.load(ROOT/'.local/runtime/outputs/checkpoints/m11_cvar_ppo_navsim.pt',map_location='cpu',weights_only=True)
         self.net=HybridRiskPolicy(HybridPPOConfig(**ck['cfg'])).cpu().float().eval()
         self.net.load_state_dict(ck['best_state_dict'],strict=True)
         self.adapted=adapted

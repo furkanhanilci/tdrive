@@ -1,3 +1,0 @@
-[TAUDRIVE SERVER] Loaded real NAVSIM-trained M05 AutoE2E checkpoint!
-[TAUDRIVE SERVER] Loaded real NAVSIM-trained M11 CVaR-PPO checkpoint!
-TAUDRIVE_FULL_M00_M23_SERVER_LISTENING port=29105 m05=True m11=True

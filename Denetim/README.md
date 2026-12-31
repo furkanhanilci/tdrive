@@ -8,8 +8,8 @@ Bu paketi AETHRA başlamadan önce başka bir terminalde tek bir incelemeci kull
 
 ## Yetki ve dizin
 
-- Geliştirme ağacı `/home/otonom/Desktop/FH/Academic/Thesis/Astra-Runner/`. [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/v4-astra-continuous-runner) · [rehberin esas aldığı kaynak kesiti](https://github.com/furkanhanilci/tdrive/tree/7894a5acef28e51cab8d6bce623a0997c5994a03).
-- `../tdrive/` çalışma ortamını ve ağırlıkları içerir. Kod incelemesini `Astra-Runner/` içinde yap.
+- Geliştirme ağacı `/home/otonom/Desktop/FH/Academic/Thesis/Astra-Runner/`. [GitHub deposu](https://github.com/furkanhanilci/tdrive) · [geliştirme dalı](https://github.com/furkanhanilci/tdrive/tree/main) · [rehberin esas aldığı kaynak kesiti](https://github.com/furkanhanilci/tdrive/tree/7894a5acef28e51cab8d6bce623a0997c5994a03).
+- `.local/runtime/` çalışma ortamını ve ağırlıkları içerir. Kod incelemesini `Astra-Runner/` içinde yap.
 - Yazma alanın yalnız `Denetim/raporlar/<UTC>_<kısa_SHA>_<benzersiz_ek>/`. Raporlar Git dışında tutulur. Başka raporları, tez kopyasını veya ajan dosyalarını değiştirme. Kod, model, yapılandırma, test veya etiket değiştirme. Dal değiştirme, birleştirme ve uzak depoya yazma.
 - Yetkili işlemler kaynak okuma, hash kontrolü, mevcut kayıtların yerel analizi ve etkisi önceden incelenmiş hedefli CPU birim testleridir. Ağdan indirme, model yükleme, GPU tahsisi, simülatör, toplu test, eğitim ve süreç sonlandırma bu görevde kapalıdır. Erişim yoksa hangi iddianın sınanamadığını yaz.
 - Tek incelemeci dört bağımsız oy üretemez. Sonuç bir ön denetim görüşüdür. Hazırlık etiketi basma.

@@ -1,6 +1,0 @@
-method,urban_completion_pct
-C0_BasicAgent,73.46
-C1_BehaviorAgent,76.08
-C3_Classical_NMPC,75.11
-C6_Dual_Heuristic,73.96
-C8_tauDRIVE_Full,74.84

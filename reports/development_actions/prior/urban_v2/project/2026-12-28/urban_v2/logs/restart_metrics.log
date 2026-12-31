@@ -1,8 +1,0 @@
-('classic', 40) n 1 goal 1 peak 39.2 col 0 late 0 invalid 0
-('classic', 50) n 1 goal 1 peak 47.9 col 0 late 0 invalid 0
-('core', 40) n 1 goal 1 peak 39.3 col 0 late 0 invalid 0
-('core', 50) n 1 goal 1 peak 41.6 col 0 late 0 invalid 0
-('full', 40) n 1 goal 1 peak 39.2 col 0 late 0 invalid 0
-('full', 50) n 1 goal 1 peak 39.1 col 0 late 0 invalid 0
-('v1', 40) n 1 goal 0 peak 0.0 col 0 late 618 invalid 0
-('v1', 50) n 1 goal 0 peak 0.0 col 0 late 611 invalid 0
