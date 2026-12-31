@@ -27,6 +27,34 @@
 | Karşılaştırmalar | 18 dalın özgün JSON sonuçları [tek dizinde](reports/comparisons/README.md). | Her kaydın SHA-256 değeri devir dosyasıyla eşleşir. İki çalıştırılamayan seçenek ile bir mükerrer ad ayrı sonuç sayılmadı. |
 | Belgeler | Bağlantılar, çalışma kılavuzu, manuel denetim ve AETHRA yolları güncellendi. | [Geçmiş](docs/gecmis/README.md) · [Sınama](ASTRA_RUNBOOK.md) · [Dosya düzeni](docs/gecmis/04_DIZIN_GECISI.md) |
 
+## Devreye alma turu · `V4_aethra` dalı
+
+31 Aralık 2026. **NO-GO sürüyor.** Aşağıdaki satırlar eski N ve D kayıtlarının özgün metnini değiştirmez, üzerine sonuç ekler. Dal adı AETHRA kampanyasının başladığı anlamına gelmez. Kanıtın yerel kopyası `.local/results/devreye_alma_20261231`.
+
+| Kayıt | Bu daldaki durum | Kanıt |
+|---|---|---|
+| N-01, D-005 | Düzeltildi. `predicted overlap` aynı adımda BRK 0,95 verir. Şerit veya plan kaybı `MRC` olarak yazılan denetimli duruştur. Yedek sürücü yok, MRC yalnız yavaşlatır. | Birim ve hata enjeksiyonu testleri. Canlıda MRC ve BRK adımları görüldü. Dinamik aktörle canlı deneme yok. |
+| D-006 | Düzeltildi. BRK tehdit sürdükçe kalır, eski plana kilitlenmez. | Birim testleri. |
+| D-011 | Düzeltildi. Bırakmada fiilî fren 1,0 yerine 0,76'dan düzgün iner. | Canlı tezgâh, 2/2 eş sonuç. Bırakma penceresinde en yüksek jerk 14,8'den 9,1 m/s³'e indi. |
+| N-02, D-013 | Kısmen. Geciken plan atılır ve sürüş sürer. Sınır 24 adım, değişmedi. | Canlıda 25 adımlık bir plan atıldı. Teslimler 19–24 adım, pay çok dar. |
+| D-015 · yeni | Düzeltildi. Sensör yükünde ham komutların 32/320'si kendi adımına yetişmiyordu, BRK dahil. | `tick` öncesi senkron doğrulama ile 0/320. Ek maliyet P95 0,77 ms. |
+| D-016 · yeni | Düzeltildi. 50 hedefinde araç 52,5–56,2 km/sa gidiyordu. CARLA eski gaz isteğini saklıyordu. | Düz yol tezgâhı 2/2 deneme, son 5 s 49,99–50,22 km/sa. Kazanç değişmedi. Tam V4 bu hızı henüz tutmadı. |
+| D-008 | Kısmen. D-016 bir nedenini açıklıyor. 49–66. adımlar yeniden ölçülmedi. | Eşleştirme açık. |
+| D-017 · yeni P1 | **Açık.** Tam V4 boş yolda hızı koruyamıyor. Flow, kamera koridorundaki viraj kaymasının yaklaşık 0,42'sini, DiT 0,69'unu dönüyor. Plan şeritten 1 m sapınca M13 reddediyor ve araç duruyor. | Dört sürüş, 39 ve 42 plan. Komut ve kamera açısı teşhisi 4 sahneyle sonuçsuz. |
+| D-018 · yeni P2 | **Açık.** Bir Geo planının reddi 24,9 m'deki noktadan geldi. Kamera koridoru 4,5–22 m arasını ölçüyor. | Tek olay. Eşik değiştirilmedi. |
+| D-019 · yeni P2 | **Açık.** Aktörsüz yolda 9 adım BRK. Kaynağı radar olabilir, doğrulanmadı. | `uzun600d`, 534–542. adımlar. |
+
+600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:
+
+| Koşu | Ortalama / tepe km/sa | MRC | BRK | Yol m |
+|---|---|---|---|---|
+| b · hız düzeltmesinden önce | 16,2 / 54,7 | 99 | 0 | 135,0 |
+| c | 12,5 / 36,4 | 86 | 0 | 104,1 |
+| d | 13,6 / 36,9 | 86 | 9 | 113,6 |
+| e | 7,9 / 33,3 | 31 | 0 | 65,9 |
+
+Dördünde kayıtlı temas 0, M15 reddi 0. İlk deneme 198. adımda D-015 nedeniyle kesildi. Hızlı P95 15,7–16,3 ms, sıcak RTF b, c ve d için 0,53–0,55. e koşusunda girdiler ayrıca kopyalandı.
+
 ## Kanıt ayrımı
 
 - [100 adımlık sürüş](reports/pre_antigravity/E2E_INTEGRITY_AUDIT.md) üreticisi `82d54c4`, rapor kesiti `da20f29`, bağımsız inceleme kesiti `346bfd3`. Arada çok kısa yol parçalarının reddi eklendi. Bu sonuçlar yeni çalışma ağacında alınmış değildir.
