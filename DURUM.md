@@ -31,7 +31,7 @@
 
 ## Devreye alma turu · `V4_aethra` dalı
 
-Ara raporlar [ayrı klasörde](aerthra_governance_reports/README.md).
+Ara raporlar [ayrı klasörde](aethra_governance_reports/README.md). Etkin dal `V4_aethra`. Yukarıdaki kilitli bloktaki `main` ifadesi önceki döneme aittir.
 
 31 Aralık 2026. **NO-GO sürüyor.** Aşağıdaki satırlar eski N ve D kayıtlarının özgün metnini değiştirmez, üzerine sonuç ekler. Dal adı AETHRA kampanyasının başladığı anlamına gelmez. Kanıtın yerel kopyası `.local/results/devreye_alma_20261231`.
 
@@ -44,7 +44,7 @@ Ara raporlar [ayrı klasörde](aerthra_governance_reports/README.md).
 | D-015 · yeni | Düzeltildi. Sensör yükünde ham komutların 32/320'si kendi adımına yetişmiyordu, BRK dahil. | `tick` öncesi senkron doğrulama ile 0/320. Ek maliyet P95 0,77 ms. |
 | D-016 · yeni | Düzeltildi. 50 hedefinde araç 52,5–56,2 km/sa gidiyordu. CARLA eski gaz isteğini saklıyordu. | Düz yol tezgâhı 2/2 deneme, son 5 s 49,99–50,22 km/sa. Kazanç değişmedi. Tam V4 bu hızı henüz tutmadı. |
 | D-008 | Kısmen. D-016 bir nedenini açıklıyor. 49–66. adımlar yeniden ölçülmedi. | Eşleştirme açık. |
-| D-017 · yeni P1 | **Açık.** Tam V4 boş yolda hızı koruyamıyor. Flow, kamera koridorundaki viraj kaymasının yaklaşık 0,42'sini, DiT 0,69'unu dönüyor. Plan şeritten 1 m sapınca M13 reddediyor ve araç duruyor. | Dört sürüş, 39 ve 42 plan. Kök neden incelemesi: Flow ağırlıkla ego geçmişini uzatıyor, M11'de şerit girdisi yok. [Rapor 03](aerthra_governance_reports/03_2026-12-31_viraj_kok_neden.md). |
+| D-017 · yeni P1 | **Açık.** Tam V4 boş yolda hızı koruyamıyor. Flow, kamera koridorundaki viraj kaymasının yaklaşık 0,42'sini, DiT 0,69'unu dönüyor. Plan şeritten 1 m sapınca M13 reddediyor ve araç duruyor. | Dört sürüş, 39 ve 42 plan. Kök neden incelemesi: Flow ağırlıkla ego geçmişini uzatıyor, M11'de şerit girdisi yok. [Rapor 03](aethra_governance_reports/03_2026-12-31_viraj_kok_neden.md). |
 | D-018 · yeni P2 | **Açık.** Bir Geo planının reddi 24,9 m'deki noktadan geldi. Kamera koridoru 4,5–22 m arasını ölçüyor. | Tek olay. 73 sahnede koridorun P95 hatası 20 m'de 0,42, 25 m'de 0,74, 30 m'de 1,70 m. Eşik değiştirilmedi. |
 | D-019 · yeni P2 | **Açık.** Aktörsüz yolda 9 adım BRK. Kaynağı radar olabilir, doğrulanmadı. | `uzun600d`, 534–542. adımlar. |
 | D-020 · yeni P1 | Düzeltildi. Gönderim hata verirse aynı karedeki acil fren `STALE_DROP` ile engelleniyordu. | Dört noktada hata enjeksiyonu, canlıda 3/3 aynı karede 0,95. |
@@ -52,11 +52,13 @@ Ara raporlar [ayrı klasörde](aerthra_governance_reports/README.md).
 | D-022 · yeni P1 | Düzeltildi. İz hazırlığı diğer algı işlerini bekliyordu, artık paralel. | 54 karede çıktı bit düzeyinde aynı. Teslim yaşı 22/24'ten 17/18 adıma indi. |
 | D-023 · yeni P2 | Düzeltildi. Fren bırakma kazancı bazen bir adım geç uygulanıyordu. | Canlı tezgâhta 900 adımda geç kalan 0. |
 | D-024 · yeni P1 | Düzeltildi. Öğrenilmiş modellere eğitimde görmedikleri ivme sıçramaları giriyordu (12,3'e karşı en çok 2,83 m/s²). | İmkânsız Flow planı 3'ten 0'a indi. Ortalama hız artışı kanıtlanmadı. |
-| D-025 · yeni P1 | **Açık.** Sıcak RTF 0,54–0,56'dan 0,49–0,52'ye indi, hedef ≥0,50. | [Rapor 05](aerthra_governance_reports/05_2026-12-31_plan_yasi_ve_ivme.md), `n4` 0,494. |
+| D-025 · yeni P1 | **Açık.** Sıcak RTF 0,54–0,56'dan 0,49–0,52'ye indi, hedef ≥0,50. | [Rapor 05](aethra_governance_reports/05_2026-12-31_plan_yasi_ve_ivme.md), `n4` 0,494. |
 | D-026 · yeni P2 | **Açık.** İki sürüşte tepe hız 52 km/sa. | `n1` ve `n5`. |
-| D-027 · yeni P1 | Düzeltildi. Hızlanma istendiğinde CARLA'daki eski yavaşlama isteği sürüyordu. | Tezgâhta gerçekleşen hızlanma oranı 0,17'den 0,38'e çıktı. [Rapor 06](aerthra_governance_reports/06_2026-12-31_hizlanma_ve_viraj.md). |
-| D-028 · yeni P1 | **Açık.** Seçilen planlar virajı yeterince dönmüyor, M13 haklı olarak durduruyor. | 19 duruşun 14'ü. NAVSIM ile M11 şerit uyarlaması denendi, işe yaramadı: [Rapor 07](aerthra_governance_reports/07_2026-12-31_m11_serit_uyarlamasi.md). Kullanıcı, M11 katmanı için Town03/04/05/10HD'de manifest dışı yollardan CARLA eğitim verisini onayladı. Bu haritalarda 960 rota kavşak dışı 673 şeridin 669'undan geçiyor, bu yüzden veri üretilmedi. Başka harita kararı bekleniyor. [Rapor 06](aerthra_governance_reports/06_2026-12-31_hizlanma_ve_viraj.md). |
-| Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aerthra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
+| D-027 · yeni P1 | Düzeltildi. Hızlanma istendiğinde CARLA'daki eski yavaşlama isteği sürüyordu. | Tezgâhta gerçekleşen hızlanma oranı 0,17'den 0,38'e çıktı. [Rapor 06](aethra_governance_reports/06_2026-12-31_hizlanma_ve_viraj.md). |
+| D-028 · yeni P1 | **Açık.** Seçilen planlar virajda şeritten çıkıyor, M13 durduruyor. 13 planın 7'sinde havuzda iyi bir öğrenilmiş aday vardı, 3'ünde yalnız Geo iyiydi, 3'ünde plan hakeme göre şeritteydi. | [Rapor 08](aethra_governance_reports/08_2027-01-01_denetim_talimatlari.md). NAVSIM uyarlaması işe yaramadı: [Rapor 07](aethra_governance_reports/07_2026-12-31_m11_serit_uyarlamasi.md). Kullanıcı onayıyla Town12 ve Town15 verisi deneniyor. |
+| D-029 · yeni P1 | Düzeltildi. Kazançlar doğrulanmadan simülasyon ilerleyebiliyordu. Artık kare durur, yalnız BRK geçer. | Hata enjeksiyonu testleri, `0cd1801`. Canlı kapı bekliyor. |
+| D-030 · yeni P2 | **Açık.** MRC girişinde gaz tek karede kesiliyor, jerk 32–54 m/s³. | p1–p4 ham kayıtları, Rapor 08. |
+| Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aethra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
 
 600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:
 

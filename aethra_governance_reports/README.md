@@ -11,3 +11,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [05](05_2026-12-31_plan_yasi_ve_ivme.md) | Plan yaşı, ivme girdisi ve kazanç doğrulaması | NO-GO sürüyor |
 | [06](06_2026-12-31_hizlanma_ve_viraj.md) | Hızlanma isteği ve viraj duruşlarının nedeni | NO-GO sürüyor |
 | [07](07_2026-12-31_m11_serit_uyarlamasi.md) | M11 şerit uyarlaması denemesi | Olumsuz, eklenmedi |
+| [08](08_2027-01-01_denetim_talimatlari.md) | Denetim talimatlarına yanıt, B-06 onarımı, sarsıntı ve viraj ayrımı | NO-GO sürüyor |

@@ -88,7 +88,7 @@ Eski havuz her günlükten tek sahne alıyor: 28 eğitim sahnesinin 4'ünde, 7 d
 | Gemma 4 E2B | Farklı aile | Diskte, duman testi yapılmış |
 | Cosmos-Reason2-2B | İsteğe bağlı | Tabanı Qwen3-VL-2B, sürüş uyarlamasının etkisini ayırır. NVIDIA lisans onayı gerekiyor |
 
-Gemma 4 E4B elendi: 17,9 GB, Flow ile aynı karta sığmıyor. Bu modelleri aynı sürüş testinde karşılaştıran bir yayın bulunamadı, sıralamayı kendi testimiz verecek. Sürüşte her zaman tek VLM kalır.
+**1 Ocak 2027 düzeltmesi:** E4B deney havuzuna geri alındı, bkz. [Rapor 08](08_2027-01-01_denetim_talimatlari.md). İlk karar: Gemma 4 E4B elendi: 17,9 GB, Flow ile aynı karta sığmıyor. Bu modelleri aynı sürüş testinde karşılaştıran bir yayın bulunamadı, sıralamayı kendi testimiz verecek. Sürüşte her zaman tek VLM kalır.
 
 **Disk.** İkinci diskte 635 GB boş yer vardı. Qwen3-VL-4B oraya indi. Hiçbir şey silinmedi.
 

@@ -39,6 +39,11 @@ M11'e adayların şeride göre sapması öğrenilmiş bir girdi olarak verilirse
 - Tek bir ağ boyutu ve tek bir bozma biçimi denendi.
 - Doğrulama virajları yalnız 4 günlükten geliyor.
 
+**1 Ocak 2027 eki, bağımsız denetim sonrası:**
+
+- Bu yalıtılmış bir uyarlama deneyidir. Bütün adaylar geçerli sayıldı. M26, BEV, gerçek GRU geçmişi ve M13 sonrası yeniden seçim yoktu, aktörler etiketten geldi. Sonuç tam karar zincirine taşınamaz.
+- Çapraz doğrulama günlüğe göre ayrıldı, oturuma göre değil. 28 günlük 24 oturumdan geliyor ve dört oturum iki kata düştü. Çapraz kayıp ve adım seçimi iyimser olabilir. Doğrulama günlüklerinin eğitimle ortak oturumu yok.
+
 ## Karar gerektiren konu
 
 Hata CARLA'ya özgü. Onu içeren eğitim verisi, manifest senaryoları dışındaki CARLA yollarından üretilebilir. Bu, "yalnız 28 eğitim günlüğü" kuralını genişletir ve kullanıcı onayı ister. Onaysız yapılmayacak.
