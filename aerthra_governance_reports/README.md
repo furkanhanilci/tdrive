@@ -9,3 +9,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [03](03_2026-12-31_viraj_kok_neden.md) | Viraj sorununun kök neden incelemesi | Teşhis, kod değişmedi |
 | [04](04_2026-12-31_inceleme_yaniti.md) | Bağımsız incelemeye yanıt, onarımlar, VLM ve disk kararı | NO-GO sürüyor |
 | [05](05_2026-12-31_plan_yasi_ve_ivme.md) | Plan yaşı, ivme girdisi ve kazanç doğrulaması | NO-GO sürüyor |
+| [06](06_2026-12-31_hizlanma_ve_viraj.md) | Hızlanma isteği ve viraj duruşlarının nedeni | NO-GO sürüyor |
