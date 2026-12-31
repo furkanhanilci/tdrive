@@ -452,3 +452,13 @@ def test_bridge_accepts_a_released_controlled_stop_but_no_throttle(rig):
     assert r['interface'] == 'MRC' and r['readback'][0] == 0. and r['readback'][2] == 0.
     with pytest.raises(ValueError):
         send(end, world, 2, fallback='x', cmd=[.1, 0., 0.])
+
+
+def test_release_gains_are_confirmed_before_physics_moves(rig):
+    ego, world, end = rig(8.)
+    send(end, world, 0, **BRK)
+    real, late = ego.get_ackermann_controller_settings, [ego.gains]
+    # Seen live: the first query can still answer with the previous gains.
+    ego.get_ackermann_controller_settings = lambda: late.pop() if late else real()
+    r = send(end, world, 1, **cruise(8.))
+    assert not late and r['gains_read'] == r['gains'] and r['nominal_gains'] is False
