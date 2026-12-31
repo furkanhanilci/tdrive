@@ -95,13 +95,14 @@ class Follow:
         future=p[p[:,0]>0.,:2]
         if not len(future):raise ValueError('no forward reference')
         lane=local_path(np.vstack(([0.,0.],future)),[0.,0.,0.])
-        want,clearance=self.lon.track(p,v,acc,gap,lead,times=times)
+        limit=m['target_kmh']/3.6
+        want,clearance=self.lon.track(p,v,acc,gap,lead,times=times,limit=limit)
         _,delta=self.lat.command(lane,v,lateral,yaw,self.delta,want,False)
         ay=v*v*np.tan(delta)/2.86047
         if abs(ay)>=3.2:raise ValueError('lateral')
         radius=np.sqrt(1.-(ay/3.2)**2)
         if max(self.lon.prev)>3.5*radius or min(self.lon.prev)<-6.5*radius:
-            want,clearance=self.lon.track(p,v,acc,gap,lead,radius=float(radius),times=times)
+            want,clearance=self.lon.track(p,v,acc,gap,lead,radius=float(radius),times=times,limit=limit)
         self.delta=delta
         return dict(vcu=plan_request(v,self.lon.prev,delta,m['target_kmh']/3.6),
                     qp=dict(want=want,ay=ay,clearance=clearance),attempts=d['attempts'])

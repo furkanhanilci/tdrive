@@ -26,6 +26,7 @@ class Endpoint:
         self.brake=0.
         self.raw=False
         self.flush=0
+        self.slowing=False
         self.configure(gains)
         deadline=time.monotonic()+1.
         while True:
@@ -91,10 +92,14 @@ class Endpoint:
         else:
             q=request(**d['vcu'])
             acc=q['acceleration']
+            # CARLA clamps its stored demand to +/-acceleration. When the request turns to
+            # slowing, one near-zero bound empties it, otherwise old throttle demand persists.
+            slowing=q['speed']<self.speed()
+            bound=0. if slowing and not self.slowing else abs(acc)
             # M22's normalized tuple is a projection. The reference binds ALL five SI fields.
             cmd=(max(0.,acc)/3.5,q['steer']/.55,max(0.,-acc)/6.5)
             ref=d['reference']+'-'+hashlib.sha256(struct.pack('<5d',*q.values())).hexdigest()
-            payload=carla.VehicleAckermannControl(**dict(q,acceleration=max(.0002,abs(acc))))
+            payload=carla.VehicleAckermannControl(**dict(q,acceleration=max(.0002,bound)))
         auth=self.writer.send(n,d['gate_start'],cmd,not (brk or stop),receipt=ref,gen_id=frame)
         if not auth['accepted'] or auth['ratio'] is not None or tuple(auth['cmd'])!=cmd:
             raise RuntimeError(auth)
@@ -114,6 +119,7 @@ class Endpoint:
         nxt=self.world.tick()
         c=self.ego.get_control()
         self.raw=brk or stop
+        self.slowing=self.raw or slowing
         if self.raw:self.flush=0
         self.brake=c.brake
         actual=[c.throttle,c.steer,c.brake]

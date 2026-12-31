@@ -306,3 +306,42 @@ def test_commands_act_in_their_own_tick_when_sensor_traffic_delays_the_rpc(rig):
     assert send(end, world, 2, cmd=[0., 0., .45], fallback='no_path')['readback'][2] == pytest.approx(.85)
     send(end, world, 3, **cruise(8.))
     assert ego.gains.accel_kp == 0. and ego.applied[-1] == 'vcu'    # release gains arrive with it
+
+
+def test_slowing_request_discards_the_accumulated_drive_demand(rig):
+    # CARLA bounds its stored demand symmetrically, so -2.5 used to permit +2.5.
+    from vcu import request
+    ego, world, end = rig(13.)
+    for n in range(12):
+        send(end, world, n, vcu=request(13.8, 3.5, 0.))
+    assert ego.want > .5
+    ego.v = 14.2
+    send(end, world, 12, vcu=request(13.8, -2.5, 0.))
+    assert ego.want <= 1e-3
+    send(end, world, 13, vcu=request(13.8, -2.5, 0.))
+    assert ego.want < 0. and ego.q.acceleration == 2.5
+
+
+@pytest.mark.parametrize('v', [12.5, 13.8, 14.5])
+def test_tracking_profile_respects_the_nominal_speed(v):
+    from longitudinal import Longitudinal
+    t = .5*np.arange(1, 9)
+    path = np.c_[v*t+t*t, np.zeros((8, 2))]                # M11 path faster than 50 km/h
+    free, capped = Longitudinal(), Longitudinal()
+    free.track(path, v, 0., 1e4, 0.)
+    capped.track(path, v, 0., 1e4, 0., limit=50/3.6)
+    end = v+.05*sum(capped.prev)
+    assert end < v+.05*sum(free.prev) and end <= max(v, 50/3.6)+.05
+    slow = np.c_[5*t, np.zeros((8, 2))]
+    a, b = Longitudinal(), Longitudinal()
+    a.track(slow, 5., 0., 1e4, 0.)
+    b.track(slow, 5., 0., 1e4, 0., limit=50/3.6)
+    assert np.array_equal(a.prev, b.prev)                  # slower M11 paths are untouched
+
+
+def test_follower_does_not_accelerate_past_the_target(follow, tmp_path):
+    v = 13.8
+    t = .5*np.arange(1, 9)
+    fast = straight_plan(10, v, path=np.c_[v*t+t*t, np.zeros((8, 2))].tolist())
+    d = follow.decide(tick(tmp_path/'a', 10, v, fast))
+    assert d['vcu']['speed'] <= 50/3.6 and abs(d['vcu']['acceleration']) < .5

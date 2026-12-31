@@ -30,7 +30,7 @@ class Longitudinal:
             dict(error_on_fail=False))
         self.prev=None
 
-    def track(self,path,v,a,gap,lead,*,radius=1.,times=None):
+    def track(self,path,v,a,gap,lead,*,radius=1.,times=None,limit=None):
         if not 0<radius<=1:raise ValueError("combined envelope")
         if np.shape(path)!=(8,3) or not np.isfinite(path).all() or not np.isfinite([v,a,gap,lead]).all():
             raise ValueError('invalid longitudinal reference')
@@ -38,6 +38,11 @@ class Longitudinal:
         if knots.shape!=(9,) or not np.isfinite(knots).all() or min(np.diff(knots))<=0 or knots[-1]<self.t[-1]:raise ValueError("horizon")
         arc=np.cumsum(np.linalg.norm(np.diff(np.vstack(([0.,0.],path[:,:2])),axis=0),axis=1))
         if times is not None:arc=projected_arc(path)
+        if limit is not None:
+            # Same M11 path, travelled no faster than the nominal speed.
+            if not np.isfinite(limit) or limit<=0:raise ValueError('speed limit')
+            step=np.diff(np.r_[0.,arc])
+            if np.any(step>limit*np.diff(knots)):arc=np.cumsum(np.minimum(step,limit*np.diff(knots)))
         target=np.interp(self.t,knots,np.r_[0.,arc])
         desired=np.diff(np.r_[0.,target])/self.dt
         initial=np.r_[a,np.zeros(self.n-1)]
