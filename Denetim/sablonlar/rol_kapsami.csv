@@ -1,0 +1,13 @@
+rol,konu,baslangic_dosyalari,okunan_satir,komut,cikis,alinti,negatif_kontrol,bulgu_id,sonuc,engel
+R-01,"Dünya, sensör ve kalibrasyon",scripts/world_setup.py scripts/sensors.py scripts/rig.py scripts/inertial.py,,,,,,,,
+R-02,"Algı, maske, BEV ve zaman telafisi",src/mask_link.py src/surround.py scripts/trajectory_tracker.py,,,,,,,,
+R-03,"GRU, artık ve dünya",src/astra_policy.py src/future_world.py,,,,,,,,
+R-04,Semantik ve çatışma,src/intent_json.py scripts/astra_intern.py,,,,,,,,
+R-05,"Damıtma, üretim ve havuz",src/generation.py scripts/astra_flow.py scripts/astra_intern.py,,,,,,,,
+R-06,"Risk, seçim ve yönlendirme",src/options_head.py src/scoring.py scripts/experiment_arms.py,,,,,,,,
+R-07,"Fizik, yetki ve VCU",src/guardian.py src/writer.py scripts/m15_bridge.py,,,,,,,,
+R-08,"Asenkronluk, kartlar ve yaş",scripts/continuous_runtime.py scripts/async_pipeline.py,,,,,,,,
+R-09,Matematik ve yükleme,src/frozen.py src/vcu.py src/dynamics.py,,,,,,,,
+R-10,Nedensellik ve gizli baypas,scripts/source_audit.py scripts/replay_keyframes.py,,,,,,,,
+R-11,"Hakem, kıyas, veri ve istatistik",scripts/event_judge.py scripts/experiment_arms.py scripts/eval_stats.py,,,,,,,,
+R-12,"Git, devam ve tez izi",scripts/verify_prefix.py scripts/run_antigravity.py sync_pack/traceability_matrix.csv,,,,,,,,
