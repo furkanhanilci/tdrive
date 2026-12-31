@@ -49,7 +49,7 @@ def collect(job,frame,out,media,archive):
     if not 0<=age<=24:
         raise StaleDelivery(('STALE_DROP delivery',age))
     return dict(decision=decision,origin=src['hist'][-1,:3].tolist(),
-                tracks=evidence['forecast'].get('tracks',[])),packets
+                tracks=evidence['forecast'].get('tracks',[]),lamp=evidence['forecast'].get('lamp')),packets
 
 
 def archive_frame(out,media,folder,src,fid,evidence):

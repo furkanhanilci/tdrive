@@ -49,6 +49,7 @@ class Follow:
         self.last=None
         self.corridor=Corridor()
         self.lamp=LampTracker()
+        self.lamp_frame=None
         self.radar=Tracker()
         self.lat=Lateral()
         self.lon=Longitudinal()
@@ -74,6 +75,10 @@ class Follow:
         image=np.fromfile(folder/'front.bgra',np.uint8).reshape(540,960,4)
         road,_,ok=self.corridor.read(image,pose,nav(m['navigation'],f)[0])
         red,color=self.lamp.step(image,road,v,dt=.05)
+        if plan.get('lamp') and d['frame']!=self.lamp_frame:
+            self.lamp_frame=d['frame']
+            self.lamp.confirm(plan['lamp'],float(np.hypot(x-plan['origin'][0],y-plan['origin'][1])),v)
+            red=self.lamp.distance
         self.radar.step(f,pose,v,[],radar_points((folder/'radar.f32').read_bytes()))
         tracks=self.radar.predict(f,pose)
         lateral,yaw=float(a['vy']),float(a['r'])

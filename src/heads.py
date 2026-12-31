@@ -35,13 +35,53 @@ def aspects(im,path):
             candidates.append((err-.006*contrast+.014*z-.005*saturation,z,label,cx+240,cy+60))
     return sorted(candidates)
 
+def observe(im,path,boxes):
+    """State and range of the ego lamp from learned traffic-light boxes [x1,y1,x2,y2,score] of the same picture."""
+    path=path[path[:,0]<=33.]
+    kept=[]
+    for b in sorted(boxes,key=lambda b:-b[4]):
+        w,h=b[2]-b[0],b[3]-b[1]
+        # Heads that face another road appear wide.
+        if b[4]<.3 or h<1.1*w:continue
+        if any(max(0,min(b[2],c[2])-max(b[0],c[0]))*max(0,min(b[3],c[3])-max(b[1],c[1]))>.3*min(w*h,(c[2]-c[0])*(c[3]-c[1])) for c in kept):continue
+        kept.append(b)
+    found=[]
+    for l,t,r,b,_ in kept:
+        span=270-(t+b)/2
+        crop=im[max(0,int(t)):int(b)+2,max(0,int(l)):int(r)+2,:3]
+        if span<6 or min(crop.shape[:2])<2:continue
+        z=min(100.,4.9*F/span+.8)
+        err=abs(((l+r)/2-480)*z/F-np.interp(z,*path.T))
+        h,s,v=cv2.split(cv2.cvtColor(crop,cv2.COLOR_BGR2HSV))
+        lit=(s>=80)&(v>=170)
+        count=dict(red=int((lit&((h<=8)|(h>=172))).sum()),green=int((lit&(h>=46)&(h<=90)).sum()),
+                   yellow=int((lit&(h>=16)&(h<=35)).sum()))
+        label=max(count,key=count.get)
+        if err<8. and count[label]:found.append((float(err),label,float(z)))
+    _,label,z=min(found,default=(0.,'unknown',None))
+    return dict(seen=any(b[4]>=.2 for b in boxes),label=label,z=z)
+
 class LampTracker:
     def __init__(self):
         self.votes=deque(maxlen=3)
         self.distance=None
         self.last=None
+        self.support=None
+    def confirm(self,seen,travelled,v):
+        """Learned evidence of one keyframe, `travelled` metres ago. A missing box never releases a held lamp."""
+        self.support=seen['seen']
+        label=seen['label']
+        if label=='green':
+            self.distance=None
+        elif label!='unknown':
+            d=max(0.,seen['z']-24.-travelled)
+            if label=='red' or d>v*.3+v*v/7:
+                self.distance=d if self.distance is None else .7*self.distance+.3*d
     def step(self,im,path,v,dt=.05):
         options=aspects(im,path)
+        # Colour alone took a hillside for a yellow lamp. A new stop needs a learned box somewhere in view.
+        if self.support is False and self.distance is None:
+            options=[o for o in options if o[2]=='green']
         if self.distance is not None:
             self.distance=max(0.,self.distance-dt*v)
             options=[o for o in options if abs(o[1]-24.-self.distance)<max(11.,.35*self.distance)]

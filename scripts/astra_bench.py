@@ -103,6 +103,16 @@ def build(tag,imgs,dtype,prompts=None,resident=None):
             return [[*b.tolist(),labels[name],float(s)] for b,s,k in zip(boxes['boxes'],boxes['scores'],boxes['labels'])
                     if (name:=model.config.id2label[int(k)]) in labels]
         evaluate.detect=detect
+        def lamps(img):
+            # Whole view and a 2x central view. Distant heads are a few pixels wide.
+            rects=((0,0,960,540),(320,120,640,300))
+            im=Image.fromarray(img[:,:,2::-1].copy())
+            z=proc(images=[im.crop(r) for r in rects],return_tensors='pt').to('cuda',dtype)
+            out=proc.post_process_object_detection(model(**z),target_sizes=[(b-t,r-l) for l,t,r,b in rects],threshold=.2)
+            return [[float(x)+o for x,o in zip(b,(l,t,l,t))]+[float(s)] for (l,t,_,_),q in zip(rects,out)
+                    for b,s,k in zip(q['boxes'].tolist(),q['scores'].tolist(),q['labels'].tolist())
+                    if model.config.id2label[int(k)]=='traffic light']
+        evaluate.lamps=lamps
     return evaluate
 
 def semantic(dtype,stack,resident=None):
@@ -124,7 +134,9 @@ def semantic(dtype,stack,resident=None):
     with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
         (v,e),tracks,links=from_capture(stack['rtdetr'].detect,stack['ssd'].detect,stack['sam2'].segment,navigation=resident is not None,cache=cache)
     a,b=[((torch.from_numpy(x)-ck[k+'_mean'])/ck[k+'_std']).to('cuda',dtype) for x,k in ((v,'vh'),(e,'eg'))]
-    log(cache_hits=cache.hits,cache_misses=cache.misses,tracks=tracks,mask_history=links,frame=int(np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz')['frame']))
+    with np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/'scene_occluded_ped_0.npz') as now:
+        frame,lamps=int(now['frame']),stack['rtdetr'].lamps(now['arr_0'])
+    log(cache_hits=cache.hits,cache_misses=cache.misses,tracks=tracks,lamps=lamps,mask_history=links,frame=frame)
     return lambda:cls(head(a,b).horizon_tokens)
 
 def log(**info):

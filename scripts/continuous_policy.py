@@ -13,7 +13,7 @@ from control import hazards
 from dynamics import local_path, Lateral
 from future_world import validate_response,fingerprint
 from generation import nav, publish, receive, validate_packet
-from heads import LampTracker
+from heads import LampTracker,observe
 from longitudinal import Longitudinal
 from mapfree import Corridor, occupancy
 from vcu import plan_request
@@ -60,13 +60,18 @@ class Episode:
             a,gear,pitch=float(data['a']),int(data['gear']),float(data['pitch'])
             vy,r=float(data['vy']),float(data['r'])
             road,_,detected=self.corridor.read(data['arr_0'],tuple(h[:3]),aim)
+            perceived=read('tracks')
+            tracks=perceived['tracks']
+            lamp=observe(data['arr_0'],road,perceived['lamps'])
+            self.lamp.support=lamp['seen']
             if first:
                 for age in (30,20,10):
                     with np.load(folder/f'scene_occluded_ped_{age}.npz') as past:
                         self.lamp.step(past['arr_0'],road,float(np.linalg.norm(past['hist'][-1,3:5])),dt=.5)
-            red,color=self.lamp.step(data['arr_0'],road,speed,dt=dt)
+            self.lamp.step(data['arr_0'],road,speed,dt=dt)
+            self.lamp.confirm(lamp,0.,speed)
+            red,color=self.lamp.distance,lamp['label']
             radar=data['radar'].tobytes()
-        tracks=read('tracks')['tracks']
         checked=time.monotonic_ns()
         gap,lead,*_=hazards(tracks,local_path(road,[0.,0.,0.]),speed,True)
         emergency=gap<max(.8,.25*speed+(speed**2-lead**2)/11.+.65)
@@ -78,13 +83,13 @@ class Episode:
             publish(folder/'decision.json',dict(frame=frame,gate_start=checked,emergency=True,
                     cmd=[0.,meta['previous_steer'],.95],reference='BRK-'+str(frame)))
             # The follower must keep seeing the camera threat while no path exists.
-            publish(folder/'forecast.json',dict(frame=frame,brk=True,tracks=tracks))
+            publish(folder/'forecast.json',dict(frame=frame,brk=True,tracks=tracks,lamp=lamp))
             return
         if self.reference:
             if not detected:
                 raise RuntimeError("lane_missing")
             cmd,want,ttc=self.reference.command(self,road,speed,a,gear,pitch,vy,r,gap,lead,meta['target_kmh']/3.6)
-            publish(folder/'forecast.json',dict(frame=frame,reference=self.arm))
+            publish(folder/'forecast.json',dict(frame=frame,reference=self.arm,lamp=lamp))
             publish(folder/'decision.json',dict(frame=frame,gate_start=checked,emergency=False,
                     vcu=cmd,reference=self.arm+'-'+str(frame),qp=dict(want=want),speed=speed,ttc=ttc))
             return
@@ -94,7 +99,7 @@ class Episode:
                                  tracks,scores['semantic_json'])
         pools=dict(flow=read('flow')['flow'],dit=read('dit')['dit'],
                    geo=np.asarray(geometry(speed,road,risk)).tolist())
-        publish(folder/'forecast.json',dict(frame=frame,pools=pools,tracks=tracks,speed=speed))
+        publish(folder/'forecast.json',dict(frame=frame,pools=pools,tracks=tracks,speed=speed,lamp=lamp))
         result=receive(folder/'world.json',deadline)
         start=time.monotonic_ns()
         row=validate_packet(result,frame,meta['capture_ns'])['world']
