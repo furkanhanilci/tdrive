@@ -15,6 +15,7 @@ import numpy as np
 from benchmark_routes import pick_route
 from continuous_runtime import workers, wait
 from continuous_survey import LOCK
+from ego_motion import acceleration
 from m15_bridge import Endpoint,mkz_blueprint
 from generation import publish, nav
 from sensors import Sensors, discard
@@ -72,7 +73,8 @@ def observe(ego,rig,frame,audit,history,route):
     yaw=math.radians(tf.rotation.yaw)
     pos=tf.location
     vel,acc=ego.get_velocity(),ego.get_acceleration()
-    history.append([pos.x,pos.y,yaw,vel.x,vel.y,acc.x,acc.y])
+    speeds=[h[3:5] for h in list(history)[-10:]]+[[vel.x,vel.y]]
+    history.append([pos.x,pos.y,yaw,vel.x,vel.y,*acceleration(speeds)])
     target=route.target(frame,history[-1][:3])
     c,s=math.cos(yaw),math.sin(yaw)
     ctrl=ego.get_control()
