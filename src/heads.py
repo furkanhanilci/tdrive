@@ -5,6 +5,8 @@ from collections import deque
 from mapfree import F
 
 def aspects(im,path):
+    # Search along the measured corridor. Its continuation lowers recall on real lamps and adds false ones.
+    path=path[path[:,0]<=33.]
     h,s,b=cv2.split(cv2.cvtColor(im[60:254,240:720,:3],cv2.COLOR_BGR2HSV))
     # Relative contrast against the two unlit sections of a vertical housing.
     candidates=[]

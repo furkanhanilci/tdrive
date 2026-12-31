@@ -42,3 +42,25 @@ def test_the_measured_part_and_the_next_frame_stay_the_same(monkeypatch):
     base = [old.read(im, p, (30., 3.6)) for p in poses]+[old.read(0*im, (2.1, .02, .01), (30., 3.6))]
     for (a, n, ok), (b, m, k) in zip(rows, base):
         assert len(b) == 36 and np.array_equal(a[:36], b) and (n, ok) == (m, k)
+
+
+def test_the_lamp_search_keeps_to_the_measured_corridor():
+    """Continuing a bend moved the lamp search onto a hillside. A yellow patch there braked the car at 50 km/h."""
+    from heads import LampTracker, aspects
+    im = np.full((540, 960, 4), 150, np.uint8)
+    im[223:226, 527:530, :3] = (90, 240, 240)                        # small yellow patch, 70 m if it were a lamp
+    d = np.arange(-2., 34.)
+    measured = np.c_[d, -.0045*np.maximum(d, 0)**2]
+    road = mapfree.extend(measured)
+    side = 47*(70/mapfree.F)
+    shift = side-np.interp(70., *road.T)                             # put the patch on the continued lane only
+    measured[:, 1] += shift
+    road[:, 1] += shift
+    assert abs(side-measured[-1, 1]) > 1.95 > abs(side-np.interp(70., *road.T))
+    assert aspects(im, measured) == aspects(im, road) == []
+    lamp = LampTracker()
+    assert [lamp.step(im, road, 13.9) for _ in range(5)][-1] == (None, 'unknown')
+    im[223:226, 527:530, :3] = 150                                   # the same patch on the measured lane still counts
+    col = int(round(480+measured[-1, 1]*mapfree.F/70))
+    im[223:226, col-1:col+2, :3] = (90, 240, 240)
+    assert aspects(im, road) and aspects(im, road)[0][2] == 'yellow'
