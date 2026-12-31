@@ -509,24 +509,22 @@ def test_unconfirmed_gains_never_reach_physics_and_leave_braking_available(rig, 
     ego, world, end = rig(8.)
     send(end, world, 0, **BRK)
     frame, v = world.frame, ego.v
-    healthy = ego.get_ackermann_controller_settings
     ego.get_ackermann_controller_settings = fault(ego)
     with pytest.raises(error, match=reason):
         send(end, world, 1, **cruise(8.))                     # needs the release gains
     assert world.frame == frame and ego.v == v
     with pytest.raises(RuntimeError, match='STALE_DROP'):
         send(end, world, 2, **cruise(8.))                     # no second ordinary command
-    if fault is broken:
-        ego.get_ackermann_controller_settings = healthy
     r = send(end, world, 2, **BRK)                            # wrong or late gains cannot stop BRK
     assert r['interface'] == 'BRK' and r['readback'][2] == .95 and r['next_frame'] == frame+1
 
 
-def test_runner_brakes_to_rest_when_gains_stay_wrong(rig):
+@pytest.mark.parametrize('fault', [stuck, broken])
+def test_runner_brakes_to_rest_when_the_gain_query_stays_faulty(rig, fault):
     ego, world, end = rig(8.)
     send(end, world, 0, **BRK)
-    ego.get_ackermann_controller_settings = stuck(ego)
-    with pytest.raises(RuntimeError, match='gains'):
+    ego.get_ackermann_controller_settings = fault(ego)
+    with pytest.raises(RuntimeError, match='gains|rpc'):
         send(end, world, 1, **cruise(8.))
     log = end.halt('gains')
     assert ego.v < .1 and all(r['readback'][2] == .95 for r in log)

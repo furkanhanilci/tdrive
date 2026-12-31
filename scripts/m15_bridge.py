@@ -132,7 +132,11 @@ class Endpoint:
         # Commands are asynchronous RPCs and tick() can overtake them under sensor load.
         # One synchronous query on the same connection proves arrival before physics moves.
         for _ in range(8):
-            active=self.ego.get_ackermann_controller_settings()
+            try:active=self.ego.get_ackermann_controller_settings()
+            except Exception:
+                # A failed query must not hold back braking. Its readback after the tick decides.
+                if not (brk or stop):raise
+                active=None
             if brk or stop or all(abs(getattr(active,k)-g)<=1e-6 for k,g in zip(KEYS,self.gains)):break
             time.sleep(.0005)
         else:
@@ -157,7 +161,7 @@ class Endpoint:
         return dict(next_frame=nxt,writer=auth,readback=actual,m22_auth_ts=auth['issued'],
                     m15_write_ts=auth['written'],apply_ts=applied,fast_ms=(applied-d['gate_start'])/1e6,
                     interface='BRK' if brk else 'MRC' if stop else 'Ackermann',reference=ref,gains=self.gains,
-                    authorised=asked,sent=sent,gains_read=[getattr(active,k) for k in KEYS],
+                    authorised=asked,sent=sent,gains_read=active and [getattr(active,k) for k in KEYS],
                     nominal_gains=tuple(self.gains)==self.nominal)
 
 
