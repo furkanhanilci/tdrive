@@ -131,6 +131,7 @@ class Vehicle:
 
     def __init__(self, v):
         self.v, self.a, self.active, self.applied = v, 0., False, []
+        self.sent, self.congested = [], False
         self.pedal = self.steer = 0.
         self.reset()
         self.speed, self.active = v, True             # already driving under Ackermann
@@ -138,20 +139,32 @@ class Vehicle:
     def reset(self):
         self.speed = self.accel = self.want = self.target_pedal = self.last_in = 0.
 
+    # Commands are asynchronous RPCs. Only a synchronous call proves the server has them.
+    def arrive(self):
+        while self.sent:
+            self.sent.pop(0)()
+
     def apply_ackermann_controller_settings(self, s):
-        self.gains = s
+        self.sent.append(lambda: setattr(self, 'gains', s))
 
     def get_ackermann_controller_settings(self):
+        self.arrive()
         return self.gains
 
     def apply_control(self, c):
+        self.sent.append(lambda: self.on_raw(c))
+
+    def apply_ackermann_control(self, c):
+        self.sent.append(lambda: self.on_ackermann(c))
+
+    def on_raw(self, c):
         if self.active:
             self.reset()
         self.active = False
         self.raw = c
         self.applied.append('raw')
 
-    def apply_ackermann_control(self, c):
+    def on_ackermann(self, c):
         self.active = True
         self.q = c
         self.applied.append('vcu')
@@ -196,6 +209,8 @@ class World:
         return self.ego
 
     def tick(self):
+        if not self.ego.congested:
+            self.ego.arrive()
         self.ego.step()
         self.frame += 1
         return self.frame
@@ -279,3 +294,15 @@ def test_halt_brings_a_moving_vehicle_to_rest(rig):
     log = end.halt('follower lost')
     assert ego.v < .1 and set(ego.applied[1:]) == {'raw'}
     assert all(r['readback'][2] == .95 for r in log) and log[0]['reason'] == 'follower lost'
+
+
+def test_commands_act_in_their_own_tick_when_sensor_traffic_delays_the_rpc(rig):
+    # Measured live with the full sensor rig: 32 of 320 raw commands missed their tick.
+    ego, world, end = rig(8.)
+    ego.congested = True
+    send(end, world, 0, **cruise(8.))
+    assert ego.applied == ['vcu'] and ego.q.speed == 8.
+    assert send(end, world, 1, **BRK)['readback'][2] == .95
+    assert send(end, world, 2, cmd=[0., 0., .45], fallback='no_path')['readback'][2] == pytest.approx(.85)
+    send(end, world, 3, **cruise(8.))
+    assert ego.gains.accel_kp == 0. and ego.applied[-1] == 'vcu'    # release gains arrive with it

@@ -107,6 +107,9 @@ class Endpoint:
         else:
             self.release()
             self.ego.apply_ackermann_control(payload)
+        # Commands are asynchronous RPCs and tick() can overtake them under sensor load.
+        # One synchronous query on the same connection proves arrival before physics moves.
+        self.ego.get_ackermann_controller_settings()
         sent=time.monotonic_ns()
         nxt=self.world.tick()
         c=self.ego.get_control()
