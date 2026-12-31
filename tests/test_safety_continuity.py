@@ -462,3 +462,22 @@ def test_release_gains_are_confirmed_before_physics_moves(rig):
     ego.get_ackermann_controller_settings = lambda: late.pop() if late else real()
     r = send(end, world, 1, **cruise(8.))
     assert not late and r['gains_read'] == r['gains'] and r['nominal_gains'] is False
+
+
+def test_accelerating_request_discards_the_accumulated_slowing_demand(rig):
+    from vcu import request
+    ego, world, end = rig(6.)
+    for n in range(25):
+        send(end, world, n, vcu=request(max(0., ego.v-1.5), -2., 0.))
+    assert ego.want < -1.5                                             # CARLA keeps this between requests
+    send(end, world, 25, vcu=request(ego.v+1.5, 3., 0.))
+    assert ego.want > -.01
+    send(end, world, 26, vcu=request(ego.v+1.5, 3., 0.))
+    assert ego.want > .2                                               # and only the first tick is bounded
+
+
+def test_raw_braking_leaves_no_extra_empty_tick(rig):
+    from vcu import request
+    ego, world, end = rig(6.)
+    send(end, world, 0, **BRK)
+    assert send(end, world, 1, vcu=request(ego.v+1.5, 3., 0.))['sent']['acceleration'] == 3.

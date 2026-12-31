@@ -105,10 +105,11 @@ class Endpoint:
         else:
             q=request(**d['vcu'])
             acc=q['acceleration']
-            # CARLA clamps its stored demand to +/-acceleration. When the request turns to
-            # slowing, one near-zero bound empties it, otherwise old throttle demand persists.
+            # CARLA clamps its stored demand to +/-acceleration. When the request changes
+            # direction, one near-zero bound empties it. Otherwise old throttle demand
+            # outlives a slowing request, and old slowing demand delays the next departure.
             slowing=q['speed']<self.speed()
-            bound=0. if slowing and not self.slowing else abs(acc)
+            bound=0. if self.slowing is not None and slowing!=self.slowing else abs(acc)
             # M22's normalized tuple is a projection. The reference binds ALL five SI fields.
             cmd=(max(0.,acc)/3.5,q['steer']/.55,max(0.,-acc)/6.5)
             asked=q
@@ -139,7 +140,7 @@ class Endpoint:
         self.last=frame
         c=self.ego.get_control()
         self.raw=brk or stop
-        self.slowing=self.raw or slowing
+        self.slowing=None if self.raw else slowing      # raw control resets CARLA's demand
         if self.raw:self.flush=0
         self.brake=c.brake
         actual=[c.throttle,c.steer,c.brake]
