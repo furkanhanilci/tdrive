@@ -44,6 +44,18 @@ Ek bulgu: Şerit ölçümünün P95 hatası 20 m'de 0,42 m iken 25 m'de 0,74 m v
 
 Bu, [Is Ego Status All You Need?](https://arxiv.org/abs/2312.03031) (CVPR 2024) çalışmasındaki ego bağımlılığı sorununun kendi sistemimizdeki ölçümüdür. Üreticilerin neden tek başına yeterli olmadığını ve öğrenilmiş seçim katmanının neden gerektiğini gösteren bir kanıt olarak kullanılabilir.
 
+## Eğitimsiz A/B · işe yaramadı
+
+Beş canlı sürüşün planları çevrimdışı tekrarlandı. Tekrar, M11'in canlı seçimlerini 122/122 aynen üretti. Şerit uyumu, M11'in zaten kullandığı iki açıklık girdisinden birine çarpan olarak verildi.
+
+| Kol | Flow / DiT / Geo (70 hareketli plan) | Ortalama sapma | 0,6 m ve üzeri |
+|---|---|---|---|
+| Bugünkü M11 | 54 / 0 / 16 | 0,33 m | 13 |
+| Yan açıklık girdisine şerit uyumu | 56 / 4 / 10 | 0,41 m | 21 |
+| Ön açıklık girdisine şerit uyumu | 56 / 4 / 10 | 0,41 m | 21 |
+
+Mevcut ağırlıklar bu bilgiyi doğru yönde kullanmıyor, sapma artıyor. Yöntem sürüş koduna alınmadı. Bu nedenle küçük uyarlama gerekli görünüyor.
+
 ## Sonraki adım
 
-M11 çevresindeki küçük öğrenilmiş katmana şerit uyumunu girdi olarak vermek. Kota veya sabit "Geo seç" kuralı konmayacak, orijinal ağırlıklar korunacak. Önce eğitimsiz A/B, sonra 28 eğitim ve 7 doğrulama günlüğüyle en çok 90 dakikalık uyarlama. Kalibrasyon günlükleri seçimde kullanılmayacak. Kabul ölçütü canlı sürüştür: daha az plan reddi ve duruş, daha yüksek sürekli hız, temas 0.
+M11 çevresindeki küçük öğrenilmiş katmana şerit uyumunu girdi olarak vermek. Kota veya sabit "Geo seç" kuralı konmayacak, orijinal ağırlıklar korunacak. Eğitimsiz A/B tamamlandı. Sırada 28 eğitim ve 7 doğrulama günlüğüyle en çok 90 dakikalık uyarlama var. Kalibrasyon günlükleri seçimde kullanılmayacak. Kabul ölçütü canlı sürüştür: daha az plan reddi ve duruş, daha yüksek sürekli hız, temas 0.
