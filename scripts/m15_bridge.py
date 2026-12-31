@@ -135,7 +135,12 @@ class Endpoint:
             active=self.ego.get_ackermann_controller_settings()
             if brk or stop or all(abs(getattr(active,k)-g)<=1e-6 for k,g in zip(KEYS,self.gains)):break
             time.sleep(.0005)
+        else:
+            # Physics must not move under unknown gains. The frame stays open for BRK only.
+            raise RuntimeError(('gains unconfirmed',self.gains,[getattr(active,k) for k in KEYS]))
         applied=time.monotonic_ns()
+        # Raw braking that is already sent stays in force. An ordinary command does not.
+        if not (brk or stop) and applied>=d['gate_start']+50_000_000:raise TimeoutError('expired confirmation')
         nxt=self.world.tick()
         self.last=frame
         c=self.ego.get_control()
