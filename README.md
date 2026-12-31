@@ -17,7 +17,7 @@ Uçtan uca sürüş sistemleri çoğu zaman yalnız toplam skorla değerlendiril
 | H1 | Flow, DiT ve geometrik adayların ortak havuzu tek üreticiden daha iyi aday içerir | Sınanmadı |
 | H2 | Öğrenilmiş seçim (M11), aynı havuzda kural tabanlı referanslardan daha iyi ilerleme ve risk dengesi kurar | Sınanmadı |
 | H3 | Aday koşullu dünya modeli (M26) riskli seçimleri azaltır | Yalnız çevrimdışı karar değişimi görüldü |
-| H4 | VLM yorumu ve çapraz doğrulama (M03, M06) etkileşimli sahnelerde kararı iyileştirir | Aktörsüz sahnelerde etki görülmedi, etkileşimli sahne bekliyor |
+| H4 | VLM yorumu ve çapraz doğrulama (M03, M06) etkileşimli sahnelerde kararı iyileştirir | Bugünkü bağlantıyla sınırlı sınanabilir: sonuç yalnız iki Geo adayına ulaşıyor |
 | H5 | Bağımsız veto, öğrenilmiş kararı değiştirmeden güvensiz planları durdurur | Kısa sürüşlerde çalıştı, genel kanıt yok |
 
 **Özgün yön.** Tek tek parçalar literatürden gelir. Sınanan katkı bunların birleşimidir: üç üreticinin öğrenilmiş tek seçicide buluşması, vetodan sonra yeni kural yerine aynı durumdan yeniden seçim yapılması ve her kararın araca giden komuta kadar izlenmesi. Üstünlük henüz iddia edilmiyor.
@@ -44,10 +44,14 @@ flowchart TB
         M10["M10 özellikler"]; M11["M11 GRU + CVaR-PPO<br/>tek yol seçicisi"]; M12["M12 sınırlı artık"]
         M13["M13 Guardian vetosu"]
     end
-    subgraph FAST["Hızlı hat · 50 ms · CPU"]
-        FOL["Plan izleme · yeniden denetim"]; M14["M14 yanal + boyuna<br/>ortak zarf · M27 zaman"]
-        VCU["M28 Ackermann VCU"]; BRK["BRK 0,95"]; MRC["MRC denetimli duruş"]
-        M22["M22 yetki · 50 ms"]; M15["M15 tek yazıcı"]; M29["M29 tanılama"]
+    subgraph FAST["CONTROL · 20 Hz · CPU"]
+        FOL["Onaylı plan · yeniden denetim"]; M27["M27 zaman profili"]
+        LAT["M14-A yanal<br/>örneklemeli"]; LON["M14-B boyuna<br/>MPC · QP"]
+        JOINT["M14-C ortak zarf"]; M29["M29 tanılama"]; VCU["M28 Ackermann VCU"]
+        BRK["BRK 0,95"]; MRC["MRC denetimli duruş"]
+    end
+    subgraph AUTH["Yetki ve yürütme"]
+        RTR["Komut yönlendiricisi"]; M22["M22 yetki · 50 ms"]; M15["M15 tek yazıcı"]
     end
     CAR["CARLA aracı"]
     subgraph EV["Değerlendirme · sürüşe kanalı yok"]
@@ -59,30 +63,31 @@ flowchart TB
     TRK --> OCC --> M06
     M03 --> M06
     M05 --> M06
-    M06 -->|risk| GEO & M10
+    M06 -->|yalnız iki fren adayı| GEO
+    TRK --> M10
     M24 -->|aile güveni| M11
     M07 & M08 & GEO --> M09 --> M26 --> M10
     BEV --> M10 --> M11 --> M12 --> M13
     M13 -.->|ret: aynı durumdan yeniden seç| M11
-    M13 -->|kabul edilen plan| FOL --> M14 --> VCU --> M22 --> M15 --> CAR
+    M13 -->|kabul edilen plan| FOL --> M27 --> LAT & LON --> JOINT --> VCU --> RTR --> M22 --> M15 --> CAR
     M13 -->|kabul yok| MRC
-    FOL -->|tehdit| BRK --> M22
-    FOL -->|geçerli plan yok| MRC --> M22
+    FOL -->|tehdit| BRK --> RTR
+    FOL -->|geçerli plan yok| MRC --> RTR
     CAR -->|geri okuma| M15
     CAR --> EGO
     M32 -.-> M06
     M33 -.-> M13
     M34 -.-> M24
     GTRS -.-> M10
-    M29 -.-> M14
+    M29 -.-> JOINT
     M15 --> LOG --> ANA
     GT --> ANA -.-> M37
     classDef on fill:#d7efe0,stroke:#2b7a4b,color:#12301f
     classDef part fill:#fdeec4,stroke:#a87a10,color:#3d2c05
     classDef off fill:#f3f3f3,stroke:#999,color:#555,stroke-dasharray:5 4
     classDef eval fill:#dfe8f7,stroke:#476a9e,color:#1b2b45
-    class CAM,RADR,EGO,M00,PER,BEV,M03,M05,M06,M07,M08,GEO,M09,M26,M10,M11,M12,M13,FOL,BRK,MRC,M22,M15,CAR on
-    class NAV,TRK,OCC,M24,M14,VCU part
+    class CAM,RADR,EGO,M00,PER,BEV,M03,M05,M07,M08,GEO,M09,M26,M10,M11,M12,M13,FOL,M27,LON,VCU,BRK,RTR,M22,M15,CAR on
+    class NAV,TRK,OCC,M06,M24,LAT,JOINT,MRC part
     class M32,M33,M34,GTRS,M29,M37 off
     class LOG,GT,ANA eval
 ```
@@ -97,6 +102,7 @@ Yavaş hat her anahtar karede algıyı ve planı üretir. Hızlı hat 50 ms'de b
 - Yolu yalnız M11 seçer. Yedek kural tabanlı sürücü yoktur. Geçerli plan yoksa araç yalnız durabilir (MRC).
 - Tehlikede 0,95 ham fren aynı karede uygulanır ve yumuşatılmaz (BRK).
 - Araca yalnız M15 yazar. Kazançlar doğrulanmadan simülasyon ilerlemez.
+- **Tasarım farkı:** yanal NMPC, ufuk boyunca ortak zarf, M29 ve M06'nın seçiciye bağlantısı hedef tasarımda var, canlı yolda yok. Ayrıntı: [Rapor 09](aethra_governance_reports/09_2027-01-01_kontrol_ve_m06.md).
 - Ağlar BF16/FP16, seçici ve sayısal denetim FP32/FP64 çalışır. Kuantizasyon yoktur, aynı anda tek VLM etkindir.
 
 | Bileşen | Model veya yöntem |
@@ -105,7 +111,8 @@ Yavaş hat her anahtar karede algıyı ve planı üretir. Hızlı hat 50 ms'de b
 | M03 · VLM ve M08 · DiT | ReCogDrive 2B (InternVL tabanlı) ve difüzyon planlayıcısı |
 | Algı | RT-DETR, SSDLite, Grounding DINO, SAM 2, Depth Anything V2 |
 | M11 · Seçici | GRU belleği, CVaR-PPO, 655 parametreli uyarlama katmanı |
-| M14 · Takip | Boyuna QP ve örneklemeli yanal denetim |
+| M14 · Takip | Boyuna MPC (CasADi + DAQP, 20 adım) ve örneklemeli yanal denetim |
+| M28 · Araç arayüzü | CARLA Ackermann denetleyicisi (VCU) |
 
 ### 68 düğümün durumu
 
@@ -146,7 +153,7 @@ Yavaş hat her anahtar karede algıyı ve planı üretir. Hızlı hat 50 ms'de b
 | Anlam ve üst politika | M05 | Beş ufuklu damıtma | Etkin | Beş ufuk |
 | Anlam ve üst politika | M32 | Güven kalibrasyonu | Eksik |  |
 | Anlam ve üst politika | M33 | Dağılım dışı girdi | Eksik |  |
-| Anlam ve üst politika | M06 | Epistemik doğrulama | Etkin | Çelişki denetimi |
+| Anlam ve üst politika | M06 | Epistemik doğrulama | Kısmi | Sonucu yalnız iki Geo adayının frenini değiştirir. M10, M11, M24 ve M26 bağlantıları eksik |
 | Anlam ve üst politika | M34 | Toparlanma | Eksik |  |
 | Anlam ve üst politika | M24 | Üst RL politikası | Kısmi | Üç seçenekli taklit başlığı, öğrenilmiş sonlanma yok |
 | Anlam ve üst politika | M35 | Uzman yönlendirme | Kısmi | Güven değeri neredeyse sabit |
@@ -164,10 +171,10 @@ Yavaş hat her anahtar karede algıyı ve planı üretir. Hızlı hat 50 ms'de b
 | Güvenlik ve takip | M27 | Zaman profili | Etkin | Seçilen yolun zamanları |
 | Güvenlik ve takip | M13 | Guardian · ön kontrol | Etkin | Veto ve yeniden seçim |
 | Güvenlik ve takip | M14 | Takip kolları | Etkin |  |
-| Güvenlik ve takip | LAT | M14-A · yanal | Kısmi | Örneklemeli yanal denetim. Tam NMPC değil |
+| Güvenlik ve takip | LAT | M14-A · yanal | Kısmi | 23 direksiyon adayı, 24 adımlık dinamik model. TUM tabanlı NMPC değil |
 | Güvenlik ve takip | LON | M14-B · boyuna | Etkin | Boyuna QP |
-| Güvenlik ve takip | JOINT | M14-C · ortak zarf | Kısmi | Ortak zarf yalnız ilk adımda |
-| Güvenlik ve takip | M28 | Aktüatör dönüşümü | Kısmi | Ackermann VCU arayüzü. Tasarımdaki ters pedal eşlemesi yolda değil |
+| Güvenlik ve takip | JOINT | M14-C · ortak zarf | Kısmi | Yanal ivme yalnız ilk adımdan, sınır bütün boyuna ufka |
+| Güvenlik ve takip | M28 | Aktüatör dönüşümü | Etkin | Ackermann VCU. Ters pedal haritasının yerini alan onaylı karar |
 | Güvenlik ve takip | CHECK | M13 · çıkış kontrolü | Etkin |  |
 | Yetki ve yürütme | BRK | Bağımsız fren | Etkin | 0,95 ham fren |
 | Yetki ve yürütme | RTR | Komut yönlendiricisi | Etkin |  |

@@ -44,6 +44,8 @@ Ama "sıfır pasif modül" hedefi karşılanmıyor:
 | Çalışıyor, etkisi zayıf | DiT üç sürüşte hiç son seçim olmadı. M35 güveninin standart sapması 0,005–0,011, neredeyse sabit |
 | Çalışıyor, sahne sınamadı | M03 83/83 `clear` dedi. Bu koşularda dinamik aktör yok |
 
+**1 Ocak 2027 düzeltmesi:** M29'un küçük bir parçası (pedal eğimi kestirimi) tabanın tek kararlı yolunda vardı, bkz. [Rapor 09](09_2027-01-01_kontrol_ve_m06.md).
+
 ## B-02 ve B-03 · Duruşlar ve plan yaşı
 
 - **İleri referans kalmaması:** Planlar yakalama anındaki düşük hızdan üretiliyor, teslim edilene kadar araç hızlanıyor. Bir örnekte plan 1,1 m/s'de 4,4 m'lik yol verdi, araç o yolu 5,7 m/s ile tüketti. Çözüm adayı, planı teslim anındaki tahmini duruma göre üretmek.

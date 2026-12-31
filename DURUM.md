@@ -58,6 +58,8 @@ Ara raporlar [ayrı klasörde](aethra_governance_reports/README.md). Etkin dal `
 | D-028 · yeni P1 | **Açık.** Seçilen planlar virajda şeritten çıkıyor, M13 durduruyor. 13 planın 7'sinde havuzda iyi bir öğrenilmiş aday vardı, 3'ünde yalnız Geo iyiydi, 3'ünde plan hakeme göre şeritteydi. | [Rapor 08](aethra_governance_reports/08_2027-01-01_denetim_talimatlari.md). NAVSIM uyarlaması işe yaramadı: [Rapor 07](aethra_governance_reports/07_2026-12-31_m11_serit_uyarlamasi.md). Kullanıcı onayıyla Town12 ve Town15 verisi deneniyor. |
 | D-029 · yeni P1 | Düzeltildi. Kazançlar doğrulanmadan simülasyon ilerleyebiliyordu. Artık kare durur, yalnız BRK geçer. | Hata enjeksiyonu testleri, `0cd1801`. Canlı kapı bekliyor. |
 | D-030 · yeni P2 | **Açık.** MRC girişinde gaz tek karede kesiliyor, jerk 32–54 m/s³. | p1–p4 ham kayıtları, Rapor 08. |
+| D-031 · yeni P1 | **Açık.** M06 riski yalnız iki Geo adayına ulaşıyor. M10, M24 ve M26 bağlantıları yok. VLM karşılaştırmasından önce kapatılmalı. | 144 planın 1'inde etkileyebildiği aday seçildi. [Rapor 09](aethra_governance_reports/09_2027-01-01_kontrol_ve_m06.md). |
+| D-032 · yeni P2 | **Açık.** M14-A örneklemeli, tasarımdaki NMPC değil. M14-C yanal ivmeyi yalnız ilk adımdan alıyor. | Rapor 09. |
 | Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aethra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
 
 600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:
