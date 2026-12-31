@@ -60,8 +60,8 @@ Ara raporlar [ayrı klasörde](aethra_governance_reports/README.md). Etkin dal `
 | D-030 · yeni P2 | **Açık.** MRC girişinde gaz tek karede kesiliyor, jerk 32–54 m/s³. | p1–p4 ham kayıtları, Rapor 08. |
 | D-031 · yeni P1 | **Açık.** M06 riski yalnız iki Geo adayına ulaşıyor. M10, M24 ve M26 bağlantıları yok. VLM karşılaştırmasından önce kapatılmalı. | 144 planın 1'inde etkileyebildiği aday seçildi. [Rapor 09](aethra_governance_reports/09_2027-01-01_kontrol_ve_m06.md). |
 | D-032 · yeni P2 | **Açık.** M14-A örneklemeli, tasarımdaki NMPC değil. M14-C yanal ivmeyi yalnız ilk adımdan alıyor. | Rapor 09. |
-| D-033 · yeni P1 | **Açık.** Yanlış sarı ışık yeni kanıt aranmadan sıfıra kadar sayılıyor ve bırakılmıyor. Araç boş yolda 50 km/s'de acil frenle durdu. | Son 8 sürüşün 4'ü. [Rapor 11](aethra_governance_reports/11_2027-01-01_koridor_ve_lamba.md). |
-| D-034 · yeni P1 | **Açık.** Kırmızı ışık algısı zayıf: 48 yaklaşmanın 6'sında kilit yok, 17'sinde durma mesafesi doğru. | Rapor 11. |
+| D-033 · yeni P1 | Onarıldı, canlı kanıt zayıf. Yalnız renkten gelen leke, RT-DETR hiç lamba görmüyorsa duruş başlatamıyor. | `5bfad05`, dört sürüşte olay yok ama yalnız biri o noktayı rahat geçti. [Rapor 12](aethra_governance_reports/12_2027-01-01_ogrenilmis_lamba.md). |
+| D-034 · yeni P1 | **Açık.** Kırmızı yakalama iyileşti (48'de 42). Durma çizgisi mesafesi kötüleşti: 16'dan 6'ya. Sabit 24 m varsayımı değişmeli. | Rapor 11 ve 12. |
 | D-035 · yeni P1 | **Açık.** Kalkışta araç yan dönüp şerit koridoru dışında kaldı, 600 adımın 310'u duruş. | Bir sürüş, s2. Rapor 11. |
 | Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aethra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
 
