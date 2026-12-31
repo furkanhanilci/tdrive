@@ -15,11 +15,12 @@ def build(tag,imgs,dtype,prompts=None,resident=None):
         if not cached:
             model=torchvision.models.detection.ssdlite320_mobilenet_v3_large(weights=None,weights_backbone=None,score_thresh=.12,topk_candidates=100)
             model.load_state_dict(torch.load(base/'ssd.pth',map_location='cpu',weights_only=True))
-        data=torch.stack([torchvision.transforms.functional.to_tensor(imgs[0].crop(b).resize((320,320))) for b in ((0,0,960,540),(160,90,800,450),(320,180,640,360))])
+        # A resident detector is only called through .detect on captured frames.
+        data=None if cached else torch.stack([torchvision.transforms.functional.to_tensor(imgs[0].crop(b).resize((320,320))) for b in ((0,0,960,540),(160,90,800,450),(320,180,640,360))])
         def forward(x):
             out=model(list(x['pixel_values']))
             return torch.stack([a['scores'].sum() for a in out])
-        inputs={'pixel_values':data}
+        inputs={} if cached else {'pixel_values':data}
     elif tag=='sam2':
         from transformers import Sam2Model, Sam2Processor
         if not cached:
@@ -41,7 +42,7 @@ def build(tag,imgs,dtype,prompts=None,resident=None):
             model=(AutoModelForObjectDetection if tag=='rtdetr' else AutoModelForDepthEstimation).from_pretrained(base/tag,dtype=dtype)
             proc=AutoImageProcessor.from_pretrained(base/tag)
         if tag=='depth':imgs=[im.resize((960,540)) for im in imgs]
-        inputs=proc(images=imgs,return_tensors='pt')
+        inputs={} if cached and tag=='rtdetr' else proc(images=imgs,return_tensors='pt')
         def forward(x):
             out=model(**x)
             return out.logits if tag=='rtdetr' else out.predicted_depth
@@ -136,7 +137,9 @@ def log(**info):
                         capture_ns=int(os.environ['ASTRA_CAPTURE']),ready_ns=time.monotonic_ns())
             for key in ('flow','dit','scores','tracks','horizons','world'):
                 if key in info:publish(Path(os.environ['ASTRA_INPUT_DIR'])/(key+'.json'),info)
-        print(json.dumps(dict(pid=os.getpid(),**info),allow_nan=False),flush=True)
+        # One write per record: the track thread logs beside the keyframe models.
+        sys.stdout.write(json.dumps(dict(pid=os.getpid(),**info),allow_nan=False)+'\n')
+        sys.stdout.flush()
         return
     if 'frame' in info:
         frame=int(info['frame'])

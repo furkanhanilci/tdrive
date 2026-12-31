@@ -4,10 +4,20 @@ import sys
 import json
 import time
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 from generation import publish, receive, nav
 from astra_bench import build, semantic, measure, log
+
+
+@torch.inference_mode()
+def evidence(dtype,stack,resident):
+    # Inference mode, autocast and the CUDA stream are thread local.
+    with torch.cuda.stream(resident['tracks']),torch.autocast('cuda',dtype=dtype,cache_enabled=False):
+        result=semantic(dtype,stack,resident)
+    resident['tracks'].synchronize()
+    return result
 
 
 @torch.inference_mode()
@@ -25,8 +35,13 @@ def perception(resident, folder, meta):
     dtype=torch.bfloat16
     stack={}
     with torch.autocast('cuda',dtype=dtype,cache_enabled=False):
+        early=None
         for tag in ('rtdetr','ssd','depth','dino'):
             stack[tag]=build(tag,imgs,dtype,resident=resident)
+            if tag=='ssd' and 'segment' in resident:
+                # Tracks read only the captured frames. They need none of this keyframe's
+                # DINO, SAM or depth outputs, so they do not have to wait for them.
+                early=resident['pool'].submit(evidence,dtype,dict(stack,sam2=resident['segment']),resident)
         if 'stream' not in resident:
             resident['stream']=torch.cuda.Stream()
             if os.environ.get('ASTRA_ARM','full') not in ('rb1','rb2','no_m26'):
@@ -40,7 +55,11 @@ def perception(resident, folder, meta):
             stack['sam2']=build('sam2',imgs,dtype,prompts,resident)
             masks=measure('sam2',stack['sam2'])
         torch.cuda.current_stream().wait_stream(slow)
-        stack['m05']=semantic(dtype,stack,resident)
+        stack['m05']=early.result() if early else semantic(dtype,stack,resident)
+        if 'pool' not in resident:
+            resident['pool']=ThreadPoolExecutor(max_workers=1)
+            resident['tracks']=torch.cuda.Stream()
+        resident['segment']=stack['sam2']
         horizons=measure('m05',stack['m05'])[0].float().softmax(-1)
         log(frame=frame,horizons=horizons.tolist())
         depths=measure('depth',stack['depth']).float().cpu().numpy()
