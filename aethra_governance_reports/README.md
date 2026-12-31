@@ -13,3 +13,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [07](07_2026-12-31_m11_serit_uyarlamasi.md) | M11 şerit uyarlaması denemesi | Olumsuz, eklenmedi |
 | [08](08_2027-01-01_denetim_talimatlari.md) | Denetim talimatlarına yanıt, B-06 onarımı, sarsıntı ve viraj ayrımı | NO-GO sürüyor |
 | [09](09_2027-01-01_kontrol_ve_m06.md) | Control katmanı geçmişi ve M06'nın karara etkisi | NO-GO sürüyor |
+| [10](10_2027-01-01_m11_carla_egitimi.md) | M11 CARLA eğitimi, plan gecikmesi, B-06 canlı sınaması | İki deney olumsuz, B-06 kapandı |

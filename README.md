@@ -239,7 +239,7 @@ Hiçbir karşılaştırma kampanyası henüz çalıştırılmadı. Nihai kapsam 
 - **VLM havuzu:** InternVL 2B, Qwen3-VL 2B ve 4B, Gemma 4 E2B ve E4B. Cosmos-Reason2-2B en sona bırakıldı. Her model tek başına, BF16 ve aynı sahnelerle ölçülecek.
 - **İstatistik:** rota düzeyinde eşli fark, %95 güven aralığı, 10.000 blok bootstrap (tohum 307), ikili sonuçta McNemar, Holm düzeltmesi.
 - **Veri ayrımı:** [scenarios_manifest.json](scenarios_manifest.json) içindeki 1.920 senaryo dondurulmuştur (SHA-256 `f5f7796b…`). Bunlar eğitimde veya ayarda kullanılmaz. Town01, 02, 06 ve 07 saklı haritalardır.
-- **Ek eğitim verisi:** M11 yanındaki küçük katman için manifest dışında kalan Town12 (eğitim) ve Town15 (doğrulama) yolları deneniyor. Bir sonuç sisteme girerse dış karşılaştırmalarda açıkça belirtilecek.
+- **Ek eğitim verisi:** M11 yanındaki küçük katman için manifest dışındaki Town12 (eğitim) ve Town15 (doğrulama) yolları denendi. [İlk iki deneme](aethra_governance_reports/10_2027-01-01_m11_carla_egitimi.md) ölçütleri geçmedi, sisteme girmedi. Bu veriden bir katman girerse dış karşılaştırmalarda açıkça belirtilecek.
 
 Ölçütlerin tamamı [ölçüm planında](docs/KARSILASTIRMA_METRIKLERI.md), süre hesabı [ayrı belgede](reports/pre_antigravity/KARSILASTIRMA_SURESI.md).
 
