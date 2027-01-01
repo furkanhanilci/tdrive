@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 from generation import publish, receive, nav
-from single_planner import common_command, planner_of
+from single_planner import planner_of
 from astra_bench import build, semantic, measure, log
 
 
@@ -105,9 +105,13 @@ def main(role):
         if type(frame) is not int or last is not None and frame<=last or last is not None and os.environ.get('ASTRA_PIPELINE')!='1' and frame!=last+1:
             raise ValueError('STALE_DROP')
         last=frame
-        ctx=nav(common_command(meta['navigation']) if single and os.environ.get('THESIS_COMMAND')!='heard' else meta['navigation'],frame)
+        told,said=meta['navigation'],meta['navigation']['maneuver']
+        if single:
+            from language import say
+            told,said=say(told,os.environ.get('THESIS_SAY'),os.environ.get('THESIS_COMMAND'),os.environ.get('THESIS_ROUTE',''))
+        ctx=nav(told,frame)
         os.environ.update(ASTRA_INPUT_DIR=str(folder),ASTRA_TICK=str(frame),
-                          ASTRA_CAPTURE=str(meta['capture_ns']),THESIS_SAID=meta['navigation']['maneuver'])
+                          ASTRA_CAPTURE=str(meta['capture_ns']),THESIS_SAID=said)
         if role=='heads':
             run(True,resident,ctx)
         elif role=='flow':

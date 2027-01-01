@@ -1,0 +1,138 @@
+{
+ "rule": "Exactly one junction turn, 25 to 75 m after the start, events the runner can stage, no start twice.\n\n    Unseen candidates first, then one town after the other in a fixed random order, six turns to each side.\n    ",
+ "seed": 307,
+ "routes": [
+  {
+   "id": "cognition-small-09",
+   "town": "Town01",
+   "split": "holdout_candidate",
+   "turn": "L",
+   "turn_m": 35,
+   "start": [
+    158.0301055908203,
+    41.02239990234375
+   ]
+  },
+  {
+   "id": "general-small-22",
+   "town": "Town01",
+   "split": "holdout_candidate",
+   "turn": "R",
+   "turn_m": 55,
+   "start": [
+    334.85821533203125,
+    69.0287857055664
+   ]
+  },
+  {
+   "id": "general-small-54",
+   "town": "Town01",
+   "split": "holdout_candidate",
+   "turn": "R",
+   "turn_m": 50,
+   "start": [
+    34.38066864013672,
+    1.9723899364471436
+   ]
+  },
+  {
+   "id": "compound-small-01",
+   "town": "Town02",
+   "split": "holdout_candidate",
+   "turn": "L",
+   "turn_m": 35,
+   "start": [
+    33.400909423828125,
+    187.5675506591797
+   ]
+  },
+  {
+   "id": "general-small-56",
+   "town": "Town02",
+   "split": "holdout_candidate",
+   "turn": "L",
+   "turn_m": 35,
+   "start": [
+    136.11886596679688,
+    230.18202209472656
+   ]
+  },
+  {
+   "id": "signal-small-07",
+   "town": "Town02",
+   "split": "holdout_candidate",
+   "turn": "L",
+   "turn_m": 50,
+   "start": [
+    -7.368043422698975,
+    295.9336853027344
+   ]
+  },
+  {
+   "id": "freshness-small-25",
+   "town": "Town06",
+   "split": "holdout_candidate",
+   "turn": "L",
+   "turn_m": 70,
+   "start": [
+    581.1307983398438,
+    41.6935920715332
+   ]
+  },
+  {
+   "id": "surround-small-26",
+   "town": "Town06",
+   "split": "holdout_candidate",
+   "turn": "R",
+   "turn_m": 30,
+   "start": [
+    -49.73047637939453,
+    246.66207885742188
+   ]
+  },
+  {
+   "id": "compound-small-05",
+   "town": "Town07",
+   "split": "holdout_candidate",
+   "turn": "L",
+   "turn_m": 35,
+   "start": [
+    -98.9732894897461,
+    -55.05134963989258
+   ]
+  },
+  {
+   "id": "general-small-25",
+   "town": "Town07",
+   "split": "holdout_candidate",
+   "turn": "R",
+   "turn_m": 45,
+   "start": [
+    -147.2508544921875,
+    -162.56321716308594
+   ]
+  },
+  {
+   "id": "recovery-small-11",
+   "town": "Town07",
+   "split": "holdout_candidate",
+   "turn": "R",
+   "turn_m": 30,
+   "start": [
+    31.448780059814453,
+    63.60924530029297
+   ]
+  },
+  {
+   "id": "signal-small-24",
+   "town": "Town07",
+   "split": "holdout_candidate",
+   "turn": "R",
+   "turn_m": 35,
+   "start": [
+    -160.3804168701172,
+    -36.634159088134766
+   ]
+  }
+ ]
+}

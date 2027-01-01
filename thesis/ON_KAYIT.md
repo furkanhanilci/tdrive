@@ -14,6 +14,23 @@
 
 Diğer iki tohumda V1, V2, V3 ve S0 on küçük rotada sürülür. Bu bir duyarlılık testidir.
 
+## Ayrı dil testi
+
+On iki yeni kısa rota, `thesis/language_routes.json`. Hepsi daha önce hiç kullanılmamış ayrılmış adaylardan. Her birinde 25–75. metrede tek kavşak dönüşü var, altısı sola altısı sağa. Liste, eğitilmiş herhangi bir sistem sürülmeden önce sabit tohumlu kuralla seçildi.
+
+| Koşul | Planlayıcı | Katman | Tohum |
+|---|---|---|---|
+| V1 | "Düz git" | Komutu görmez | 3 |
+| V2 | Gerçek komut | Gerçek komut | 3 |
+| V2, başka sözlerle | Gerçek komut | Komut başına on söyleyişten biri | 307 |
+| V2, yanlış komut | Ters yön | Ters yön | 307 |
+
+Bu rotalar dilin işe yarayacağı durumlar için özellikle seçildi. Bu yüzden sonuç ayrı tabloda verilir, Ö1'in birincil cevabına katılmaz. Yanlış komut koşulunda sayısal hedef doğru kalır.
+
+## Kavşakta güvenlik denetimi
+
+Plan, kameranın gördüğü şeridin ya da dönüş eğrisinin 1 m yakınında olmalıdır. Yalnız eğriye uyan plan en çok 20 km/h ile sürülür. Kural bütün kollarda ve RB'de aynıdır (`thesis/junction.py`).
+
 ## Kollar
 
 | Ad | Girdi | Eğitim |
