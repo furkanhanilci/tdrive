@@ -40,16 +40,22 @@ def run(planning,resident=None,nav=None):
     for i in range(3 if resident is None else 1):
         torch.cuda.synchronize()
         t=time.perf_counter()
-        embed=hidden(tpl.get_prompt(),model.extract_feature(images[:1]),True)
+        view=model.extract_feature(images[:1])
+        embed=hidden(tpl.get_prompt(),view,True)
         prefix_ms=(time.perf_counter()-t)*1000
         text,fields,scores,first_ms=decode(model,tok,embed)
         torch.cuda.synchronize()
         timings.append([(time.perf_counter()-t)*1000,first_ms+prefix_ms])
     log(module='M03',ms=np.percentile(np.array(timings)[:,0],[50,95,99,100]).tolist(),n=len(timings),
         allocated_peak_mib=torch.cuda.max_memory_allocated()/2**20,reserved_peak_mib=torch.cuda.max_memory_reserved()/2**20)
-    log(frame=frame,scores=scores,semantic_json=text,ttft_ms=[r[1] for r in timings])
     from single_planner import planner_of
-    if not planning or planner_of(os.environ.get('ASTRA_ARM','full')) in ('flow','geo'):return
+    single=planner_of(os.environ.get('ASTRA_ARM','full'))
+    extra={}
+    if single:
+        from frozen_features import visual,spoken
+        extra=dict(visual=visual(view),command=spoken(model,tok,os.environ['THESIS_SAID'],resident))
+    log(frame=frame,scores=scores,semantic_json=text,ttft_ms=[r[1] for r in timings],**extra)
+    if not planning or single in ('flow','geo'):return
     log(schedule=head.ddim_alphas.tolist(),rounded=head.ddim_alphas.bfloat16().tolist())
     h=data['hist'][::5]
     c,s=np.cos(h[-1,2]),np.sin(h[-1,2])

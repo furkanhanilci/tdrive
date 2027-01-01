@@ -90,3 +90,16 @@ def test_the_teacher_returns_to_the_lane_and_slows_in_a_bend():
     a = np.arange(0., 3.2, .2)
     ring = np.vstack((LINE[:11], np.c_[50+25*np.sin(a), 25-25*np.cos(a)][1:]))
     assert expert(state(12.), ring, None, 50.)[-1, :2].max() < 40. and expert(state(12.), ring, None, 50.)[-1, 1] > 10.
+
+
+def test_a_saved_layer_drives_like_the_trained_one(tmp_path):
+    from correction import load, save
+    layer = Layer(3, 'V2')
+    torch.nn.init.normal_(layer.net[-1].weight)
+    layer.mean += .3
+    layer.basis.normal_()
+    save(layer, tmp_path/'a.pt', dict(note='x'))
+    again, info = load(tmp_path/'a.pt')
+    x = torch.randn(3, size())
+    assert torch.equal(layer(x), again(x)) and torch.equal(layer.view(torch.ones(256)), again.view(torch.ones(256)))
+    assert info['arm'] == 'V2' and info['seed'] == 3 and info['note'] == 'x'

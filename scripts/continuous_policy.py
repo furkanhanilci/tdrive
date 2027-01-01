@@ -34,6 +34,8 @@ class Episode:
         self.single=planner_of(self.arm)
         if self.single:
             self.agent=Single(self.single)
+            from layered import Layered
+            self.layered=Layered.from_env()
         elif not self.reference:
             self.agent=Selector(True)
             configure(self.agent,self.arm)
@@ -128,7 +130,11 @@ class Episode:
             # Nothing but the one planner is waited for. Geometry keeps a fixed risk, it is a reference here.
             state,risk=None,.5
             pools={self.single:read(self.single)[self.single] if self.single!='geo' else np.asarray(geometry(speed,road,risk)).tolist()}
-            publish(folder/'forecast.json',dict(frame=frame,single=self.single,pools=pools,tracks=tracks,speed=speed,lamp=lamp))
+            extra={}
+            if self.layered:
+                pools,extra=self.layered.correct(self.single,pools,read('scores'),speed=speed,accel=a,yaw_rate=r,
+                                                 navigation=meta['navigation'],road=road,seen=bool(detected),tracks=tracks,lamp=red)
+            publish(folder/'forecast.json',dict(frame=frame,single=self.single,pools=pools,**extra,tracks=tracks,speed=speed,lamp=lamp))
             start,world,bev=time.monotonic_ns(),None,None
         else:
             scores,state,risk,pools,start,world,bev=self.fuse(folder,frame,meta,read,occ,tracks,speed,road,lamp,deadline)

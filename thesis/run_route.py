@@ -72,6 +72,22 @@ def find(m, kind, seed, metres=420):
     raise ValueError(('no such road', kind, seed))
 
 
+class Passenger:
+    """The simulator's own driver demonstrates. Plans are recorded and never reach the car."""
+    def __init__(self, ego, world, tm, line):
+        self.ego, self.world, self.log = ego, world, None
+        ego.set_autopilot(True, TM_PORT)
+        tm.auto_lane_change(ego, False)
+        tm.set_path(ego, [carla.Location(x, y, 0.) for x, y in line[1:]])
+
+    def send(self, n, decision, frame):
+        c = self.ego.get_control()
+        return dict(interface='EXPERT', next_frame=self.world.tick(), raw=[c.throttle, c.steer, c.brake])
+
+    def halt(self, why):
+        return []
+
+
 def actor_row(a):
     t, v, e = a.get_transform(), a.get_velocity(), a.bounding_box.extent
     return [a.id, a.type_id.split('.')[0], *(round(z, 3) for z in (t.location.x, t.location.y, math.radians(t.rotation.yaw),
@@ -132,7 +148,8 @@ def main(world, out, spec):
         if lead:
             tm.vehicle_percentage_speed_difference(lead, 30.)
             tm.auto_lane_change(lead, False)
-        writer = Endpoint(ego, w, args.case)
+        expert = spec.get('driver') == 'expert'
+        writer = Passenger(ego, w, tm, [(q.transform.location.x, q.transform.location.y) for q in line]) if expert else Endpoint(ego, w, args.case)
         hist, clips = collections.deque(maxlen=31), collections.deque(maxlen=31)
         route, audit, seen = Sparse(xy), StreamAudit(), [0]
         ref = (out/'referee.jsonl').open('x')

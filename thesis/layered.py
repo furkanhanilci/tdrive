@@ -1,0 +1,31 @@
+"""Puts the trained layer behind the frozen planner. Screens and the follower see only the corrected plans."""
+import os
+
+import numpy as np
+import torch
+
+from correction import bend_plan, load
+from observations import build
+
+
+class Layered:
+    def __init__(self, layer=None, record=False):
+        self.layer, self.record = layer, record
+
+    @classmethod
+    def from_env(cls):
+        """THESIS_LAYER names the weights. THESIS_RECORD=1 keeps the slots for training, with or without a layer."""
+        path, record = os.environ.get('THESIS_LAYER'), os.environ.get('THESIS_RECORD') == '1'
+        return cls(load(path)[0] if path else None, record) if path or record else None
+
+    @torch.inference_mode()
+    def correct(self, name, pools, said, **now):
+        frozen = np.asarray(pools[name], float)
+        basis = self.layer.view(said['visual']).numpy() if self.layer else np.zeros(32)
+        x = np.stack([build(path=p, visual=basis, command=said['command'], comment=said['semantic_json'], **now) for p in frozen])
+        extra = dict(slots=x[0].tolist(), visual=said['visual'], frozen=frozen[0].tolist()) if self.record else {}
+        if self.layer is None:
+            return pools, extra
+        out = self.layer(torch.from_numpy(x))
+        new = bend_plan(torch.from_numpy(frozen.astype(np.float32)), out).numpy().astype(float)
+        return {name: new.tolist()}, dict(extra, correction=out[0].tolist())

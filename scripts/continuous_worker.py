@@ -107,7 +107,7 @@ def main(role):
         last=frame
         ctx=nav(common_command(meta['navigation']) if single and os.environ.get('THESIS_COMMAND')!='heard' else meta['navigation'],frame)
         os.environ.update(ASTRA_INPUT_DIR=str(folder),ASTRA_TICK=str(frame),
-                          ASTRA_CAPTURE=str(meta['capture_ns']))
+                          ASTRA_CAPTURE=str(meta['capture_ns']),THESIS_SAID=meta['navigation']['maneuver'])
         if role=='heads':
             run(True,resident,ctx)
         elif role=='flow':
