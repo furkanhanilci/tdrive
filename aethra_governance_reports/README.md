@@ -23,3 +23,5 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [17](17_2027-01-01_geo_canli.md) | Geo düzeltmesinin canlı sınaması | Sıçrama giderildi, hız artışı kanıtlanmadı. Rapor 18 bir gerileme buldu |
 | [18](18_2027-01-01_canli_kirmizi_ve_takilma.md) | Canlı kırmızı ışık, Geo sonrası takılma, çizgisiz yol | Doğru duruş kanıtlanmadı, üç açık bulgu |
 | [19](19_2027-01-01_koridor_hafizasi.md) | Koridor hafızası düzeltmesi, ön kapının dönüşü engellemesi | Okuma düzeldi, canlı kazanç yok, bir karar bekliyor |
+| [20](20_2027-01-01_donus_istisnasi.md) | Şeride dönüş istisnası, canlı kırmızı ihlali | Canlı faydası kanıtlanmadı, ihlalin nedeni bulundu |
+| [21](21_2027-01-01_durma_cizgisi.md) | Boyalı durma çizgisi, geniş koridor, sahte şerit | Çizgiden önce iki canlı duruş; resmi ölçüte göre yine ihlal |
