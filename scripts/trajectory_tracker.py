@@ -99,7 +99,7 @@ class Follow:
         reason='threat' if gap<limit else None
         if reason is None:
             try:
-                q=self.follow(m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead)
+                q=self.follow(m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead,red)
                 self.braking=False
                 self.stop=Stop()
                 return dict(result,**q)
@@ -113,7 +113,7 @@ class Follow:
                         cmd=[0.,m['previous_steer'],.95],reference='BRK-'+str(f))
         return dict(result,fallback=reason,cmd=[0.,m['previous_steer'],self.stop.step(v)],reference='MRC-'+str(f))
 
-    def follow(self,m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead):
+    def follow(self,m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead,red):
         """Track the authorised M11 path. ValueError names why it is not admissible now."""
         d,origin=plan['decision'],plan['origin']
         if d['emergency'] or d.get('fallback'):
@@ -129,13 +129,13 @@ class Follow:
         if not len(future):raise ValueError('no forward reference')
         lane=local_path(np.vstack(([0.,0.],future)),[0.,0.,0.])
         limit=m['target_kmh']/3.6
-        want,clearance=self.lon.track(p,v,acc,gap,lead,times=times,limit=limit)
+        want,clearance=self.lon.track(p,v,acc,gap,lead,times=times,limit=limit,stop=red)
         _,delta=self.lat.command(lane,v,lateral,yaw,self.delta,want,False)
         ay=v*v*np.tan(delta)/2.86047
         if abs(ay)>=3.2:raise ValueError('lateral')
         radius=np.sqrt(1.-(ay/3.2)**2)
         if max(self.lon.prev)>3.5*radius or min(self.lon.prev)<-6.5*radius:
-            want,clearance=self.lon.track(p,v,acc,gap,lead,radius=float(radius),times=times,limit=limit)
+            want,clearance=self.lon.track(p,v,acc,gap,lead,radius=float(radius),times=times,limit=limit,stop=red)
         self.delta=delta
         return dict(vcu=plan_request(v,self.lon.prev,delta,m['target_kmh']/3.6),
                     qp=dict(want=want,ay=ay,clearance=clearance),attempts=d['attempts'])

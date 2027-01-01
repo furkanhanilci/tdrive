@@ -11,6 +11,23 @@ def projected_arc(path):
     return np.maximum(0.,np.cumsum(segments))
 
 
+COMFORT=2.        # m/s2, planned deceleration to a held lamp
+RESERVE=1.        # s, covers the lag of the tracker behind its reference
+REST=2.           # m, aim point before the stop position. The tracker comes to rest about .8 m beyond it.
+
+def stop_speed(gap):
+    """Fastest speed that still stops in comfort within `gap`, after the reserve time."""
+    return COMFORT*((RESERVE**2+2*max(0.,gap-REST)/COMFORT)**.5-RESERVE)
+
+def stop_arc(gap,times,speed):
+    """Distance covered by `times` when slowing for a stop at `gap` from at most `speed`."""
+    s,arc=0.,[0.]
+    for _ in range(int(round(times[-1]/.05))):
+        s+=.05*min(speed,stop_speed(gap-s))
+        arc.append(s)
+    return np.interp(times,.05*np.arange(len(arc)),arc)
+
+
 class Longitudinal:
     def __init__(self,n=20):
         self.n=n
@@ -30,7 +47,7 @@ class Longitudinal:
             dict(error_on_fail=False))
         self.prev=None
 
-    def track(self,path,v,a,gap,lead,*,radius=1.,times=None,limit=None):
+    def track(self,path,v,a,gap,lead,*,radius=1.,times=None,limit=None,stop=None):
         if not 0<radius<=1:raise ValueError("combined envelope")
         if np.shape(path)!=(8,3) or not np.isfinite(path).all() or not np.isfinite([v,a,gap,lead]).all():
             raise ValueError('invalid longitudinal reference')
@@ -43,6 +60,9 @@ class Longitudinal:
             if not np.isfinite(limit) or limit<=0:raise ValueError('speed limit')
             step=np.diff(np.r_[0.,arc])
             if np.any(step>limit*np.diff(knots)):arc=np.cumsum(np.minimum(step,limit*np.diff(knots)))
+        if stop is not None:
+            # A held lamp `stop` ahead. Same path, never further along it than a comfortable stop allows.
+            arc=np.minimum(arc,stop_arc(stop,knots[1:],np.inf if limit is None else limit))
         target=np.interp(self.t,knots,np.r_[0.,arc])
         desired=np.diff(np.r_[0.,target])/self.dt
         initial=np.r_[a,np.zeros(self.n-1)]
