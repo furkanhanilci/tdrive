@@ -107,3 +107,5 @@ Beş pilotta sınır geçilemedi. Temel sürücü olarak yayımlanmış SimLingo
 | Ortalama hız | 11,0 km/h | 25,9 km/h |
 
 Katı şerit ölçüsünde sağ viraj sürüşlerinin ikisi de başarısızdır, araç aynı yöndeki yan şeridi kullandı. Eski ölçüte göre pilot bu yüzden tam geçmiş sayılmaz. İki kavşak sürüşünde yolun %9–11'i ters yönde ya da yol dışındaydı. Varamayan sürüş (lead-2) boş yolda yeniden kalkamadı.
+
+**İkinci sessiz deneme, iki öndeki-araç rotası.** Yeni kalkış kuralıyla lead-2 artık takılmadan yola devam etti. lead-1'de araç 55 km/h ile giderken 20 km/h'lik öndeki araca arkadan çarptı. Kalkış itmesi o sürüşte hiç çalışmadı, hata modelin. Aynı rotanın ilk sürüşünde temas yoktu. Tek bir pilottaki "0 temas" bu yüzden modelin çarpmadığı anlamına gelmez.
