@@ -124,17 +124,20 @@ FX=(480+F*SIDE[None]/(FAR[:,None]-.8)).astype('f')
 FY=(270+F*1.6/(FAR[:,None]-.8)+np.zeros_like(FX)).astype('f')
 # Weights of the last twelve metres in their parabola one metre further.
 AHEAD=np.array([144.,12.,1.])@np.linalg.pinv(np.vander(np.arange(12.),3))
+GAP=6             # m without paint
 def follow_borders(im,road):
     """Lane centre beyond the fitted 22 m, following the painted borders metre by metre.
 
     `road` is only a continuation out there. Each metre starts from the bend of the last twelve and moves
-    halfway to the paint found beside it. Without paint the bend goes on.
+    halfway to the paint found beside it. Gaps of a dashed line are bridged. Where the paint ends, as at a
+    junction, the last heading goes on and no bend is guessed.
     """
     view=cv2.cvtColor(cv2.remap(im,FX,FY,cv2.INTER_LINEAR),cv2.COLOR_BGRA2GRAY).astype('f')
     contrast=view-np.maximum(np.roll(view,5,axis=1),np.roll(view,-5,axis=1))
     near=road[road[:,0]<=22.]
     y=near[-12:,1].tolist()
-    for row in contrast:
+    last=0
+    for i,row in enumerate(contrast,1):
         guess=float(AHEAD@y[-12:])
         seen=[]
         for side in (-1.78,1.78):
@@ -142,7 +145,9 @@ def follow_borders(im,road):
             if b>a and row[a:b].max()>8:seen.append(SIDE[a+row[a:b].argmax()]-side)
         agree=seen and max(seen)-min(seen)<.7
         y.append(.5*guess+.5*float(np.mean(seen)) if agree else guess)
-    return extend(np.vstack((near,np.c_[FAR,y[12:]])))
+        if agree:last=i
+        elif i-last>GAP:break
+    return extend(np.vstack((near,np.c_[FAR[:last],y[12:12+last]])))
 
 
 def points3(raw):

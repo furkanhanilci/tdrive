@@ -96,6 +96,15 @@ def test_without_far_paint_the_bend_measured_so_far_is_continued():
     assert ok and np.isfinite(far).all() and abs(np.interp(45., *far.T)-np.interp(45., *road.T)) < 1.
 
 
+def test_the_bend_is_not_guessed_further_once_the_paint_ends():
+    """At a junction the paint stops. A parabola went on bending there, 5 m off at 40 m on recorded ones."""
+    im = late_image(reach=32.)
+    road, _, ok = Corridor().read(im, (0., 0., 0.), (40., 0.))
+    far = follow_borders(im, road)
+    assert ok and abs(np.interp(30., *far.T)-late_bend(30.)) < .3
+    assert abs(np.diff(far[far[:, 0] >= 34., 1], 2)).max() < 1e-9
+
+
 def captured(folder, monkeypatch, radar):
     from evidence import from_capture
     folder.mkdir()

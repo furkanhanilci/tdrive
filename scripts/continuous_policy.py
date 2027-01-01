@@ -15,7 +15,7 @@ from future_world import validate_response,fingerprint
 from generation import nav, publish, receive, validate_packet
 from heads import LampTracker,observe
 from longitudinal import Longitudinal
-from mapfree import Corridor, admissible, SELECTION_KNOTS, occupancy
+from mapfree import Corridor, admissible, SELECTION_KNOTS, occupancy, follow_borders
 from vcu import plan_request
 
 
@@ -72,6 +72,8 @@ class Episode:
             self.lamp.confirm(lamp,0.,speed)
             red,color=self.lamp.target,lamp['label']
             radar=data['radar'].tobytes()
+            # Plans reach beyond the fit. Lamps above keep the corridor they were validated on.
+            if detected:road=follow_borders(data['arr_0'],road)
         checked=time.monotonic_ns()
         gap,lead,*_=hazards(tracks,local_path(road,[0.,0.,0.]),speed,True)
         emergency=gap<max(.8,.25*speed+(speed**2-lead**2)/11.+.65)
