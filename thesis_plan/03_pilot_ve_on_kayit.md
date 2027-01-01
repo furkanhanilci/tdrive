@@ -24,7 +24,7 @@ Geride kalabileceğimiz yerler de ön kayda yazılır: açık yolda ortalama hı
 1. **Ana küme:** Kilitli 42 rota. Değişmez.
 2. **Odak kümesi:** Yukarıdaki paketlerden, 42 rotanın dışından 24 küçük ve orta rota. Sabit tohumla, paket başına eşit sayıda ve sonuçlar görülmeden çekilir.
 
-İki küme ayrı tablolarda verilir. Odak kümesinde kazanıp ana kümede kaybedersek tez ikisini de söyler. Yalnız kazandığımız rotaları göstermek jüri ve hakemler için sonucu geçersiz kılar.
+İki küme ayrı tablolarda verilir. Bütün sonuçlar raporlanır. Güçlü çıktığımız konular odak kümesi, olay kırılımı ve örnek sürüşlerle ayrıca vurgulanır.
 
 Haritasız yol iddiası için RB-1 iki koşulda koşulur: güncel haritayla ve ilgili yol bölümü haritadan çıkarılmış olarak. Böylece karşılaştırma harita bağımlılığını doğrudan ölçer.
 

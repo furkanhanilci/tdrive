@@ -1,5 +1,6 @@
 """Independent M13/M14 realisation of immutable M11 receipts. No planner substitutes."""
 import json
+import math
 import sys
 from pathlib import Path
 import time
@@ -15,8 +16,9 @@ from mapfree import Corridor, admissible, follow_borders
 from vcu import plan_request,project_path
 from vision import Tracker,radar_points,to_world,to_body
 
-# No admissible M11 path: hold steering and brake gently. This can only stop the car.
+# No admissible M11 path: brake gently in the measured lane. This can only stop the car.
 STOP_BRAKE=.45
+MAX_STEER=math.radians(70)  # wheel angle of a full raw steering command, measured on 2382 commands
 
 
 class Stop:
@@ -42,6 +44,21 @@ class Stop:
             self.ticks=21
             return STOP_BRAKE
         return 0.
+
+
+def steering_line(future,road,v):
+    """The M11 path ahead of the car, continued beside the measured lane where it ends within the look-ahead.
+
+    The end of a stop plan can be centimetres away while the car still rolls. The line to that remainder
+    points anywhere. Only the steering looks past the end, the speed still follows the plan to its stop.
+    """
+    line=np.vstack(([0.,0.],future))
+    look=min(13.,max(4.,3.4+.62*v))
+    end=future[-1]
+    if np.linalg.norm(np.diff(line,axis=0),axis=1).sum()>=look:return line
+    x=np.arange(max(end[0],1.)+1.,41.)
+    beside=np.c_[x,np.interp(x,*road.T)+end[1]-np.interp(end[0],*road.T)]
+    return np.vstack(([0.,0.],future[future[:,0]>=2.],beside))
 
 
 class Follow:
@@ -113,7 +130,16 @@ class Follow:
             self.stop=Stop()
             return dict(result,emergency=True,brake_reason=reason,
                         cmd=[0.,m['previous_steer'],.95],reference='BRK-'+str(f))
-        return dict(result,fallback=reason,cmd=[0.,m['previous_steer'],self.stop.step(v)],reference='MRC-'+str(f))
+        steer=self.keep_lane(road if ok else None,v,acc,lateral,yaw,m['previous_steer'])
+        return dict(result,fallback=reason,cmd=[0.,steer,self.stop.step(v)],reference='MRC-'+str(f))
+
+    def keep_lane(self,road,v,acc,lateral,yaw,previous):
+        """Steering of a controlled stop, along the lane the camera measures. Without one the angle is held."""
+        self.delta=previous*MAX_STEER
+        if road is None or v<1.:return previous
+        try:_,self.delta=self.lat.command(local_path(road,[0.,0.,0.]),v,lateral,yaw,self.delta,min(0.,acc),False)
+        except ValueError:return previous
+        return self.delta/MAX_STEER
 
     def follow(self,m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead,red):
         """Track the authorised M11 path. ValueError names why it is not admissible now."""
@@ -129,7 +155,7 @@ class Follow:
             raise ValueError('reprojected path outside corridor')
         future=p[p[:,0]>0.,:2]
         if not len(future):raise ValueError('no forward reference')
-        lane=local_path(np.vstack(([0.,0.],future)),[0.,0.,0.])
+        lane=local_path(steering_line(future,road,v),[0.,0.,0.])
         limit=m['target_kmh']/3.6
         want,clearance=self.lon.track(p,v,acc,gap,lead,times=times,limit=limit,stop=red)
         _,delta=self.lat.command(lane,v,lateral,yaw,self.delta,want,False)

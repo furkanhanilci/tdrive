@@ -4,22 +4,21 @@
 
 ## 1.1 Çarpışmanın kök nedeni
 
-Virajın en küçük yarıçapı 80 m. 49 km/h'de yanal ivme 2,3 m/s², sınır 3,2 m/s². **Viraj hızı kök neden değil**, bu yüzden genel bir viraj yavaşlatması eklenmez. Kayıtların gösterdiği zincir üç halkalı:
+İlk açıklama (MRC'nin sabit direksiyonu) eksikti. Gerçek olayı canlandıran ilk test eski kodla da geçince kayıt adım adım incelendi:
 
-| Halka | Ne oldu? | Yapılacak |
+| Halka | Kanıt | Yapılan |
 |---|---|---|
-| 1 | Önü boşken sert duruş planı seçildi | Nedeni kayıttan incelenir. Seçime elle ağırlık eklenmez |
-| 2 | Plan yaklaşık 1 s geç devreye girdi, araç son noktasını geçmişti | Duruş planının yolu bitince ne yapılacağı tanımlanır |
-| 3 | MRC fren yaparken direksiyonu sabit tuttu | MRC ölçülen şeridi izler (1.2) |
+| 1 · Bitmek üzere olan duruş planı direksiyonu ters yöne çevirdi | 421–426. adımlarda teker açısı −0,036'dan +0,045 rad'a döndü. Planın kalan kısmı çok kısaydı | Direksiyon, plan bittikten sonra ölçülen şeride paralel devam eder |
+| 2 · MRC bu yanlış açıyı durana kadar tuttu | Açı +0,045'te sabit, yön hatası 14° | MRC ölçülen şeridi izler (1.2) |
+| 3 · Önü boşken sert duruş planı seçildi | Flow adayları virajı az döndü, M11'in ilk tercihi koridor denetiminden döndü | Bilinen seçici zayıflığı (D-028), sınırlılık olarak kalır |
 
-Yoldan çıkışı doğrudan açıklayan üçüncü halkadır, önce o düzeltilir. Ardından aynı rota yeniden koşulur. Çarpışma sürerse viraj hızı tekrar ele alınır.
+Hız neden değil: kayma en çok 0,4°, 49 km/h'de yanal ivme 2,3 m/s², sınır 3,2 m/s². Genel viraj yavaşlatması eklenmez.
 
 ## 1.2 MRC'nin şeridi izlemesi
 
-- MRC fren yaparken kameranın ölçtüğü şeridi izler. Şerit okunamazsa bugünkü gibi son açıyı korur.
-- Hızlanamaz, yeni yol seçemez, duruşu uzatamaz. Normal plan dönünce devreden çıkar.
-- BRK (tam fren) değişmez.
-- Testler: virajda şeritte kalma, şerit yokken eski davranış, MRC'nin hiçbir durumda gaz vermemesi.
+- MRC fren yaparken kameranın ölçtüğü şeridi izler. Şerit okunamazsa veya araç neredeyse durmuşsa son açıyı korur.
+- Hızlanamaz, yeni yol seçemez, duruşu uzatamaz. BRK (tam fren) değişmez.
+- 80 m yarıçaplı virajda, teker dışarı dönükken 49 km/h'den duruş: eski kod şeritten 3,5 m, yeni kod 0,6 m'den az uzaklaşıyor (kinematik test).
 
 ## 1.3 Şerit takibi ayarı
 
