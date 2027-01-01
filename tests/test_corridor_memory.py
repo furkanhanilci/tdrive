@@ -36,3 +36,36 @@ def test_without_paint_the_memory_is_still_carried():
     road, support, ok = corridor.read(0*im, POSE, (30., 3.6))
     assert not ok and support == 0
     assert np.abs(road[:36, 1]-before[:36, 1]).max() < .5
+
+
+def turn(slope, bend, offset=0.):
+    from mapfree import F
+    im = np.zeros((540, 960, 4), np.uint8)
+    for x in np.arange(3.5, 60., .02):
+        row = int(round(270+F*1.6/(x-.8)))
+        for side in (-1.78, 1.78):
+            y = offset+slope*x+bend*x*x+side
+            a, b = (int(round(480+F*(y+w)/(x-.8))) for w in (-.07, .07))
+            if 0 <= row < 540 and b > 0 and a < 960:
+                im[row, max(a, 0):b+1, :3] = 220
+    return im
+
+
+@pytest.mark.parametrize('side', [-1, 1])
+def test_a_sharp_turn_stays_in_view(side):
+    """The lane leaves a 4 m wide strip within 10 m although the camera still sees both borders."""
+    truth = lambda x: side*(.35*x+.012*x*x)
+    d = np.arange(-2., 34.)
+    corridor = Corridor()
+    corridor.last = [to_world(POSE, x, truth(x)+.3) for x in d]           # held through the turn, .3 m off
+    for _ in range(3):
+        road, support, ok = corridor.read(turn(side*.35, side*.012), POSE, (16., truth(16.)))
+    assert ok and support >= 30
+    assert max(abs(np.interp(x, *road.T)-truth(x)) for x in (0., 5., 10., 15.)) < .35
+
+
+@pytest.mark.parametrize('offset', [-.9, .9])
+def test_a_first_look_finds_the_lane_of_a_displaced_car(offset):
+    """Without memory and with a goal straight ahead the borders lie near the edge of one search band."""
+    road, _, ok = Corridor().read(turn(0., 0., offset), POSE, (40., offset))
+    assert ok and abs(np.interp(0., *road.T)-offset) < .2

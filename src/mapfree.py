@@ -7,7 +7,8 @@ from vision import to_body,to_world
 
 F=480/math.tan(math.radians(35))
 X=np.linspace(4.5,22.,40)
-Y=np.arange(-4,4.01,.035)
+WIDTH=8.          # m to each side. In a sharp turn the lane leaves a 4 m strip within 10 m.
+Y=np.arange(-WIDTH,WIDTH+.01,.035)
 MX=(480+F*Y[None,:]/(X[:,None]-.8)).astype('f')
 MY=(270+F*1.6/(X[:,None]-.8)+np.zeros_like(MX)).astype('f')
 def ridge(im):
@@ -27,7 +28,7 @@ def fit(raw,prior):
     points=[]
     for side in [-1,1]:
         err=abs(Y[None,:]-prior[:,None]-side*1.78)
-        w=np.where((err<1.05)&(raw>10)&(abs(Y)<3.8),np.minimum(raw,50)/(1+err*err*4),0.)
+        w=np.where((err<1.05)&(raw>10)&(abs(Y)<WIDTH-.2),np.minimum(raw,50)/(1+err*err*4),0.)
         j=w.argmax(1)
         good=w.max(1)>0
         for a,b in zip(X[good],Y[j[good]]-side*1.78):points.append([a,b])
@@ -78,7 +79,9 @@ class Corridor:
         if x<=0:raise ValueError('sparse goal behind vehicle')
         nav=np.arctan2(y,x)
         raw=ridge(im)
-        c,support=fit(raw,X*np.tan(nav)*np.minimum(1.,X/max(5.,x)))
+        # The goal is sparse, so also start to both sides of it. The picture decides.
+        goal=X*np.tan(nav)*np.minimum(1.,X/max(5.,x))
+        c,support=max((fit(raw,goal+o) for o in (0.,-.8,.8)),key=lambda k:paint(raw,k[0]))
         if self.last is not None:
             # Read from the memory as well and keep what the picture supports better. Memory alone
             # feeds its own error back in a bend until the corridor sits on the neighbouring line.
