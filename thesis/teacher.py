@@ -74,8 +74,8 @@ def pedals(plan, v):
     y = np.r_[0., plan[:, 1]]
     want = math.hypot(x[2]-x[1], y[2]-y[1])/.5
     miss = want-v
-    # Holding a speed takes gas .049 per m/s on this car, one more m/s2 takes .2.
-    pull = .049*v+.3*miss
+    # Holding a speed takes gas .049 per m/s up to .44 on this car, one more m/s2 takes .2.
+    pull = min(.44, .049*v)+.3*miss
     gas = min(1., pull) if pull > 0 and want > .2 else 0.
     brake = 0. if gas else min(1., max(.3, -.5*pull) if want <= .2 else -.5*pull)
     far = np.hypot(x, y)

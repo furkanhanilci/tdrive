@@ -15,8 +15,8 @@ def drive(line, junction=None, light=None, actors=(), ticks=600, kmh=50):
         state = dict(x=x, y=y, yaw=yaw, kmh=3.6*v, light=light, actors=actors)
         gas, steer, brake = pedals(expert(state, line, junction, kmh, s), v)
         assert 0 <= gas <= 1 and -1 <= steer <= 1 and 0 <= brake <= 1 and not (gas and brake)
-        # Measured on the simulator's car: gas .44 only holds 9 m/s, gas .5 gives 1.3 m/s2 at 4 m/s.
-        v = max(0., v+.05*(5*(gas-.049*v)-8*brake))
+        # Measured on the simulator's car: gas .44 only holds 9 m/s, gas .5 gives 1.3 m/s2 at 4 m/s, and .42 holds 16.5 m/s.
+        v = max(0., v+.05*(5*(gas-min(.44, .049*v))-8*brake))
         yaw += .05*v*math.tan(steer*math.radians(70))/2.85
         x, y = x+.05*v*math.cos(yaw), y+.05*v*math.sin(yaw)
         log.append((s, side, v))
@@ -38,7 +38,7 @@ def test_it_stays_on_the_route_through_both_bends():
 
 def test_it_reaches_the_speed_of_a_free_road():
     log = drive(np.c_[np.arange(0, 900, 5.), np.zeros(180)])
-    assert 12.9 < log[-1, 2] < 14.3 and log[300, 2] > 11. and np.abs(log[:, 1]).max() < .05
+    assert 12.9 < log[-1, 2] < 14.3 and log[:, 2].max() < 14.6 and log[300, 2] > 11. and np.abs(log[:, 1]).max() < .05
 
 
 def test_it_stops_before_a_red_light_and_behind_a_standing_car():
