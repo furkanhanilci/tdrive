@@ -8,14 +8,27 @@ from vision import to_body,to_world
 F=480/math.tan(math.radians(35))
 X=np.linspace(4.5,22.,40)
 WIDTH=8.          # m to each side. In a sharp turn the lane leaves a 4 m strip within 10 m.
-Y=np.arange(-WIDTH,WIDTH+.01,.035)
+GRID=.035
+Y=np.arange(-WIDTH,WIDTH+.01,GRID)
+PAD=64
+ROWS=np.arange(len(X))[:,None]
 MX=(480+F*Y[None,:]/(X[:,None]-.8)).astype('f')
 MY=(270+F*1.6/(X[:,None]-.8)+np.zeros_like(MX)).astype('f')
 def ridge(im):
     roi=cv2.remap(im,MX,MY,cv2.INTER_LINEAR)
     v=cv2.cvtColor(roi,cv2.COLOR_BGRA2GRAY).astype('f')
     left,right=np.roll(v,5,axis=1),np.roll(v,-5,axis=1)
-    return v-np.maximum(left,right)
+    v-=np.maximum(left,right)
+    # Zero columns at both ends, so that a search band may reach past the strip.
+    return np.pad(np.where(abs(Y)<WIDTH-.2,v,0.),((0,0),(PAD,PAD)))
+
+
+def band(raw,centre,half):
+    """Contrast within `half` of a line and the offset from it, without scanning the whole strip."""
+    step=np.arange(-int(half/GRID)-2,int(half/GRID)+3)
+    near=np.clip(np.rint((centre+WIDTH)/GRID).astype(int),-PAD-step[0],len(Y)+PAD-1-step[-1])[:,None]+step
+    err=abs(near*GRID-WIDTH-centre[:,None])
+    return np.where((err<half)&(raw[ROWS,near+PAD]>10),np.minimum(raw[ROWS,near+PAD],50),0.),err,near
 def extend(road,far=80.):
     """Continue at the last heading. Interpolation past the end would hold y, a lane running straight ahead."""
     x=np.arange(road[-1,0]+1.,far+1.)
@@ -23,33 +36,38 @@ def extend(road,far=80.):
     return np.vstack((road,np.c_[x,road[-1,1]+slope*(x-road[-1,0])]))
 
 
+POWERS=np.c_[np.ones_like(X),X,X*X]
+QUADRATIC=np.linalg.pinv(POWERS)
+SUPPORT=20        # of 80 border points. Kerbs and shadows on an unmarked road reached 16.
+
 def fit(raw,prior):
     """Two painted borders near a prior centre line. Returns the centre polynomial or None, and its support."""
-    points=[]
+    rows,found=[],[]
     for side in [-1,1]:
-        err=abs(Y[None,:]-prior[:,None]-side*1.78)
-        w=np.where((err<1.05)&(raw>10)&(abs(Y)<WIDTH-.2),np.minimum(raw,50)/(1+err*err*4),0.)
+        w,err,near=band(raw,prior+side*1.78,1.05)
+        w=w/(1+err*err*4)
         j=w.argmax(1)
-        good=w.max(1)>0
-        for a,b in zip(X[good],Y[j[good]]-side*1.78):points.append([a,b])
-    if len(points)<8:return None,len(points)
-    f,z=np.array(points).T
-    mat=np.c_[np.ones_like(f),f,f*f]
-    prior_c=np.polynomial.polynomial.polyfit(X,prior,2)
+        good=np.flatnonzero(w.max(1)>0)
+        rows.append(good)
+        found.append(Y[near[good,j[good]]]-side*1.78)
+    rows,z=np.concatenate(rows),np.concatenate(found)
+    if len(z)<SUPPORT:return None,len(z)
+    mat=POWERS[rows]
+    prior_c=QUADRATIC@prior
     reg=np.diag([1.,250.,90000.])
     c=prior_c.copy()
     for _ in range(3):
         w=1/np.maximum(1.,abs(mat@c-z)/.14)
         c=np.linalg.solve(mat.T@(mat*w[:,None])+reg,mat.T@(w*z)+reg@prior_c)
     c[2]=np.clip(c[2],-.018,.018)
-    return (None if abs(c[0])>1.45 else c),len(points)
+    return (None if abs(c[0])>1.45 else c),len(z)
 
 
 def paint(raw,c):
     """Painted contrast lying on both borders of a fitted lane."""
     if c is None:return -1.
-    centre=np.polynomial.polynomial.polyval(X,c)
-    return sum(np.where((abs(Y[None,:]-centre[:,None]-side*1.78)<.2)&(raw>10),np.minimum(raw,50),0.).max(1).sum() for side in (-1,1))
+    centre=POWERS@c
+    return sum(band(raw,centre+side*1.78,.2)[0].max(1).sum() for side in (-1,1))
 
 
 LIMIT=1.          # m, first two seconds of a plan around the corridor centre

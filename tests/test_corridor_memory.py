@@ -69,3 +69,15 @@ def test_a_first_look_finds_the_lane_of_a_displaced_car(offset):
     """Without memory and with a goal straight ahead the borders lie near the edge of one search band."""
     road, _, ok = Corridor().read(turn(0., 0., offset), POSE, (40., offset))
     assert ok and abs(np.interp(0., *road.T)-offset) < .2
+
+
+def test_a_few_bright_specks_are_no_lane():
+    """Kerbs and shadows on an unmarked road gave 9 to 16 points. The car followed them 3 m out of its lane."""
+    from mapfree import F
+    im = np.zeros((540, 960, 4), np.uint8)
+    for x in np.r_[np.arange(5., 8., .02), np.arange(15., 16., .02)]:             # pieces of one border, 13 points
+        row = int(round(270+F*1.6/(x-.8)))
+        a, b = (int(round(480+F*(1.78+w)/(x-.8))) for w in (-.07, .07))
+        im[row, a:b+1, :3] = 220
+    _, support, ok = Corridor().read(im, POSE, (40., 0.))
+    assert 8 <= support < 20 and not ok
