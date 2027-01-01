@@ -1,0 +1,41 @@
+# Ön kayıt: ana sürüşler
+
+**Durum: taslak.** İlk ana sürüşten önce kilitlenir. O ana kadar yalnız Town12 ve Town15 sonuçları görülür.
+
+## Sorular ve birincil ölçüler
+
+| Soru | Karşılaştırma | Birincil ölçü | Rota | Tohum | Sınama |
+|---|---|---|---|---|---|
+| Ö1 · Dil | V2 − V1 | Başarı oranı | 30 | 307 | Kesin McNemar |
+| Ö2 · Temsil | S0 − V2 | Rota tamamlama | 30 | 307 | Eşli işaret çevirme |
+| Ö3 · Öğrenme | E3 − E0 | Sürüş puanı | 10 küçük | 307, 431, 719 ortalaması | Eşli işaret çevirme |
+
+Üç p değeri birlikte Holm ile düzeltilir. Her fark için 10.000 çekimli %95 bootstrap aralığı verilir. V3 − RB, E1 − E0, E2 − E0 ve V3 − V2 tanımlayıcıdır.
+
+Diğer iki tohumda V1, V2, V3 ve S0 on küçük rotada sürülür. Bu bir duyarlılık testidir.
+
+## Kollar
+
+| Ad | Girdi | Eğitim |
+|---|---|---|
+| V1 | Donuk plan, hareket, hedef, görüntü | Tek geçiş |
+| V2 | V1 + komut ve sahne cümlesi | Tek geçiş |
+| V3 = E0 | V2 + algılanan şerit | Tek geçiş |
+| S0 | V3'ten görüntü çıkarılmış | Tek geçiş |
+| E1 / E2 / E3 | V3 | Artırma / üç DAgger turu / ikisi |
+| RB | RB-2, haritasız kural sistemi | Yok |
+
+Bütün öğrenen kollar 2.000 adım ve 32'lik grup kullanır. E2 ve E3'te 800 + 3 × 400. Planın küçük bütçe örneğinde 50 adım yazıyordu. Ağ bu kadar adımda başlangıç değerinden çok az uzaklaştığı için sayı, herhangi bir sonuçtan önce 2.000 seçildi ve bütün kollara aynı uygulandı.
+
+## Puan
+
+Sürüş puanı = tamamlanan yol (%) × ceza. Yaya teması 0,50, araç 0,60, sabit cisim 0,65, kırmızı ışık 0,70, ayrıca 1 − şerit dışı yol payı. Başarı: yolun tamamı, temas yok, kırmızı geçiş yok, şerit dışı %1'den az. Bu yerel bir puandır, CARLA sıralamasıyla karşılaştırılamaz.
+
+Sürüş şu hâllerde biter: varış, süre sonu, açık yolda 15 saniye takılma, rotayı kaybetme. Süre içinde bitmeyen veya takılan sürüş geçerlidir ve sayılır. Simülatör arızası bir kez yinelenir, arızalı kayıt saklanır.
+
+## Bilinen sınırlar
+
+- Ambulans, geç niyet, gecikmiş işçi ve yarım yazma olayları sahnelenmez. Rotaları olaysız sürülür.
+- Donuk planlayıcılar komutu metin olarak okur. Hepsine aynı sabit "düz git" verilir. V1 yine de görsel-dil eğitimli bir modelin özelliklerini kullanır.
+- Öğretmen hakem bilgisini kullanır ve yalnız eğitimde vardır.
+- 30 rotada %80 güçle görülebilen en küçük fark yaklaşık 0,53 standart sapmadır. On rotada bu daha büyüktür.
