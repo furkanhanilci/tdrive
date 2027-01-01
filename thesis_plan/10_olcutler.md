@@ -76,7 +76,18 @@ Bugün RTF 0,44–0,48, yani 0,50 hedefinin altında. Sınırlılık olarak yaz�
 - **ADE / FDE:** Yolun gerçek izden ortalama / son noktadaki uzaklığı. Birden çok doğru yol olabileceğinden çarpışma ve şeritte kalma ile birlikte okunur.
 - **Brier:** Tahmin edilen olasılık ile gerçekleşen olay arasındaki karesel hata. Risk skoru önce ayrı veride olasılığa dönüştürülür.
 
-## 10.6 İstatistik
+## 10.6 Tez önerisinden gelen ölçütler
+
+| Konu | Birincil | İkincil |
+|---|---|---|
+| Dil katkısı | Başarı oranı farkı | Sürüş skoru, çarpışma/km, ihlal/km |
+| Görsel temsil | Rota tamamlama farkı | Jerk, seçim değişme sıklığı, tekrarlar arası oynama |
+| Veri çeşitliliği | Sürüş skoru | Toparlanma oranı, şeritten sapma, tohumlar arası oynama |
+| Gerekçe | Doğrulanan iddia oranı | Anlaşılırlık, güven, hareketi tahmin doğruluğu |
+| Talimat | Farklı söyleyişte planın değişme oranı | Yön doğruluğu, ADE farkı |
+| Görüntü bozulması | Temiz koşula göre skor kaybı | Modül doğruluğu kaybı |
+
+## 10.7 İstatistik
 
 | Konu | Yöntem |
 |---|---|
@@ -84,7 +95,7 @@ Bugün RTF 0,44–0,48, yani 0,50 hedefinin altında. Sınırlılık olarak yaz�
 | Fark | Aynı rota veya sahnede eşli fark, ortalama ve medyan |
 | Belirsizlik | 10.000 tekrarlı bootstrap, %95 güven aralığı, tohum 307. Aynı yolu paylaşan örnekler birlikte çekilir |
 | Başarı oranı | Kesin McNemar testi |
-| Çoklu karşılaştırma | Her soru ailesinde Holm düzeltmesi |
+| Çoklu karşılaştırma | Birincil sorular birlikte, ikinciller kendi ailesinde Holm düzeltmesi |
 | Geçersiz uyaran | Ayrı sayılır, oranı her kol için verilir |
 | Sistem çökmesi | Sürücüden kaynaklanırsa başarısız. Disk veya simülatör kaynaklıysa kaydı saklanır ve koşu yinelenir |
 

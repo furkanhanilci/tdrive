@@ -4,6 +4,16 @@ Bu belge planın özetidir: **hangi soru, kiminle kıyas, hangi testte, hangi ö
 
 Durum: **Taslak.** Eşikler ve hipotezler [pilottan](03_pilot_ve_on_kayit.md) sonra, ana koşudan önce sabitlenir.
 
+## Tez önerisinin soruları
+
+| No | Soru | Karşılaştırma | Test | Birincil ölçüt |
+|---|---|---|---|---|
+| Ö1 | Görüntü ve dil birlikte, yalnız görüntüden daha güvenli ve başarılı mı? | `full` – `no_language`, ayrıca `no_text`, `no_m03` | 42 rota | Başarı oranı |
+| Ö2 | Görsel temsil seçimi sürüşü nasıl etkiliyor? | `pixel_only` – `structured_only` – `full` | 42 rota | Rota tamamlama |
+| Ö3 | Çeşitli veri ve yinelemeli toplama, tek geçişli öğrenmeden daha kararlı mı? | Dört eğitim kolu | 10 rota × 3 tohum | Sürüş skoru |
+
+Hipotezleri, sınırları ve ek testler (gerekçe, talimat, bozulma): [12](12_tez_onerisi_uyumu.md).
+
 ## A · Sistem düzeyi
 
 | No | Soru | Karşılaştırma | Test | Birincil ölçüt |
@@ -16,7 +26,7 @@ Durum: **Taslak.** Eşikler ve hipotezler [pilottan](03_pilot_ve_on_kayit.md) so
 | S6 | Sensör donması, geç veya bozuk veri karşısında güvenli kalıyor mu? | Aynı | Odak kümesi, hata grubu | Olay başarı oranı |
 | S7 | Bu kazancın bedeli ne? | Aynı | Bütün canlı koşular | Ortalama hız, gecikme P95, RTF, tepe GPU belleği |
 
-S2–S7 ikincil sorulardır. Tek birincil sistem hipotezi S1'dir.
+Birincil sorular Ö1, Ö2, Ö3 ve S1'dir. Holm düzeltmesi bu dört sorunun birincil karşılaştırmalarına birlikte uygulanır. S2–S7 ikincildir.
 
 ## B · Mimari düzeyi
 
@@ -41,19 +51,21 @@ S2–S7 ikincil sorulardır. Tek birincil sistem hipotezi S1'dir.
 
 Sonuçları görmeden yazılan beklentiler. Yanlış çıkanlar da tezde yer alır.
 
+Önerinin H1–H3 hipotezleri [12](12_tez_onerisi_uyumu.md) numaralı belgede. Karışmaması için aşağıdakiler K ile numaralanır.
+
 | No | Beklenti | Yanlışlanma koşulu |
 |---|---|---|
-| H1 | `full`, `rb2`'den yüksek sürüş skoru alır | Eşli farkın %95 güven aralığı sıfırı içerir veya altında kalır |
-| H2 | `full` ile güncel haritalı `rb1` arasındaki fark küçüktür, `rb1` önde olabilir | `full` açık farkla önde veya geride çıkar |
-| H3 | Harita eksikken `rb1`'in kaybı `full`'dan büyüktür | `rb1`'in kaybı `full`'unkinden büyük çıkmaz |
-| H4 | `full` açık yolda ve kalkışta kural tabanlı kollardan yavaştır | Hız farkı görülmez |
-| H5 | `no_m03` ve `no_m06` sürüşü çok az değiştirir, çünkü bugünkü bağlantı zayıf (D-031) | Skorda belirgin değişim olur |
-| H6 | Üçlü havuzun en iyi adayı tek üreticiden iyidir, ama seçici bu kazancın bir kısmını kaybeder | Seçim kaybı sıfıra yakın çıkar |
-| H7 | Ek gecikme arttıkça sürüş skoru düşer | Eğim sıfırdan ayırt edilemez |
-| H8 | Daha büyük VLM daha doğrudur, ama canlı hatta sığmaz veya daha geç yanıt verir | Küçük model aynı doğrulukta çıkar |
-| H9 | LQR yanal hatada bizim denetleyiciden iyidir | Bağımsız yollarda fark kaybolur |
+| K1 | `full`, `rb2`'den yüksek sürüş skoru alır | Eşli farkın %95 güven aralığı sıfırı içerir veya altında kalır |
+| K2 | `full` ile güncel haritalı `rb1` arasındaki fark küçüktür, `rb1` önde olabilir | `full` açık farkla önde veya geride çıkar |
+| K3 | Harita eksikken `rb1`'in kaybı `full`'dan büyüktür | `rb1`'in kaybı `full`'unkinden büyük çıkmaz |
+| K4 | `full` açık yolda ve kalkışta kural tabanlı kollardan yavaştır | Hız farkı görülmez |
+| K5 | `no_m03` ve `no_m06` sürüşü çok az değiştirir, çünkü bugünkü bağlantı zayıf (D-031) | Skorda belirgin değişim olur |
+| K6 | Üçlü havuzun en iyi adayı tek üreticiden iyidir, ama seçici bu kazancın bir kısmını kaybeder | Seçim kaybı sıfıra yakın çıkar |
+| K7 | Ek gecikme arttıkça sürüş skoru düşer | Eğim sıfırdan ayırt edilemez |
+| K8 | Daha büyük VLM daha doğrudur, ama canlı hatta sığmaz veya daha geç yanıt verir | Küçük model aynı doğrulukta çıkar |
+| K9 | LQR yanal hatada bizim denetleyiciden iyidir | Bağımsız yollarda fark kaybolur |
 
-H9 aleyhimize bir beklentidir: 100 adımlık eski tezgâhta üç muadil de bizden düşük hata verdi ([6.6](06_modul_muadilleri.md#66-yanal-ve-boyuna-denetim)).
+K9 aleyhimize bir beklentidir: 100 adımlık eski tezgâhta üç muadil de bizden düşük hata verdi ([6.6](06_modul_muadilleri.md#66-yanal-ve-boyuna-denetim)).
 
 ## Bir iddia ne zaman kurulur?
 

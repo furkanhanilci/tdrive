@@ -68,6 +68,7 @@ Kırılım: düz yol, viraj, kavşak, durma, takip. Viraj ayrıca önemlidir, ç
 | Aday | Ne gösterir? |
 |---|---|
 | **M11 (GRU + CVaR-PPO)** | Bugünkü modül |
+| Flow'un ilk geçerli adayı | RL seçici olmasaydı? |
 | Rastgele geçerli aday | Alt sınır |
 | Şerit ortasına en yakın aday | Basit tek kural |
 | En çok ilerleyen geçerli aday | Basit tek kural |

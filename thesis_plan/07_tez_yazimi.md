@@ -9,9 +9,10 @@
 | 3 Sistem | Modül akışı, iki hızlı yapı, yetki zinciri, güvenlik | Kod ve mimari belgeler |
 | 4 Yöntem | Senaryolar, kollar, hakem, istatistik | Adım 2 ve 3 |
 | 5 Sistem sonuçları | Ana küme, odak kümesi, başarısızlıklar | Adım 4 |
-| 6 Modül sonuçları | Ablasyon, muadiller, gecikme | Adım 5 ve 6 |
-| 7 Tartışma | Nerede kazandık, nerede kaybettik, neden | Adım 4–6 |
-| 8 Sınırlılıklar ve gelecek | Açık maddeler | [Adım 8](08_tezden_sonra.md) |
+| 6 Öneri soruları | Dil, temsil, veri çeşitliliği, talimat, bozulma, gerekçe | [Belge 12](12_tez_onerisi_uyumu.md) |
+| 7 Modül sonuçları | Ablasyon, muadiller, gecikme | Adım 5 ve 6 |
+| 8 Tartışma | Nerede kazandık, nerede kaybettik, neden | Adım 4–6, belge 12 |
+| 9 Sınırlılıklar ve gelecek | Açık maddeler | [Adım 8](08_tezden_sonra.md) |
 
 Bölüm 2, 3 ve 4 sonuçları beklemeden yazılabilir.
 

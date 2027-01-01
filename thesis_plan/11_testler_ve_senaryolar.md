@@ -68,7 +68,9 @@ Eksik harita koşulu: olayın geçtiği yol bölümü RB-1'in haritasından çı
 | Odak kümesi | 24 × 3 | 72 |
 | RB-1 eksik harita | Yol grubundaki 6 rota | 6 |
 | Gecikme | 10 küçük rota × 3 ek gecikme | 30 |
-| **Ablasyon hariç toplam** | | **312** |
+| **Ara toplam** | | **312** |
+| Tez önerisi deneyleri | [Dağılımı](12_tez_onerisi_uyumu.md#1210-ek-iş-yükü) | 378 |
+| **Ablasyon hariç toplam** | | **690** |
 | Ablasyon | [Kapsamı birlikte seçilecek](05_ablasyon.md) | 168 veya 336 |
 
 Gecikmesiz koşul ana kümeden alınır.

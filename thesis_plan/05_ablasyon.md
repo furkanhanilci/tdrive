@@ -15,6 +15,8 @@ Modül yalnız deney kolunda etkisizleştirilir. Ana sistem değişmez.
 | `no_m03` | VLM'in anlam katkısı | VLM sürüşe ne katıyor? |
 | `no_m06` | VLM çıktısının doğrulanması | Doğrulama yanlış iyimserliği önlüyor mu? |
 
+Tez önerisi için dört kol daha eklenir: `no_text`, `no_language`, `pixel_only`, `structured_only`. Tanımları ve süreleri [12](12_tez_onerisi_uyumu.md) numaralı belgede, aşağıdaki sayılara dahil değildir.
+
 ## Kapsam seçenekleri
 
 | Seçenek | Sürüş | RTF 0,45 ile süre |
