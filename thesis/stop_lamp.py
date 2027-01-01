@@ -1,6 +1,8 @@
 """Referee only. The traffic light whose stop line the car is at, also when the simulator no longer links them."""
 import math
 
+PORTS = (28940, 28840, 28740, 28640)       # simulators of this project, two on each card
+
 BEFORE, BEHIND, SIDE, TURN = 16., 6., 1.8, 45.
 
 

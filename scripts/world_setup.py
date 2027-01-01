@@ -5,7 +5,7 @@ import numpy as np
 
 def connect():
     port=int(os.environ["CARLA_PORT"])
-    if port not in (28940,28840):raise ValueError(port)
+    if port not in (28940,28840,28740,28640):raise ValueError(port)
     c=carla.Client("127.0.0.1",port,4)
     c.set_timeout(40.)
     if c.get_server_version()!="0.9.15":raise RuntimeError(c.get_server_version())

@@ -109,7 +109,7 @@ def route_of(world, spec):
 
 def main(world, out, route_id):
     raw = Path('scenarios_manifest.json').read_bytes()
-    if os.environ['CARLA_PORT'] not in ('28940', '28840') or hashlib.sha256(raw).hexdigest() != LOCK:
+    if int(os.environ['CARLA_PORT']) not in stop_lamp.PORTS or hashlib.sha256(raw).hexdigest() != LOCK:
         raise ValueError('isolation')
     spec = next(s for s in json.loads(raw)['scenarios'] if s['id'] == route_id)
     os.environ['THESIS_ROUTE'] = route_id

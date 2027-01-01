@@ -15,6 +15,7 @@ from campaign import routes
 ARMS = {a: dict(READY_GOAL=g, READY_COMMENT=c, READY_PICTURE=p) for a, g, c, p in (
     ('N0', 'target_point', '0', 'full'), ('N1', 'target_point', '1', 'full'),
     ('K0', 'command', '0', 'full'), ('K1', 'command', '1', 'full'), ('P0', 'target_point', '0', 'summary'))}
+PORTS = {28940: 0, 28840: 1, 28740: 0, 28640: 1}                       # port: card
 SCALE, LIMIT = ('small', 'medium', 'large'), 2
 
 
@@ -33,6 +34,10 @@ def claim(todo, out):
             continue
         return x
     return None
+
+
+def home(out, card, port):
+    return out/f'card{card}-{port}'
 
 
 class World:
@@ -82,7 +87,7 @@ def run(x, out, world, card):
 if __name__ == '__main__':
     card, port, out, stage = int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4])
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
-    w, todo = World(card, port, out/f'card{card}'), [x for x in plan() if x['stage'] == stage]
+    w, todo = World(card, port, home(out, card, port)), [x for x in plan() if x['stage'] == stage]
     try:
         while True:
             x = claim(todo, out)

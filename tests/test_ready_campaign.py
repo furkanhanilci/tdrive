@@ -29,3 +29,11 @@ def test_two_workers_never_take_the_same_drive(tmp_path):
     got = [claim(p, tmp_path), claim(p, tmp_path), claim(p, tmp_path)]
     assert [g['route']+g['arm'] for g in got] == [x['route']+x['arm'] for x in p] and claim(p, tmp_path) is None
     assert Counter(q.name for q in tmp_path.rglob('*.taken')).total() == 3
+
+
+def test_four_workers_have_their_own_ports_and_homes(tmp_path):
+    from ready_campaign import PORTS, home
+    from stop_lamp import PORTS as allowed
+    assert set(PORTS) == set(allowed) and len({home(tmp_path, c, p) for p, c in PORTS.items()}) == 4
+    assert sorted(PORTS.values()) == [0, 0, 1, 1] and min(abs(a-b) for a in PORTS for b in PORTS if a != b) >= 50
+    assert all(home(tmp_path, c, p).name.startswith('card') for p, c in PORTS.items())
