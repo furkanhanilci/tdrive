@@ -1,0 +1,20 @@
+"""Which part of a drive was outside the lanes the route may use. A lane of the same direction is allowed, as on the public leaderboard."""
+from types import SimpleNamespace as N
+
+from lanes import kind, share
+
+
+def way(yaw, junction=False, kind='Driving'):
+    return N(transform=N(rotation=N(yaw=yaw)), is_junction=junction, lane_type=kind)
+
+
+def test_every_place_gets_its_name_from_the_heading_of_the_route():
+    assert kind(way(0.), 0., .4) == 'route' and kind(way(1.), 0., -3.1) == 'beside' and kind(way(180.), 0., -3.1) == 'oncoming'
+    assert kind(None, 0., 0.) == 'off' and kind(way(0., kind='Sidewalk'), 0., 0.) == 'off' and kind(way(0., kind='Parking'), 0., 2.) == 'off'
+    assert kind(way(95., True), 0., 0.) == 'junction'      # crossing lanes overlap there, a heading says nothing
+    assert kind(way(359.), -2., 0.) == 'route'
+
+
+def test_the_share_counts_metres_and_not_standing_time():
+    rows = [(0., 'route'), (10., 'route'), (10., 'off'), (10., 'off'), (15., 'oncoming'), (20., 'beside')]
+    assert share(rows, 20.) == dict(wrong=.25, beside=.25)
