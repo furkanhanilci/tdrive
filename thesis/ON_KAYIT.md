@@ -114,7 +114,7 @@ Pilot cümleleriyle denenen ilk ölçü yanlıştı: "sağ öndeki araç" iddias
 
 ---
 
-## Ek 2 (2 Ocak 2027, 02.30) · Süre ve duruş sınırı değişti
+## Ek 2 (2 Ocak 2027, 02.20) · Süre ve duruş sınırı değişti
 
 **Ne oldu.** Kuyruk başladıktan sonra, kollar karşılaştırılmadan önce durduruldu. O ana kadar yalnız `risk-small-24` rotası sürülmüştü: N1 süre sonuyla bitti, N0 simülatör çökmesiyle yarım kaldı, K0 yarıda kesildi. Bu kayıtlar `ana_ilk` klasöründe durur ve analize girmez, rota bütün kollarda baştan sürülür.
 
