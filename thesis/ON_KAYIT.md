@@ -1,68 +1,57 @@
-# Ön kayıt: ana sürüşler
+# Ön kayıt: hazır modelle ana sürüşler
 
-**Durum: taslak.** İlk ana sürüşten önce kilitlenir. O ana kadar yalnız Town12 ve Town15 sonuçları görülür. Tek istisna: ana koşturucunun teknik denemesi için hiçbir sınav listesinde olmayan üç Town05 rotası sürüldü (cognition-small-29, perception-small-08, surround-small-14). Bu denemede iki hata bulundu ve düzeltildi, ayrıntı `PILOT_SONUC.md`.
+**Durum: kilitli.** 2 Ocak 2027, ilk ana sürüşten önce. Bu dosyanın ilk sürümünün commit zamanı kilit zamanıdır. Sonradan gereken her değişiklik alta tarihle eklenir, üstteki metin değişmez.
 
-## Sorular ve birincil ölçüler
+## Sürücü
 
-| Soru | Karşılaştırma | Birincil ölçü | Rota | Tohum | Sınama |
-|---|---|---|---|---|---|
-| Ö1 · Dil | V2 − V1 | Başarı oranı | 30 | 307 | Kesin McNemar |
-| Ö2 · Temsil | S0 − V2 | Rota tamamlama | 30 | 307 | Eşli işaret çevirme |
-| Ö3 · Öğrenme | E3 − E0 | Sürüş puanı | 10 küçük | 307, 431, 719 ortalaması | Eşli işaret çevirme |
+Yayımlanmış SimLingo modeli (Renz ve ark., CVPR 2025, Apache-2.0) ve yazarların kendi sürüş kodu. Ağırlığı biz eğitmedik. Girdi: ön kamera, GNSS, pusula, hız ve seyrek hedef. Lidar ve harita yok. Simülatör modeli bekler, yani gecikme ölçülmez.
 
-Üç p değeri birlikte Holm ile düzeltilir. Her fark için 10.000 çekimli %95 bootstrap aralığı verilir. V3 − RB, E1 − E0, E2 − E0 ve V3 − V2 tanımlayıcıdır.
+Bizim eklediklerimiz bütün kollarda aynıdır:
 
-Diğer iki tohumda V1, V2, V3 ve S0 on küçük rotada sürülür. Bu bir duyarlılık testidir.
-
-## Ayrı dil testi
-
-On iki yeni kısa rota, `thesis/language_routes.json`. Hepsi daha önce hiç kullanılmamış ayrılmış adaylardan. Her birinde 25–75. metrede tek kavşak dönüşü var, altısı sola altısı sağa. Liste, eğitilmiş herhangi bir sistem sürülmeden önce sabit tohumlu kuralla seçildi.
-
-| Koşul | Planlayıcı | Katman | Tohum |
-|---|---|---|---|
-| V1 | "Düz git" | Komutu görmez | 3 |
-| V2 | Gerçek komut | Gerçek komut | 3 |
-| V2, başka sözlerle | Gerçek komut | Komut başına on söyleyişten biri | 307 |
-| V2, yanlış komut | Ters yön | Ters yön | 307 |
-
-Bu rotalar dilin işe yarayacağı durumlar için özellikle seçildi. Bu yüzden sonuç ayrı tabloda verilir, Ö1'in birincil cevabına katılmaz. Yanlış komut koşulunda sayısal hedef doğru kalır.
-
-## Kavşakta güvenlik denetimi
-
-Plan, kameranın gördüğü şeridin ya da dönüş eğrisinin 1 m yakınında olmalıdır. Yalnız eğriye uyan plan en çok 20 km/h ile sürülür. Kural bütün kollarda ve RB'de aynıdır (`thesis/junction.py`).
+- Sürüş 4 m/s'ye itilerek başlar, önünde kırmızı ya da sarı ışık varsa itilmez. Duran model kendi sıfır hızına bakıp durmayı sürdürüyor.
+- 20 adımdan uzun duran araç, model 2,5 saniyede en az 6 m ilerlemeyi planlıyorsa yazarların itmesiyle kalkar. Sınır pilot kayıtlarından seçildi: kırmızıda en uzun plan 5,0 m, boş yolda en kısa plan 7,4 m.
+- Model cümlesini her beşinci adımda yeniler, planını her adımda.
+- Ek ağırlıklar (LoRA) ana ağırlığa katıldı. Beş karede iki ayarla on denemenin hepsinde cümle aynı kaldı, plan en çok 0,5 m oynadı.
 
 ## Kollar
 
-| Ad | Girdi | Eğitim |
-|---|---|---|
-| V1 | Donuk plan, hareket, hedef, görüntü | Tek geçiş |
-| V2 | V1 + komut ve sahne cümlesi | Tek geçiş |
-| V3 = E0 | V2 + algılanan şerit | Tek geçiş |
-| S0 | V3'ten görüntü çıkarılmış | Tek geçiş |
-| E1 / E2 / E3 | V3 | Artırma / üç DAgger turu / ikisi |
-| RB | RB-2, haritasız kural sistemi | Yok |
+| Ad | Hedef | Açıklama cümlesi | Görüntü |
+|---|---|---|---|
+| N0 | Sayı (iki hedef noktası) | Yazmaz | 256 parça |
+| N1 | Sayı | Yazar, sonra sürer | 256 parça |
+| K0 | Söz ("go right … in 58 meter") | Yazmaz | 256 parça |
+| K1 | Söz | Yazar, sonra sürer | 256 parça |
+| P0 | Sayı | Yazmaz | 2 × 2 ortalama, 64 farklı parça |
 
-Bütün öğrenen kollar 600 adım ve 32'lik grup kullanır. E2 ve E3'te 240 + 3 × 120. Sayı önce 2.000'di. Geçmeyen iki pilottan sonra, hiçbir ana sürüş yapılmadan, Town15 doğrulama kayıtlarında üç tohumla yeniden seçildi. 1 m'den fazla yana sapan plan payı 2.000 adımda %10,5, 600 adımda %4,8, katmansız Flow'da %2,6'ydı. İlerleme hatası aynı kaldı (2,1 m; katmansız 4,1 m).
+## Sorular ve birincil ölçüler
 
-Duran aracın planında geriye titreşen nokta "olduğun yerde kal" diye okunur (`layered.settle`). Hareketli araçta ya da bir metreden fazla geri giden planda bu yapılmaz, o plan reddedilir. Kural bütün öğrenen kollarda aynıdır.
+| Soru | Karşılaştırma | Birincil ölçü | Rota | Sınama |
+|---|---|---|---|---|
+| Ö1 · Dil | N1 − N0 | Başarı oranı | 30 | Kesin McNemar |
+| Ö2 · Görsel temsil | P0 − N0 | Rota tamamlama | 30 | Eşli işaret çevirme |
+| Ö3 · Öğrenme | Kendi sürüşlerinden önce ayrıca kilitlenir | | | |
 
-Eğitim verisine 12 hatadan dönme sürüşü (Town12) eklenebilir. Kural, kayıtlar görülmeden kondu: eklenen veri, Town15'te öğretmene ortalama uzaklığı büyütmüyorsa kullanılır, büyütüyorsa kullanılmaz. Hangisi seçilirse bütün öğrenen kollar aynı veriyle eğitilir.
+p değerleri Holm ile üç soru üzerinden düzeltilir. Her fark için 10.000 çekimli %95 bootstrap aralığı verilir. K0 − N0, K1 − K0 ve iki etkenin etkileşimi ikincildir. Tek tohum (307) sürülür. Bütün yönler iki taraflı sınanır, olumsuz sonuç da aynı yerde verilir.
 
-RB her simülatör adımında karar verir ve simülatör onu bekler, yani gecikmesi yoktur. Öğrenen kollar yaklaşık bir saniyelik planla sürer. Bu fark RB'nin lehinedir ve sonuçla birlikte yazılır.
-
-Bir anahtar karede plan reddedilirse araç, aynı planlayıcının son onaylı planını sürer. Plan yaşı sınırı (48 tik), engel ve şerit denetimi her tikte yeniden uygulanır. Acil durum bu hakkı bitirir. Kural bütün tez kollarında aynıdır ve kayıtta `kept` ile görünür.
+Ö1'de yön bilgisi iki kolda da sayısaldır. Fark yalnız modelin yazdığı cümledir.
 
 ## Puan
 
-Sürüş puanı = tamamlanan yol (%) × ceza. Yaya teması 0,50, araç 0,60, sabit cisim 0,65, kırmızı ışık 0,70, ayrıca 1 − şerit dışı yol payı. Başarı: yolun tamamı, temas yok, kırmızı geçiş yok, şerit dışı %1'den az. Bu yerel bir puandır, CARLA sıralamasıyla karşılaştırılamaz.
+Başarı: yolun tamamı, temas yok, kırmızı geçiş yok, yolun %1'inden azı ters yönde ya da yol dışında. Aynı yöndeki yan şerit ihlal sayılmaz. CARLA'nın açık sıralaması da böyle sayar. Sözlü hedef şeridi söylemediği için katı ölçü K kollarına haksızlık olurdu. Kendi şeridinden 1,75 m'den fazla ayrılmayı ihlal sayan eski katı ölçü bütün kollar için yan yana verilir.
 
-Sürüş şu hâllerde biter: varış, süre sonu, açık yolda 15 saniye takılma, rotayı kaybetme. Süre içinde bitmeyen veya takılan sürüş geçerlidir ve sayılır. Simülatör arızası bir kez yinelenir, arızalı kayıt saklanır.
+Sürüş puanı = tamamlanan yol (%) × ceza. Yaya 0,50, araç 0,60, sabit cisim 0,65, kırmızı 0,70, ayrıca 1 − (ters yön + yol dışı) payı. Bu yerel bir puandır.
+
+Sürüş varışla, temasla, süre sonuyla, boş yolda 15 saniye durmayla ya da rotayı kaybetmeyle biter. Simülatör arızası bir kez yinelenir, arızalı kayıt saklanır.
+
+İkincil ölçüler: hız, hedef hızı aşma payı, konfor (jerk, ivme), cümlenin doğruluğu (kırmızı ışık ve öndeki araç hakkında söylediği, hakem kaydına göre).
+
+## Kullanılan pilotlar
+
+Kararlar Town15 (12 pilot sürüşü) ve hiçbir sınav listesinde olmayan üç Town05 rotasıyla verildi. Sessiz pilot: 11/12 varış, 0 temas, ortalama 26 km/h. Yan şerit ölçüsü bu pilot görüldükten sonra, ana sürüşlerden önce değiştirildi. Eski pilot ölçütündeki "geçerli plan payı" eski sistemin iç denetimine aittir, bu modelde karşılığı yoktur.
 
 ## Bilinen sınırlar
 
-- Ambulans, geç niyet, gecikmiş işçi ve yarım yazma olayları sahnelenmez. Rotaları olaysız sürülür.
-- V1'de donuk planlayıcıya sabit "düz git" verilir ve katman komut sözcüğünü görmez. V2, V3, S0 ve E kollarında planlayıcı gerçek komutu duyar, katman da görür. Sayısal hedef noktası bütün kollarda vardır. V1 yine de görsel-dil eğitimli bir modelin özelliklerini kullanır.
-- Komut sözcüğü hedef noktasının açısından türetilir. Bu yüzden dil, dönüş yönü için sayısal hedefe göre yeni bilgi taşımaz. Ek bilgi sahne yorumundan gelebilir.
-- Katman planı hızlandırabilir, yavaşlatabilir, 1,5 m kaydırabilir ve en çok 0,2 1/m bükebilir. Yetki bütün kollarda aynıdır. Bükme yetkisi eğitimden önce eklendi, çünkü 30 rotanın 21'inde toplam 111 kavşak dönüşü var.
-- Öğretmen hakem bilgisini kullanır ve yalnız eğitimde vardır.
-- 30 rotada %80 güçle görülebilen en küçük fark yaklaşık 0,53 standart sapmadır. On rotada bu daha büyüktür.
+- Yazarların yayımladığı eğitim rota dosyalarında Town12 13.645, Town13 9.433, Town01–05 ve Town10HD toplam 1.845 kez geçer. Town06 ve Town07 hiç geçmez. Bu yüzden Town06'daki dokuz ana rota "görülmemiş harita" alt kümesidir ve ayrıca raporlanır (ikincil, betimleyici). Öbür 21 rotada harita modele yabancı değildir.
+- Dil eğitimi görmüş bir modelin susturulması, dilsiz eğitilmiş model demek değildir.
+- P0 eğitilmeden sınanır. Sonuç, temsilin eğitilmiş hâli hakkında bir şey söylemez.
+- Ambulans, geç niyet, gecikmiş işçi ve yarım yazma olayları sahnelenmez, rotaları olaysız sürülür.

@@ -10,18 +10,22 @@ def wants_to_go(standing, plan):
     return bool(plan) and standing > STAND and plan[-1][0] >= GO
 
 
-def speaker(language, tokenizer, device, say=None):
+def speaker(language, tokenizer, device, say=None, fresh=None):
     """Replaces the writing step of the model. Same words as the authors' loop, each word computed once.
 
     say() may return a sentence. The model then drives as if it had written that sentence itself.
+    fresh() tells whether to write anew. Otherwise the plan of this step is made with the last sentence.
     """
     import torch
+    last = []
 
     def write(input_embeds, eos_token_id=None, max_new_tokens=100, input_embed_matrix=None, logit_matrix=None, attention_mask=None, **_):
         said = say() if say else None
         if said is not None:
             ids = tokenizer(said, add_special_tokens=False, return_tensors='pt')['input_ids'].to(device)
             ids = torch.cat([ids, torch.tensor([[eos_token_id]], device=device)], 1)
+        elif last and fresh and not fresh():
+            ids = last[0]
         else:
             x, past, ids = input_embeds, None, []
             for _ in range(max_new_tokens):
@@ -32,6 +36,7 @@ def speaker(language, tokenizer, device, say=None):
                 if ids[-1].item() == eos_token_id:
                     break
             ids = torch.cat(ids, 1)
+            last[:] = [ids]
         return ids, torch.cat([input_embeds, torch.nn.functional.embedding(ids, input_embed_matrix).to(input_embeds.dtype)], 1)
     return write
 

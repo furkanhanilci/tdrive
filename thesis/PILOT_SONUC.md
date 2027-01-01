@@ -94,3 +94,16 @@ Ana koşturucu, hiçbir sınav listesinde olmayan üç Town05 rotasında denendi
 
 1. **Duran aracın planı reddediliyordu.** Planlayıcı "yerimde duruyorum" derken noktalar birkaç santim ile bir metre arası geriye titreşiyor. Kabul denetimi 5 cm'den fazla geri giden planı reddeder. İlk rotada araç bu yüzden hiç kalkmadı (24 ret / 24). `pilot_v6`'da duran araçtaki 33 reddin 24'ünde bu titreşim var. Denetim ve sınırı değişmedi. Artık duran araçta geri kayan nokta "olduğun yerde kal" diye okunuyor (`layered.settle`), bütün öğrenen kollarda aynı. Hareketli aracın geri giden planı ve bir metreden fazla geri giden plan yine reddedilir. Kayıtlarda yeniden hesap: `pilot_v6`'da duran araçta kabul edilen plan 3'ten 21'e çıkıyor (33 ret içinde).
 2. **Kural tabanlı kol (RB) ana koşturucuda hiç çalışmıyordu.** Zaman uyumsuz döngü bu kolu kabul etmiyor. RB için ayrı, her adımda karar veren bir döngü yazıldı (`steady.py`). Simülatör RB'yi beklediği için RB'nin gecikmesi yoktur, öğrenen kollar ise yaklaşık bir saniyelik planla sürer. Bu fark RB'nin lehinedir ve sonuçla birlikte yazılır.
+
+## Yön değişikliği: hazır model (2 Ocak 2027)
+
+Beş pilotta sınır geçilemedi. Temel sürücü olarak yayımlanmış SimLingo modeline geçildi. Aynı 12 rotada:
+
+| Ölçü | `pilot_v6` (Flow + katman) | SimLingo, sessiz |
+|---|---|---|
+| Bitişe varan | 3 / 12 | 11 / 12 |
+| Temas | 1 | 0 |
+| Katı şeritle başarı | 3 | 5 |
+| Ortalama hız | 11,0 km/h | 25,9 km/h |
+
+Katı şerit ölçüsünde sağ viraj sürüşlerinin ikisi de başarısızdır, araç aynı yöndeki yan şeridi kullandı. Eski ölçüte göre pilot bu yüzden tam geçmiş sayılmaz. İki kavşak sürüşünde yolun %9–11'i ters yönde ya da yol dışındaydı. Varamayan sürüş (lead-2) boş yolda yeniden kalkamadı.

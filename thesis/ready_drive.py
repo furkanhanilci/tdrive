@@ -24,11 +24,13 @@ for p in ('Bench2Drive/leaderboard', 'Bench2Drive/scenario_runner', 'team_code',
 import carla
 import run_main
 import run_route
+import stop_lamp
 from agents.navigation.local_planner import RoadOption
 from ready_route import words
 from ready_speech import speaker, summarise, wants_to_go
 
 ROLL = 4.        # m/s
+WRITE = 5        # a new sentence every quarter of a second, a new plan every step
 
 
 class Sensors:
@@ -99,7 +101,7 @@ def driver(save):
     lm, eye = agent.model.language_model, agent.model.vision_model.image_encoder.model
     # The same model with its add-on weights added in, which halves the time of a step.
     lm.model = lm.model.float().merge_and_unload().to(torch.bfloat16)
-    lm.greedy_sample = speaker(lm, agent.tokenizer, agent.device, lambda: agent.say)
+    lm.greedy_sample = speaker(lm, agent.tokenizer, agent.device, lambda: agent.say, lambda: agent.step % WRITE == 0)
     agent.say = os.environ.get('READY_SAY') or None
     if os.environ.get('READY_PICTURE') == 'summary':
         seen = eye.extract_feature
@@ -113,11 +115,11 @@ def drive(root, args, spec, proc, writer, clips, meta, health, see, contacts, vi
     agent, heard = driver(args.out)
     agent.hero_actor = writer.ego            # the authors log its motion, they do not drive with it
     agent.set_global_plan(*plan_of(writer.world, json.loads((args.out/'spec.json').read_text())))
-    took = []
+    took, stops = [], stop_lamp.lines(writer.world)
     try:
-        # Every arm starts rolling. A standing model reads its own speed of zero as a reason to stand.
+        # Every arm starts rolling unless a red light is right ahead. A standing model reads its own speed of zero as a reason to stand.
         for _ in range(60):
-            if clips[-1]['speed'] >= ROLL:
+            if clips[-1]['speed'] >= ROLL or stop_lamp.state(writer.ego, stops) in ('Red', 'Yellow'):
                 break
             writer.ego.apply_control(carla.VehicleControl(throttle=.5))
             clips.append(see(writer.world.tick())[0])

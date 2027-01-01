@@ -27,6 +27,7 @@ from m15_bridge import Endpoint, mkz_blueprint
 from main_score import finish, stuck
 from route_judge import Progress
 from run_route import actor_row
+import stop_lamp
 from steady import loop_of
 from sensors import Sensors, discard
 from stream_audit import StreamAudit
@@ -108,7 +109,7 @@ def route_of(world, spec):
 
 def main(world, out, route_id):
     raw = Path('scenarios_manifest.json').read_bytes()
-    if os.environ['CARLA_PORT'] != '28940' or hashlib.sha256(raw).hexdigest() != LOCK:
+    if os.environ['CARLA_PORT'] not in ('28940', '28840') or hashlib.sha256(raw).hexdigest() != LOCK:
         raise ValueError('isolation')
     spec = next(s for s in json.loads(raw)['scenarios'] if s['id'] == route_id)
     os.environ['THESIS_ROUTE'] = route_id
@@ -150,7 +151,7 @@ def main(world, out, route_id):
         writer, route, audit = Endpoint(ego, w, route_id), Sparse(xy), StreamAudit()
         stage, progress, rows, end = Stage(w, items, road), Progress(xy), [], finish(xy, spec['length_m'])
         hist, clips = collections.deque(maxlen=31), collections.deque(maxlen=31)
-        ref = (out/'referee.jsonl').open('x')
+        ref, stops = (out/'referee.jsonl').open('x'), stop_lamp.lines(w)
 
         def see(k):
             r = observe(ego, rig, k, audit, hist, route)
@@ -169,7 +170,7 @@ def main(world, out, route_id):
                     w.set_weather(SKY['dry'])
             near = [actor_row(b) for b in stage.bodies.values() if b is not None and b.is_alive and b.get_location().distance(t.location) < 80.]
             rows.append(dict(frame=k, s=station, x=t.location.x, y=t.location.y, yaw=math.radians(t.rotation.yaw), kmh=3.6*speed, contacts=contacts[:],
-                             light=None if ego.get_traffic_light() is None else str(ego.get_traffic_light_state()), ax=float(snap['a']),
+                             light=stop_lamp.state(ego, stops), ax=float(snap['a']),
                              ay=float(snap['r']*speed), actors=near))
             print(json.dumps(rows[-1]), file=ref)
             if station >= end:
