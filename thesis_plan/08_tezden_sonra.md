@@ -5,6 +5,7 @@ Aşağıdakiler tezde sınırlılık olarak yazılır. Ölçümü engellemedikç
 | Konu | Kayıt | Karşılaştırmaya etkisi |
 |---|---|---|
 | Kalkış ve fren sonrası yavaş hızlanma | D-028, D-041 | Ortalama hızı düşürür |
+| Planlayıcıların son hızı sürdürmesi, otoyolda 32 km/h | D-043 | Hızlı yollarda kural tabanlı kollardan yavaş kalırız |
 | Çizgisi olmayan yolda kalkamama | D-038 | Bazı rotalar tamamlanmayabilir |
 | Çizgisi okunamayan kavşakta durma yeri | D-034 | Kırmızı ihlali yazılabilir |
 | Bazı kavşaklarda takılma | D-037 | Rota tamamlama düşer |

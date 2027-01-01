@@ -27,3 +27,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [21](21_2027-01-01_durma_cizgisi.md) | Boyalı durma çizgisi, geniş koridor, sahte şerit | Çizgiden önce iki canlı duruş; resmi ölçüte göre yine ihlal |
 | [22](22_2027-01-01_erken_yavaslama.md) | Kırmızıda erken yavaşlama | Çizgiden 3 m önce, acil frensiz iki duruş; resmi ölçüte göre hâlâ ihlal |
 | [23](23_2027-01-01_hiz_kaybi.md) | Ortalama hız neden düşük | 21,4 km/h, hedef 35–40 tutmuyor; bir neden düzeltildi, üçü açık |
+| [24](24_2027-01-01_carpisma_ve_hiz_tavani.md) | Virajdaki çarpışma, 60 km/h tavanı | Temas 0/6, ortalama 28,0 km/h; tavan etkisiz, neden planlayıcıların hız alışkanlığı |

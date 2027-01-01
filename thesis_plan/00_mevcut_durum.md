@@ -9,24 +9,16 @@
 
 ## Son canlı set
 
-Boş yol, `general-medium-52`, sürüş başına en çok 30 s, duran kalkış dahil:
+Boş yol, `general-medium-52`, sürüş başına en çok 30 s, duran kalkış dahil ([Rapor 24](../aethra_governance_reports/24_2027-01-01_carpisma_ve_hiz_tavani.md)):
 
 | Ölçü | Sonuç | Hedef |
 |---|---|---|
-| Tamamlanan 5 sürüşün ortalama hızı | 25,8 km/h (24,7–27,9) | yaklaşık 30 |
-| Çarpışma | 6 sürüşün 1'i | 0 |
-| Hızlı hat gecikmesi, P95 | 17,3–19,5 ms | ≤25 ms |
-| Gerçek zaman oranı (RTF) | 0,44–0,46 | ≥0,50, taban 0,25 |
+| 6 sürüşün ortalama hızı | 28,0 km/h (25,6–31,8) | yaklaşık 30 |
+| Çarpışma | 0 | 0 |
+| Hızlı hat gecikmesi, P95 | 18,6–19,2 ms | ≤25 ms |
+| Gerçek zaman oranı (RTF) | 0,47–0,49 | ≥0,50, taban 0,25 |
 
-Aynı rotada birkaç tekrar olduğu için bu sayılar genel başarı ölçüsü değildir. Çarpışan sürüş (33,8 km/h, 23 saniyede kesildi) ortalamaya katılmadı.
-
-## Çarpışmanın nedeni
-
-1. Araç viraja 49 km/h ile girdi. M11 sert bir duruş planı seçti.
-2. Plan yaklaşık 1 s gecikmeyle devreye girdi. O sırada araç planın son noktasını geçmişti, izlenecek yol kalmadı.
-3. Yedek duruş (MRC) devreye girdi. MRC fren yapıyor ama direksiyonu son açıda tutuyor. Viraj keskinleşince araç yoldan çıktı.
-
-Virajın en küçük yarıçapı 80 m. 49 km/h'de yanal ivme 2,3 m/s², sınır 3,2 m/s². Hız sınırı aşmıyordu, kök neden o değil. Bu açıklama tek olayın kayıtlarına dayanıyor.
+Aynı rotada birkaç tekrar olduğu için bu sayılar genel başarı ölçüsü değildir. Otoyolda hız 32 km/h'de takıldı: hazır planlayıcılar son hızı sürdürüyor (D-043).
 
 ## Tez için eksikler
 

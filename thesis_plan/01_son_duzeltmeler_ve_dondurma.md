@@ -33,7 +33,7 @@ Bağımsız kayıtlarda önceden konan kural "boya bitince de takibi sürdür" s
 
 ## 1.4 Hız tavanı
 
-Bugün tavan kodda 50 km/h. Kademeli açılır: önce 60, temiz geçerse 70.
+**Sonuç:** 60 km/h kodda var ama kapalı. Otoyol denemesinde araç 32 km/h'yi geçmediği için etkisi yok, 70 denenmedi ([Rapor 24](../aethra_governance_reports/24_2027-01-01_carpisma_ve_hiz_tavani.md)). Aşağısı ilk plandır.
 
 - Yalnız düz, şeridi 50 m'ye kadar okunan, önü boş yolda uygulanır.
 - Takipçinin acil sınırı 60 km/h'de yaklaşık 30 m, 70 km/h'de yaklaşık 40 m açıklık ister. Radar düz yolda duran aracı 40 m'de 24 denemenin 22'sinde, virajda 66 denemenin 40'ında buldu. **70 km/h sınırda kalır**, kanıt yetmezse 60'ta bırakılır.
