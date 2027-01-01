@@ -26,7 +26,7 @@ Aynı rotada birkaç tekrar olduğu için bu sayılar genel başarı ölçüsü 
 2. Plan yaklaşık 1 s gecikmeyle devreye girdi. O sırada araç planın son noktasını geçmişti, izlenecek yol kalmadı.
 3. Yedek duruş (MRC) devreye girdi. MRC fren yapıyor ama direksiyonu son açıda tutuyor. Viraj keskinleşince araç yoldan çıktı.
 
-Virajın en küçük yarıçapı 80 m. 49 km/h'de yanal ivme 2,3 m/s², sınır 3,2 m/s². Hız tek başına sınırı aşmıyordu, ama araca toparlanacak pay bırakmadı. Bu açıklama tek olayın kayıtlarına dayanıyor.
+Virajın en küçük yarıçapı 80 m. 49 km/h'de yanal ivme 2,3 m/s², sınır 3,2 m/s². Hız sınırı aşmıyordu, kök neden o değil. Bu açıklama tek olayın kayıtlarına dayanıyor.
 
 ## Tez için eksikler
 

@@ -36,6 +36,7 @@ Adım 1–4 sırayla yapılır. Adım 6, adım 2 ile aynı anda hazırlanabilir,
 |---|---|
 | Uç durumları bırakıp karşılaştırmalara geçmek | Kullanıcı, 1 Ocak 2027 |
 | Ortalama hız hedefi yaklaşık 30 km/h (önceki hedef 35–40) | Kullanıcı, 1 Ocak 2027 |
-| Virajda hızı düşürmek, risksiz yerde tavanı 60–70 km/h yapmak | Kullanıcı, 1 Ocak 2027 |
+| Viraj hızı ancak kök nedense düşürülür. Ölçüm kök neden olmadığını gösterdi, kök nedene odaklanılır | Kullanıcı, 1 Ocak 2027 |
+| Risksiz yerde hız tavanını 60–70 km/h yapmak | Kullanıcı, 1 Ocak 2027 |
 | MRC dururken kameranın ölçtüğü şeridi izleyebilir | Kullanıcı, 1 Ocak 2027 |
 | Ablasyonun ve modül muadillerinin kesin kapsamı | Pilottan sonra birlikte |

@@ -31,7 +31,7 @@ Kırmızı ışık iki biçimde verilir: boyalı çizgiye göre ve CARLA'nın ka
 | RB-1 | Kamera koridoru üzerinde PID | Harita destekli ayrıcalıklı referans olarak ayrılacak ve açıkça etiketlenecek |
 | RB-2 | Kamera koridoru üzerinde geometrik yol ve QP | Kırmızı ışık ve engel girdisinin tam sistemle aynı olduğu denetlenecek |
 
-Rakiplerin zayıf bırakılması sonucu değersizleştirir. Viraj hızı ve şerit takibi gibi ortak altyapı düzeltmeleri RB kollarına da verilir.
+Rakiplerin zayıf bırakılması sonucu değersizleştirir. MRC ve şerit takibi gibi ortak altyapı düzeltmeleri RB kollarına da verilir.
 
 ## Bitti sayılması için
 

@@ -2,23 +2,17 @@
 
 **Amaç:** Karşılaştırmada kullanılacak tek sürüş sürümünü elde etmek. Bu listede olmayan iyileştirme yapılmaz.
 
-## 1.1 Viraj hızı
+## 1.1 Çarpışmanın kök nedeni
 
-Viraj riskini artırma isteği, hız sınırı olarak uygulanır. Yol seçimine elle ağırlık eklenmez.
+Virajın en küçük yarıçapı 80 m. 49 km/h'de yanal ivme 2,3 m/s², sınır 3,2 m/s². **Viraj hızı kök neden değil**, bu yüzden genel bir viraj yavaşlatması eklenmez. Kayıtların gösterdiği zincir üç halkalı:
 
-- M11'in yolu değişmez. M14-B o yolda daha yavaş gider. Kırmızıda erken yavaşlama da böyle çalışıyor.
-- Sınır, kameranın ölçtüğü şeridin eğriliğinden gelir: `v = √(a_yanal / eğrilik)`.
-- Araç viraja girmeden, en çok 2 m/s² ile yavaşlar.
+| Halka | Ne oldu? | Yapılacak |
+|---|---|---|
+| 1 | Önü boşken sert duruş planı seçildi | Nedeni kayıttan incelenir. Seçime elle ağırlık eklenmez |
+| 2 | Plan yaklaşık 1 s geç devreye girdi, araç son noktasını geçmişti | Duruş planının yolu bitince ne yapılacağı tanımlanır |
+| 3 | MRC fren yaparken direksiyonu sabit tuttu | MRC ölçülen şeridi izler (1.2) |
 
-Çarpışılan 80 m yarıçaplı virajda seçenekler:
-
-| İzin verilen yanal ivme | Viraj hızı |
-|---|---|
-| 1,5 m/s² | 40 km/h |
-| 2,0 m/s² | 46 km/h |
-| 2,5 m/s² | 51 km/h |
-
-Değer, `general-medium-52` dışındaki Town03/05 virajlarında seçilir, Town10HD'de doğrulanır. Başlangıç noktası 1,5 m/s².
+Yoldan çıkışı doğrudan açıklayan üçüncü halkadır, önce o düzeltilir. Ardından aynı rota yeniden koşulur. Çarpışma sürerse viraj hızı tekrar ele alınır.
 
 ## 1.2 MRC'nin şeridi izlemesi
 
