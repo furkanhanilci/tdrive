@@ -12,7 +12,7 @@ from dynamics import local_path,Lateral
 from generation import publish,nav
 from heads import LampTracker
 from longitudinal import Longitudinal
-from mapfree import Corridor, admissible, follow_borders
+from mapfree import Corridor, admissible, read_borders
 from vcu import plan_request,project_path
 from vision import Tracker,radar_points,to_world,to_body
 
@@ -61,6 +61,14 @@ def steering_line(future,road,v):
     return np.vstack(([0.,0.],future[future[:,0]>=2.],beside))
 
 
+def open_road(road,painted,gap,red,navigation,top):
+    """Straight, empty and with its painted lane read to 50 m, so that `top` needs less than 1 m/s2 sideways."""
+    near=road[road[:,0]<=50.]
+    bend=2*abs(np.polyfit(near[:,0],near[:,1],2)[0])
+    return bool(painted.mean()>=.7 and painted[-4:].any() and bend*top*top<=1. and gap>=60. and red is None
+                and navigation['maneuver']=='straight')
+
+
 class Follow:
     def __init__(self):
         self.last=None
@@ -73,6 +81,8 @@ class Follow:
         self.delta=0.
         self.braking=False
         self.stop=Stop()
+        self.cap=None
+        self.open=0
 
     def decide(self,folder):
         m=json.loads((folder/'input.json').read_bytes())
@@ -97,7 +107,8 @@ class Follow:
             self.lamp.confirm(plan['lamp'],float(np.hypot(x-plan['origin'][0],y-plan['origin'][1])),v)
             red=self.lamp.target
         # Plans and obstacles reach beyond the fit. Lamps above keep the corridor they were validated on.
-        if ok:road=follow_borders(image,road)
+        painted=None
+        if ok:road,painted=read_borders(image,road)
         self.radar.step(f,pose,v,[],radar_points((folder/'radar.f32').read_bytes()),road=road if ok else None)
         tracks=self.radar.predict(f,pose)
         lateral,yaw=float(a['vy']),float(a['r'])
@@ -109,6 +120,11 @@ class Follow:
             tracks.append(dict(obj,x=u,y=w,vx=dx,vy=dy))
         gap,lead,*_=hazards(tracks,local_path(road,[0.,0.,0.]),v,True)
         if red is not None and red<gap:gap,lead=red,0.
+        base=m['target_kmh']/3.6
+        top=max(base,m.get('ceiling_kmh',0.)/3.6)
+        self.open=self.open+1 if top>base and ok and open_road(road,painted,gap,red,m['navigation'],top) else 0
+        # One second of open road raises the limit. It returns at 1.5 m/s2.
+        self.cap=top if self.open>=20 else max(base,(self.cap or base)-.075)
         result=dict(frame=f,gate_start=t,speed=v,ax=acc,plan_frame=d['frame'],age_ms=age*50,
                     signal=color,reference=d['reference'],emergency=False)
         limit=max(.8,.25*v+(v*v-lead*lead)/11.+.65)
@@ -156,7 +172,7 @@ class Follow:
         future=p[p[:,0]>0.,:2]
         if not len(future):raise ValueError('no forward reference')
         lane=local_path(steering_line(future,road,v),[0.,0.,0.])
-        limit=m['target_kmh']/3.6
+        limit=self.cap
         want,clearance=self.lon.track(p,v,acc,gap,lead,times=times,limit=limit,stop=red)
         _,delta=self.lat.command(lane,v,lateral,yaw,self.delta,want,False)
         ay=v*v*np.tan(delta)/2.86047
@@ -165,7 +181,7 @@ class Follow:
         if max(self.lon.prev)>3.5*radius or min(self.lon.prev)<-6.5*radius:
             want,clearance=self.lon.track(p,v,acc,gap,lead,radius=float(radius),times=times,limit=limit,stop=red)
         self.delta=delta
-        return dict(vcu=plan_request(v,self.lon.prev,delta,m['target_kmh']/3.6),
+        return dict(vcu=plan_request(v,self.lon.prev,delta,limit),
                     qp=dict(want=want,ay=ay,clearance=clearance),attempts=d['attempts'])
 
 

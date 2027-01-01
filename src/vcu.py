@@ -1,11 +1,13 @@
 """Simulator-independent SI motion requests."""
 import math
 
+FASTEST=60/3.6     # m/s. The nominal target is lower, see ceiling() of the follower.
+
 
 def request(speed,acceleration,steer,jerk=4.,steer_speed=.65):
     values=(speed,acceleration,steer,jerk,steer_speed)
     if not all(math.isfinite(x) for x in values) or not (
-        0<=speed<=50/3.6+1e-5 and -6.500001<=acceleration<=3.500001 and
+        0<=speed<=FASTEST+1e-5 and -6.500001<=acceleration<=3.500001 and
         abs(steer)<=.550001 and 0<jerk<=4.000001 and 0<steer_speed<=.650001):
         raise ValueError('VCU envelope')
     return dict(speed=float(speed),acceleration=min(3.5,max(-6.5,float(acceleration))),
@@ -14,7 +16,7 @@ def request(speed,acceleration,steer,jerk=4.,steer_speed=.65):
 
 def plan_request(speed,pred,steer,target):
     """One-second QP velocity, peak acceleration envelope and bounded steer rate."""
-    if not (math.isfinite(speed) and speed>=0 and math.isfinite(target) and 0<target<=50/3.6
+    if not (math.isfinite(speed) and speed>=0 and math.isfinite(target) and 0<target<=FASTEST
             and len(pred)==20 and all(math.isfinite(x) and -6.500001<=x<=3.500001 for x in pred)):
         raise ValueError('invalid MPC prediction')
     goal=min(target,max(0.,speed+.05*sum(pred)))

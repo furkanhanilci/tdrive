@@ -111,7 +111,7 @@ def loop(root,args,spec,proc,writer,clips,meta,health,observe,contacts,video,f,s
         tick_start=time.monotonic_ns()
         past=clips[-1]
         frame=past['frame']
-        meta.update(arm=arm,target_kmh=spec['target_kmh'])
+        meta.update(arm=arm,target_kmh=spec['target_kmh'],ceiling_kmh=spec.get('ceiling_kmh',spec['target_kmh']))
         if not n:
             pending=submit(root,proc,clips,meta,archive)
             wait(proc,pending[1],time.monotonic()+240)
