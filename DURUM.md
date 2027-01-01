@@ -63,6 +63,7 @@ Ara raporlar [ayrı klasörde](aethra_governance_reports/README.md). Etkin dal `
 | D-033 · yeni P1 | Onarıldı, canlı kanıt zayıf. Yalnız renkten gelen leke, RT-DETR hiç lamba görmüyorsa duruş başlatamıyor. | `5bfad05`, dört sürüşte olay yok ama yalnız biri o noktayı rahat geçti. [Rapor 12](aethra_governance_reports/12_2027-01-01_ogrenilmis_lamba.md). |
 | D-034 · yeni P1 | **Açık.** Kırmızı yakalama iyileşti (48'de 42). Durma çizgisi mesafesi kötüleşti: 16'dan 6'ya. Sabit 24 m varsayımı yanlış: ölçülen uzaklık 11–64 m. | Rapor 11, 12 ve [13](aethra_governance_reports/13_2027-01-01_durma_yeri_ve_sam3.md). |
 | D-035 · yeni P1 | **Açık.** Kalkışta araç yan dönüp şerit koridoru dışında kaldı, 600 adımın 310'u duruş. | Bir sürüş, s2. Rapor 11. |
+| D-036 · yeni P1 | **Kod düzeltildi, canlı doğrulama bekliyor.** Geo yolları araçtan değil şerit ortasından başlıyordu. 2.580 adayın 516'sı ilerlemeden yana sıçrıyordu, 7'si uygulandı. | Kayıtlı karelerde 516'dan 0'a indi: [Rapor 16](aethra_governance_reports/16_2027-01-01_geo_baslangic.md). |
 | Pasif modüller | **Açık.** M29, M32, M33, M34, GTRS ve M37 taban sürümden beri canlı yola bağlı değil. Bu dalda modül kapatılmadı. | [Rapor 04](aethra_governance_reports/04_2026-12-31_inceleme_yaniti.md) |
 
 600 adımlık tam V4 sürüşleri, `general-medium-52`, dinamik aktör yok:

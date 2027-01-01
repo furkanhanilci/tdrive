@@ -46,13 +46,20 @@ def semantic_risk(scores,horizons,blind,tracks,semantic_json=None):
 def geometry(v,road,risk):
     # Independent geometric family for pool testing. Longitudinal motion along
     # the currently observed lane, full stop integration without reversing.
+    # Paths start at the car with its heading and merge into that lane.
+    slope=np.gradient(road[:,1],road[:,0])
+    offset,angle=np.interp(0.,*road.T),np.interp(0.,road[:,0],slope)
+    merge=max(8.,3*v)
     t=.5*np.arange(1,9)
     result=[]
     for a in (2.,0.,-1.,-2.-risk,-4.-risk,-6.5):
         ts=np.minimum(t,v/-a) if a<0 else t
         x=v*ts+.5*a*ts**2
-        y=np.interp(x,*road.T)
-        yaw=np.interp(x,road[:,0],np.arctan(np.gradient(road[:,1],road[:,0])))
+        s=np.minimum(x/merge,1.)
+        left,rate=1-s*s*(3-2*s),-6*s*(1-s)/merge
+        gap=offset+angle*x
+        y=np.interp(x,*road.T)-gap*left
+        yaw=np.arctan(np.interp(x,road[:,0],slope)-angle*left-gap*rate)
         result.append(np.c_[x,y,yaw])
     return result
 
