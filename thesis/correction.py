@@ -47,12 +47,28 @@ class Layer(torch.nn.Module):
         return self.net(((x-self.mean)/self.scale).clamp(-5, 5)*self.mask)
 
 
+class _Bound(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x):
+        ctx.save_for_backward(x)
+        return x.clamp(-1, 1)
+
+    @staticmethod
+    def backward(ctx, g):
+        x, = ctx.saved_tensors
+        return torch.where(((x > 1) & (g < 0)) | ((x < -1) & (g > 0)), torch.zeros_like(g), g)
+
+
+def bound(x):
+    """Clamp to [-1, 1]. Outside the limit only the way back has a gradient, so a layer neither sticks there nor runs away."""
+    return _Bound.apply(x)
+
+
 def bend_plan(path, out):
     """`out` is push in [-1, 1] and the shift at 2 and 4 s. -1 stops, 0 keeps the plan, +1 adds the most speed."""
     n = len(path)
     t = .5*torch.arange(1, 9, dtype=path.dtype)
-    # Bounded value, open gradient. A layer that reached a limit could otherwise never leave it.
-    push = out[:, :1]+(out[:, :1].clamp(-1, 1)-out[:, :1]).detach()
+    push = bound(out[:, :1])
     near, far = (LIMITS['side']*torch.tanh(out[:, i:i+1]/LIMITS['side']) for i in (1, 2))
     shift = torch.where(t <= 2, near*t/2, near+(far-near)*(t-2)/2)
     xy = torch.cat((torch.zeros(n, 1, 2, dtype=path.dtype), path[:, :, :2]), 1)

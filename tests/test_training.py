@@ -61,3 +61,31 @@ def test_only_the_training_town_may_enter():
     for t in ('Town15', 'Town01', 'Town05', 'Town06'):
         with pytest.raises(ValueError):
             refuse(['Town12', t])
+
+
+def test_a_teacher_beyond_the_limit_does_not_blow_the_layer_up():
+    """Half of the labels are faster than any correction allows. The other half still has to be learnt."""
+    from correction import bend_plan, size
+    from train import fit, with_view
+    rng, n = np.random.default_rng(5), 200
+    path = np.zeros((n, 8, 3), np.float32)
+    path[:, :, 0] = 2*np.arange(1, 9)
+    want, x = path.copy(), rng.normal(size=(n, size())).astype(np.float32)
+    far = x[:, 24] > 0
+    want[far, :, 0] *= 4
+    want[~far, :, 0] *= .5
+    data = dict(x=x, visual=rng.normal(size=(n, 256)).astype(np.float32), path=path, want=want, round=np.zeros(n, int), group=np.zeros(n, int))
+    layer, log = fit(data, 'V3', 307, 1500)
+    out = layer(with_view(layer, x, data['visual'])).detach()
+    assert out[:, 0].abs().max() < 10, float(out[:, 0].abs().max())
+    near = (bend_plan(torch.from_numpy(path), out)[~far][:, :, 0]-torch.from_numpy(want[~far][:, :, 0])).abs().mean()
+    assert near < .5 and np.mean(log[-50:]) <= min(np.mean(log[i:i+50]) for i in range(0, 1450, 50))*1.1
+
+
+def test_an_output_outside_the_limit_can_come_back():
+    from correction import bound
+    for start, goal, moves in ((3., 0., True), (3., 9., False), (-3., 0., True), (-3., -9., False), (.5, 0., True)):
+        v = torch.tensor([start], requires_grad=True)
+        ((bound(v)-goal)**2).sum().backward()
+        assert bool(v.grad.abs().item() > 0) == moves, (start, goal)
+    assert bound(torch.tensor([-3., .4, 3.])).tolist() == pytest.approx([-1., .4, 1.])
