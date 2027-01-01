@@ -14,6 +14,7 @@ from analysis import compare, holm, mcnemar
 from main_score import COST
 
 NEED, NEAR, WIDE = 30, 30., 3.5
+SEEDS = (307, 431, 719)
 RED = re.compile(r'\bred\b.*\blight|\blight.*\bred\b')
 CAR = re.compile(r'\b(car|vehicle|van|truck|suv|ambulance|firetruck|motorcycle|police)\b')
 
@@ -58,15 +59,49 @@ def sentences(folder):
     return out
 
 
-def questions(t):
-    one = lambda arm, key: {k: public(v)[key] if key in ('success', 'ds') else v[key] for k, v in t[arm].items()}
-    for a in ('N0', 'N1', 'P0'):
-        if len(t.get(a, {})) != NEED:
+def read(rows, key):
+    return {k: public(v)[key] if key in ('success', 'ds') else v[key] for k, v in rows.items()}
+
+
+def full(t, arms, need):
+    for a in arms:
+        if len(t.get(a, {})) != need:
             raise ValueError(('not complete', a, len(t.get(a, {}))))
+
+
+def learning(t, key='ds'):
+    """Third question on the ten small routes. Seeds of a route are averaged first."""
+    full(t, [f'T{i}-{q}' for i in (1, 2, 3, 4) for q in SEEDS], 10)
+    m = {}
+    for i in (1, 2, 3, 4):
+        r = [read(t[f'T{i}-{q}'], key) for q in SEEDS]
+        m[f'T{i}'] = {k: float(np.mean([x[k] for x in r])) for k in r[0]}
+    out = {f'{a}-T1': compare(m[a], m['T1']) for a in ('T4', 'T3', 'T2')}
+    zero = dict.fromkeys(m['T1'], 0.)
+    out['interaction'] = compare({k: m['T4'][k]-m['T3'][k]-m['T2'][k]+m['T1'][k] for k in zero}, zero)
+    if set(zero) <= set(t.get('N0', {})):
+        base = {k: v for k, v in read(t['N0'], key).items() if k in zero}
+        out.update({f'{a}-N0': compare(m[a], base) for a in sorted(m)})
+    return out
+
+
+def sentences_matter(t):
+    """Words of another route, or always 'red light', against the model's own words."""
+    full(t, ('W0', 'W1', 'W2', 'W3'), 12)
+    return {f'{a}-W1 {name}': compare(read(t[a], key), read(t['W1'], key)) for a in ('W2', 'W3', 'W0') for name, key in (('ds', 'ds'), ('kmh', 'mean_kmh'))}
+
+
+def questions(t):
+    one = lambda arm, key: read(t[arm], key)
+    full(t, ('N0', 'N1', 'P0'), NEED)
     q = dict(Q1=dict(compare(one('N1', 'success'), one('N0', 'success')), p=mcnemar(one('N1', 'success'), one('N0', 'success'))),
              Q2=compare(one('P0', 'rc'), one('N0', 'rc')))
-    # The third question has its own lock. Until it is answered it counts as p = 1, which never helps the other two.
-    for k, v in holm(dict({k: v['p'] for k, v in q.items()}, Q3=1.)).items():
+    try:
+        q['Q3'] = learning(t)['T4-T1']
+    except ValueError:
+        pass
+    # Until the third question is answered it counts as p = 1, which never helps the other two.
+    for k, v in holm({**dict(Q3=1.), **{k: v['p'] for k, v in q.items()}}).items():
         if k in q:
             q[k]['p_holm'] = v
     for a, b in (('N1', 'N0'), ('K0', 'N0'), ('K1', 'K0'), ('P0', 'N0')):
@@ -96,10 +131,11 @@ if __name__ == '__main__':
         said = [c for f in rows for c in sentences(root/a/f)]
         if said:
             print('   sentences', count(said))
-    try:
-        q = questions(t)
-        print(json.dumps(q, indent=1))
-    except ValueError as exc:
-        q = None
-        print('no tests yet', exc)
-    Path(sys.argv[2]).write_text(json.dumps(dict(rows=t, questions=q), indent=1))
+    done = {}
+    for name, ask in (('main', questions), ('learning', learning), ('sentences', sentences_matter)):
+        try:
+            done[name] = ask(t)
+            print(name, json.dumps(done[name], indent=1))
+        except ValueError as exc:
+            print(name, 'no tests yet', exc)
+    Path(sys.argv[2]).write_text(json.dumps(dict(rows=t, questions=done), indent=1))
