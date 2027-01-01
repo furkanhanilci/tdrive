@@ -87,3 +87,20 @@ def pedals(plan, v):
     px, py = x[i-1]+u*(x[i]-x[i-1]), y[i-1]+u*(y[i]-y[i-1])
     steer = math.atan2(2*2.85*py, px*px+py*py)/math.radians(70)
     return gas, max(-1., min(1., steer)), brake
+
+
+def disturb(n, seed, v, gas, steer, brake):
+    """Pedals of a recovery drive at tick `n`: a push to one side every four seconds, a stop every ten.
+
+    The push gets weaker with speed, so that the car leaves the centre but not the lane. The label of the
+    picture stays the teacher's way back, because it is made from where the car really is.
+    """
+    if n < 40:
+        return gas, steer, brake
+    if (n+17*seed) % 200 < 70:
+        return 0., steer, .5
+    turn, at = divmod(n+29*seed, 80)
+    if at < 12:
+        side = 1. if (turn*7+seed*5) % 4 < 2 else -1.
+        steer = max(-1., min(1., steer+side*min(.14, 4.5/max(v, 3.)**2)))
+    return gas, steer, brake

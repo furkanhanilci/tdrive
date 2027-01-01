@@ -74,3 +74,16 @@ Planlayıcı seçimi aynı kuralla 600 adımda yinelenir. Ardından aynı 12 sü
 Ortalama hız 12,3 km/h. Bitmeyen beş sürüşün dördü (straight-1, straight-2, lead-1, lead-2) aynı başlangıç noktasındadır: şeride taşan eğik park edilmiş araçların bulunduğu bir sokak. Orada şerit sağa kaymış ölçülüyor ve park araçları yol üstünde görünüyor. left-2'de duran araçta plan sola yeterince dönmüyor.
 
 Şerit seçiminde hedefe uyumun ölçeği 1 m tahminiydi. Eğitim kayıtlarından ölçüldü: gerçek şerit karelerin %99'unda hedef hattına 0,43 m'den yakın. Ölçek 0,4 m yapıldı. Hedef kaba olduğunda iki kenarı boyalı şerit korunsun diye ağırlık 0,3'ün altına inmez; bunu mevcut bir test istedi. 1 m üstü şerit hatası pilot_v5'te %5,4 → %2,3, pilot_v4'te %2,5 → %0,2, doğrulamada %0,4 → %0,2. Engel mesafesi ve 1 m plan sınırı aynı. Sıradaki deneme `pilot_v6`, aynı 12 sürüş ve ölçüt.
+
+## Beşinci pilot (`pilot_v6`): geçmedi, öncekinden kötü
+
+| Ölçü | `pilot_v5` | `pilot_v6` | Sınır |
+|---|---|---|---|
+| Bitişe varan | 7 / 12 | 3 / 12 | 9 |
+| Geçerli plan anı | %80,7 | %84,3 | %90 |
+| Temas | 0 | 1 | 0 |
+| Virajda başarı | sol ve sağ | yalnız sol | her yönde 1 |
+
+İki deneme arasında yalnız şerit ölçeği değişti. Fren anları iki ölçekle aynı videolarda yeniden hesaplandı: ölçülen şerit neredeyse aynı, yani farkı ölçek açıklamıyor. Frenlerin çoğunu duran park araçları başlatıyor. Yanlarından geçerken 0,5–0,8 m/s yanal hız ölçülüyor, kural sınırı 0,65 m/s. Aynı sistemin sonucu koşudan koşuya çok oynuyor; 12 sürüşlük tek bir pilot kaba bir ölçüdür. En iyi deneme seçilip öne çıkarılmaz, beşi de burada durur.
+
+Sıradaki adım: 12 hatadan dönme sürüşü (Town12, `collect.py recover`). Öğretmen ara sıra yana itilir ve durdurulur. Bütün öğrenen kollar aynı ek veriyi alır.

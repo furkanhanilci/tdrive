@@ -95,6 +95,8 @@ class Passenger:
         now = self.rows[-1]
         plan = self.teacher.expert(now, self.spec['line'], self.spec['junction'], self.spec['target_kmh'], self.route.step(now['x'], now['y'])[0])
         gas, steer, brake = self.teacher.pedals(plan, now['kmh']/3.6)
+        if self.spec.get('disturb'):
+            gas, steer, brake = self.teacher.disturb(n, self.spec['seed'], now['kmh']/3.6, gas, steer, brake)
         self.ego.apply_control(carla.VehicleControl(throttle=gas, steer=steer, brake=brake))
         return dict(interface='EXPERT', next_frame=self.world.tick(), raw=[gas, steer, brake])
 
