@@ -27,6 +27,7 @@ def test_trained_weights_change_the_driven_plan(tmp_path, monkeypatch):
         layer.net[-1].bias[0] = -1.
     save(layer, tmp_path/'stop.pt', {})
     monkeypatch.setenv('THESIS_LAYER', str(tmp_path/'stop.pt'))
+    monkeypatch.setenv('THESIS_COMMAND', 'heard')
     pools, extra = Layered.from_env().correct('flow', POOL, SAID, **NOW)
     assert np.abs(np.array(pools['flow'])[:, :, :2]).max() < 1e-4 and extra['correction'][0] == -1.
 
@@ -35,3 +36,19 @@ def test_without_both_switches_there_is_no_layer(monkeypatch):
     monkeypatch.delenv('THESIS_LAYER', raising=False)
     monkeypatch.delenv('THESIS_RECORD', raising=False)
     assert Layered.from_env() is None
+
+
+def test_the_planner_hears_the_command_only_in_arms_with_language(tmp_path, monkeypatch):
+    import pytest
+    for arm, command, fine in (('V1', 'common', True), ('V1', 'heard', False), ('V2', 'heard', True), ('V3', 'common', False),
+                               ('S0', 'heard', True), ('S0', None, False), ('V1', None, True)):
+        save(Layer(0, arm), tmp_path/'w.pt', {})
+        monkeypatch.setenv('THESIS_LAYER', str(tmp_path/'w.pt'))
+        monkeypatch.delenv('THESIS_COMMAND', raising=False)
+        if command:
+            monkeypatch.setenv('THESIS_COMMAND', command)
+        if fine:
+            assert Layered.from_env().layer.arm == arm
+        else:
+            with pytest.raises(ValueError):
+                Layered.from_env()

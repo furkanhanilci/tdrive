@@ -9,7 +9,8 @@ import sys
 import time
 from pathlib import Path
 
-from train import SEEDS
+from correction import HEARD
+from train import ARMS, SEEDS
 
 MAIN = ('V1', 'V2', 'V3', 'S0')
 LEARN = ('E1', 'E2', 'E3')                       # E0 is V3
@@ -25,11 +26,11 @@ def routes():
 
 def plan(base):
     every, small = routes()
-    row = lambda a, s, r, stage: dict(name=f'{a}-{s}', route=r['id'], town=r['town'], stage=stage, arm='thesis_'+base,
+    row = lambda a, s, r, stage: dict(command=HEARD[ARMS[a]], name=f'{a}-{s}', route=r['id'], town=r['town'], stage=stage, arm='thesis_'+base,
                                       layer=f'{a}-{s}-r3.pt' if a in ('E2', 'E3') else f'{a}-{s}.pt')
     out = []
     for r in every:
-        out += [row(a, 307, r, 1) for a in MAIN]+[dict(name='RB', route=r['id'], town=r['town'], stage=1, arm='rb2', layer=None)]
+        out += [row(a, 307, r, 1) for a in MAIN]+[dict(name='RB', route=r['id'], town=r['town'], stage=1, arm='rb2', layer=None, command=None)]
     for r in small:
         out += [row(a, s, r, 2) for s in SEEDS for a in LEARN]+[row(a, s, r, 2) for s in SEEDS[1:] for a in MAIN]
     return out
@@ -54,7 +55,7 @@ def main(world, out, weights, base, stage):
         env = {k: v for k, v in os.environ.items() if not k.startswith('THESIS_')}
         env.update(ASTRA_ARM=x['arm'], ASTRA_PIPELINE='1')
         if x['layer']:
-            env['THESIS_LAYER'] = str(weights/x['layer'])
+            env.update(THESIS_LAYER=str(weights/x['layer']), THESIS_COMMAND=x['command'])
         t = time.monotonic()
         with (place/(x['route']+'.log')).open('a') as log:
             try:

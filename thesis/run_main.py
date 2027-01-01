@@ -121,6 +121,7 @@ def main(world, out, route_id):
     out.mkdir(parents=True)
     layer = os.environ.get('THESIS_LAYER')
     (out/'spec.json').write_text(json.dumps(dict(spec, line=xy, junction=junction, arm=os.environ['ASTRA_ARM'],
+        command=os.environ.get('THESIS_COMMAND'),
         layer=Path(layer).stem if layer else None, layer_sha256=hashlib.sha256(Path(layer).read_bytes()).hexdigest() if layer else None)))
     items, contacts, why = [], [], 'time'
     args = argparse.Namespace(world=world, out=out, case=route_id, ticks=spec['steps'])

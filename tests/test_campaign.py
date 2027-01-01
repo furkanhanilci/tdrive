@@ -48,3 +48,8 @@ def test_no_difference_gives_a_large_p():
     a = {str(i): float(v) for i, v in enumerate(rng.normal(size=30))}
     b = {str(i): float(v) for i, v in enumerate(rng.normal(size=30))}
     assert compare(a, b)['p'] > .05 and compare({k: v+3 for k, v in a.items()}, a)['p'] < .001
+
+
+def test_only_the_arm_without_language_gets_the_constant_command():
+    said = {x['name'].split('-')[0]: x['command'] for x in plan('flow')}
+    assert said == dict(V1='common', V2='heard', V3='heard', S0='heard', E1='heard', E2='heard', E3='heard', RB=None)

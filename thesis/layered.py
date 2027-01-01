@@ -4,7 +4,7 @@ import os
 import numpy as np
 import torch
 
-from correction import bend_plan, load
+from correction import HEARD, bend_plan, load
 from observations import build
 
 
@@ -16,7 +16,10 @@ class Layered:
     def from_env(cls):
         """THESIS_LAYER names the weights. THESIS_RECORD=1 keeps the slots for training, with or without a layer."""
         path, record = os.environ.get('THESIS_LAYER'), os.environ.get('THESIS_RECORD') == '1'
-        return cls(load(path)[0] if path else None, record) if path or record else None
+        layer = load(path)[0] if path else None
+        if layer and os.environ.get('THESIS_COMMAND', 'common') != HEARD[layer.arm]:
+            raise ValueError(('the planner of this arm must be told', HEARD[layer.arm]))
+        return cls(layer, record) if path or record else None
 
     @torch.inference_mode()
     def correct(self, name, pools, said, **now):

@@ -51,3 +51,15 @@ def test_a_validation_town_in_the_data_stops_training(monkeypatch, tmp_path):
     monkeypatch.setattr(rounds, 'gather', lambda *a, **k: (good(*a, **k)[0], ['Town12', 'Town15']))
     with pytest.raises(ValueError):
         rounds.static('V1', 307, [tmp_path/'d0'], tmp_path, 'dit')
+
+
+def test_the_arm_without_language_learns_from_plans_made_without_the_command(tmp_path):
+    for d in ('d0/a', 'd0/b', 'd0/c', 'quiet/b'):
+        (tmp_path/d).mkdir(parents=True)
+        say = 'left' if d == 'd0/b' else 'straight'
+        (tmp_path/d/'60.json').write_text(json.dumps(dict(input=dict(navigation=dict(maneuver=say)))))
+    d0 = [tmp_path/'d0'/k for k in 'abc']
+    assert rounds.folders_for('V2', d0, tmp_path/'quiet') == d0
+    assert rounds.folders_for('V1', d0, tmp_path/'quiet') == [d0[0], tmp_path/'quiet'/'b', d0[2]]
+    with pytest.raises(ValueError):
+        rounds.folders_for('V1', d0, tmp_path/'nowhere')

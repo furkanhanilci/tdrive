@@ -7,6 +7,7 @@ for _k, _w in PARTS.items():
     BLOCKS[_k] = slice(_n, _n+_w)
     _n += _w
 OPEN = dict(V1=('visual',), V2=('visual', 'text'), V3=('visual', 'text', 'lane'), S0=('text', 'lane'))
+HEARD = {k: 'heard' if 'text' in v else 'common' for k, v in OPEN.items()}   # what the frozen planner is told
 RAW = 256                                 # image numbers that leave the frozen encoder
 LIMITS = dict(push=1.5, side=1.5)          # m/s2 added at most, m sideways at most
 

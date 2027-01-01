@@ -1,6 +1,6 @@
 """Trains every arm. The iterative arms drive the car between their updates.
 
-usage: rounds.py static D0 WEIGHTS BASE  |  rounds.py iterate D0 WEIGHTS BASE WORLD   (CARLA running, WORLD is its pid)
+usage: rounds.py static D0 WEIGHTS BASE QUIET |  rounds.py iterate D0 WEIGHTS BASE WORLD   (CARLA running, WORLD is its pid)
 """
 import json
 import os
@@ -9,16 +9,17 @@ import sys
 from pathlib import Path
 
 from collect import specs
-from correction import load, save
+from correction import HEARD, load, save
 from dataset import gather, join
-from train import SEEDS, budget, fit, refuse
+from train import ARMS, SEEDS, budget, fit, refuse
 
 STATIC = ('V1', 'V2', 'V3', 'S0', 'E1')          # E0 is V3, trained once
 
 
 def drive(todo, out, weights, base):
     """The student drives alone. A drive that ends early keeps the states it reached."""
-    env = dict(os.environ, ASTRA_ARM='thesis_'+base, ASTRA_PIPELINE='1', THESIS_LAYER=str(weights), THESIS_RECORD='1')
+    env = dict(os.environ, ASTRA_ARM='thesis_'+base, ASTRA_PIPELINE='1', THESIS_LAYER=str(weights), THESIS_RECORD='1',
+               THESIS_COMMAND=HEARD['V3'])
     env.pop('THESIS_BOTH', None)
     done = []
     for s in todo:
@@ -36,6 +37,21 @@ def drive(todo, out, weights, base):
     if len(done) < len(todo):
         raise RuntimeError(('drives missing', len(done), len(todo)))
     return done
+
+
+def turns(folder):
+    """Did the command of this drive ever differ from the constant one?"""
+    return any(json.loads(f.read_text())['input']['navigation']['maneuver'] != 'straight' for f in folder.glob('[0-9]*.json'))
+
+
+def folders_for(arm, d0, quiet):
+    """V1 learns from plans made without the command. Drives whose command never changed are the same for both."""
+    if HEARD[ARMS[arm]] == 'heard':
+        return list(d0)
+    out = [Path(quiet)/f.name if turns(f) else f for f in d0]
+    if not all(f.is_dir() for f in out):
+        raise ValueError(('no recording without the command', [f.name for f in out if not f.is_dir()]))
+    return out
 
 
 def load_data(folders, round_, base):
@@ -80,7 +96,7 @@ if __name__ == '__main__':
     if what == 'static':
         for arm in STATIC:
             for seed in SEEDS:
-                static(arm, seed, d0, out, base)
+                static(arm, seed, folders_for(arm, d0, Path(sys.argv[5])), out, base)
                 print(arm, seed, load(out/f'{arm}-{seed}.pt')[1], flush=True)
     else:
         os.environ['WORLD'] = sys.argv[5]

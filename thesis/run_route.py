@@ -48,11 +48,21 @@ def walk(p, metres, rng):
     return line
 
 
+def turned(yaw, junction, sign):
+    inside = np.flatnonzero(junction)
+    if not len(inside) or not 8 <= inside[0] <= 22:
+        return False
+    i = inside[0]
+    return bool(abs(yaw[:i-1]).max() < 15 and 60 < sign*(yaw[min(i+8, len(yaw)-1)]-yaw[i-1]) < 120)
+
+
 KINDS = dict(
     straight=lambda y, j: abs(y[:50]).max() < 5 and not j[:40].any(),
     left=lambda y, j: y[:30].min() < -35 and y[:30].max() < 8 and not j[:40].any(),
     right=lambda y, j: y[:30].max() > 35 and y[:30].min() > -8 and not j[:40].any(),
-    junction=lambda y, j: abs(y[:40]).max() < 12 and j[8:25].any() and not j[:8].any())
+    junction=lambda y, j: abs(y[:40]).max() < 12 and j[8:25].any() and not j[:8].any(),
+    # A quarter turn inside the first junction, 40 to 110 m after the start.
+    turn_left=lambda y, j: turned(y, j, -1), turn_right=lambda y, j: turned(y, j, 1))
 
 
 def find(m, kind, seed, metres=650):
@@ -177,6 +187,12 @@ def main(world, out, spec):
             if lead and n == spec['brake_at']+100:
                 lead.apply_control(carla.VehicleControl())
                 lead.set_autopilot(True, TM_PORT)
+            lamp = ego.get_traffic_light() if spec.get('green') else None
+            if lamp is not None and lamp.id not in {q.id for q in lamps}:
+                # Large maps load their lights with the tile, after the start.
+                lamps.append(lamp)
+                lamp.set_state(carla.TrafficLightState.Green)
+                lamp.freeze(True)
             r = observe(ego, rig, k, audit, hist, route)
             t, v, l = ego.get_transform(), ego.get_velocity(), ego.get_traffic_light()
             rows.append(dict(
@@ -210,7 +226,8 @@ def main(world, out, spec):
                 a.set_autopilot(False, TM_PORT)
         tm.set_synchronous_mode(False)
         for lamp in lamps:
-            lamp.freeze(False)
+            if lamp.is_alive:
+                lamp.freeze(False)
         discard(w, items)
 
 
