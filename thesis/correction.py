@@ -61,7 +61,8 @@ def bend_plan(path, out):
     step = (xy[:, 1:]-xy[:, :-1])
     size_ = step.norm(dim=-1)
     at = torch.cat((torch.zeros(n, 1, dtype=path.dtype), size_.cumsum(1)), 1)
-    want = at[:, 1:9]*(1-(-push).clamp(min=0))+.5*LIMITS['push']*push.clamp(min=0)*t*t
+    # Two branches, not two clamps: a clamp passes no gradient at exactly zero, where every layer starts.
+    want = torch.where(push < 0, at[:, 1:9]*(1+push), at[:, 1:9]+.5*LIMITS['push']*push*t*t)
     i = (torch.searchsorted(at.contiguous(), want.detach().contiguous(), right=True)-1).clamp(0, 8)
     get = lambda a: a.gather(1, i)
     u = (want-get(at[:, :-1]))/get(size_).clamp(min=1e-6)

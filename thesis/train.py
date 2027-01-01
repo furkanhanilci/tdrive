@@ -71,7 +71,7 @@ def fit(data, arm, seed, steps, layer=None, watch=None, augment=None):
         move.zero_grad()
         loss.backward()
         move.step()
-        log.append(float(loss))
+        log.append(float(loss.detach()))
     return layer.eval(), log or [float('nan')]
 
 
