@@ -45,3 +45,19 @@ Karar ilk basıldığında temas 0 görünüyordu. Hakem, sürüşü bitiren son
 Üç sürüş de kapanış belleği denetimine takıldı (72–112 MiB). Artışın CARLA'nın kendi dokuları olduğu süreç ölçümünden görüldü. Sınır 64 MiB kaldı, CARLA'nın kendi değişimi düşülüyor.
 
 Pilot bu düzeltmelerden sonra aynı 12 sürüş ve aynı ölçütle yinelenir (`pilot_v4`).
+
+## Üçüncü pilot (`pilot_v4`), düzeltmelerden sonra: geçmedi
+
+| Ölçü | Sonuç | Sınır |
+|---|---|---|
+| Bitişe varan | 1 / 12 | 9 |
+| Geçerli plan anı | %76,5 | %90 |
+| Temas | 1 | 0 |
+| Virajda başarı | yok | her yönde 1 |
+
+Kilitlenmeler çözüldü, ortalama hız 3,5'ten 6,1 km/h'ye çıktı. Kalan iki neden:
+
+1. Reddedilen tek bir plan, hâlâ geçerli olan önceki onaylı planı da iptal ediyordu. Araç her seferinde durup yeniden kalktı. Artık önceki plan, mevcut yaş sınırına (48 tik) kadar sürülür.
+2. Katman 2.000 adımda aşırı uydu. Reddedilen planların %74'ünde ham Flow planı şerit denetiminden geçecekti. Bütün kollar 600 adımla yeniden eğitilir (`ON_KAYIT.md`).
+
+Planlayıcı seçimi aynı kuralla 600 adımda yinelenir. Ardından aynı 12 sürüş ve aynı ölçüt (`pilot_v5`).

@@ -11,7 +11,7 @@ import torch
 from correction import BLOCKS, Layer, bend_plan
 
 ARMS = dict(V1='V1', V2='V2', V3='V3', S0='S0', E0='V3', E1='V3', E2='V3', E3='V3')
-BATCH, STEPS, SEEDS = 32, 2000, (307, 431, 719)
+BATCH, STEPS, SEEDS = 32, 600, (307, 431, 719)    # 2000 overfitted, see ON_KAYIT.md
 TRAIN, CHECK = 'Town12', 'Town15'
 
 

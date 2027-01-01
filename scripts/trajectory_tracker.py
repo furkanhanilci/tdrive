@@ -75,6 +75,7 @@ class Follow:
         self.last=None
         self.corridor=Corridor()
         self.junction=self.curve=None
+        self.keeps,self.approved=os.environ.get('ASTRA_ARM','').startswith('thesis_'),None
         if os.environ.get('ASTRA_ARM','').startswith(('thesis_','rb')):
             from junction import Junction
             self.junction=Junction()
@@ -88,6 +89,18 @@ class Follow:
         self.stop=Stop()
         self.cap=None
         self.open=0
+
+    def usable(self,plan,f):
+        """The newest plan, or in a thesis arm the approved one before it while that is young enough.
+
+        One planner drives there, so a refused keyframe has no second family to turn to. Hazards, the lane
+        envelope and the age limit are checked again in every tick, whichever of the two plans is used.
+        """
+        d=plan['decision']
+        if not self.keeps or d['emergency']:self.approved=None
+        elif not d.get('fallback'):self.approved=plan
+        elif self.approved is not None and f-self.approved['decision']['frame']<48:return self.approved
+        return plan
 
     def decide(self,folder):
         m=json.loads((folder/'input.json').read_bytes())
@@ -133,6 +146,8 @@ class Follow:
         self.cap=top if self.open>=20 else max(base,(self.cap or base)-.075)
         result=dict(frame=f,gate_start=t,speed=v,ax=acc,plan_frame=d['frame'],age_ms=age*50,
                     signal=color,reference=d['reference'],emergency=False)
+        used=self.usable(plan,f)
+        drawn=used['decision']['frame']
         limit=max(.8,.25*v+(v*v-lead*lead)/11.+.65)
         if self.braking and v>.1:
             # Slowing down shrinks the limit by itself. Release needs a cleared gap.
@@ -140,9 +155,11 @@ class Follow:
         reason='threat' if gap<limit else None
         if reason is None:
             try:
-                q=self.follow(m,plan,age,road,ok,pose,v,acc,lateral,yaw,gap,lead,red)
+                q=self.follow(m,used,f-drawn,road,ok,pose,v,acc,lateral,yaw,gap,lead,red)
                 self.braking=False
                 self.stop=Stop()
+                if used is not plan:
+                    result.update(kept=True,plan_frame=drawn,age_ms=(f-drawn)*50,reference=used['decision']['reference'])
                 return dict(result,**q)
             except ValueError as exc:
                 reason=str(exc)

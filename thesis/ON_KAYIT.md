@@ -42,7 +42,9 @@ Plan, kameranın gördüğü şeridin ya da dönüş eğrisinin 1 m yakınında 
 | E1 / E2 / E3 | V3 | Artırma / üç DAgger turu / ikisi |
 | RB | RB-2, haritasız kural sistemi | Yok |
 
-Bütün öğrenen kollar 2.000 adım ve 32'lik grup kullanır. E2 ve E3'te 800 + 3 × 400. Planın küçük bütçe örneğinde 50 adım yazıyordu. Ağ bu kadar adımda başlangıç değerinden çok az uzaklaştığı için sayı, herhangi bir sonuçtan önce 2.000 seçildi ve bütün kollara aynı uygulandı.
+Bütün öğrenen kollar 600 adım ve 32'lik grup kullanır. E2 ve E3'te 240 + 3 × 120. Sayı önce 2.000'di. Geçmeyen iki pilottan sonra, hiçbir ana sürüş yapılmadan, Town15 doğrulama kayıtlarında üç tohumla yeniden seçildi. 1 m'den fazla yana sapan plan payı 2.000 adımda %10,5, 600 adımda %4,8, katmansız Flow'da %2,6'ydı. İlerleme hatası aynı kaldı (2,1 m; katmansız 4,1 m).
+
+Bir anahtar karede plan reddedilirse araç, aynı planlayıcının son onaylı planını sürer. Plan yaşı sınırı (48 tik), engel ve şerit denetimi her tikte yeniden uygulanır. Acil durum bu hakkı bitirir. Kural bütün tez kollarında aynıdır ve kayıtta `kept` ile görünür.
 
 ## Puan
 
