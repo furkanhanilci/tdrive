@@ -46,7 +46,7 @@ class Tracker:
         self.uid=0
         self.samples={}
         self.last=-1
-    def step(self,f,pose,speed,boxes,radar,fuse=True,multiple=True):
+    def step(self,f,pose,speed,boxes,radar,fuse=True,multiple=True,road=None):
         if f<self.last:raise ValueError('time travel')
         if f==self.last:return
         self.last=f
@@ -111,7 +111,9 @@ class Tracker:
         # Radar-only range evidence has no semantic class. Require several coherent returns
         # away from the ground and in the driving corridor. Do not re-label a matched object.
         if fuse and len(radar):
-            inside=radar[(abs(radar[:,1])<1.12)&(radar[:,0]>3.)&(radar[:,0]<55)]
+            # The corridor is the lane measured by the camera. Straight ahead lies a guard rail beyond every bend.
+            centre=0. if road is None else np.interp(radar[:,0],*np.asarray(road).T)
+            inside=radar[(abs(radar[:,1]-centre)<1.12)&(radar[:,0]>3.)&(radar[:,0]<55)]
             if len(inside)>=3:
                 center=inside[inside[:,0].argmin()]
                 close=inside[(inside[:,0]-center[0]<2.)&(abs(inside[:,2]-center[2])<1.5)]

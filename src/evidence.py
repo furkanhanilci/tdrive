@@ -55,13 +55,29 @@ class FrameCache:
         return copy.deepcopy(boxes),masks.copy()
 
 
+def measured_lane(cache):
+    """Lane centre of the current picture in world axes, or None if the camera did not measure one."""
+    import json
+    from generation import nav
+    from mapfree import Corridor
+    from vision import to_world
+    folder=Path(os.environ['ASTRA_INPUT_DIR'])
+    meta=json.loads((folder/'input.json').read_bytes())
+    with np.load(folder/'scene_occluded_ped_0.npz') as now:
+        pose=tuple(now['hist'][-1][:3])
+        cache.corridor=getattr(cache,'corridor',None) or Corridor()
+        road,_,ok=cache.corridor.read(now['arr_0'],pose,nav(meta['navigation'],int(now['frame']))[0])
+    return [to_world(pose,x,y) for x,y in road] if ok else None
+
+
 def from_capture(detector,auxiliary,segment,*,navigation=False,cache=None):
     from mask_link import evidence
     links=[]
-    from vision import Tracker,radar_points
+    from vision import Tracker,radar_points,to_body
     tracker=Tracker(association_frames=10)
     history=[]
     if cache is None:cache=FrameCache()
+    lane=measured_lane(cache) if navigation else None
     for age in (30,20,10,0):
         with np.load(Path(os.getenv('ASTRA_INPUT_DIR','.local'))/f'scene_occluded_ped_{age}.npz') as snap:
             frame=int(snap['frame'])
@@ -72,7 +88,8 @@ def from_capture(detector,auxiliary,segment,*,navigation=False,cache=None):
             dyn=(h[3:7].reshape(2,2)@np.array([[c,s],[s,-c]])).ravel()
             boxes,masks=cache.infer(frame,snap['arr_0'],detector,auxiliary,segment)
             pose=tuple(h[:3])
-            tracker.step(frame,pose,np.hypot(*dyn[:2]),boxes,radar_points(raw))
+            tracker.step(frame,pose,np.hypot(*dyn[:2]),boxes,radar_points(raw),
+                         road=None if lane is None else np.array([to_body(pose,*p) for p in lane]))
             cmd=snap["command"] if navigation else [0.,1.,0.,0.]
             history.append((frame,dyn,cmd,tracker.predict(frame,pose)))
             links.append((frame,history[-1][-1],masks))
