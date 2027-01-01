@@ -36,6 +36,8 @@ Sürüş şu hâllerde biter: varış, süre sonu, açık yolda 15 saniye takıl
 ## Bilinen sınırlar
 
 - Ambulans, geç niyet, gecikmiş işçi ve yarım yazma olayları sahnelenmez. Rotaları olaysız sürülür.
-- Donuk planlayıcılar komutu metin olarak okur. Hepsine aynı sabit "düz git" verilir. V1 yine de görsel-dil eğitimli bir modelin özelliklerini kullanır.
+- V1'de donuk planlayıcıya sabit "düz git" verilir ve katman komut sözcüğünü görmez. V2, V3, S0 ve E kollarında planlayıcı gerçek komutu duyar, katman da görür. Sayısal hedef noktası bütün kollarda vardır. V1 yine de görsel-dil eğitimli bir modelin özelliklerini kullanır.
+- Komut sözcüğü hedef noktasının açısından türetilir. Bu yüzden dil, dönüş yönü için sayısal hedefe göre yeni bilgi taşımaz. Ek bilgi sahne yorumundan gelebilir.
+- Katman planı hızlandırabilir, yavaşlatabilir, 1,5 m kaydırabilir ve en çok 0,2 1/m bükebilir. Yetki bütün kollarda aynıdır. Bükme yetkisi eğitimden önce eklendi, çünkü 30 rotanın 21'inde toplam 111 kavşak dönüşü var.
 - Öğretmen hakem bilgisini kullanır ve yalnız eğitimde vardır.
 - 30 rotada %80 güçle görülebilen en küçük fark yaklaşık 0,53 standart sapmadır. On rotada bu daha büyüktür.

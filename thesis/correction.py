@@ -9,7 +9,9 @@ for _k, _w in PARTS.items():
 OPEN = dict(V1=('visual',), V2=('visual', 'text'), V3=('visual', 'text', 'lane'), S0=('text', 'lane'))
 HEARD = {k: 'heard' if 'text' in v else 'common' for k, v in OPEN.items()}   # what the frozen planner is told
 RAW = 256                                 # image numbers that leave the frozen encoder
-LIMITS = dict(push=1.5, side=1.5)          # m/s2 added at most, m sideways at most
+LIMITS = dict(push=1.5, side=1.5, curve=.2)   # m/s2 added at most, m sideways at most, 1/m of extra bend at most
+KNOTS = (0., 6., 12., 20., 32., 45.)       # m ahead. The extra bend is linear between them and zero at the last one
+OUT = 3+len(KNOTS)-1
 
 
 def size():
@@ -31,7 +33,7 @@ class Layer(torch.nn.Module):
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(seed)
             self.net = torch.nn.Sequential(torch.nn.Linear(size(), 64), torch.nn.ReLU(), torch.nn.Linear(64, 32),
-                                           torch.nn.ReLU(), torch.nn.Linear(32, 3))
+                                           torch.nn.ReLU(), torch.nn.Linear(32, OUT))
         torch.nn.init.zeros_(self.net[-1].weight)
         torch.nn.init.zeros_(self.net[-1].bias)
         self.register_buffer('mask', arm_mask(arm))
@@ -65,8 +67,30 @@ def bound(x):
     return _Bound.apply(x)
 
 
+def _turn(at, step, size_, bend, want):
+    """Extra bend along the plan: what it adds to the position and heading at the distances `want`."""
+    grid = torch.arange(0., 90.5, .5, dtype=at.dtype)
+    knots = torch.tensor(KNOTS, dtype=at.dtype)
+    i = (torch.searchsorted(knots, grid, right=True)-1).clamp(0, len(KNOTS)-2)
+    u = ((grid-knots[i])/(knots[i+1]-knots[i])).clamp(0, 1)
+    k = torch.cat((LIMITS['curve']*torch.tanh(bend), torch.zeros_like(bend[:, :1])), 1)
+    k = k[:, i]*(1-u)+k[:, i+1]*u*(grid < KNOTS[-1])
+    area = lambda f: torch.cat((torch.zeros_like(f[:, :1]), (.25*(f[:, 1:]+f[:, :-1])).cumsum(1)), 1)
+    extra = area(k)
+    j = (torch.searchsorted(at.contiguous(), grid.expand(len(at), -1).contiguous(), right=True)-1).clamp(0, step.shape[1]-1)
+    way = step/size_.clamp(min=1e-6)[:, :, None]
+    ux, uy = way[:, :, 0].gather(1, j), way[:, :, 1].gather(1, j)
+    dx, dy = area(ux*(extra.cos()-1)-uy*extra.sin()), area(ux*extra.sin()+uy*(extra.cos()-1))
+    n = (want.detach()/.5).long().clamp(0, len(grid)-2)
+    w = (want/.5-n).clamp(0, 1)
+    return [f.gather(1, n)*(1-w)+f.gather(1, n+1)*w for f in (dx, dy, extra)]
+
+
 def bend_plan(path, out):
-    """`out` is push in [-1, 1] and the shift at 2 and 4 s. -1 stops, 0 keeps the plan, +1 adds the most speed."""
+    """`out` is push in [-1, 1], the shift at 2 and 4 s and the extra bend at five distances, to the right if positive.
+
+    Push -1 stops, 0 keeps the plan, +1 adds the most speed.
+    """
     n = len(path)
     t = .5*torch.arange(1, 9, dtype=path.dtype)
     push = bound(out[:, :1])
@@ -87,6 +111,8 @@ def bend_plan(path, out):
     dx, dy = pick(step, 0), pick(step, 1)
     x, y = pick(xy[:, :-1], 0)+u*dx, pick(xy[:, :-1], 1)+u*dy
     head = torch.atan2(dy, torch.where((dx == 0) & (dy == 0), torch.ones_like(dx), dx))
+    ex, ey, more = _turn(at, step, size_, out[:, 3:], want)
+    x, y, head = x+ex, y+ey, head+more
     # No sideways jump while the car stands.
     shift = shift*(want/3.).clamp(max=1.)
     return torch.stack((x-shift*head.sin(), y+shift*head.cos(), head), -1)

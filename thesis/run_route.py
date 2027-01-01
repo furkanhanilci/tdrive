@@ -188,9 +188,10 @@ def main(world, out, spec):
                 lead.apply_control(carla.VehicleControl())
                 lead.set_autopilot(True, TM_PORT)
             lamp = ego.get_traffic_light() if spec.get('green') else None
-            if lamp is not None and lamp.id not in {q.id for q in lamps}:
-                # Large maps load their lights with the tile, after the start.
-                lamps.append(lamp)
+            if lamp is not None and lamp.get_state() != carla.TrafficLightState.Green:
+                # Large maps load a light again with its tile. What was set at the start is then gone.
+                if lamp.id not in {q.id for q in lamps}:
+                    lamps.append(lamp)
                 lamp.set_state(carla.TrafficLightState.Green)
                 lamp.freeze(True)
             r = observe(ego, rig, k, audit, hist, route)
