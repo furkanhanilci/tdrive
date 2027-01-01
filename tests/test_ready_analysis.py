@@ -32,3 +32,12 @@ def test_a_sentence_is_checked_against_what_the_referee_saw():
     assert truth(follow, dict(at, actors=[car])) == dict(car_true=True) and truth(follow, at) == dict(car_true=False)
     assert truth(follow, dict(at, actors=[[7, 'vehicle', -12., 0., 0., 0., 0., 2.4, 1.]])) == dict(car_true=False)
     assert count([dict(red_seen=True), dict(red_seen=False), {}]) == dict(red_seen=dict(n=2, share=.5))
+
+
+def test_the_side_named_in_the_sentence_decides_where_the_car_must_be():
+    at = lambda x, y: dict(x=0., y=0., yaw=0., light=None, actors=[[7, 'vehicle', x, y, 0., 0., 0., 2.4, 1.]])
+    right = 'Accelerate to follow the black car that is to the front right in 18.1 meters.'
+    left = right.replace('right', 'left')
+    assert truth(right, at(16., 8.)) == dict(side_car_true=True) and truth(left, at(16., 8.)) == dict(side_car_true=False)
+    assert truth(right, at(16., 30.)) == dict(side_car_true=False) and truth(right, at(70., 8.)) == dict(side_car_true=False)
+    assert truth('Follow the red car that is to the front.', at(45., 0.)) == dict(car_true=True)

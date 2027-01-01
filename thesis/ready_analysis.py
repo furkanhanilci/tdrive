@@ -13,7 +13,7 @@ import numpy as np
 from analysis import compare, holm, mcnemar
 from main_score import COST
 
-NEED, NEAR, WIDE = 30, 30., 3.5
+NEED, NEAR, WIDE = 30, 60., 3.5
 SEEDS = (307, 431, 719)
 RED = re.compile(r'\bred\b.*\blight|\blight.*\bred\b')
 CAR = re.compile(r'\b(car|vehicle|van|truck|suv|ambulance|firetruck|motorcycle|police)\b')
@@ -36,7 +36,12 @@ def truth(said, r):
     if CAR.search(text):
         c, s = math.cos(r['yaw']), math.sin(r['yaw'])
         ahead = [((a[2]-r['x'])*c+(a[3]-r['y'])*s, -(a[2]-r['x'])*s+(a[3]-r['y'])*c) for a in r['actors'] if a[1] == 'vehicle']
-        out['car_true'] = any(0 < f < NEAR and abs(q) < WIDE for f, q in ahead)
+        # Cars parked in the map are no actors, the referee cannot see them. The shares are therefore lower bounds.
+        side = 1 if 'front right' in text else -1 if 'front left' in text else 0
+        if side:
+            out['side_car_true'] = any(0 < f < NEAR and 0 < side*q < f+WIDE for f, q in ahead)
+        else:
+            out['car_true'] = any(0 < f < NEAR and abs(q) < WIDE for f, q in ahead)
     return out
 
 

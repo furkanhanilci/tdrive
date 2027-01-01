@@ -107,3 +107,7 @@ Başka sözler yazarların LMDrive kalıplarından gelir, model bunları eğitim
 ### Kural tabanlı karşılaştırma (ikincil, betimleyici)
 
 RB-2, haritasız kural sistemi, 30 ana rota. Her adımda karar verir ve simülatör onu bekler, SimLingo ile aynı koşul. Çalışma ortamı kartlarda başka iş kabul etmediği için öbür sürüşlerden sonra tek başına koşar. Önce sınav listesinde olmayan üç Town05 rotasında teknik deneme yapılır. Karşılaştırma N0 − RB, sürüş puanı. RB-2 altı kamera, radar ve hız görür, SimLingo tek kamera. İki sistemin algısı farklıdır, fark yalnız planlamaya bağlanmaz.
+
+### Cümle doğruluğunun ölçüsü (ikincil, ana sürüşlerden önce)
+
+Pilot cümleleriyle denenen ilk ölçü yanlıştı: "sağ öndeki araç" iddiasını da yalnız aracın kendi şeridinde arıyordu. Yeni kural: "öndeki" araç 60 m içinde ve 3,5 m yana kadar, "sağ / sol öndeki" araç 60 m içinde ve söylenen yanda aranır. İki oran ayrı verilir. Haritaya gömülü park hâlindeki araçlar kayıtta yoktur, bu yüzden oranlar alt sınırdır. Aynı cümle art arda sürerse bir kez sayılır.
