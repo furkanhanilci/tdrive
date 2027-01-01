@@ -25,3 +25,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [19](19_2027-01-01_koridor_hafizasi.md) | Koridor hafızası düzeltmesi, ön kapının dönüşü engellemesi | Okuma düzeldi, canlı kazanç yok, bir karar bekliyor |
 | [20](20_2027-01-01_donus_istisnasi.md) | Şeride dönüş istisnası, canlı kırmızı ihlali | Canlı faydası kanıtlanmadı, ihlalin nedeni bulundu |
 | [21](21_2027-01-01_durma_cizgisi.md) | Boyalı durma çizgisi, geniş koridor, sahte şerit | Çizgiden önce iki canlı duruş; resmi ölçüte göre yine ihlal |
+| [22](22_2027-01-01_erken_yavaslama.md) | Kırmızıda erken yavaşlama | Çizgiden 3 m önce, acil frensiz iki duruş; resmi ölçüte göre hâlâ ihlal |
