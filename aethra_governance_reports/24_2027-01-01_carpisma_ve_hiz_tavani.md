@@ -48,3 +48,19 @@ Town04 otoyolunda dört deneme: tepe 29,8–32,3 km/h, ortalama 15,3–23,4. **T
 Otoyolda ana karelerde hiçbir aday reddedilmedi. Hazır eğitilmiş planlayıcılar son hızı sürdürüyor, hedef hızı bilmiyor. Hızlanan Geo adayı (42 km/h) havuzda var, M11 onu otoyolda seçmedi.
 
 Çözüm ya planlayıcıya hedef hızı öğretmek ya seçiciyi yeniden eğitmektir. Hızlı adaya elle öncelik vermek kırmızı çizgidir. Tezde sınırlılık olarak kalır.
+
+## 4 · Dondurulan sürüm
+
+Son kodla kabul seti yeniden koşuldu (`21b7f74`):
+
+| Ölçü | Sonuç | Sınır |
+|---|---|---|
+| Temas, 6 uzun sürüş ve 3 kavşak denemesi | 0 | 0 |
+| Ortalama hız | 27,6 km/h (26,2–31,6) | yaklaşık 30 |
+| Hızlı hat P95 | 18,5–19,0 ms | ≤25 ms |
+| RTF, uzun sürüşler | 0,50–0,52 | hedef 0,50 |
+| BRK | 0 | – |
+
+Kavşak sonuçları değişmedi: 1 yeşilde geçti, 1 kırmızıda CARLA sınırını aştı, 2'de takıldı. 2 numaralı sürüş bir kez daha koşuldu, sonuç aynı.
+
+Etiket: `tez-surus-v1`. Bu, **karşılaştırma için dondurulmuş sürüm** demektir, hazır veya güvenli sürüm demek değildir. NO-GO sürer.

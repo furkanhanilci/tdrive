@@ -12,12 +12,12 @@ Amaç literatürde kabul görecek, tekrarlanabilir bir karşılaştırma. Sistem
 | Adım | Belge | Çıktı | Durum |
 |---|---|---|---|
 | 0 | [Bugünkü seviye](00_mevcut_durum.md) | Neyin çalıştığı, neyin eksik olduğu | Yazıldı |
-| 1 | [Son düzeltmeler ve dondurma](01_son_duzeltmeler_ve_dondurma.md) | Etiketli, değişmeyen sürüş sürümü | **Sıradaki iş** |
+| 1 | [Son düzeltmeler ve dondurma](01_son_duzeltmeler_ve_dondurma.md) | Etiketli, değişmeyen sürüş sürümü | Tamam, etiket `tez-surus-v1` |
 | 2 | [Koşturucu ve hakem](02_kosturucu_ve_hakem.md) | Trafikli tam rotayı koşup puanlayan araç | Başlamadı |
 | 3 | [Pilot ve ön kayıt](03_pilot_ve_on_kayit.md) | Sabitlenmiş ölçütler ve hipotezler | Başlamadı |
 | 4 | [Ana karşılaştırma](04_ana_karsilastirma.md) | Tam sistem ile iki kural tabanlı kol | Başlamadı |
 | 5 | [Ablasyon](05_ablasyon.md) | Sekiz modül çıkarma deneyi | Başlamadı |
-| 6 | [Modül muadilleri](06_modul_muadilleri.md) | Modül karşılaştırma tabloları | 18 eski sonuç var, denetlenecek |
+| 6 | [Modül muadilleri](06_modul_muadilleri.md) | Modül karşılaştırma tabloları | **Sıradaki iş:** ortak sahne kaydı |
 | 7 | [Tez yazımı](07_tez_yazimi.md) | Bölümler, tablolar, şekiller | Başlamadı |
 | 6b | [Tez önerisinden gelen deneyler](12_tez_onerisi_uyumu.md) | Dil, temsil, veri, gerekçe, talimat ve bozulma sonuçları | Başlamadı |
 | 8 | [Tezden sonraya kalanlar](08_tezden_sonra.md) | Sınırlılık listesi | Yazıldı |
