@@ -25,7 +25,7 @@ def specs(what, *tag):
         k.pop('green', None)
         name = '-'.join(['drive', what, *map(str, tag), f'{i:02d}'])
         yield dict(id=name, town=town, seed=first+i, traffic_seed=zlib.crc32(f'{what}{first+i}'.encode()) % 10000,
-                   weather=SKIES[i % 4], target_kmh=50, ticks=640, **k, **({} if what == 'round' else dict(driver='expert')))
+                   weather=SKIES[i % 4], target_kmh=50, ticks=480, **k, **({} if what == 'round' else dict(driver='expert')))
 
 
 SEED_ORDER = (307, 431, 719)

@@ -22,6 +22,7 @@ from continuous_runtime import workers
 from continuous_smoke import Sparse, observe
 from inertial import Inertial
 from m15_bridge import Endpoint, mkz_blueprint
+from route_judge import path_points
 from sensors import Sensors, discard
 from stream_audit import StreamAudit
 from world_setup import carla, connect, prepare
@@ -78,7 +79,7 @@ class Passenger:
         self.ego, self.world, self.log = ego, world, None
         ego.set_autopilot(True, TM_PORT)
         tm.auto_lane_change(ego, False)
-        tm.set_path(ego, [carla.Location(x, y, 0.) for x, y in line[1:]])
+        tm.set_path(ego, [carla.Location(*p) for p in path_points(line)])
 
     def send(self, n, decision, frame):
         c = self.ego.get_control()
@@ -159,7 +160,7 @@ def main(world, out, spec):
             tm.vehicle_percentage_speed_difference(lead, 30.)
             tm.auto_lane_change(lead, False)
         expert = spec.get('driver') == 'expert'
-        writer = Passenger(ego, w, tm, [(q.transform.location.x, q.transform.location.y) for q in line]) if expert else Endpoint(ego, w, args.case)
+        writer = Passenger(ego, w, tm, line) if expert else Endpoint(ego, w, args.case)
         hist, clips = collections.deque(maxlen=31), collections.deque(maxlen=31)
         route, audit, seen = Sparse(xy), StreamAudit(), [0]
         ref = (out/'referee.jsonl').open('x')
