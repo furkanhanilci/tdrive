@@ -1,6 +1,6 @@
 # Ön kayıt: ana sürüşler
 
-**Durum: taslak.** İlk ana sürüşten önce kilitlenir. O ana kadar yalnız Town12 ve Town15 sonuçları görülür.
+**Durum: taslak.** İlk ana sürüşten önce kilitlenir. O ana kadar yalnız Town12 ve Town15 sonuçları görülür. Tek istisna: ana koşturucunun teknik denemesi için hiçbir sınav listesinde olmayan üç Town05 rotası sürüldü (cognition-small-29, perception-small-08, surround-small-14). Bu denemede iki hata bulundu ve düzeltildi, ayrıntı `PILOT_SONUC.md`.
 
 ## Sorular ve birincil ölçüler
 
@@ -43,6 +43,12 @@ Plan, kameranın gördüğü şeridin ya da dönüş eğrisinin 1 m yakınında 
 | RB | RB-2, haritasız kural sistemi | Yok |
 
 Bütün öğrenen kollar 600 adım ve 32'lik grup kullanır. E2 ve E3'te 240 + 3 × 120. Sayı önce 2.000'di. Geçmeyen iki pilottan sonra, hiçbir ana sürüş yapılmadan, Town15 doğrulama kayıtlarında üç tohumla yeniden seçildi. 1 m'den fazla yana sapan plan payı 2.000 adımda %10,5, 600 adımda %4,8, katmansız Flow'da %2,6'ydı. İlerleme hatası aynı kaldı (2,1 m; katmansız 4,1 m).
+
+Duran aracın planında geriye titreşen nokta "olduğun yerde kal" diye okunur (`layered.settle`). Hareketli araçta ya da bir metreden fazla geri giden planda bu yapılmaz, o plan reddedilir. Kural bütün öğrenen kollarda aynıdır.
+
+Eğitim verisine 12 hatadan dönme sürüşü (Town12) eklenebilir. Kural, kayıtlar görülmeden kondu: eklenen veri, Town15'te öğretmene ortalama uzaklığı büyütmüyorsa kullanılır, büyütüyorsa kullanılmaz. Hangisi seçilirse bütün öğrenen kollar aynı veriyle eğitilir.
+
+RB her simülatör adımında karar verir ve simülatör onu bekler, yani gecikmesi yoktur. Öğrenen kollar yaklaşık bir saniyelik planla sürer. Bu fark RB'nin lehinedir ve sonuçla birlikte yazılır.
 
 Bir anahtar karede plan reddedilirse araç, aynı planlayıcının son onaylı planını sürer. Plan yaşı sınırı (48 tik), engel ve şerit denetimi her tikte yeniden uygulanır. Acil durum bu hakkı bitirir. Kural bütün tez kollarında aynıdır ve kayıtta `kept` ile görünür.
 
