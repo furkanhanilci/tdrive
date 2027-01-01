@@ -87,3 +87,10 @@ Ortalama hız 12,3 km/h. Bitmeyen beş sürüşün dördü (straight-1, straight
 İki deneme arasında yalnız şerit ölçeği değişti. Fren anları iki ölçekle aynı videolarda yeniden hesaplandı: ölçülen şerit neredeyse aynı, yani farkı ölçek açıklamıyor. Frenlerin çoğunu duran park araçları başlatıyor. Yanlarından geçerken 0,5–0,8 m/s yanal hız ölçülüyor, kural sınırı 0,65 m/s. Aynı sistemin sonucu koşudan koşuya çok oynuyor; 12 sürüşlük tek bir pilot kaba bir ölçüdür. En iyi deneme seçilip öne çıkarılmaz, beşi de burada durur.
 
 Sıradaki adım: 12 hatadan dönme sürüşü (Town12, `collect.py recover`). Öğretmen ara sıra yana itilir ve durdurulur. Bütün öğrenen kollar aynı ek veriyi alır.
+
+### Nedeni bulunan iki hata (ana koşturucu denemesinden)
+
+Ana koşturucu, hiçbir sınav listesinde olmayan üç Town05 rotasında denendi. Sonuçları ölçüm değildir.
+
+1. **Duran aracın planı reddediliyordu.** Planlayıcı "yerimde duruyorum" derken noktalar birkaç santim ile bir metre arası geriye titreşiyor. Kabul denetimi 5 cm'den fazla geri giden planı reddeder. İlk rotada araç bu yüzden hiç kalkmadı (24 ret / 24). `pilot_v6`'da duran araçtaki 33 reddin 24'ünde bu titreşim var. Denetim ve sınırı değişmedi. Artık duran araçta geri kayan nokta "olduğun yerde kal" diye okunuyor (`layered.settle`), bütün öğrenen kollarda aynı. Hareketli aracın geri giden planı ve bir metreden fazla geri giden plan yine reddedilir. Kayıtlarda yeniden hesap: `pilot_v6`'da duran araçta kabul edilen plan 3'ten 21'e çıkıyor (33 ret içinde).
+2. **Kural tabanlı kol (RB) ana koşturucuda hiç çalışmıyordu.** Zaman uyumsuz döngü bu kolu kabul etmiyor. RB için ayrı, her adımda karar veren bir döngü yazıldı (`steady.py`). Simülatör RB'yi beklediği için RB'nin gecikmesi yoktur, öğrenen kollar ise yaklaşık bir saniyelik planla sürer. Bu fark RB'nin lehinedir ve sonuçla birlikte yazılır.

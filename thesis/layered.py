@@ -8,6 +8,20 @@ from correction import HEARD, bend_plan, load
 from observations import build
 
 
+def settle(plan, speed):
+    """Plan of a standing car without points behind it. Such a point is jitter around "stay": the last point before it holds.
+
+    The car has no reverse gear. Plans of a moving car, and plans that go back more than a metre, stay as they are and are refused.
+    """
+    low = np.minimum.accumulate(np.r_[0., plan[:, 0]][::-1])[::-1]
+    if speed >= 1. or (np.maximum.accumulate(np.r_[0., plan[:, 0]])-low).max() > 1.:
+        return plan
+    out, last = plan.copy(), np.zeros(plan.shape[1])
+    for i, point in enumerate(plan):
+        last = out[i] = point if point[0] >= last[0] else last
+    return out
+
+
 class Layered:
     def __init__(self, layer=None, record=False):
         self.layer, self.record = layer, record
@@ -31,4 +45,5 @@ class Layered:
             return pools, extra
         out = self.layer(torch.from_numpy(x))
         new = bend_plan(torch.from_numpy(frozen.astype(np.float32)), out).numpy().astype(float)
+        new = np.stack([settle(p, now['speed']) for p in new])
         return {name: new.tolist()}, dict(extra, correction=out[0].tolist())

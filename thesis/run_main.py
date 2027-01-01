@@ -17,7 +17,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from async_pipeline import drive
 from benchmark_routes import pick_route
 from continuous_runtime import workers
 from continuous_smoke import Sparse, observe
@@ -28,6 +27,7 @@ from m15_bridge import Endpoint, mkz_blueprint
 from main_score import finish, stuck
 from route_judge import Progress
 from run_route import actor_row
+from steady import loop_of
 from sensors import Sensors, discard
 from stream_audit import StreamAudit
 from world_setup import carla, connect, prepare
@@ -125,6 +125,7 @@ def main(world, out, route_id):
         command=os.environ.get('THESIS_COMMAND'), say=os.environ.get('THESIS_SAY') or None,
         layer=Path(layer).stem if layer else None, layer_sha256=hashlib.sha256(Path(layer).read_bytes()).hexdigest() if layer else None)))
     items, contacts, why = [], [], 'time'
+    drive = loop_of(os.environ['ASTRA_ARM'])
     args = argparse.Namespace(world=world, out=out, case=route_id, ticks=spec['steps'])
     events = [Event(k, e['at_m'], spec['target_kmh']/3.6) for e in spec['events'] for k in e['types']]
     try:
