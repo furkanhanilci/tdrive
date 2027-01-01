@@ -27,6 +27,7 @@ def usable_segments(path):
 
 class Episode:
     single=None
+    junction=None
 
     def __init__(self):
         self.arm=os.environ.get('ASTRA_ARM','full')
@@ -39,6 +40,10 @@ class Episode:
         elif not self.reference:
             self.agent=Selector(True)
             configure(self.agent,self.arm)
+        self.junction=None
+        if self.single or self.reference:
+            from junction import Junction
+            self.junction=Junction()
         self.lamp = LampTracker()
         self.corridor = Corridor()
         self.lon, self.lat = Longitudinal(), Lateral()
@@ -104,6 +109,8 @@ class Episode:
             radar=data['radar'].tobytes()
             # Plans reach beyond the fit. Lamps above keep the corridor they were validated on.
             if detected:road=follow_borders(data['arr_0'],road)
+        # Thesis arms only. Where the own lane has no paint, a plan may also pass beside the turn curve.
+        curve=self.junction.read(meta['navigation'],float(h[2]),frame,bool(detected)) if self.junction else None
         checked=time.monotonic_ns()
         gap,lead,*_=hazards(tracks,local_path(road,[0.,0.,0.]),speed,True)
         emergency=gap<max(.8,.25*speed+(speed**2-lead**2)/11.+.65)
@@ -118,9 +125,12 @@ class Episode:
             publish(folder/'forecast.json',dict(frame=frame,brk=True,tracks=tracks,lamp=lamp))
             return
         if self.reference:
-            if not detected:
+            if not detected and curve is None:
                 raise RuntimeError("lane_missing")
-            cmd,want,ttc=self.reference.command(self,road,speed,a,gear,pitch,vy,r,gap,lead,meta['target_kmh']/3.6)
+            goal=meta['target_kmh']/3.6
+            if curve is not None and self.junction.choose(road,bool(detected)) is road:curve=None
+            if curve is not None:goal=min(goal,self.junction.pace(speed))
+            cmd,want,ttc=self.reference.command(self,road,speed,a,gear,pitch,vy,r,gap,lead,goal,curve)
             publish(folder/'forecast.json',dict(frame=frame,reference=self.arm,lamp=lamp))
             publish(folder/'decision.json',dict(frame=frame,gate_start=checked,emergency=False,
                     vcu=cmd,reference=self.arm+'-'+str(frame),qp=dict(want=want),speed=speed,ttc=ttc))
@@ -146,8 +156,13 @@ class Episode:
         rejected=[]
         warm=self.lon.prev
 
+        def painted(p):
+            return bool(detected) and admissible(p,road,speed,SELECTION_KNOTS)
+
         def screen(p):
-            return np.min(np.diff(np.r_[0,p[:,0]]))>=-.05 and admissible(p,road,speed,SELECTION_KNOTS)
+            if np.min(np.diff(np.r_[0,p[:,0]]))<-.05:return False
+            if curve is None:return admissible(p,road,speed,SELECTION_KNOTS)
+            return painted(p) or self.junction.admits(p,SELECTION_KNOTS)
 
         def guard(before,after):
             if not screen(after) or max(abs(before[:,1]-after[:,1]))>=.4:
@@ -158,8 +173,9 @@ class Episode:
                 return False
             lane=local_path(np.vstack(([0.,0.],after[:,:2])),[0.,0.,0.])
             self.lon.prev=warm
+            slow={} if curve is None or painted(after) else dict(limit=self.junction.pace(speed))
             try:
-                want,clearance=self.lon.track(after,speed,a,gap,lead)
+                want,clearance=self.lon.track(after,speed,a,gap,lead,**slow)
                 steer,delta=self.lat.command(lane,speed,vy,r,self.delta,want,False)
             except ValueError as exc:
                 rejected.append(str(exc))
@@ -169,12 +185,12 @@ class Episode:
                 # Re-solve the same path within the exact remaining traction budget.
                 radius=float(np.sqrt(1-(ay/3.2)**2))*(1-1e-7)
                 try:
-                    want,clearance=self.lon.track(after,speed,a,gap,lead,radius=radius)
+                    want,clearance=self.lon.track(after,speed,a,gap,lead,radius=radius,**slow)
                 except ValueError as exc:
                     rejected.append(str(exc))
                     return False
-            if (ay/3.2)**2+(want/(3.5 if want>=0 else 6.5))**2>1 or not detected:
-                rejected.append('envelope' if detected else 'lane_missing')
+            if (ay/3.2)**2+(want/(3.5 if want>=0 else 6.5))**2>1 or not detected and curve is None:
+                rejected.append('envelope' if detected or curve is not None else 'lane_missing')
                 return False
             accepted.update(steer=steer,delta=delta,want=want,clearance=clearance,ay=ay)
             return True

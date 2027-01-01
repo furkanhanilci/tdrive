@@ -1,6 +1,7 @@
 """Independent M13/M14 realisation of immutable M11 receipts. No planner substitutes."""
 import json
 import math
+import os
 import sys
 from pathlib import Path
 import time
@@ -73,6 +74,10 @@ class Follow:
     def __init__(self):
         self.last=None
         self.corridor=Corridor()
+        self.junction=self.curve=None
+        if os.environ.get('ASTRA_ARM','').startswith(('thesis_','rb')):
+            from junction import Junction
+            self.junction=Junction()
         self.lamp=LampTracker()
         self.lamp_frame=None
         self.radar=Tracker()
@@ -101,6 +106,7 @@ class Follow:
         if a['frame']!=f:raise ValueError('STALE_DROP')
         image=np.fromfile(folder/'front.bgra',np.uint8).reshape(540,960,4)
         road,_,ok=self.corridor.read(image,pose,nav(m['navigation'],f)[0])
+        self.curve=self.junction.read(m['navigation'],h,f,bool(ok)) if self.junction else None
         red,color=self.lamp.step(image,road,v,dt=.05)
         if plan.get('lamp') and d['frame']!=self.lamp_frame:
             self.lamp_frame=d['frame']
@@ -146,7 +152,7 @@ class Follow:
             self.stop=Stop()
             return dict(result,emergency=True,brake_reason=reason,
                         cmd=[0.,m['previous_steer'],.95],reference='BRK-'+str(f))
-        steer=self.keep_lane(road if ok else None,v,acc,lateral,yaw,m['previous_steer'])
+        steer=self.keep_lane(road if ok else self.curve,v,acc,lateral,yaw,m['previous_steer'])
         return dict(result,fallback=reason,cmd=[0.,steer,self.stop.step(v)],reference='MRC-'+str(f))
 
     def keep_lane(self,road,v,acc,lateral,yaw,previous):
@@ -162,17 +168,23 @@ class Follow:
         d,origin=plan['decision'],plan['origin']
         if d['emergency'] or d.get('fallback'):
             raise ValueError('no_path: '+str(d.get('fallback') or 'emergency plan'))
-        if not ok:raise ValueError('lane_missing')
+        if not ok and self.curve is None:raise ValueError('lane_missing')
         if not 0<=age<48:raise ValueError(f'STALE_DROP plan age {age}')
         if not d['attempts'][-1]['accepted']:raise ValueError('no_path: rejected')
         p,times=project_path(d['path'],origin,pose,age*.05)
         # Guard the near-time lane envelope again, including late paths.
-        if not admissible(p,road,v):
+        painted=ok and admissible(p,road,v)
+        if not painted and not (self.junction and self.junction.admits(p)):
             raise ValueError('reprojected path outside corridor')
         future=p[p[:,0]>0.,:2]
         if not len(future):raise ValueError('no forward reference')
-        lane=local_path(steering_line(future,road,v),[0.,0.,0.])
         limit=self.cap
+        if painted:
+            lane=local_path(steering_line(future,road,v),[0.,0.,0.])
+        else:
+            from junction import onward
+            lane=local_path(onward(future,self.curve,min(13.,max(4.,3.4+.62*v))),[0.,0.,0.])
+            limit=min(limit,self.junction.pace(v))
         want,clearance=self.lon.track(p,v,acc,gap,lead,times=times,limit=limit,stop=red)
         _,delta=self.lat.command(lane,v,lateral,yaw,self.delta,want,False)
         ay=v*v*np.tan(delta)/2.86047

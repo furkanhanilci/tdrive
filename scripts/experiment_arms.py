@@ -43,8 +43,8 @@ class Reference:
         self.integral=0.
         self.error=None
 
-    def command(self,episode,road,v,a,gear,pitch,vy,r,gap,lead,target):
-        lane=local_path(road,[0.,0.,0.])
+    def command(self,episode,road,v,a,gear,pitch,vy,r,gap,lead,target,curve=None):
+        lane=local_path(road if curve is None else curve,[0.,0.,0.])
         closing=max(0.,v-lead)
         ttc=gap/max(closing,1e-6)
         err=target-v
@@ -64,7 +64,11 @@ class Reference:
             x=v*t+.5*acc*t*t
             y=np.interp(x,*road.T)
             yaw=np.interp(x,road[:,0],np.arctan(np.gradient(road[:,1],road[:,0])))
-            want,_=episode.lon.track(np.c_[x,y,yaw],v,a,gap,lead)
+            plan=np.c_[x,y,yaw]
+            if curve is not None:
+                from junction import along
+                plan=along(curve,x)
+            want,_=episode.lon.track(plan,v,a,gap,lead)
         steer,episode.delta=episode.lat.command(lane,v,vy,r,episode.delta,want,self.arm=='rb1')
         pred=episode.lon.prev if self.arm=='rb2' else np.full(20,want)
         return plan_request(v,pred,episode.delta,target),want,ttc
