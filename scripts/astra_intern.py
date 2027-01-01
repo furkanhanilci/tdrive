@@ -48,7 +48,8 @@ def run(planning,resident=None,nav=None):
     log(module='M03',ms=np.percentile(np.array(timings)[:,0],[50,95,99,100]).tolist(),n=len(timings),
         allocated_peak_mib=torch.cuda.max_memory_allocated()/2**20,reserved_peak_mib=torch.cuda.max_memory_reserved()/2**20)
     log(frame=frame,scores=scores,semantic_json=text,ttft_ms=[r[1] for r in timings])
-    if not planning:return
+    from single_planner import planner_of
+    if not planning or planner_of(os.environ.get('ASTRA_ARM','full')) in ('flow','geo'):return
     log(schedule=head.ddim_alphas.tolist(),rounded=head.ddim_alphas.bfloat16().tolist())
     h=data['hist'][::5]
     c,s=np.cos(h[-1,2]),np.sin(h[-1,2])

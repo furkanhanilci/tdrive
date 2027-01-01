@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 from generation import publish, receive, nav
+from single_planner import common_command, planner_of
 from astra_bench import build, semantic, measure, log
 
 
@@ -44,7 +45,7 @@ def perception(resident, folder, meta):
                 early=resident['pool'].submit(evidence,dtype,dict(stack,sam2=resident['segment']),resident)
         if 'stream' not in resident:
             resident['stream']=torch.cuda.Stream()
-            if os.environ.get('ASTRA_ARM','full') not in ('rb1','rb2','no_m26'):
+            if os.environ.get('ASTRA_ARM','full') not in ('rb1','rb2','no_m26') and not planner_of(os.environ.get('ASTRA_ARM','full')):
                 resident['world']=Response()
         slow=resident['stream']
         slow.wait_stream(torch.cuda.current_stream())
@@ -72,7 +73,7 @@ def perception(resident, folder, meta):
     req=receive(folder/'forecast.json',time.monotonic()+120)
     if req['frame']!=frame:
         raise ValueError('STALE_DROP')
-    if req.get('brk') or req.get('reference') in ('rb1','rb2'):
+    if req.get('brk') or req.get('reference') in ('rb1','rb2') or req.get('single'):
         return
     pools=req['pools']
     tracks=req['tracks']
@@ -96,6 +97,7 @@ def main(role):
     torch.set_num_threads(2)
     resident={}
     last=None
+    single=planner_of(os.environ.get('ASTRA_ARM','full'))
     for line in sys.stdin:
         folder=Path(json.loads(line))
         meta=json.loads((folder/'input.json').read_bytes())
@@ -103,13 +105,14 @@ def main(role):
         if type(frame) is not int or last is not None and frame<=last or last is not None and os.environ.get('ASTRA_PIPELINE')!='1' and frame!=last+1:
             raise ValueError('STALE_DROP')
         last=frame
-        ctx=nav(meta['navigation'],frame)
+        ctx=nav(common_command(meta['navigation']) if single and os.environ.get('THESIS_COMMAND')!='heard' else meta['navigation'],frame)
         os.environ.update(ASTRA_INPUT_DIR=str(folder),ASTRA_TICK=str(frame),
                           ASTRA_CAPTURE=str(meta['capture_ns']))
         if role=='heads':
             run(True,resident,ctx)
         elif role=='flow':
-            run(resident,ctx)
+            if single in (None,'flow'):
+                run(resident,ctx)
         else:
             perception(resident,folder,meta)
         peaks=[]

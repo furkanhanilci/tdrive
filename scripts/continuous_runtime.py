@@ -95,7 +95,7 @@ def workers(world, out):
                 child=environment(gpu)
                 for key in ('ASTRA_BARRIER','ASTRA_GEAR','ASTRA_INPUT_DIR','R','CARLA_PORT','CARLA'):
                     child.pop(key,None)
-                child['PYTHONPATH']=os.pathsep.join(str(Path(d).resolve()) for d in ['scripts','src'])
+                child['PYTHONPATH']=os.pathsep.join(str(Path(d).resolve()) for d in ['scripts','src','thesis'])
                 proc[name]=subprocess.Popen(['taskset','-c',cores]+cmd,env=child,text=True,
                     stdin=subprocess.PIPE,stdout=stack.enter_context((out/(name+'.log')).open('x')),
                     stderr=stack.enter_context((out/(name+'.err')).open('x')),start_new_session=True)

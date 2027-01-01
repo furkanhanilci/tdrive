@@ -1,0 +1,68 @@
+"""Teacher of every training arm. It reads the referee state, so only training code may import it."""
+import math
+
+import numpy as np
+
+HEADWAY, GAP, ACCEL, BRAKE, HARDEST, SIDEWAYS = 1.4, 2.5, 1.8, 2.5, 6., 2.
+HALF, WIDE, DT = 2.46, .92, .1
+AT = .5*np.arange(1, 9)
+
+
+def project(line, at, x, y):
+    a, d = line[:-1], np.diff(line, axis=0)
+    u = np.clip(((np.array([x, y])-a)*d).sum(1)/np.maximum((d**2).sum(1), 1e-9), 0, 1)
+    gap = np.hypot(*(np.array([x, y])-a-u[:, None]*d).T)
+    i = int(gap.argmin())
+    side = d[i, 0]*(y-a[i, 1])-d[i, 1]*(x-a[i, 0])
+    return float(at[i]+u[i]*(at[i+1]-at[i])), float(math.copysign(gap[i], side))
+
+
+def expert(state, line, junction, target_kmh, start=None):
+    """Four seconds from this very state, in body axes: back to the route centre, and as fast as the road allows.
+
+    Others are assumed to keep their speed. `start` is the distance already driven, for a route that meets itself.
+    """
+    line = np.asarray(line, float)
+    at = np.r_[0., np.cumsum(np.hypot(*np.diff(line, axis=0).T))]
+    first = 0 if start is None else max(0, int(np.searchsorted(at, start-15.))-1)
+    line, at = line[first:first+60], at[first:first+60]-at[first]
+    junction = None if junction is None else np.asarray(junction)[first:first+60]
+    s, side = project(line, at, state['x'], state['y'])
+    v = state['kmh']/3.6
+    yaw = np.unwrap(np.arctan2(*np.diff(line, axis=0).T[::-1]))
+    middle = .5*(at[1:]+at[:-1])
+    bend = np.abs(np.gradient(yaw, middle))
+    ahead = []
+    for a in state['actors']:
+        where, off = project(line, at, a[2], a[3])
+        if where > s and abs(off) < WIDE+min(a[7], a[8])+.3 and 0 < where < at[-1]-.1:
+            i = min(int(np.searchsorted(at, where)), len(yaw))-1
+            ahead.append((where-a[7]-HALF, a[5]*math.cos(yaw[i])+a[6]*math.sin(yaw[i])))
+    if state['light'] in ('Red', 'Yellow') and junction is not None:
+        stops = at[junction & (at > s+HALF)]
+        if len(stops):
+            ahead.append((stops[0]-HALF-1., 0.))
+    way, pace, t, path = s, v, 0., []
+    limit = target_kmh/3.6
+    while len(path) < 8:
+        look = (middle >= way-3.) & (middle <= way+max(8., 2.*pace))
+        slow = min(limit, math.sqrt(SIDEWAYS/max(bend[look].max() if look.any() else 0., 1e-6)))
+        pull = ACCEL*(1-(pace/max(slow, .1))**4)
+        for where, u in ahead:
+            room = where+max(u, 0.)*t-way
+            need = GAP+max(0., pace*HEADWAY+pace*(pace-u)/(2*math.sqrt(ACCEL*BRAKE)))
+            pull = min(pull, ACCEL*(1-(pace/max(slow, .1))**4-(need/max(room, .1))**2))
+        pace = max(0., pace+min(ACCEL, max(-HARDEST, pull))*DT)
+        way, t = way+pace*DT, t+DT
+        if t >= AT[len(path)]-1e-9:
+            path.append((way, pace))
+    where = np.array([p[0] for p in path])
+    merge = max(8., 2.*v)
+    u = np.clip((where-s)/merge, 0, 1)
+    off = side*(1-u*u*(3-2*u))
+    h = np.interp(where, middle, yaw)
+    x = np.interp(where, at, line[:, 0])-off*np.sin(h)
+    y = np.interp(where, at, line[:, 1])+off*np.cos(h)
+    c, z = math.cos(state['yaw']), math.sin(state['yaw'])
+    dx, dy = x-state['x'], y-state['y']
+    return np.c_[c*dx+z*dy, c*dy-z*dx, (h-state['yaw']+math.pi) % (2*math.pi)-math.pi]

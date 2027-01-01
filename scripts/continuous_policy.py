@@ -17,6 +17,7 @@ from heads import LampTracker,observe
 from longitudinal import Longitudinal
 from mapfree import Corridor, admissible, SELECTION_KNOTS, occupancy, follow_borders
 from vcu import plan_request
+from single_planner import Single, planner_of
 
 
 def usable_segments(path):
@@ -25,10 +26,15 @@ def usable_segments(path):
 
 
 class Episode:
+    single=None
+
     def __init__(self):
         self.arm=os.environ.get('ASTRA_ARM','full')
         self.reference=Reference(self.arm) if self.arm.startswith('rb') else None
-        if not self.reference:
+        self.single=planner_of(self.arm)
+        if self.single:
+            self.agent=Single(self.single)
+        elif not self.reference:
             self.agent=Selector(True)
             configure(self.agent,self.arm)
         self.lamp = LampTracker()
@@ -36,6 +42,28 @@ class Episode:
         self.lon, self.lat = Longitudinal(), Lateral()
         self.delta = 0.
         self.last = None
+
+    def fuse(self,folder,frame,meta,read,occ,tracks,speed,road,lamp,deadline):
+        """Three families, semantics and the world model of the AETHRA arms. Not used by a thesis arm."""
+        scores=read('scores')
+        state,risk=semantic(self.arm,scores['scores'],read('horizons')['horizons'],occ['shadow']>0,
+                                 tracks,scores['semantic_json'])
+        pools=dict(flow=read('flow')['flow'],dit=read('dit')['dit'],
+                   geo=np.asarray(geometry(speed,road,risk)).tolist())
+        publish(folder/'forecast.json',dict(frame=frame,pools=pools,tracks=tracks,speed=speed,lamp=lamp))
+        result=receive(folder/'world.json',deadline)
+        start=time.monotonic_ns()
+        row=validate_packet(result,frame,meta['capture_ns'])['world']
+        if self.arm=='no_m26':
+            if row['risk'] is not None or row['fingerprint']!=fingerprint(frame,pools,tracks):
+                raise ValueError('M26 isolation or generation')
+            world=None
+        else:
+            world=validate_response(row,frame,pools,tracks)
+        bev=np.asarray(row['bev'])
+        if bev.shape!=(18,8) or not np.isfinite(bev).all() or bev.min()<0 or bev.max()>1:
+            raise ValueError('BEV')
+        return scores,state,risk,pools,start,world,bev
 
     def decide(self, folder):
         deadline = time.monotonic()+240
@@ -96,24 +124,14 @@ class Episode:
                     vcu=cmd,reference=self.arm+'-'+str(frame),qp=dict(want=want),speed=speed,ttc=ttc))
             return
         occ=occupancy(radar,tracks)
-        scores=read('scores')
-        state,risk=semantic(self.arm,scores['scores'],read('horizons')['horizons'],occ['shadow']>0,
-                                 tracks,scores['semantic_json'])
-        pools=dict(flow=read('flow')['flow'],dit=read('dit')['dit'],
-                   geo=np.asarray(geometry(speed,road,risk)).tolist())
-        publish(folder/'forecast.json',dict(frame=frame,pools=pools,tracks=tracks,speed=speed,lamp=lamp))
-        result=receive(folder/'world.json',deadline)
-        start=time.monotonic_ns()
-        row=validate_packet(result,frame,meta['capture_ns'])['world']
-        if self.arm=='no_m26':
-            if row['risk'] is not None or row['fingerprint']!=fingerprint(frame,pools,tracks):
-                raise ValueError('M26 isolation or generation')
-            world=None
+        if self.single:
+            # Nothing but the one planner is waited for. Geometry keeps a fixed risk, it is a reference here.
+            state,risk=None,.5
+            pools={self.single:read(self.single)[self.single] if self.single!='geo' else np.asarray(geometry(speed,road,risk)).tolist()}
+            publish(folder/'forecast.json',dict(frame=frame,single=self.single,pools=pools,tracks=tracks,speed=speed,lamp=lamp))
+            start,world,bev=time.monotonic_ns(),None,None
         else:
-            world=validate_response(row,frame,pools,tracks)
-        bev=np.asarray(row['bev'])
-        if bev.shape!=(18,8) or not np.isfinite(bev).all() or bev.min()<0 or bev.max()>1:
-            raise ValueError('BEV')
+            scores,state,risk,pools,start,world,bev=self.fuse(folder,frame,meta,read,occ,tracks,speed,road,lamp,deadline)
         stamp=Evidence(frame,frame*50,50)
         packets={name:(stamp,pool) for name,pool in pools.items()}
         accepted={}
