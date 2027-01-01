@@ -20,3 +20,5 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [14](14_2027-01-01_qwen_algi_basligi.md) | Qwen-Drive algı başlığı, kuş bakışı harita | Umut verici, bedeli yüksek, bağlanmadı |
 | [15](15_2027-01-01_algi_basligi_viraj.md) | Algı başlığı virajda, NVIDIA sürücü uyuşmazlığı | Bugünkü koridoru geçemedi, bağlanmadı |
 | [16](16_2027-01-01_geo_baslangic.md) | Geo yolları araçtan başlamıyordu | Düzeltildi, canlı doğrulama bekliyor |
+| [17](17_2027-01-01_geo_canli.md) | Geo düzeltmesinin canlı sınaması | Sıçrama giderildi, hız artışı kanıtlanmadı. Rapor 18 bir gerileme buldu |
+| [18](18_2027-01-01_canli_kirmizi_ve_takilma.md) | Canlı kırmızı ışık, Geo sonrası takılma, çizgisiz yol | Doğru duruş kanıtlanmadı, üç açık bulgu |
