@@ -22,6 +22,35 @@ def extend(road,far=80.):
     return np.vstack((road,np.c_[x,road[-1,1]+slope*(x-road[-1,0])]))
 
 
+def fit(raw,prior):
+    """Two painted borders near a prior centre line. Returns the centre polynomial or None, and its support."""
+    points=[]
+    for side in [-1,1]:
+        err=abs(Y[None,:]-prior[:,None]-side*1.78)
+        w=np.where((err<1.05)&(raw>10)&(abs(Y)<3.8),np.minimum(raw,50)/(1+err*err*4),0.)
+        j=w.argmax(1)
+        good=w.max(1)>0
+        for a,b in zip(X[good],Y[j[good]]-side*1.78):points.append([a,b])
+    if len(points)<8:return None,len(points)
+    f,z=np.array(points).T
+    mat=np.c_[np.ones_like(f),f,f*f]
+    prior_c=np.polynomial.polynomial.polyfit(X,prior,2)
+    reg=np.diag([1.,250.,90000.])
+    c=prior_c.copy()
+    for _ in range(3):
+        w=1/np.maximum(1.,abs(mat@c-z)/.14)
+        c=np.linalg.solve(mat.T@(mat*w[:,None])+reg,mat.T@(w*z)+reg@prior_c)
+    c[2]=np.clip(c[2],-.018,.018)
+    return (None if abs(c[0])>1.45 else c),len(points)
+
+
+def paint(raw,c):
+    """Painted contrast lying on both borders of a fitted lane."""
+    if c is None:return -1.
+    centre=np.polynomial.polynomial.polyval(X,c)
+    return sum(np.where((abs(Y[None,:]-centre[:,None]-side*1.78)<.2)&(raw>10),np.minimum(raw,50),0.).max(1).sum() for side in (-1,1))
+
+
 class Corridor:
     def __init__(self):self.last=None
     def read(self,im,pose,aim,enabled=True):
@@ -29,38 +58,21 @@ class Corridor:
         x,y=aim
         if x<=0:raise ValueError('sparse goal behind vehicle')
         nav=np.arctan2(y,x)
-        prior=X*np.tan(nav)*np.minimum(1.,X/max(5.,x))
-        if self.last is not None:
-            prev=np.array([to_body(pose,*p) for p in self.last])
-            prior=np.interp(X,prev[:,0],prev[:,1])
         raw=ridge(im)
-        points=[]
-        for side in [-1,1]:
-            err=abs(Y[None,:]-prior[:,None]-side*1.78)
-            w=np.where((err<1.05)&(raw>10)&(abs(Y)<3.8),np.minimum(raw,50)/(1+err*err*4),0.)
-            j=w.argmax(1)
-            good=w.max(1)>0
-            for a,b in zip(X[good],Y[j[good]]-side*1.78):points.append([a,b])
-        support=len(points)
-        ok=enabled and support>=8
+        c,support=fit(raw,X*np.tan(nav)*np.minimum(1.,X/max(5.,x)))
+        if self.last is not None:
+            # Read from the memory as well and keep what the picture supports better. Memory alone
+            # feeds its own error back in a bend until the corridor sits on the neighbouring line.
+            prev=np.array([to_body(pose,*p) for p in self.last])
+            held,count=fit(raw,np.interp(X,prev[:,0],prev[:,1]))
+            if paint(raw,c)<=max(paint(raw,held),0.):c,support=held,count
+        ok=enabled and c is not None
         d=np.arange(-2.,34.,1.)
-        if ok:
-            f,z=np.array(points).T
-            mat=np.c_[np.ones_like(f),f,f*f]
-            prior_c=np.polynomial.polynomial.polyfit(X,prior,2)
-            reg=np.diag([1.,250.,90000.])
-            c=prior_c.copy()
-            for _ in range(3):
-                w=1/np.maximum(1.,abs(mat@c-z)/.14)
-                c=np.linalg.solve(mat.T@(mat*w[:,None])+reg,mat.T@(w*z)+reg@prior_c)
-            c[2]=np.clip(c[2],-.018,.018)
-            b=np.polynomial.polynomial.polyval(d,c)
-            if abs(b[2])>1.45:ok=False
-        if not ok:
-            if self.last is None or not enabled:b=d*math.tan(nav)
-            else:
-                b=np.interp(d,prev[:,0],prev[:,1])
-                b+=np.clip((y-np.interp(x,d,b))/max(x,10),-.08,.08)*d*.18
+        if ok:b=np.polynomial.polynomial.polyval(d,c)
+        elif self.last is None or not enabled:b=d*math.tan(nav)
+        else:
+            b=np.interp(d,prev[:,0],prev[:,1])
+            b+=np.clip((y-np.interp(x,d,b))/max(x,10),-.08,.08)*d*.18
         self.last=[to_world(pose,x,y) for x,y in zip(d,b)]
         return extend(np.c_[d,b]),support,ok
 
