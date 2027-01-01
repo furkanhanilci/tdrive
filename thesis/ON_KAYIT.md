@@ -91,3 +91,19 @@ Soru: Modelin yazdığı cümle sürüşünü gerçekten yönlendiriyor mu, yoks
 | W3 | Her zaman "kırmızı ışık yüzünden dur" |
 
 12 dil rotası, sayısal hedef, tek tohum. Ana karşılaştırma W2 − W1 sürüş puanıdır, W3 − W1'de ortalama hıza da bakılır. Beklenti: cümle yönlendiriciyse W2 puanı ve W3 hızı düşer. Beş karelik çevrimdışı denemede değiştirilen cümle planı değiştirmişti, bu beklenti oradan gelir.
+
+### Dayanıklılık (ikincil, betimleyici)
+
+| Koşul | Kol | Rota | Karşılaştırma |
+|---|---|---|---|
+| Gece, kısa far açık | N0, N1 | 10 küçük | Aynı kolun ana sürüşü |
+| Hareket bulanıklığı, yatay 21 piksel | N0, N1 | 10 küçük | Aynı kolun ana sürüşü |
+| Komut 0,25, 0,5 ve 1 saniye geç | N0 | 10 küçük | N0 |
+| Aynı anlamda başka söz | K0 | 12 dil rotası | Aynı rotalarda olağan söz |
+| Sağ ile sol ters söylenmiş | K0 | 12 dil rotası | Aynı rotalarda olağan söz |
+
+Başka sözler yazarların LMDrive kalıplarından gelir, model bunları eğitimde görmüş olabilir. Her rota ve komut için bir kalıp seçilir, sürüş boyunca değişmez. Ters komutta düşük puan istenen sonuçtur: araç söze uyuyor demektir.
+
+### Kural tabanlı karşılaştırma (ikincil, betimleyici)
+
+RB-2, haritasız kural sistemi, 30 ana rota. Her adımda karar verir ve simülatör onu bekler, SimLingo ile aynı koşul. Çalışma ortamı kartlarda başka iş kabul etmediği için öbür sürüşlerden sonra tek başına koşar. Önce sınav listesinde olmayan üç Town05 rotasında teknik deneme yapılır. Karşılaştırma N0 − RB, sürüş puanı. RB-2 altı kamera, radar ve hız görür, SimLingo tek kamera. İki sistemin algısı farklıdır, fark yalnız planlamaya bağlanmaz.

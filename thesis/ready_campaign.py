@@ -20,6 +20,11 @@ WORDS = dict(W0='', W1='', W2='foreign', W3='red')
 ARMS.update({a: dict(ARMS['N0' if a == 'W0' else 'N1'], READY_WORDS=w) for a, w in WORDS.items()})
 TAUGHT = [f'T{i}-{q}' for q in (307, 431, 719) for i in (1, 2, 3, 4)]
 ARMS.update({a: dict(ARMS['N0'], READY_TAUGHT=str(Path(os.environ.get('READY_CODE', '.')).parent/'ogrenme'/a/'weights.pt')) for a in TAUGHT})
+# Stage 5: night, motion blur and late commands (in steps of .05 s) on the ten small routes, other wordings and the wrong turn on the twelve language routes.
+HARM = dict(H0night=('N0', 'night'), H1night=('N1', 'night'), H0blur=('N0', 'blur'), H1blur=('N1', 'blur'),
+            H0late5=('N0', 'late5'), H0late10=('N0', 'late10'), H0late20=('N0', 'late20'))
+SPEAK = dict(Dsame=('K0', ''), Dpara=('K0', 'paraphrase'), Dwrong=('K0', 'wrong'))
+ARMS.update({a: dict(ARMS[b], READY_HARM=h) for a, (b, h) in {**HARM, **SPEAK}.items()})
 MAIN = ('N0', 'N1', 'K0', 'K1', 'P0')
 PORTS = {28940: 0, 28840: 1, 28740: 0, 28640: 1}                       # port: card
 SCALE, LIMIT = ('small', 'medium', 'large'), 2
@@ -35,7 +40,8 @@ def plan():
     known = {s['id']: s for s in json.loads(Path('scenarios_manifest.json').read_text())['scenarios']}
     return ([row(1, s, a) for s in every for a in MAIN]
             + [row(2, known[r], a) for a in ('W1', 'W0', 'W2', 'W3') for r in word_routes()]
-            + [row(3, s, a) for a in TAUGHT for s in every if s['scale'] == 'small'])
+            + [row(3, s, a) for a in TAUGHT for s in every if s['scale'] == 'small']
+            + [row(5, known[r], a) for r in word_routes() for a in SPEAK]+[row(5, s, a) for s in every if s['scale'] == 'small' for a in HARM])
 
 
 def needs(x, out):
