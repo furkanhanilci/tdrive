@@ -55,3 +55,39 @@ Kararlar Town15 (12 pilot sürüşü) ve hiçbir sınav listesinde olmayan üç 
 - Dil eğitimi görmüş bir modelin susturulması, dilsiz eğitilmiş model demek değildir.
 - P0 eğitilmeden sınanır. Sonuç, temsilin eğitilmiş hâli hakkında bir şey söylemez.
 - Ambulans, geç niyet, gecikmiş işçi ve yarım yazma olayları sahnelenmez, rotaları olaysız sürülür.
+
+---
+
+## Ek 1 (2 Ocak 2027, ana sürüşlerden ve aşağıdaki sınav sürüşlerinden önce)
+
+**Koşturma.** Dört simülatör yan yana çalışır, her birinin kendi trafik yöneticisi vardır. Simülatör modeli beklediği için yük sonucu etkilemez, yalnız süreyi etkiler.
+
+### Ö3 · Öğrenme stratejisi
+
+| Kol | Eğitim verisi |
+|---|---|
+| T1 | 20 öğretmen sürüşü, tek geçiş |
+| T2 | T1 + her grubun yarısı bozulmuş kopya (kamera 2–5° döndürülür, hedef ve etiket birlikte döner) |
+| T3 | 8 öğretmen sürüşü + modelin kendi sürdüğü 3 × 4 sürüş (DAgger), öğretmen aynı anları etiketler |
+| T4 | T3 + T2'deki bozulmuş kopyalar |
+
+- Her kol yayımlanmış ağırlıktan başlar, 600 adım ve 8'lik grup görür. T3 ve T4'te 240 + 3 × 120 adım. Sonraki turlarda grubun yarısı en yeni sürüşlerden gelir.
+- Öğrenen kısım: dil katmanının ek ağırlıkları (LoRA) ve sürüş başlıkları. Görüntü kısmı donuktur. Hata ölçüsü ve öğrenme hızı (3e-5) yazarlarınkidir. Adım sayısı için arama yapılmaz.
+- Öğretmen simülatörün gerçek durumunu okur, yalnız eğitimde kullanılır. Eğitim sürüşleri Town12'dedir, sınav rotalarıyla ortak değildir.
+- Sınav: 10 küçük rota, tohumlar 307, 431, 719. Önce rota içinde tohum ortalaması alınır.
+- **Birincil:** T4 − T1, sürüş puanı, eşli işaret çevirme. Üç sorunun Holm düzeltmesine bu p değeri girer.
+- İkincil: T2 − T1, T3 − T1, etkileşim ve her kolun eğitilmemiş modelden (N0, aynı 10 rota) farkı.
+- Sınır: 20 sürüş, modelin ilk eğitimine göre çok küçüktür. Ek eğitim sürüşü kötüleştirirse bu da sonuçtur.
+
+### Cümle deneyi (ikincil, açıklanabilirlik)
+
+Soru: Modelin yazdığı cümle sürüşünü gerçekten yönlendiriyor mu, yoksa yalnız süs mü?
+
+| Kol | Cümle |
+|---|---|
+| W0 | Yok |
+| W1 | Kendi cümlesi |
+| W2 | Aynı adımda başka bir rotada kurduğu cümle |
+| W3 | Her zaman "kırmızı ışık yüzünden dur" |
+
+12 dil rotası, sayısal hedef, tek tohum. Ana karşılaştırma W2 − W1 sürüş puanıdır, W3 − W1'de ortalama hıza da bakılır. Beklenti: cümle yönlendiriciyse W2 puanı ve W3 hızı düşer. Beş karelik çevrimdışı denemede değiştirilen cümle planı değiştirmişti, bu beklenti oradan gelir.
