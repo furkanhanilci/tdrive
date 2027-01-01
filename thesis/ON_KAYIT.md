@@ -123,3 +123,5 @@ Pilot cümleleriyle denenen ilk ölçü yanlıştı: "sağ öndeki araç" iddias
 **Yeni kural, bütün kollarda ve RB'de aynı.** Sürüş süresi listedekinin iki katı artı 90 saniyedir. Boş yolda duruş sınırı 15 yerine 60 saniyedir. Birincil ölçüler bu kuralla hesaplanır.
 
 **Eski kural atılmadı.** Her sürüş listedeki süreye ve 15 saniyelik duruşa göre de puanlanır, iki sonuç yan yana verilir. Yeni sınır daha gevşektir, bu yüzden sayılar başka çalışmaların süre sınırlarıyla doğrudan karşılaştırılamaz.
+
+**Puan hesabında düzeltme (ilk 15 ana sürüşten sonra).** Hesap, aracın itilerek kalktığı ilk birkaç metreyi yola katmıyordu, bu yüzden hedefe varan sürüşler bile %100 olamıyordu. Artık yol rotanın başından ölçülür. Düzeltme bütün kollarda aynıdır, sürüşler değişmedi.

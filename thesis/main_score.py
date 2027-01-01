@@ -74,10 +74,11 @@ def stuck(rows, line, seconds=STUCK_S):
     return bool(s[-1]-s[-need] < STUCK_M and not any(held(r, line, s[-1]) for r in rows[-need::10]))
 
 
-def score(rows, line, junction, metres):
+def score(rows, line, junction, metres, start=None):
+    """`start` is the station the route began at. Rows begin with the first decision, a few metres after a rolling start."""
     t = track_of(rows, line)
     step = np.diff(t[:, 0], prepend=t[0, 0])
-    driven = float(t[-1, 0]-t[0, 0])
+    driven = float(t[-1, 0]-(t[0, 0] if start is None else start))
     away = float(step[np.abs(t[:, 1]) > HALF_LANE].sum()/max(metres, 1e-9))
     hit, red = touches(rows), red_crossings(rows, line, junction)
     penalty = float(np.prod([COST[k]**n for k, n in hit.items()]))*COST['red']**red*(1-min(1., away))
@@ -93,14 +94,14 @@ def score(rows, line, junction, metres):
                 standing=float((v < 1.).mean()), mrc=kind.count('MRC')/len(rows), brk=kind.count('BRK')/len(rows))
 
 
-def tight(rows, line, junction, metres, steps):
+def tight(rows, line, junction, metres, steps, start=None):
     """Score under the first rules: the listed time, and the end after fifteen seconds of standing on a free road."""
     rows = rows[:steps]
     for n in range(100, len(rows)+1, 100):
         if stuck(rows[max(0, n-400):n], line):
             rows = rows[:n]
             break
-    s = score(rows, line, junction, metres)
+    s = score(rows, line, junction, metres, start)
     return {k: s[k] for k in ('rc', 'ds', 'success', 'contacts', 'red', 'off_lane', 'ticks')}
 
 
@@ -117,8 +118,8 @@ def judge(folder):
     rows = [dict(r, interface=used.get(r['frame'], {}).get('interface')) for r in rows if r['frame'] >= first]
     end = json.loads((folder/'end.json').read_text()) if (folder/'end.json').exists() else dict(why='no end record')
     what = rows, spec['line'], spec['junction'], finish(spec['line'], spec['length_m'])+1.
-    return dict(id=spec['id'], arm=spec['arm'], layer=spec.get('layer'), why=end['why'], events=end.get('events'), **score(*what),
-                tight=tight(*what, spec['steps']) if 'steps' in spec else None)
+    return dict(id=spec['id'], arm=spec['arm'], layer=spec.get('layer'), why=end['why'], events=end.get('events'), **score(*what, start=0.),
+                tight=tight(*what, spec['steps'], start=0.) if 'steps' in spec else None)
 
 
 if __name__ == '__main__':

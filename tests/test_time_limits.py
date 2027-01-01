@@ -31,3 +31,16 @@ def test_the_old_score_also_ends_at_the_old_standstill():
     assert tight(rows, LINE, JUNCTION, 101., 2000)['rc'] == 0.
     from main_score import score
     assert score(rows, LINE, JUNCTION, 101.)['rc'] == 100.
+
+
+def test_metres_of_the_rolling_start_count_as_driven(tmp_path):
+    import json
+
+    from main_score import judge
+    rows = [dict(row(.5*i, 36.), frame=i) for i in range(201)]
+    (tmp_path/'spec.json').write_text(json.dumps(dict(id='r', arm='a', line=LINE, junction=JUNCTION, length_m=101., steps=440)))
+    (tmp_path/'referee.jsonl').write_text('\n'.join(map(json.dumps, rows)))
+    (tmp_path/'ticks.jsonl').write_text('\n'.join(json.dumps(dict(decision=dict(frame=f))) for f in range(12, 200)))
+    (tmp_path/'end.json').write_text(json.dumps(dict(why='finished')))
+    r = judge(tmp_path)
+    assert r['success'] and r['rc'] == 100. and r['tight']['success'] and r['ticks'] == 189
