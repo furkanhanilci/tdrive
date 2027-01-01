@@ -70,7 +70,7 @@ class Episode:
                         self.lamp.step(past['arr_0'],road,float(np.linalg.norm(past['hist'][-1,3:5])),dt=.5)
             self.lamp.step(data['arr_0'],road,speed,dt=dt)
             self.lamp.confirm(lamp,0.,speed)
-            red,color=self.lamp.distance,lamp['label']
+            red,color=self.lamp.target,lamp['label']
             radar=data['radar'].tobytes()
         checked=time.monotonic_ns()
         gap,lead,*_=hazards(tracks,local_path(road,[0.,0.,0.]),speed,True)

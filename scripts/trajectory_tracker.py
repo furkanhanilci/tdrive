@@ -78,7 +78,7 @@ class Follow:
         if plan.get('lamp') and d['frame']!=self.lamp_frame:
             self.lamp_frame=d['frame']
             self.lamp.confirm(plan['lamp'],float(np.hypot(x-plan['origin'][0],y-plan['origin'][1])),v)
-            red=self.lamp.distance
+            red=self.lamp.target
         self.radar.step(f,pose,v,[],radar_points((folder/'radar.f32').read_bytes()))
         tracks=self.radar.predict(f,pose)
         lateral,yaw=float(a['vy']),float(a['r'])

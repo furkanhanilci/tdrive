@@ -61,12 +61,55 @@ def observe(im,path,boxes):
     _,label,z=min(found,default=(0.,'unknown',None))
     return dict(seen=any(b[4]>=.2 for b in boxes),label=label,z=z)
 
+AHEAD=np.arange(4.5,40.,.1)
+ACROSS=np.arange(-1.4,1.41,.1)
+FRONT=2.46        # m, front bumper ahead of the pose
+MARGIN=1.         # m, bumper to the near side of the painted line
+
+def stop_lines(im,path):
+    """Distances of bright bars across the whole lane, on the ground along the measured corridor."""
+    x=np.repeat(AHEAD[:,None],len(ACROSS),1)
+    y=np.interp(AHEAD,*path.T)[:,None]+ACROSS
+    g=cv2.remap(im,(480+F*y/(x-.8)).astype('f'),(270+F*1.6/(x-.8)).astype('f'),cv2.INTER_LINEAR)
+    g=cv2.cvtColor(g,cv2.COLOR_BGRA2GRAY).astype(float)
+    # Brighter than the road .8 m before and behind, over at least 70% of the lane width.
+    bar=np.zeros(len(AHEAD),bool)
+    bar[8:-8]=(g[8:-8]-np.maximum(g[:-16],g[16:])>10).mean(1)>=.7
+    edge=np.flatnonzero(np.diff(np.r_[False,bar,False]))
+    return [float(AHEAD[a:b].mean()) for a,b in zip(edge[::2],edge[1::2]) if (b-a)*.1<1.3]
+
+class StopLine:
+    """Nearest painted line seen from three places at least 1 m apart. Kept by odometry when it leaves the picture."""
+    def __init__(self):
+        self.travelled=0.
+        self.seen=[]
+        self.line=None
+    def step(self,im,path,moved):
+        self.travelled+=moved
+        # Positions along the road do not change while the car approaches them.
+        new=[self.travelled+x for x in stop_lines(im,path)]
+        self.seen=[s for s in self.seen if self.travelled-s[0]<=8.]+[(self.travelled,at) for at in new]
+        for at in new:
+            near=[s for s in self.seen if abs(s[1]-at)<.5]
+            if len({int(s[0]) for s in near})>=3:
+                at=float(np.median([s[1] for s in near]))
+                if at>self.travelled and (self.line is None or at<self.line):self.line=at
+        if self.line is not None and self.line<=self.travelled:self.line=None
+        return None if self.line is None else self.line-self.travelled
+
 class LampTracker:
     def __init__(self):
+        self.stopline=StopLine()
+        self.line=None
         self.votes=deque(maxlen=3)
         self.distance=None
         self.last=None
         self.support=None
+    @property
+    def target(self):
+        """Where to stop for a held lamp. A painted line seen on the road goes before the fixed lamp offset."""
+        if self.distance is None or self.line is None:return self.distance
+        return min(self.distance,max(0.,self.line-FRONT-MARGIN))
     def confirm(self,seen,travelled,v):
         """Learned evidence of one keyframe, `travelled` metres ago. A missing box never releases a held lamp."""
         self.support=seen['seen']
@@ -78,6 +121,7 @@ class LampTracker:
             if label=='red' or d>v*.3+v*v/7:
                 self.distance=d if self.distance is None else .7*self.distance+.3*d
     def step(self,im,path,v,dt=.05):
+        self.line=self.stopline.step(im,path,dt*v)
         options=aspects(im,path)
         # Colour alone took a hillside for a yellow lamp. A new stop needs a learned box somewhere in view.
         if self.support is False and self.distance is None:
@@ -87,7 +131,7 @@ class LampTracker:
             options=[o for o in options if abs(o[1]-24.-self.distance)<max(11.,.35*self.distance)]
         if not options:
             self.votes.append('unknown')
-            return self.distance,'unknown'
+            return self.target,'unknown'
         _,z,label,x,y=options[0]
         if self.last is not None and abs(x-self.last)>20:self.votes.clear()
         self.last=x
@@ -98,4 +142,4 @@ class LampTracker:
             if label=='green':self.distance=None
             elif label=='red' or (label=='yellow' and d>v*.3+v*v/7):
                 self.distance=d if self.distance is None else .9*self.distance+.1*d
-        return self.distance,label
+        return self.target,label
