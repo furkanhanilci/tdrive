@@ -296,6 +296,7 @@ SIM=$(pgrep -f 'CarlaUE4-Linux-Shipping.*carla-rpc-port=28940' | head -1)
 | [configs](configs) · [manifests](manifests) | Yapılandırma ve bütünlük özetleri |
 | [scenarios_manifest.json](scenarios_manifest.json) | 1.920 dondurulmuş karşılaştırma senaryosu |
 | [reports](reports/README.md) | Ölçümler ve karşılaştırma kayıtları |
+| [thesis_plan](thesis_plan/README.md) | Tezin adım adım planı |
 | [aethra_governance_reports](aethra_governance_reports/README.md) | Tarih sırasıyla ara raporlar |
 | [docs](docs/README.md) | Mimari, araştırma ve proje geçmişi |
 | [Denetim](Denetim/README.md) · [aethra](aethra/README.md) | Bağımsız denetim ve bekleyen AETHRA yönergeleri |
