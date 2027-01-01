@@ -36,6 +36,11 @@ def claim(todo, out):
     return None
 
 
+def settings(x, card, port):
+    # Every simulator has its own traffic manager. Two drives on one would steer each other's cars.
+    return dict(CUDA_VISIBLE_DEVICES=str(card), CARLA_PORT=str(port), READY_TM=str(port+20), ASTRA_ARM='ready_'+x['arm'], **ARMS[x['arm']])
+
+
 def home(out, card, port):
     return out/f'card{card}-{port}'
 
@@ -65,7 +70,7 @@ class World:
 
 def run(x, out, world, card):
     place = out/x['arm']
-    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(card), CARLA_PORT=str(world.port), ASTRA_ARM='ready_'+x['arm'], **ARMS[x['arm']])
+    env = dict(os.environ, **settings(x, card, world.port))
     for n in range(LIMIT):
         folder, t = place/x['route'], time.monotonic()
         if folder.exists():

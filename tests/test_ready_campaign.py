@@ -37,3 +37,11 @@ def test_four_workers_have_their_own_ports_and_homes(tmp_path):
     assert set(PORTS) == set(allowed) and len({home(tmp_path, c, p) for p, c in PORTS.items()}) == 4
     assert sorted(PORTS.values()) == [0, 0, 1, 1] and min(abs(a-b) for a in PORTS for b in PORTS if a != b) >= 50
     assert all(home(tmp_path, c, p).name.startswith('card') for p, c in PORTS.items())
+
+
+def test_drives_side_by_side_never_share_a_traffic_manager():
+    from ready_campaign import PORTS, settings
+    e = [settings(dict(arm='N1'), c, p) for p, c in PORTS.items()]
+    tm = {x['READY_TM'] for x in e}
+    assert len(tm) == 4 and not tm & {str(p+d) for p in PORTS for d in range(3)}
+    assert all(x['READY_COMMENT'] == '1' and x['ASTRA_ARM'] == 'ready_N1' for x in e)
