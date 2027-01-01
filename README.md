@@ -103,7 +103,7 @@ Yavaş hat her anahtar karede algıyı ve planı üretir. Hızlı hat 50 ms'de b
 - Tehlikede 0,95 ham fren aynı karede uygulanır ve yumuşatılmaz (BRK).
 - Araca yalnız M15 yazar. Kazançlar doğrulanmadan simülasyon ilerlemez.
 - **Tasarım farkı:** yanal NMPC, ufuk boyunca ortak zarf, M29 ve M06'nın seçiciye bağlantısı hedef tasarımda var, canlı yolda yok. Ayrıntı: [Rapor 09](aethra_governance_reports/09_2027-01-01_kontrol_ve_m06.md).
-- Ağlar BF16/FP16, seçici ve sayısal denetim FP32/FP64 çalışır. Kuantizasyon yoktur, aynı anda tek VLM etkindir.
+- Ağlar BF16/FP16, seçici ve sayısal denetim FP32/FP64 çalışır. Kuantizasyon yoktur. VLM sayısını iki karttaki eşzamanlı tepe bellek sınırlar, bugün bir genel VLM (M03) bağlıdır.
 
 | Bileşen | Model veya yöntem |
 |---|---|
