@@ -70,7 +70,8 @@ def paint(raw,c):
     return sum(band(raw,centre+side*1.78,.2)[0].max(1).sum() for side in (-1,1))
 
 
-LEAD=1.           # m, how far a lane may miss the way to the sparse goal before its paint counts clearly less
+LEAD=.4           # m, how far the own lane misses the way to the sparse goal. 99 % of 7481 training frames stay within .43
+FLOOR=.3          # a lane painted on both sides still wins when the goal is coarse, as in a lane change
 NEARBY=np.array([5.,10.,15.])
 
 def leads(c,x,y):
@@ -80,7 +81,7 @@ def leads(c,x,y):
     lane=np.polynomial.polynomial.polyval(NEARBY,c)
     u=np.minimum(1.,NEARBY/max(5.,x))
     off=min(abs(lane-y*u).max(),abs(lane-y*u*u).max())
-    return float(np.exp(-.5*(off/LEAD)**2))
+    return max(FLOOR,float(np.exp(-.5*(off/LEAD)**2)))
 
 
 LIMIT=1.          # m, first two seconds of a plan around the corridor centre

@@ -61,3 +61,16 @@ Kilitlenmeler çözüldü, ortalama hız 3,5'ten 6,1 km/h'ye çıktı. Kalan iki
 2. Katman 2.000 adımda aşırı uydu. Reddedilen planların %74'ünde ham Flow planı şerit denetiminden geçecekti. Bütün kollar 600 adımla yeniden eğitilir (`ON_KAYIT.md`).
 
 Planlayıcı seçimi aynı kuralla 600 adımda yinelenir. Ardından aynı 12 sürüş ve aynı ölçüt (`pilot_v5`).
+
+## Dördüncü pilot (`pilot_v5`): geçmedi, ama iki ölçü sağlandı
+
+| Ölçü | Sonuç | Sınır |
+|---|---|---|
+| Bitişe varan | 7 / 12 | 9 |
+| Geçerli plan anı | %80,7 | %90 |
+| Temas | 0 | 0 |
+| Virajda başarı | sol ve sağ | her yönde 1 |
+
+Ortalama hız 12,3 km/h. Bitmeyen beş sürüşün dördü (straight-1, straight-2, lead-1, lead-2) aynı başlangıç noktasındadır: şeride taşan eğik park edilmiş araçların bulunduğu bir sokak. Orada şerit sağa kaymış ölçülüyor ve park araçları yol üstünde görünüyor. left-2'de duran araçta plan sola yeterince dönmüyor.
+
+Şerit seçiminde hedefe uyumun ölçeği 1 m tahminiydi. Eğitim kayıtlarından ölçüldü: gerçek şerit karelerin %99'unda hedef hattına 0,43 m'den yakın. Ölçek 0,4 m yapıldı. Hedef kaba olduğunda iki kenarı boyalı şerit korunsun diye ağırlık 0,3'ün altına inmez; bunu mevcut bir test istedi. 1 m üstü şerit hatası pilot_v5'te %5,4 → %2,3, pilot_v4'te %2,5 → %0,2, doğrulamada %0,4 → %0,2. Engel mesafesi ve 1 m plan sınırı aynı. Sıradaki deneme `pilot_v6`, aynı 12 sürüş ve ölçüt.
