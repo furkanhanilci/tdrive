@@ -72,8 +72,9 @@ def paint(raw,c):
 
 LIMIT=1.          # m, first two seconds of a plan around the corridor centre
 RETURN_SPEED=10/3.6
+SELECTION_KNOTS=6 # 3 s. A plan is followed until it is about 2 s old, and the follower then looks 1 s further.
 
-def admissible(path,road,v):
+def admissible(path,road,v,knots=4):
     """Corridor limit of a plan. It decides what may be followed, never which plan is taken.
 
     A path starts at the car, so a car already outside the limit could not follow any plan, not even
@@ -81,7 +82,7 @@ def admissible(path,road,v):
     the offset until it is inside the limit, and it stays inside from there on.
     """
     gap=abs(path[:,1]-np.interp(path[:,0],*road.T))
-    if gap[:4].max()<LIMIT:return True
+    if gap[:knots].max()<LIMIT:return True
     start=abs(np.interp(0.,*road.T))
     if start<LIMIT or v>RETURN_SPEED:return False
     gap=np.r_[start,gap[path[:,0]>0.]]
