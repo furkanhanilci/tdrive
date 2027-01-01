@@ -15,6 +15,13 @@ def test_the_lane_beside_costs_nothing_but_the_wrong_side_does():
     assert public(row(rc=99.))['success'] is False
 
 
+def test_the_first_time_limit_is_reported_beside_the_new_one():
+    from ready_analysis import first_rules
+    old = dict(rc=60., contacts={}, red=0)
+    assert public(row())['success'] and not first_rules(row(tight=old))['success'] and first_rules(row(tight=old))['ds'] == 60.
+    assert first_rules(row(tight=dict(old, rc=100.)))['success']
+
+
 def test_the_three_questions_are_not_read_before_all_routes_are_there():
     full = {a: {f'r{i}': dict(row(), id=i) for i in range(30)} for a in ('N0', 'N1', 'P0')}
     q = questions(full)

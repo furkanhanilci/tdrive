@@ -60,9 +60,14 @@ def held(r, line, station):
     return False
 
 
-def stuck(rows, line):
-    """Less than a metre in fifteen seconds with nothing to wait for."""
-    need = int(STUCK_S/.05)
+def allowed(steps):
+    """Steps a drive may take. The listed time has no room for a red light, it stays as the limit of tight()."""
+    return 2*steps+1800
+
+
+def stuck(rows, line, seconds=STUCK_S):
+    """Less than a metre in that time with nothing to wait for."""
+    need = int(seconds/.05)
     if len(rows) < need:
         return False
     s = [r['s'] for r in rows] if 's' in rows[0] else track_of(rows, line)[:, 0]
@@ -88,6 +93,17 @@ def score(rows, line, junction, metres):
                 standing=float((v < 1.).mean()), mrc=kind.count('MRC')/len(rows), brk=kind.count('BRK')/len(rows))
 
 
+def tight(rows, line, junction, metres, steps):
+    """Score under the first rules: the listed time, and the end after fifteen seconds of standing on a free road."""
+    rows = rows[:steps]
+    for n in range(100, len(rows)+1, 100):
+        if stuck(rows[max(0, n-400):n], line):
+            rows = rows[:n]
+            break
+    s = score(rows, line, junction, metres)
+    return {k: s[k] for k in ('rc', 'ds', 'success', 'contacts', 'red', 'off_lane', 'ticks')}
+
+
 def judge(folder):
     folder = Path(folder)
     spec = json.loads((folder/'spec.json').read_text())
@@ -100,8 +116,9 @@ def judge(folder):
     first = min(used) if used else 0
     rows = [dict(r, interface=used.get(r['frame'], {}).get('interface')) for r in rows if r['frame'] >= first]
     end = json.loads((folder/'end.json').read_text()) if (folder/'end.json').exists() else dict(why='no end record')
-    return dict(id=spec['id'], arm=spec['arm'], layer=spec.get('layer'), why=end['why'], events=end.get('events'),
-                **score(rows, spec['line'], spec['junction'], finish(spec['line'], spec['length_m'])+1.))
+    what = rows, spec['line'], spec['junction'], finish(spec['line'], spec['length_m'])+1.
+    return dict(id=spec['id'], arm=spec['arm'], layer=spec.get('layer'), why=end['why'], events=end.get('events'), **score(*what),
+                tight=tight(*what, spec['steps']) if 'steps' in spec else None)
 
 
 if __name__ == '__main__':

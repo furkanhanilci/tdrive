@@ -24,7 +24,7 @@ from continuous_survey import LOCK
 from events import NATURAL, Event
 from inertial import Inertial
 from m15_bridge import Endpoint, mkz_blueprint
-from main_score import finish, stuck
+from main_score import allowed, finish, stuck
 from route_judge import Progress
 from run_route import actor_row
 import stop_lamp
@@ -85,6 +85,9 @@ class Stage:
         body.set_target_velocity(carla.Vector3D(f.x*actor.v+r.x*side, f.y*actor.v+r.y*side, 0.))
 
 
+PATIENCE = 60.        # seconds on a free road. The model's own way out of a standstill starts after 40
+
+
 def route_of(world, spec):
     """The locked route with its lane centre, checked against the map and the route of the manifest."""
     raw = (Path(os.environ['CARLA'])/'CarlaUE4/Content/Carla/Maps/OpenDrive'/(spec['town']+'.xodr')).read_bytes()
@@ -127,7 +130,7 @@ def main(world, out, route_id):
         layer=Path(layer).stem if layer else None, layer_sha256=hashlib.sha256(Path(layer).read_bytes()).hexdigest() if layer else None)))
     items, contacts, why = [], [], 'time'
     drive = loop_of(os.environ['ASTRA_ARM'])
-    args = argparse.Namespace(world=world, out=out, case=route_id, ticks=spec['steps'])
+    args = argparse.Namespace(world=world, out=out, case=route_id, ticks=allowed(spec['steps']))
     events = [Event(k, e['at_m'], spec['target_kmh']/3.6) for e in spec['events'] for k in e['types']]
     try:
         pose = carla.Transform(road[0].location+carla.Location(z=.6), road[0].rotation)
@@ -175,7 +178,7 @@ def main(world, out, route_id):
             print(json.dumps(rows[-1]), file=ref)
             if station >= end:
                 raise RuntimeError('finished')
-            if len(rows) % 100 == 0 and stuck(rows[-400:], xy):
+            if len(rows) % 100 == 0 and stuck(rows[-1300:], xy, PATIENCE):
                 raise RuntimeError('stuck')
             return r
         for _ in range(31):

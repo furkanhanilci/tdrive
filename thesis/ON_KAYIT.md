@@ -111,3 +111,15 @@ RB-2, haritasız kural sistemi, 30 ana rota. Her adımda karar verir ve simülat
 ### Cümle doğruluğunun ölçüsü (ikincil, ana sürüşlerden önce)
 
 Pilot cümleleriyle denenen ilk ölçü yanlıştı: "sağ öndeki araç" iddiasını da yalnız aracın kendi şeridinde arıyordu. Yeni kural: "öndeki" araç 60 m içinde ve 3,5 m yana kadar, "sağ / sol öndeki" araç 60 m içinde ve söylenen yanda aranır. İki oran ayrı verilir. Haritaya gömülü park hâlindeki araçlar kayıtta yoktur, bu yüzden oranlar alt sınırdır. Aynı cümle art arda sürerse bir kez sayılır.
+
+---
+
+## Ek 2 (2 Ocak 2027, 02.30) · Süre ve duruş sınırı değişti
+
+**Ne oldu.** Kuyruk başladıktan sonra, kollar karşılaştırılmadan önce durduruldu. O ana kadar yalnız `risk-small-24` rotası sürülmüştü: N1 süre sonuyla bitti, N0 simülatör çökmesiyle yarım kaldı, K0 yarıda kesildi. Bu kayıtlar `ana_ilk` klasöründe durur ve analize girmez, rota bütün kollarda baştan sürülür.
+
+**Neden.** Rotaların listedeki süresi kırmızı ışık için pay bırakmıyor. Işık beklemesi dâhil ortalama 18–35 km/h istiyor. Teknik denemede sınav dışı bir rotada (`perception-small-08`) ışık neredeyse 19 saniyelik sürenin tamamında kırmızıydı, araç doğru biçimde bekledi ve %0 aldı. Ayrıca 15 saniyelik duruş kuralı, yazarların 40 saniyede devreye giren kalkış düzenine fırsat vermiyordu.
+
+**Yeni kural, bütün kollarda ve RB'de aynı.** Sürüş süresi listedekinin iki katı artı 90 saniyedir. Boş yolda duruş sınırı 15 yerine 60 saniyedir. Birincil ölçüler bu kuralla hesaplanır.
+
+**Eski kural atılmadı.** Her sürüş listedeki süreye ve 15 saniyelik duruşa göre de puanlanır, iki sonuç yan yana verilir. Yeni sınır daha gevşektir, bu yüzden sayılar başka çalışmaların süre sınırlarıyla doğrudan karşılaştırılamaz.

@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from campaign import routes
+from main_score import allowed
 
 ARMS = {a: dict(READY_GOAL=g, READY_COMMENT=c, READY_PICTURE=p) for a, g, c, p in (
     ('N0', 'target_point', '0', 'full'), ('N1', 'target_point', '1', 'full'),
@@ -118,7 +119,7 @@ def run(x, out, world, card):
         with (place/(x['route']+'.log')).open('a') as log:
             try:
                 rc = subprocess.run([os.environ['R'], 'thesis/ready_drive.py' if x.get('stage', 1) == 1 else 'thesis/ready_extra.py', 'main', str(folder), x['route']], env=env, stdout=log,
-                                    stderr=subprocess.STDOUT, timeout=300+2*x['steps']).returncode
+                                    stderr=subprocess.STDOUT, timeout=400+1.2*allowed(x['steps'])).returncode
             except subprocess.TimeoutExpired:
                 rc = 'timeout'
         why = json.loads((folder/'end.json').read_text())['why'] if (folder/'end.json').exists() else 'FAULT'

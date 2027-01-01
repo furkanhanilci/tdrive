@@ -25,6 +25,11 @@ def public(r):
     return dict(success=bool(r['rc'] >= 100. and not r['contacts'] and not r['red'] and r['wrong'] < .01), ds=r['rc']*fine)
 
 
+def first_rules(r):
+    """The same score under the first time limit and the first standstill rule."""
+    return public(dict(r, **{k: r['tight'][k] for k in ('rc', 'contacts', 'red')}))
+
+
 def truth(said, r):
     """What one sentence claims, checked against the referee row of the same step. Says nothing where nothing can be checked."""
     out, text = {}, said.lower()
@@ -130,8 +135,8 @@ def table(root):
 if __name__ == '__main__':
     t, root = table(sys.argv[1]), Path(sys.argv[1])
     for a, rows in t.items():
-        v = [dict(r, **{'strict_success': r['success'], 'strict_ds': r['ds']}, **public(r)) for r in rows.values()]
-        print(a, len(v), ' '.join(f'{k}={np.mean([x[k] for x in v]):.2f}' for k in ('ds', 'success', 'rc', 'red', 'wrong', 'beside', 'strict_success', 'mean_kmh')),
+        v = [dict(r, **{'strict_success': r['success'], 'strict_ds': r['ds'], 'first_ds': first_rules(r)['ds'], 'first_success': first_rules(r)['success']}, **public(r)) for r in rows.values()]
+        print(a, len(v), ' '.join(f'{k}={np.mean([x[k] for x in v]):.2f}' for k in ('ds', 'success', 'rc', 'red', 'wrong', 'beside', 'strict_success', 'first_ds', 'first_success', 'mean_kmh')),
               'contacts', sum(sum(x['contacts'].values()) for x in v), 'why', {w: sum(x['why'] == w for x in v) for w in sorted({x['why'] for x in v})})
         said = [c for f in rows for c in sentences(root/a/f)]
         if said:
