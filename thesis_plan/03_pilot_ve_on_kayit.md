@@ -21,7 +21,7 @@ Geride kalabileceğimiz yerler de ön kayda yazılır: açık yolda ortalama hı
 
 ## İki senaryo kümesi
 
-1. **Ana küme:** Kilitli 42 rota. Değişmez.
+1. **Ana küme:** Kilitli 42 rotanın 30 küçük, orta ve büyük rotası. Maratonlar [ayrı ölçülür](13_sure_optimizasyonu.md).
 2. **Odak kümesi:** Yukarıdaki paketlerden, 42 rotanın dışından 24 küçük ve orta rota. Dört gruptan altışar rota, sabit tohumla ve sonuçlar görülmeden çekilir ([grup dağılımı](11_testler_ve_senaryolar.md#113-odak-kümesi)).
 
 İki küme ayrı tablolarda verilir. Bütün sonuçlar raporlanır. Güçlü çıktığımız konular odak kümesi, olay kırılımı ve örnek sürüşlerle ayrıca vurgulanır.
@@ -37,4 +37,4 @@ Haritasız yol iddiası için RB-1 iki koşulda koşulur: güncel haritayla ve i
 - Başarı oranında kesin McNemar testi, çoklu karşılaştırmada Holm düzeltmesi.
 - Zaman aşımı, çökme ve geçersiz uyaranın nasıl sayılacağı.
 
-42 eşli rota, %80 güçle ancak yaklaşık 0,43 standart sapmalık farkları yakalar. Daha küçük farklarda "fark yok" değil "kanıt yetmedi" yazılır.
+30 eşli rota, %80 güçle ancak yaklaşık 0,53 standart sapmalık farkları yakalar. Daha küçük farklarda "fark yok" değil "kanıt yetmedi" yazılır.

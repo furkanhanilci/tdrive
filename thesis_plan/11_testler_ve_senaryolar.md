@@ -1,5 +1,7 @@
 # 11 · Test türleri ve senaryolar
 
+> **Güncel koşu sayıları [13 · Süre optimizasyonu](13_sure_optimizasyonu.md) belgesindedir.** 11.2 ve 11.5 ilk tasarımı anlatır.
+
 ## 11.1 Beş test türü
 
 | Tür | Ne yapılır? | Neyi kanıtlar? | Neyi kanıtlamaz? |

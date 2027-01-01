@@ -99,4 +99,4 @@ Bugün RTF 0,44–0,48, yani 0,50 hedefinin altında. Sınırlılık olarak yaz�
 | Geçersiz uyaran | Ayrı sayılır, oranı her kol için verilir |
 | Sistem çökmesi | Sürücüden kaynaklanırsa başarısız. Disk veya simülatör kaynaklıysa kaydı saklanır ve koşu yinelenir |
 
-Saptanabilen en küçük fark (%80 güç, düzeltmesiz): 42 rotada yaklaşık 0,43, 24 rotada yaklaşık 0,6 standart sapma.
+Saptanabilen en küçük fark (%80 güç, düzeltmesiz): 42 rotada yaklaşık 0,43, 30 rotada 0,53, 24 rotada yaklaşık 0,6 standart sapma.

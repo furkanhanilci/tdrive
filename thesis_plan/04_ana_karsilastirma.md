@@ -1,5 +1,7 @@
 # 4 · Ana karşılaştırma
 
+> **Güncel koşu sayıları [13 · Süre optimizasyonu](13_sure_optimizasyonu.md) belgesindedir.** Ana karşılaştırma 30 rotada yapılır. Aşağıdaki 42 rotalık tablo ilk tasarımdır.
+
 **Soru:** Tam sistem, kural tabanlı sürücülere göre nerede ne kadar iyi veya kötü?
 
 Hipotezler [9](09_sorular_ve_hipotezler.md), senaryolar ve kollar [11](11_testler_ve_senaryolar.md) numaralı belgede.

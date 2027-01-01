@@ -1,5 +1,7 @@
 # 5 · Ablasyon
 
+> **Güncel koşu sayıları [13 · Süre optimizasyonu](13_sure_optimizasyonu.md) belgesindedir.** Önce sekiz kolun karar etkisi kayıttan ölçülür, en çok üçü canlı koşar.
+
 **Soru:** Her modül sürüşe gerçekten katkı veriyor mu?
 
 Modül yalnız deney kolunda etkisizleştirilir. Ana sistem değişmez.

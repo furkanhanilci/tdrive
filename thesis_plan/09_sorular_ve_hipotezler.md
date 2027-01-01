@@ -8,8 +8,8 @@ Durum: **Taslak.** Eşikler ve hipotezler [pilottan](03_pilot_ve_on_kayit.md) so
 
 | No | Soru | Karşılaştırma | Test | Birincil ölçüt |
 |---|---|---|---|---|
-| Ö1 | Görüntü ve dil birlikte, yalnız görüntüden daha güvenli ve başarılı mı? | `full` – `no_language`, ayrıca `no_text`, `no_m03` | 42 rota | Başarı oranı |
-| Ö2 | Görsel temsil seçimi sürüşü nasıl etkiliyor? | `pixel_only` – `structured_only` – `full` | 42 rota | Rota tamamlama |
+| Ö1 | Görüntü ve dil birlikte, yalnız görüntüden daha güvenli ve başarılı mı? | `full` – `no_language`, ayrıca `no_text`, `no_m03` | 30 rota | Başarı oranı |
+| Ö2 | Görsel temsil seçimi sürüşü nasıl etkiliyor? | `pixel_only` – `structured_only` – `full` | 30 rota | Rota tamamlama |
 | Ö3 | Çeşitli veri ve yinelemeli toplama, tek geçişli öğrenmeden daha kararlı mı? | Dört eğitim kolu | 10 rota × 3 tohum | Sürüş skoru |
 
 Hipotezleri, sınırları ve ek testler (gerekçe, talimat, bozulma): [12](12_tez_onerisi_uyumu.md).
@@ -18,7 +18,7 @@ Hipotezleri, sınırları ve ek testler (gerekçe, talimat, bozulma): [12](12_te
 
 | No | Soru | Karşılaştırma | Test | Birincil ölçüt |
 |---|---|---|---|---|
-| S1 | Tam sistem rotayı kural tabanlı sürücülerden daha iyi tamamlıyor mu? | `full` – `rb1`, `full` – `rb2` | Ana küme, 42 rota | Sürüş skoru |
+| S1 | Tam sistem rotayı kural tabanlı sürücülerden daha iyi tamamlıyor mu? | `full` – `rb1`, `full` – `rb2` | Ana küme, 30 rota | Sürüş skoru |
 | S2 | Daha güvenli mi? | Aynı | Ana küme | Çarpışma/km |
 | S3 | Harita yokken veya yanlışken avantaj sağlıyor mu? | `full` – `rb1` güncel harita – `rb1` eksik harita | Odak kümesi, yol grubu | Sürüş skoru |
 | S4 | Arıza, kuyruk, yol çalışması ve ambulansta daha doğru davranıyor mu? | `full` – `rb1` – `rb2` | Odak kümesi, anlam grubu | Olay başarı oranı |

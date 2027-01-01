@@ -31,6 +31,7 @@ Amaç literatürde kabul görecek, tekrarlanabilir bir karşılaştırma. Sistem
 | [10 · Ölçütler](10_olcutler.md) | Hangi ölçütle, hangi istatistikle? |
 | [11 · Testler ve senaryolar](11_testler_ve_senaryolar.md) | Ne tür testler, hangi olaylar, kaç sürüş? |
 | [12 · Tez önerisiyle uyum](12_tez_onerisi_uyumu.md) | Öneride söz verilen her madde planın neresinde? |
+| [13 · Süre optimizasyonu](13_sure_optimizasyonu.md) | Neyi canlı, neyi çevrimdışı ölçüyoruz, ne kadar sürer? |
 
 Adım 1–4 sırayla yapılır. Adım 6, adım 2 ile aynı anda hazırlanabilir, ama ölçümler canlı sürüşle aynı anda koşulmaz.
 
@@ -51,4 +52,5 @@ Adım 1–4 sırayla yapılır. Adım 6, adım 2 ile aynı anda hazırlanabilir,
 | Risksiz yerde hız tavanını 60–70 km/h yapmak | Kullanıcı, 1 Ocak 2027 |
 | MRC dururken kameranın ölçtüğü şeridi izleyebilir | Kullanıcı, 1 Ocak 2027 |
 | Tez önerisindeki eksik maddeler plana eklenir, plan daralmaz | Kullanıcı, 1 Ocak 2027 |
+| Modüller ayrı ve çevrimdışı ölçülür, kapalı çevrim yalnız sistem iddiası için kullanılır | Kullanıcı, 1 Ocak 2027 |
 | Ablasyonun ve modül muadillerinin kesin kapsamı | Pilottan sonra birlikte |

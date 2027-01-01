@@ -1,5 +1,7 @@
 # 12 · Tez önerisiyle uyum
 
+> **Güncel koşu sayıları [13 · Süre optimizasyonu](13_sure_optimizasyonu.md) belgesindedir.** Ö1 ve Ö2 canlı testleri 42 yerine 30 rotadadır.
+
 Onaya sunulan tez önerisi: **Görsel-Dil-Eylem (VLA) Tabanlı Çok Modlu Otonom Sürüş Çerçevesinin Tasarımı.** Bu belge öneride söz verilen her maddeyi planla eşler ve eksik kalanlar için yeni iş tanımlar. Mevcut plan daralmaz, bu işler ona eklenir.
 
 Önerinin soruları burada **Ö1–Ö3** diye anılır. [Belge 9](09_sorular_ve_hipotezler.md)'daki S1–S7 bizim eklediğimiz sorulardır.
