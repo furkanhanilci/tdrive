@@ -59,15 +59,16 @@ def measured_lane(cache):
     """Lane centre of the current picture in world axes, or None if the camera did not measure one."""
     import json
     from generation import nav
-    from mapfree import Corridor
+    from mapfree import Corridor,follow_borders
     from vision import to_world
     folder=Path(os.environ['ASTRA_INPUT_DIR'])
     meta=json.loads((folder/'input.json').read_bytes())
     with np.load(folder/'scene_occluded_ped_0.npz') as now:
         pose=tuple(now['hist'][-1][:3])
         cache.corridor=getattr(cache,'corridor',None) or Corridor()
-        road,_,ok=cache.corridor.read(now['arr_0'],pose,nav(meta['navigation'],int(now['frame']))[0])
-    return [to_world(pose,x,y) for x,y in road] if ok else None
+        image=now['arr_0']
+        road,_,ok=cache.corridor.read(image,pose,nav(meta['navigation'],int(now['frame']))[0])
+    return [to_world(pose,x,y) for x,y in follow_borders(image,road)] if ok else None
 
 
 def from_capture(detector,auxiliary,segment,*,navigation=False,cache=None):

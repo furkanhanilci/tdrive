@@ -117,6 +117,34 @@ class Corridor:
         self.last=[to_world(pose,x,y) for x,y in zip(d,b)]
         return extend(np.c_[d,b]),support,ok
 
+
+FAR=np.arange(23.,51.)
+SIDE=np.arange(-20.,20.01,.05)
+FX=(480+F*SIDE[None]/(FAR[:,None]-.8)).astype('f')
+FY=(270+F*1.6/(FAR[:,None]-.8)+np.zeros_like(FX)).astype('f')
+# Weights of the last twelve metres in their parabola one metre further.
+AHEAD=np.array([144.,12.,1.])@np.linalg.pinv(np.vander(np.arange(12.),3))
+def follow_borders(im,road):
+    """Lane centre beyond the fitted 22 m, following the painted borders metre by metre.
+
+    `road` is only a continuation out there. Each metre starts from the bend of the last twelve and moves
+    halfway to the paint found beside it. Without paint the bend goes on.
+    """
+    view=cv2.cvtColor(cv2.remap(im,FX,FY,cv2.INTER_LINEAR),cv2.COLOR_BGRA2GRAY).astype('f')
+    contrast=view-np.maximum(np.roll(view,5,axis=1),np.roll(view,-5,axis=1))
+    near=road[road[:,0]<=22.]
+    y=near[-12:,1].tolist()
+    for row in contrast:
+        guess=float(AHEAD@y[-12:])
+        seen=[]
+        for side in (-1.78,1.78):
+            a,b=np.searchsorted(SIDE,(guess+side-.6,guess+side+.6))
+            if b>a and row[a:b].max()>8:seen.append(SIDE[a+row[a:b].argmax()]-side)
+        agree=seen and max(seen)-min(seen)<.7
+        y.append(.5*guess+.5*float(np.mean(seen)) if agree else guess)
+    return extend(np.vstack((near,np.c_[FAR,y[12:]])))
+
+
 def points3(raw):
     if not raw:return np.empty((0,4))
     rv,h,e,r=np.frombuffer(raw,dtype='f').reshape(-1,4).T

@@ -11,7 +11,7 @@ from dynamics import local_path,Lateral
 from generation import publish,nav
 from heads import LampTracker
 from longitudinal import Longitudinal
-from mapfree import Corridor, admissible
+from mapfree import Corridor, admissible, follow_borders
 from vcu import plan_request,project_path
 from vision import Tracker,radar_points,to_world,to_body
 
@@ -79,7 +79,8 @@ class Follow:
             self.lamp_frame=d['frame']
             self.lamp.confirm(plan['lamp'],float(np.hypot(x-plan['origin'][0],y-plan['origin'][1])),v)
             red=self.lamp.target
-        self.radar.step(f,pose,v,[],radar_points((folder/'radar.f32').read_bytes()),road=road if ok else None)
+        self.radar.step(f,pose,v,[],radar_points((folder/'radar.f32').read_bytes()),
+                        road=follow_borders(image,road) if ok else None)
         tracks=self.radar.predict(f,pose)
         lateral,yaw=float(a['vy']),float(a['r'])
         origin=plan['origin']

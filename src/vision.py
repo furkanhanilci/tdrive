@@ -29,6 +29,13 @@ def suppress(points):
         keep.append(p)
     return keep
 
+def road_tilt(x,y,height):
+    """Slope of the road against the body, from the returns of the road itself. Braking dips the nose by .7 deg."""
+    near=(x>8.)&(x<45.)&(abs(y)<7.)
+    slope=height[near]/x[near]
+    slope=slope[abs(slope)<.02]
+    return float(np.median(slope)) if len(slope)>=30 else 0.
+
 def radar_points(raw):
     if not raw:return np.empty((0,3))
     a=np.frombuffer(raw,dtype=np.float32).reshape(-1,4)
@@ -36,7 +43,9 @@ def radar_points(raw):
     z=r*np.sin(e)
     x=2.4+r*np.cos(e)*np.cos(h)
     y=r*np.cos(e)*np.sin(h)
-    ok=(np.abs(v)<35)&(z>-.52)&(abs(y)<7)&(x>2.45)&np.isfinite(a).all(axis=1)
+    valid=(np.abs(v)<35)&np.isfinite(a).all(axis=1)
+    tilt=road_tilt(x[valid],y[valid],.8+z[valid])
+    ok=valid&(z-tilt*x>-.52)&(abs(y)<7)&(x>2.45)
     return np.stack((x[ok],y[ok],v[ok]),axis=1).astype(float)
 
 class Tracker:
