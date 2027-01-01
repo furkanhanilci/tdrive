@@ -56,11 +56,3 @@ def test_one_touch_over_many_ticks_is_one_contact():
     for i in range(150, 200):
         r[i]['contacts'] = r[i]['contacts']+[150]
     assert summary(r, LINE, finish=90.)['contacts'] == 2
-
-
-def test_the_path_given_to_the_expert_keeps_the_road_height():
-    """Traffic manager looks for the nearest road point in 3D. At height 0 a hill road 322 m up becomes another road."""
-    from types import SimpleNamespace as N
-    from route_judge import path_points
-    line = [N(transform=N(location=N(x=float(i), y=2., z=322.+i))) for i in range(3)]
-    assert path_points(line) == [(1., 2., 323.), (2., 2., 324.)]

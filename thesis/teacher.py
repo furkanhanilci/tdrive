@@ -66,3 +66,22 @@ def expert(state, line, junction, target_kmh, start=None):
     c, z = math.cos(state['yaw']), math.sin(state['yaw'])
     dx, dy = x-state['x'], y-state['y']
     return np.c_[c*dx+z*dy, c*dy-z*dx, (h-state['yaw']+math.pi) % (2*math.pi)-math.pi]
+
+
+def pedals(plan, v):
+    """Gas, steering and brake that follow the teacher's own plan. Only for recording demonstrations."""
+    x = np.r_[0., plan[:, 0]]
+    y = np.r_[0., plan[:, 1]]
+    want = math.hypot(x[2]-x[1], y[2]-y[1])/.5
+    miss = want-v
+    gas = min(.8, max(0., .35*miss+.005*want)) if miss > -.3 and want > .2 else 0.
+    brake = 0. if gas else min(1., max(.3 if want <= .2 else 0., -.2*miss))
+    far = np.hypot(x, y)
+    look = max(4., .6*v+2.)
+    if far[-1] < 1.:
+        return gas, 0., brake
+    i = min(int(np.searchsorted(far, look)), 8)
+    u = 1. if far[i] <= look else (look-far[i-1])/max(far[i]-far[i-1], 1e-6)
+    px, py = x[i-1]+u*(x[i]-x[i-1]), y[i-1]+u*(y[i]-y[i-1])
+    steer = math.atan2(2*2.85*py, px*px+py*py)/math.radians(70)
+    return gas, max(-1., min(1., steer)), brake

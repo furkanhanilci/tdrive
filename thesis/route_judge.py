@@ -29,11 +29,6 @@ class Progress:
         return self.best, float(np.sign(side)*gap[i])
 
 
-def path_points(line):
-    """Road points after the start, with their height."""
-    return [(p.x, p.y, p.z) for p in (q.transform.location for q in line[1:])]
-
-
 def contacts_of(frames):
     """Number of separate touches. Sensor frames closer than a second belong to one."""
     f = sorted(set(frames))

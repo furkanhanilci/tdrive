@@ -22,7 +22,7 @@ from continuous_runtime import workers
 from continuous_smoke import Sparse, observe
 from inertial import Inertial
 from m15_bridge import Endpoint, mkz_blueprint
-from route_judge import path_points
+from route_judge import Progress
 from sensors import Sensors, discard
 from stream_audit import StreamAudit
 from world_setup import carla, connect, prepare
@@ -74,16 +74,19 @@ def find(m, kind, seed, metres=650):
 
 
 class Passenger:
-    """The simulator's own driver demonstrates. Plans are recorded and never reach the car."""
-    def __init__(self, ego, world, tm, line):
-        self.ego, self.world, self.log = ego, world, None
-        ego.set_autopilot(True, TM_PORT)
-        tm.auto_lane_change(ego, False)
-        tm.set_path(ego, [carla.Location(*p) for p in path_points(line)])
+    """The teacher demonstrates. Plans of the system are recorded and never reach the car."""
+    def __init__(self, ego, world, spec, rows):
+        self.ego, self.world, self.log, self.spec, self.rows = ego, world, None, spec, rows
+        self.route = Progress(spec['line'])
+        import teacher                           # never loaded in a drive of the system
+        self.teacher = teacher
 
     def send(self, n, decision, frame):
-        c = self.ego.get_control()
-        return dict(interface='EXPERT', next_frame=self.world.tick(), raw=[c.throttle, c.steer, c.brake])
+        now = self.rows[-1]
+        plan = self.teacher.expert(now, self.spec['line'], self.spec['junction'], self.spec['target_kmh'], self.route.step(now['x'], now['y'])[0])
+        gas, steer, brake = self.teacher.pedals(plan, now['kmh']/3.6)
+        self.ego.apply_control(carla.VehicleControl(throttle=gas, steer=steer, brake=brake))
+        return dict(interface='EXPERT', next_frame=self.world.tick(), raw=[gas, steer, brake])
 
     def halt(self, why):
         return []
@@ -159,8 +162,8 @@ def main(world, out, spec):
         if lead:
             tm.vehicle_percentage_speed_difference(lead, 30.)
             tm.auto_lane_change(lead, False)
-        expert = spec.get('driver') == 'expert'
-        writer = Passenger(ego, w, tm, line) if expert else Endpoint(ego, w, args.case)
+        expert, rows = spec.get('driver') == 'expert', []
+        writer = Passenger(ego, w, spec, rows) if expert else Endpoint(ego, w, args.case)
         hist, clips = collections.deque(maxlen=31), collections.deque(maxlen=31)
         route, audit, seen = Sparse(xy), StreamAudit(), [0]
         ref = (out/'referee.jsonl').open('x')
@@ -176,10 +179,11 @@ def main(world, out, spec):
                 lead.set_autopilot(True, TM_PORT)
             r = observe(ego, rig, k, audit, hist, route)
             t, v, l = ego.get_transform(), ego.get_velocity(), ego.get_traffic_light()
-            print(json.dumps(dict(
+            rows.append(dict(
                 frame=k, x=t.location.x, y=t.location.y, yaw=math.radians(t.rotation.yaw), kmh=3.6*math.hypot(v.x, v.y),
                 contacts=contacts[:], light=None if l is None else str(ego.get_traffic_light_state()),
-                actors=[actor_row(a) for a in cars if a.get_location().distance(t.location) < 80.])), file=ref)
+                actors=[actor_row(a) for a in cars if a.get_location().distance(t.location) < 80.]))
+            print(json.dumps(rows[-1]), file=ref)
             return r
         for _ in range(31):
             snap, meta, health = see(w.tick())
