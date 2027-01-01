@@ -111,7 +111,7 @@ def main(role):
         if role=='heads':
             run(True,resident,ctx)
         elif role=='flow':
-            if single in (None,'flow'):
+            if single in (None,'flow') or os.environ.get('THESIS_BOTH')=='1':
                 run(resident,ctx)
         else:
             perception(resident,folder,meta)

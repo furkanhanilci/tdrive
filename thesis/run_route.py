@@ -48,18 +48,18 @@ def walk(p, metres, rng):
 
 
 KINDS = dict(
-    straight=lambda y, j: abs(y).max() < 5 and not j[:40].any(),
+    straight=lambda y, j: abs(y[:50]).max() < 5 and not j[:40].any(),
     left=lambda y, j: y[:30].min() < -35 and y[:30].max() < 8 and not j[:40].any(),
     right=lambda y, j: y[:30].max() > 35 and y[:30].min() > -8 and not j[:40].any(),
     junction=lambda y, j: abs(y[:40]).max() < 12 and j[8:25].any() and not j[:8].any())
 
 
-def find(m, kind, seed, metres=420):
+def find(m, kind, seed, metres=650):
     """Start of the wanted shape. Same seed, same place."""
     rng = random.Random(seed)
     spots = m.get_spawn_points()
     rng.shuffle(spots)
-    for s in spots:
+    for s in spots*8:
         p = m.get_waypoint(s.location)
         if p.is_junction or p.lane_width < 2.8:
             continue
@@ -116,8 +116,15 @@ def main(world, out, spec):
     try:
         pose = line[0].transform
         pose.location.z += .6
-        ego = w.spawn_actor(mkz_blueprint(w), pose)
+        # Town12 streams its tiles around the hero. Without one, or with traffic on missing tiles, CARLA crashes.
+        w.get_spectator().set_transform(carla.Transform(pose.location+carla.Location(z=30.), carla.Rotation(pitch=-90.)))
+        body = mkz_blueprint(w)
+        body.set_attribute('role_name', 'hero')
+        ego = w.spawn_actor(body, pose)
         items.append(ego)
+        for _ in range(20):
+            w.tick()
+        print('ego', flush=True)
         rig = Sensors(w, ego, items)
         rig.inertial = Inertial(w, ego, items)
         contacts = []
@@ -141,10 +148,13 @@ def main(world, out, spec):
             if a:
                 items.append(a)
                 cars.append(a)
+        print('traffic', len(cars), flush=True)
         for _ in range(12):
             w.tick()
         for a in cars:
             a.set_autopilot(True, TM_PORT)
+        w.tick()
+        print('moving', flush=True)
         if lead:
             tm.vehicle_percentage_speed_difference(lead, 30.)
             tm.auto_lane_change(lead, False)

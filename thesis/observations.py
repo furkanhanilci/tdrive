@@ -7,6 +7,7 @@ from intent_json import SCHEMA, parse
 COMMENT = sum(len(v) for v in SCHEMA.values())
 AT = np.arange(5., 41., 5.)
 REACH = 40.
+PATH_SCALE = np.array([40., 5., 1.])
 
 
 def text_block(command, comment):
@@ -33,7 +34,7 @@ def lane_block(road, seen, tracks, lamp):
 
 def build(path, speed, accel, yaw_rate, navigation, visual, command, comment, road, seen, tracks, lamp):
     """The turn class of the target is a word. It enters with the command, not with the numbers."""
-    p = np.asarray(path, float)/np.array([40., 5., 1.])
+    p = np.asarray(path, float)/PATH_SCALE
     parts = dict(path=p.ravel(), motion=np.r_[speed/15., accel/5., yaw_rate],
                  target=np.r_[navigation['forward_m']/40., navigation['right_m']/20.], visual=np.asarray(visual, float),
                  text=text_block(command, comment), lane=lane_block(road, seen, tracks, lamp))

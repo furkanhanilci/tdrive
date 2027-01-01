@@ -5,12 +5,14 @@ from pathlib import Path
 
 import numpy as np
 
+from correction import BLOCKS
+from observations import PATH_SCALE
 from route_judge import Progress
 from teacher import expert
 
 
-def examples(folder):
-    """One example per keyframe of a recorded drive."""
+def examples(folder, base='dit'):
+    """One example per keyframe of a recorded drive. An expert drive holds the plan of both planners."""
     folder = Path(folder)
     spec = json.loads((folder/'spec.json').read_text())
     progress, truth = Progress(spec['line']), {}
@@ -24,7 +26,10 @@ def examples(folder):
         if 'slots' not in plan or now is None:
             continue
         want = expert(now, spec['line'], spec['junction'], spec['target_kmh'], now['driven'])
-        out.append(dict(x=plan['slots'], visual=plan['visual'], path=plan['frozen'], want=want, kmh=now['kmh'], frame=int(f.stem)))
+        path = plan['frozen'] if base == plan['single'] else plan['also']
+        x = np.array(plan['slots'])
+        x[BLOCKS['path']] = (np.array(path)/PATH_SCALE).ravel()
+        out.append(dict(x=x, visual=plan['visual'], path=path, want=want, kmh=now['kmh'], frame=int(f.stem)))
     return spec, out
 
 
@@ -38,11 +43,11 @@ def thin(rows, most_still=5):
     return kept
 
 
-def gather(folders, round_=0, most=80):
+def gather(folders, round_=0, most=80, base='dit'):
     """Arrays for training. `most` evenly spaced examples per drive, so that no drive weighs more."""
     rows, groups, towns = [], [], set()
     for f in folders:
-        spec, r = examples(f)
+        spec, r = examples(f, base)
         r = thin(r)
         if len(r) > most:
             r = [r[i] for i in np.linspace(0, len(r)-1, most).round().astype(int)]

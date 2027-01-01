@@ -134,6 +134,8 @@ class Episode:
             if self.layered:
                 pools,extra=self.layered.correct(self.single,pools,read('scores'),speed=speed,accel=a,yaw_rate=r,
                                                  navigation=meta['navigation'],road=road,seen=bool(detected),tracks=tracks,lamp=red)
+            if os.environ.get('THESIS_BOTH')=='1':
+                extra['also']=read('flow')['flow'][0]
             publish(folder/'forecast.json',dict(frame=frame,single=self.single,pools=pools,**extra,tracks=tracks,speed=speed,lamp=lamp))
             start,world,bev=time.monotonic_ns(),None,None
         else:
@@ -188,7 +190,7 @@ class Episode:
             if path is not None:raise RuntimeError('M11 invalid state advance')
             # Recorded failure, no substitute path. M13 may only stop the vehicle.
             publish(folder/'decision.json',dict(frame=frame,gate_start=start,checked_ns=checked,emergency=False,
-                    fallback='M11 abstained',cmd=[0.,meta['previous_steer'],.45],reference='MRC-'+str(frame),
+                    fallback='planner abstained' if self.single else 'M11 abstained',cmd=[0.,meta['previous_steer'],.45],reference='MRC-'+str(frame),
                     attempts=events,rejected=rejected,world_veto=self.agent.world_veto,
                     gru_steps=self.agent.step,state=state,risk=risk,signal=color,speed=speed,ax=a))
             return
