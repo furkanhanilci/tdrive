@@ -182,7 +182,8 @@ def train(arm, seed, turn, out, folders, before=None, agent=None):
         log.append(tuple(np.mean(parts, 0).tolist()))
         if n % 20 == 19:
             print(n+1, 'path', round(float(np.mean([v[0] for v in log[-20:]])), 4), 'pace', round(float(np.mean([v[1] for v in log[-20:]])), 4), flush=True)
-    torch.save(dict(taught={k: p.detach().cpu() for k, p in learn.items()}), out/'weights.pt')
+    torch.save(dict(taught={k: p.detach().cpu() for k, p in learn.items()}), out/'weights.part')
+    (out/'weights.part').replace(out/'weights.pt')               # others wait for this name
     (out/'train.json').write_text(json.dumps(dict(arm=arm, seed=seed, round=turn, steps=steps, examples=[len(g) for g in groups],
                                                   folders=[[str(f) for f in g] for g in folders], log=log)))
     return agent, log

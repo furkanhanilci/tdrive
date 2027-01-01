@@ -1,12 +1,12 @@
 """The list of main drives of the ready model."""
 from collections import Counter
 
-from ready_campaign import ARMS, claim, plan
+from ready_campaign import ARMS, MAIN, claim, plan
 
 
 def test_every_arm_drives_the_same_routes_and_short_ones_come_first():
     p = [x for x in plan() if x['stage'] == 1]
-    per = {a: [x['route'] for x in p if x['arm'] == a] for a in ARMS}
+    per = {a: [x['route'] for x in p if x['arm'] == a] for a in MAIN}
     assert len(set(map(tuple, per.values()))) == 1 and len(per['N0']) == len(set(per['N0'])) == 30
     order = [x['scale'] for x in p]
     assert order == sorted(order, key=('small', 'medium', 'large').index)
@@ -14,7 +14,7 @@ def test_every_arm_drives_the_same_routes_and_short_ones_come_first():
 
 def test_arms_of_one_route_stay_together_so_a_stop_leaves_whole_pairs():
     p = [x for x in plan() if x['stage'] == 1]
-    assert all(len({x['route'] for x in p[i:i+len(ARMS)]}) == 1 for i in range(0, len(p), len(ARMS)))
+    assert all(len({x['route'] for x in p[i:i+len(MAIN)]}) == 1 for i in range(0, len(p), len(MAIN)))
 
 
 def test_arms_differ_only_in_what_their_name_says():

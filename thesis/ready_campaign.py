@@ -15,19 +15,52 @@ from campaign import routes
 ARMS = {a: dict(READY_GOAL=g, READY_COMMENT=c, READY_PICTURE=p) for a, g, c, p in (
     ('N0', 'target_point', '0', 'full'), ('N1', 'target_point', '1', 'full'),
     ('K0', 'command', '0', 'full'), ('K1', 'command', '1', 'full'), ('P0', 'target_point', '0', 'summary'))}
+# Stage 2, W: nobody speaks, own words, words of another route, always 'red light'. Stage 3, T: taught models, see ready_learn.py.
+WORDS = dict(W0='', W1='', W2='foreign', W3='red')
+ARMS.update({a: dict(ARMS['N0' if a == 'W0' else 'N1'], READY_WORDS=w) for a, w in WORDS.items()})
+TAUGHT = [f'T{i}-{q}' for q in (307, 431, 719) for i in (1, 2, 3, 4)]
+ARMS.update({a: dict(ARMS['N0'], READY_TAUGHT=str(Path(os.environ.get('READY_CODE', '.')).parent/'ogrenme'/a/'weights.pt')) for a in TAUGHT})
+MAIN = ('N0', 'N1', 'K0', 'K1', 'P0')
 PORTS = {28940: 0, 28840: 1, 28740: 0, 28640: 1}                       # port: card
 SCALE, LIMIT = ('small', 'medium', 'large'), 2
 
 
+def word_routes():
+    return [r['id'] for r in json.loads(Path(__file__).with_name('language_routes.json').read_text())['routes']]
+
+
 def plan():
     every = sorted(routes()[0], key=lambda s: (SCALE.index(s['scale']), s['town'], s['id']))
-    return [dict(stage=1, route=s['id'], scale=s['scale'], town=s['town'], steps=s['steps'], arm=a) for s in every for a in ARMS]
+    row = lambda stage, s, arm: dict(stage=stage, route=s['id'], scale=s['scale'], town=s['town'], steps=s['steps'], arm=arm)
+    known = {s['id']: s for s in json.loads(Path('scenarios_manifest.json').read_text())['scenarios']}
+    return ([row(1, s, a) for s in every for a in MAIN]
+            + [row(2, known[r], a) for a in ('W1', 'W0', 'W2', 'W3') for r in word_routes()]
+            + [row(3, s, a) for a in TAUGHT for s in every if s['scale'] == 'small'])
+
+
+def needs(x, out):
+    """The file that must exist before this drive can start: the words of another route, or the taught weights."""
+    if x['arm'] in WORDS and WORDS[x['arm']] == 'foreign':
+        from ready_extra import donor
+        return out/'W1'/donor(x['route'], word_routes())/'end.json'
+    weights = ARMS[x['arm']].get('READY_TAUGHT')
+    return Path(weights) if weights else None
+
+
+def free(x, out):
+    return not (out/x['arm']/(x['route']+'.taken')).exists()
+
+
+def waiting(todo, out):
+    return any(free(x, out) for x in todo)
 
 
 def claim(todo, out):
     """The first drive nobody has taken yet. Making a folder is one step, so two workers cannot both succeed."""
     for x in todo:
-        mark = out/x['arm']/(x['route']+'.taken')
+        need, mark = needs(x, out), out/x['arm']/(x['route']+'.taken')
+        if need is not None and not need.exists():
+            continue
         try:
             mark.mkdir(parents=True)
         except FileExistsError:
@@ -78,7 +111,7 @@ def run(x, out, world, card):
         world.up()
         with (place/(x['route']+'.log')).open('a') as log:
             try:
-                rc = subprocess.run([os.environ['R'], 'thesis/ready_drive.py', 'main', str(folder), x['route']], env=env, stdout=log,
+                rc = subprocess.run([os.environ['R'], 'thesis/ready_drive.py' if x.get('stage', 1) == 1 else 'thesis/ready_extra.py', 'main', str(folder), x['route']], env=env, stdout=log,
                                     stderr=subprocess.STDOUT, timeout=300+2*x['steps']).returncode
             except subprocess.TimeoutExpired:
                 rc = 'timeout'
@@ -96,6 +129,9 @@ if __name__ == '__main__':
     try:
         while True:
             x = claim(todo, out)
+            if x is None and waiting(todo, out):
+                time.sleep(10)
+                continue
             if x is None:
                 break
             run(x, out, w, card)
