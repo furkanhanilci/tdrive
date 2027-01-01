@@ -62,7 +62,11 @@ def read(folder):
             used[t['decision']['frame']] = t['interface']
     for r in rows:
         r['interface'] = used.get(r['frame'], 'NORMAL')
+    # The picture after the last command has no tick of its own. A contact that ended the drive is only there.
+    after = [c for r in rows if used and r['frame'] > max(used) for c in r['contacts']]
     rows = [r for r in rows if r['frame'] in used]
+    if rows and after:
+        rows[-1] = dict(rows[-1], contacts=after)
     return spec, rows
 
 

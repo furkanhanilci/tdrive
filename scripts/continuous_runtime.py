@@ -75,6 +75,15 @@ class Monitor:
             self.error=exc
 
 
+def leaked(before,after,own_before,own_after):
+    """Memory left on each card, without what the simulator itself took meanwhile, such as city textures.
+
+    A simulator that shrinks hides nothing: the difference goes both ways. Unknown usage is not subtracted.
+    """
+    grown=[(b.get('world') or 0.)-(a.get('world') or 0.) if a.get('world') and b.get('world') else 0. for a,b in zip(own_before,own_after)]
+    return [b-a-g for a,b,g in zip(before,after,grown)]
+
+
 @contextlib.contextmanager
 def workers(world, out):
     specs=[('flow','qwen_drive',0,'0-3'),('heads','recogdrive','0,1','4-7'),
@@ -86,7 +95,7 @@ def workers(world, out):
     proc={}
     with exclusive(world), contextlib.ExitStack() as stack:
         monitor=Monitor(out)
-        before=monitor.memory()
+        before,own=monitor.memory(),monitor.processes(dict(world=world))
         t=None
         try:
             for name,env,gpu,cores in specs:
@@ -122,9 +131,9 @@ def workers(world, out):
                 monitor.stop.set()
                 t.join(3)
             after=monitor.memory()
-            delta=[a-b for a,b in zip(after,before)]
+            delta=leaked(before,after,own,monitor.processes(dict(world=world)))
             codes={n:p.poll() for n,p in proc.items()}
-            publish(out/'release.json',dict(initial_mib=before,final_mib=after,delta_mib=delta,codes=codes))
+            publish(out/'release.json',dict(initial_mib=before,final_mib=after,delta_mib=delta,total_delta_mib=[a-b for a,b in zip(after,before)],codes=codes))
             monitor.call('nvmlShutdown')
             if monitor.error:
                 raise monitor.error

@@ -70,6 +70,19 @@ def paint(raw,c):
     return sum(band(raw,centre+side*1.78,.2)[0].max(1).sum() for side in (-1,1))
 
 
+LEAD=1.           # m, how far a lane may miss the way to the sparse goal before its paint counts clearly less
+NEARBY=np.array([5.,10.,15.])
+
+def leads(c,x,y):
+    """Share of the paint that counts for a lane. The edge of a parking bay can be painted better than the own
+    lane. Then the lane that goes where the sparse goal lies is the own one, by a line or by an arc."""
+    if c is None:return 1.
+    lane=np.polynomial.polynomial.polyval(NEARBY,c)
+    u=np.minimum(1.,NEARBY/max(5.,x))
+    off=min(abs(lane-y*u).max(),abs(lane-y*u*u).max())
+    return float(np.exp(-.5*(off/LEAD)**2))
+
+
 LIMIT=1.          # m, first two seconds of a plan around the corridor centre
 RETURN_SPEED=10/3.6
 SELECTION_KNOTS=6 # 3 s. A plan is followed until it is about 2 s old, and the follower then looks 1 s further.
@@ -100,13 +113,14 @@ class Corridor:
         raw=ridge(im)
         # The goal is sparse, so also start to both sides of it. The picture decides.
         goal=X*np.tan(nav)*np.minimum(1.,X/max(5.,x))
-        c,support=max((fit(raw,goal+o) for o in (0.,-.8,.8)),key=lambda k:paint(raw,k[0]))
+        worth=lambda c:paint(raw,c)*leads(c,x,y)
+        c,support=max((fit(raw,goal+o) for o in (0.,-.8,.8)),key=lambda k:worth(k[0]))
         if self.last is not None:
             # Read from the memory as well and keep what the picture supports better. Memory alone
             # feeds its own error back in a bend until the corridor sits on the neighbouring line.
             prev=np.array([to_body(pose,*p) for p in self.last])
             held,count=fit(raw,np.interp(X,prev[:,0],prev[:,1]))
-            if paint(raw,c)<=max(paint(raw,held),0.):c,support=held,count
+            if worth(c)<=max(worth(held),0.):c,support=held,count
         ok=enabled and c is not None
         d=np.arange(-2.,34.,1.)
         if ok:b=np.polynomial.polynomial.polyval(d,c)

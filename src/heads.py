@@ -97,7 +97,12 @@ class StopLine:
         if self.line is not None and self.line<=self.travelled:self.line=None
         return None if self.line is None else self.line-self.travelled
 
+AMBER=5.          # s. A yellow lamp is red after three. What stays yellow is a sign, a tree or a paint mark.
+DOUBT=10.         # m to drive before yellow may stop the car again
+
 class LampTracker:
+    amber=None        # s since a stop began on yellow alone
+    doubt=0.
     def __init__(self):
         self.stopline=StopLine()
         self.line=None
@@ -115,13 +120,27 @@ class LampTracker:
         self.support=seen['seen']
         label=seen['label']
         if label=='green':
-            self.distance=None
+            self.release()
         elif label!='unknown':
             d=max(0.,seen['z']-24.-travelled)
-            if label=='red' or d>v*.3+v*v/7:
-                self.distance=d if self.distance is None else .7*self.distance+.3*d
+            if label=='red' or d>v*.3+v*v/7:self.hold(label,d,.3)
+    def release(self):
+        self.distance=self.amber=None
+        self.doubt=0.
+    def hold(self,label,d,share):
+        if label=='red':self.amber=None
+        elif self.distance is None:
+            if self.doubt>0:return
+            self.amber=0.
+        self.distance=d if self.distance is None else (1-share)*self.distance+share*d
     def step(self,im,path,v,dt=.05):
         self.line=self.stopline.step(im,path,dt*v)
+        self.doubt=max(0.,self.doubt-dt*v)
+        if self.amber is not None:
+            self.amber+=dt
+            if self.amber>AMBER:
+                self.release()
+                self.doubt=DOUBT
         options=aspects(im,path)
         # Colour alone took a hillside for a yellow lamp. A new stop needs a learned box somewhere in view.
         if self.support is False and self.distance is None:
@@ -139,7 +158,6 @@ class LampTracker:
         # Approximate an overhead far-side mounting. This offset must be validated on held-out approaches.
         if self.votes.count(label)>=2:
             d=max(0.,z-24.)
-            if label=='green':self.distance=None
-            elif label=='red' or (label=='yellow' and d>v*.3+v*v/7):
-                self.distance=d if self.distance is None else .9*self.distance+.1*d
+            if label=='green':self.release()
+            elif label=='red' or (label=='yellow' and d>v*.3+v*v/7):self.hold(label,d,.1)
         return self.target,label
