@@ -22,7 +22,7 @@ Geride kalabileceğimiz yerler de ön kayda yazılır: açık yolda ortalama hı
 ## İki senaryo kümesi
 
 1. **Ana küme:** Kilitli 42 rota. Değişmez.
-2. **Odak kümesi:** Yukarıdaki paketlerden, 42 rotanın dışından 24 küçük ve orta rota. Sabit tohumla, paket başına eşit sayıda ve sonuçlar görülmeden çekilir.
+2. **Odak kümesi:** Yukarıdaki paketlerden, 42 rotanın dışından 24 küçük ve orta rota. Dört gruptan altışar rota, sabit tohumla ve sonuçlar görülmeden çekilir ([grup dağılımı](11_testler_ve_senaryolar.md#113-odak-kümesi)).
 
 İki küme ayrı tablolarda verilir. Bütün sonuçlar raporlanır. Güçlü çıktığımız konular odak kümesi, olay kırılımı ve örnek sürüşlerle ayrıca vurgulanır.
 

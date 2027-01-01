@@ -21,6 +21,15 @@ Amaç literatürde kabul görecek, tekrarlanabilir bir karşılaştırma. Sistem
 | 7 | [Tez yazımı](07_tez_yazimi.md) | Bölümler, tablolar, şekiller | Başlamadı |
 | 8 | [Tezden sonraya kalanlar](08_tezden_sonra.md) | Sınırlılık listesi | Yazıldı |
 
+**Karşılaştırmanın ayrıntıları**
+
+| Belge | Yanıtladığı soru |
+|---|---|
+| [9 · Sorular ve hipotezler](09_sorular_ve_hipotezler.md) | Hangi sorulara yanıt arıyoruz, kimi kiminle kıyaslıyoruz, ne bekliyoruz? |
+| [6 · Modül muadilleri](06_modul_muadilleri.md) | Her modülün rakipleri hangileri? |
+| [10 · Ölçütler](10_olcutler.md) | Hangi ölçütle, hangi istatistikle? |
+| [11 · Testler ve senaryolar](11_testler_ve_senaryolar.md) | Ne tür testler, hangi olaylar, kaç sürüş? |
+
 Adım 1–4 sırayla yapılır. Adım 6, adım 2 ile aynı anda hazırlanabilir, ama ölçümler canlı sürüşle aynı anda koşulmaz.
 
 ## Değişmeyen kurallar

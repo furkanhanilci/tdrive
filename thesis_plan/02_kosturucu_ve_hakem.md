@@ -20,7 +20,7 @@
 | Konfor | Boyuna ve yanal ivme, jerk |
 | Sistem | Gecikme P50/P95/P99, RTF, tepe GPU belleği, MRC ve BRK sayısı |
 
-Sürüş skoru, [CARLA Leaderboard 2.0](https://leaderboard.carla.org/evaluation_v2_0/) mantığıyla rota başına tamamlama × ihlal çarpanıdır. Bizim rotalarımız ve olaylarımız farklı olduğu için sonuç resmî sıralamayla doğrudan kıyaslanmaz.
+Tanımlar ve ihlal katsayıları: [Ölçütler](10_olcutler.md). Sürüş skoru, [CARLA Leaderboard 2.0](https://leaderboard.carla.org/evaluation_v2_0/) mantığıyla rota başına tamamlama × ihlal çarpanıdır. Bizim rotalarımız ve olaylarımız farklı olduğu için sonuç resmî sıralamayla doğrudan kıyaslanmaz.
 
 Kırmızı ışık iki biçimde verilir: boyalı çizgiye göre ve CARLA'nın kavşak sınırına göre. Sistem ikinci ölçüte göre ihlalli çıkabilir. İkisi de tabloda yer alır.
 
