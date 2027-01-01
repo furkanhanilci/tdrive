@@ -18,3 +18,4 @@ Bu klasörde çalışma sırasında verilen ara raporlar tarih sırasıyla ve ay
 | [12](12_2027-01-01_ogrenilmis_lamba.md) | RT-DETR lamba çıktısının bağlanması | Yakalama iyileşti, durma mesafesi açık |
 | [13](13_2027-01-01_durma_yeri_ve_sam3.md) | Kırmızıda durma yeri, Grounding DINO ve SAM 3 ölçümü | Çözüm yok, ekleme yapılmadı |
 | [14](14_2027-01-01_qwen_algi_basligi.md) | Qwen-Drive algı başlığı, kuş bakışı harita | Umut verici, bedeli yüksek, bağlanmadı |
+| [15](15_2027-01-01_algi_basligi_viraj.md) | Algı başlığı virajda, NVIDIA sürücü uyuşmazlığı | Bugünkü koridoru geçemedi, bağlanmadı |
