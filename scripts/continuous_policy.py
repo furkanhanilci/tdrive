@@ -15,7 +15,7 @@ from future_world import validate_response,fingerprint
 from generation import nav, publish, receive, validate_packet
 from heads import LampTracker,observe
 from longitudinal import Longitudinal
-from mapfree import Corridor, occupancy
+from mapfree import Corridor, admissible, occupancy
 from vcu import plan_request
 
 
@@ -119,8 +119,7 @@ class Episode:
         warm=self.lon.prev
 
         def screen(p):
-            return np.min(np.diff(np.r_[0,p[:,0]]))>=-.05 and max(
-                abs(p[:4,1]-np.interp(p[:4,0],*road.T)))<1.
+            return np.min(np.diff(np.r_[0,p[:,0]]))>=-.05 and admissible(p,road,speed)
 
         def guard(before,after):
             if not screen(after) or max(abs(before[:,1]-after[:,1]))>=.4:

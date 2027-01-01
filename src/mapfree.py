@@ -51,6 +51,25 @@ def paint(raw,c):
     return sum(np.where((abs(Y[None,:]-centre[:,None]-side*1.78)<.2)&(raw>10),np.minimum(raw,50),0.).max(1).sum() for side in (-1,1))
 
 
+LIMIT=1.          # m, first two seconds of a plan around the corridor centre
+RETURN_SPEED=10/3.6
+
+def admissible(path,road,v):
+    """Corridor limit of a plan. It decides what may be followed, never which plan is taken.
+
+    A path starts at the car, so a car already outside the limit could not follow any plan, not even
+    one leading back. Only then, and only slowly, a plan passes if every point ahead keeps or reduces
+    the offset until it is inside the limit, and it stays inside from there on.
+    """
+    gap=abs(path[:,1]-np.interp(path[:,0],*road.T))
+    if gap[:4].max()<LIMIT:return True
+    start=abs(np.interp(0.,*road.T))
+    if start<LIMIT or v>RETURN_SPEED:return False
+    gap=np.r_[start,gap[path[:,0]>0.]]
+    inside=np.flatnonzero(gap<LIMIT)
+    return bool(len(inside) and (np.diff(gap[:inside[0]+1])<=1e-6).all() and (gap[inside[0]:]<LIMIT).all())
+
+
 class Corridor:
     def __init__(self):self.last=None
     def read(self,im,pose,aim,enabled=True):

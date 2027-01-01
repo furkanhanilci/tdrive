@@ -11,7 +11,7 @@ from dynamics import local_path,Lateral
 from generation import publish,nav
 from heads import LampTracker
 from longitudinal import Longitudinal
-from mapfree import Corridor
+from mapfree import Corridor, admissible
 from vcu import plan_request,project_path
 from vision import Tracker,radar_points,to_world,to_body
 
@@ -123,7 +123,7 @@ class Follow:
         if not d['attempts'][-1]['accepted']:raise ValueError('no_path: rejected')
         p,times=project_path(d['path'],origin,pose,age*.05)
         # Guard the near-time lane envelope again, including late paths.
-        if np.max(abs(p[:4,1]-np.interp(p[:4,0],*road.T)))>=1.:
+        if not admissible(p,road,v):
             raise ValueError('reprojected path outside corridor')
         future=p[p[:,0]>0.,:2]
         if not len(future):raise ValueError('no forward reference')
