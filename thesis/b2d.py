@@ -61,6 +61,22 @@ def row(r):
     return dict(ds=r['scores']['score_composed'], rc=r['scores']['score_route'], success=r['status'] in ('Completed', 'Perfect') and clean)
 
 
+def kinds(r):
+    """How a route went wrong. hit: touched something. held: did not arrive although it touched nothing."""
+    hit = any(r['infractions'].get(k) for k in ('collisions_layout', 'collisions_pedestrian', 'collisions_vehicle'))
+    return dict(held=not hit and r['status'] not in ('Completed', 'Perfect'), hit=hit)
+
+
+def confirm(talks, silent):
+    """Fixed before the first route: does writing a comment change how routes go wrong? Two measures, exact McNemar, Holm."""
+    from analysis import compare, holm, mcnemar
+    one = lambda rows, k: {r: float(v[k]) for r, v in rows.items()}
+    out = {k: dict(compare(one(talks, k), one(silent, k)), p=mcnemar(one(talks, k), one(silent, k))) for k in ('held', 'hit')}
+    for k, v in holm({k: v['p'] for k, v in out.items()}).items():
+        out[k]['p_holm'] = v
+    return out
+
+
 def peer_file():
     """Per route results of UniAD and VAD from the authors' repository (CC BY-NC-ND). Used here, never published."""
     return Path(os.environ['READY_CODE']).parent/'b2d_peers.json'
@@ -122,7 +138,7 @@ def table(out):
         for p in sorted((Path(out)/arm).glob('*.json')):
             r = None if '.fault' in p.name else result(p)
             if r:
-                t.setdefault(arm, {})[p.stem] = row(r)
+                t.setdefault(arm, {})[p.stem] = dict(row(r), **kinds(r))
     return t
 
 
@@ -144,9 +160,11 @@ if __name__ == '__main__':
         from analysis import compare
         t, n = table(sys.argv[2]), lambda a, k: {r: float(v[k]) for r, v in t[a].items()}
         for a, v in t.items():
-            print(a, len(v), '/ 220', {k: round(sum(n(a, k).values())/len(v), 3) for k in ('ds', 'rc', 'success')})
+            print(a, len(v), '/ 220', {k: round(sum(n(a, k).values())/len(v), 3) for k in ('ds', 'rc', 'success', 'held', 'hit')})
         both = {a: {r: v for r, v in t[a].items() if all(r in t[b] for b in t)} for a in t}
         done = {k: compare(*[{r: float(v[k]) for r, v in both[a].items()} for a in ('N1', 'N0')]) for k in ('ds', 'success')} if len(both) == 2 and both['N1'] else {}
+        if done:
+            done['confirm'] = confirm(both['N1'], both['N0'])
         peers = json.loads(peer_file().read_text())
         done['peers'] = {a: against(v, peers) for a, v in t.items()}
         print(json.dumps(done, indent=1))

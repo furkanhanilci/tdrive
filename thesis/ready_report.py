@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from analysis import compare
 from ready_analysis import NEED, first_rules, public
 
 NAMES = dict(N0='Sayı, sessiz', N1='Sayı, açıklamalı', K0='Söz, sessiz', K1='Söz, açıklamalı', P0='Özet görüntü', RB='Kural tabanlı (RB-2)',
@@ -122,6 +123,11 @@ def document(d):
         for a in arms:
             v = [rows[a][r]['idle'] for r in shared]
             out.append(f'| {a} · {name(a)} | {tr(np.mean(v))} s | {sum(x > 30 for x in v)} |')
+        out += ['', '| Fark | n | Saniye | %95 aralık | p (düzeltmesiz) |', '|---|---|---|---|---|']
+        for a, b in (('N1', 'N0'), ('K1', 'K0')):
+            if a in arms and b in arms:
+                q = compare(*[{r: rows[x][r]['idle'] for r in shared} for x in (a, b)])
+                out.append(f"| {a}-{b} | {q['n']} | {tr(q['mean'], sign=True)} s | [{tr(q['low'], sign=True)}; {tr(q['high'], sign=True)}] | {tr(q['p'], 3)} |")
         out.append('')
     return '\n'.join(out)
 

@@ -40,3 +40,9 @@ def test_the_exploratory_table_says_so_and_uses_only_shared_routes():
     part = text.split('## 9. ')[1]
     assert 'Keşif' in part and 'ön kayıtta yok' in part and '2 ortak rota' in part
     assert '| N0 · Sayı, sessiz | 21,0 s | 1 |' in part and '| N1 · Sayı, açıklamalı | 1,5 s | 0 |' in part
+
+
+def test_the_exploratory_difference_is_paired_and_marked_as_uncorrected():
+    rows = {a: {f'r{i}': row(idle=v+i % 3) for i in range(30)} for a, v in (('N0', 12.), ('N1', 5.))}
+    part = document(dict(rows=rows, questions={}, sentences={})).split('## 9. ')[1]
+    assert '| N1-N0 | 30 | -7,0 s | [-7,0; -7,0] |' in part and 'düzeltmesiz' in part

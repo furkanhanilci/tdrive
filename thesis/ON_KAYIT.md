@@ -149,3 +149,20 @@ Aynı anda bir sorgu hatası da giderildi: simülatörün haritası kavşak içi
 **Sıra ve durma.** Rotalar sabit karışık sırada (tohum 307) koşar, her rota iki kolda art arda sürülür. Zaman yetmezse ilk n rota raporlanır ve n yazılır. Simülatör ya da sürücü çökmesi bir kez yinelenir.
 
 **Sınırlar.** Rotaların çoğu Town12 ve Town13'tedir (151 / 220), model bu haritalarda eğitildi. Yani bu sınav "bilinmeyen yol" ölçmez. Muadillerin sonuçları kendi makinelerinde alınmıştır. Town12'de eğitilen T1–T4 kolları burada sınanmaz. Puanlayıcının, çökmede aynı karttaki bütün simülatörleri kapatan satırı çıkarıldı, puana etkisi yoktur.
+
+---
+
+## Ek 4 (2 Ocak 2027, ana 150 sürüşten sonra, ilk Bench2Drive sürüşünden önce) · Doğrulama hipotezi
+
+**Nereden geldi.** Ana sürüşlerde başarı ve puan farkı çıkmadı. Sonuçlar görüldükten sonra seçilen bir ölçüde, cümle yazan kollar sebepsiz yere daha az durdu, ortalama hızları daha yüksekti. Çarpışma sayıları da daha yüksekti, ama o fark anlamlı değildi. Bu bir keşiftir. Bağımsız rotalarda sınanması gerekir.
+
+**Hipotez.** Açıklama cümlesi yazmak ortalama başarıyı değil, başarısızlığın türünü değiştirir.
+
+**Ölçüler, Bench2Drive, N1 − N0, rota başına evet ya da hayır.**
+
+1. *Takılma:* rota bitmedi ve hiçbir temas yok. Beklenen yön: N1'de daha az.
+2. *Temas:* araç, yaya ya da sabit cisme en az bir temas. Beklenen yön: N1'de daha çok.
+
+İki taraflı kesin McNemar, Holm iki ölçü üzerinden. İki kolun da sürdüğü rotalar alınır. Bu sınama üç ana sorunun yerine geçmez, ayrı raporlanır.
+
+**Sayım düzeltmesi.** Yukarıda "Town06'daki dokuz ana rota" yazıyor. Doğru sayı sekizdir. Rota listesi değişmedi, metindeki sayım yanlıştı.

@@ -87,3 +87,17 @@ def test_a_peer_is_compared_only_on_routes_both_have_driven():
     peers = dict(routes={'7': 'bench2drive_00', '8': 'bench2drive_01'}, systems=dict(VAD={'7': dict(ds=50., success=False)}))
     out = b2d.against(ours, peers)
     assert out['VAD']['ds']['n'] == 1 and out['VAD']['ds']['mean'] == 30. and out['VAD']['success']['mean'] == 1.
+
+
+def test_a_route_is_held_or_hit_or_neither():
+    assert b2d.kinds(record(status='Failed - Agent got blocked')) == dict(held=True, hit=False)
+    assert b2d.kinds(record(status='Failed - TickRuntime')) == dict(held=True, hit=False)
+    assert b2d.kinds(record(status='Failed - TickRuntime', collisions_vehicle=['x'])) == dict(held=False, hit=True)
+    assert b2d.kinds(record(collisions_layout=['x'])) == dict(held=False, hit=True) and b2d.kinds(record()) == dict(held=False, hit=False)
+
+
+def test_the_confirmation_corrects_over_its_two_measures():
+    rows = lambda held, hit: {f'r{i}': dict(held=i < held, hit=i >= 40-hit) for i in range(40)}
+    out = b2d.confirm(rows(2, 12), rows(12, 10))
+    assert out['held']['mean'] == -.25 and out['held']['p'] == pytest.approx(2*.5**10) and out['held']['p_holm'] == pytest.approx(4*.5**10)
+    assert out['hit']['mean'] == .05 and out['hit']['p'] == .5 and out['hit']['p_holm'] == .5
