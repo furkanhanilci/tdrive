@@ -127,3 +127,5 @@ Pilot cümleleriyle denenen ilk ölçü yanlıştı: "sağ öndeki araç" iddias
 **Puan hesabında düzeltme (ilk 15 ana sürüşten sonra).** Hesap, aracın itilerek kalktığı ilk birkaç metreyi yola katmıyordu, bu yüzden hedefe varan sürüşler bile %100 olamıyordu. Artık yol rotanın başından ölçülür. Düzeltme bütün kollarda aynıdır, sürüşler değişmedi.
 
 **Şerit ölçüsünde düzeltme (10 kısa rotadan sonra).** `planning-small-27` haritanın "banket" dediği bir şeritte başlıyor. Rotanın tam üstünde giden araç ilk metrelerde yol dışı sayılıyordu. Rota çizgisine 1,75 m'den yakın banket artık rotadan sayılır. Kaldırım, boşluk ve ters yön kuralları değişmedi.
+
+Aynı anda bir sorgu hatası da giderildi: simülatörün haritası kavşak içinde, şerit merkezine 0,8 m uzaktaki noktaya bile "yol yok" diyebiliyor. Bir sürüş şeridinin yarı genişliği içindeki araç artık o şeritte sayılır. Hata, katı ölçüde başarılı sürüşlerin açık ölçüde başarısız görünmesinden anlaşıldı.

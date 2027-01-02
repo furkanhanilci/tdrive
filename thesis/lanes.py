@@ -27,6 +27,16 @@ def kind(here, yaw, side):
     return 'beside' if abs(side) > HALF_LANE else 'route'
 
 
+def under(x, y, exact, nearest):
+    """Lane the point lies in. Inside junctions the map sometimes answers nothing or a shoulder well within a driving lane."""
+    here = exact(x, y)
+    if here is not None and str(here.lane_type) == 'Driving':
+        return here
+    lane = nearest(x, y)
+    at = None if lane is None else lane.transform.location
+    return lane if at is not None and math.hypot(at.x-x, at.y-y) < lane.lane_width/2 else here
+
+
 def share(rows, metres):
     """Part of the route driven outside the allowed lanes, and part driven in the lane beside. rows are (station, name)."""
     out = dict(wrong=0., beside=0.)
@@ -52,7 +62,9 @@ def read(folder, maps={}):
         i = max(0, min(int((p.at <= s).sum())-1, len(p.line)-2))
         (ax, ay), (bx, by) = p.line[i], p.line[i+1]
         near = min(way, key=lambda q: (q.transform.location.x-r['x'])**2+(q.transform.location.y-r['y'])**2)
-        here = m.get_waypoint(carla.Location(r['x'], r['y'], near.transform.location.z), project_to_road=False, lane_type=carla.LaneType.Any)
+        z = near.transform.location.z
+        here = under(r['x'], r['y'], lambda x, y: m.get_waypoint(carla.Location(x, y, z), project_to_road=False, lane_type=carla.LaneType.Any),
+                     lambda x, y: m.get_waypoint(carla.Location(x, y, z)))
         rows.append((s, kind(here, math.degrees(math.atan2(by-ay, bx-ax)), side)))
     return share(rows, rows[-1][0]-rows[0][0])
 

@@ -111,3 +111,5 @@ Katı şerit ölçüsünde sağ viraj sürüşlerinin ikisi de başarısızdır,
 **İkinci sessiz deneme, iki öndeki-araç rotası.** Yeni kalkış kuralıyla lead-2 artık takılmadan yola devam etti. lead-1'de araç 55 km/h ile giderken 20 km/h'lik öndeki araca arkadan çarptı. Kalkış itmesi o sürüşte hiç çalışmadı, hata modelin. Aynı rotanın ilk sürüşünde temas yoktu. Tek bir pilottaki "0 temas" bu yüzden modelin çarpmadığı anlamına gelmez.
 
 **Cümle yazan model, aynı 12 rota.** 12/12 varış, 0 temas, 28,7 km/h, katı şeritle 6/12. Ters yön ya da yol dışı payı iki kavşakta %9 ve %8, sol virajlarda yaklaşık %1. Sağ virajlarda yolun %73–90'ı aynı yöndeki yan şeritte geçti. Sessiz modelle arasındaki fark tek pilottan çıkarılamaz, bunu ana sürüşler ölçer.
+
+Şerit ölçüsündeki harita sorgusu düzeltildikten sonra (2 Ocak, 03.15) cümle yazan pilotta ters yön ya da yol dışı payı kavşaklarda %8,4 ve %7,6, sol virajlarda %0'dır. Yukarıdaki %1'lik sol viraj değerleri ölçü hatasıydı.

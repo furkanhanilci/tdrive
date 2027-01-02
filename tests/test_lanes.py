@@ -28,3 +28,13 @@ def test_a_route_that_runs_on_a_marked_shoulder_may_be_followed():
     assert kind(at('Shoulder'), 0., 1.) == 'route' and kind(at('Shoulder'), 0., -1.) == 'route'
     assert kind(at('Shoulder'), 0., 2.5) == 'off' and kind(at('Driving', 180.), 0., 3.) == 'oncoming'
     assert kind(at('Driving', 0., True), 0., 1.) == 'junction'
+
+
+def test_a_hole_in_the_map_inside_a_lane_is_still_that_lane():
+    from lanes import under
+    lane = N(lane_type='Driving', lane_width=3.5, transform=N(location=N(x=0., y=0., z=0.)))
+    hole, walk = (lambda x, y: None), (lambda x, y: N(lane_type='Sidewalk'))
+    assert under(.8, 0., hole, lambda x, y: lane) is lane and under(2., 0., hole, lambda x, y: lane) is None
+    assert under(2., 0., walk, lambda x, y: lane).lane_type == 'Sidewalk'
+    other = N(lane_type='Driving')
+    assert under(.1, 0., lambda x, y: other, lambda x, y: lane) is other
