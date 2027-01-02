@@ -82,3 +82,12 @@ def test_the_map_the_model_never_saw_gets_its_own_means():
 def test_the_share_above_the_wanted_speed_counts_only_moving_time():
     from ready_analysis import too_fast
     assert too_fast([dict(kmh=v) for v in (0., 0., 30., 50.)], 40.) == .5 and too_fast([dict(kmh=0.)], 40.) == 0.
+
+
+def test_finished_drives_are_listed_once_and_faulty_ones_never(tmp_path):
+    from ready_analysis import finished
+    for name, end in (('N0/a', 1), ('N0/b', 0), ('N0/c.fault0', 1), ('K0/a', 1), ('card0-28940/a', 1)):
+        (tmp_path/name).mkdir(parents=True)
+        if end:
+            (tmp_path/name/'end.json').write_text('{}')
+    assert [str(f.relative_to(tmp_path)) for f in finished(tmp_path)] == ['K0/a', 'N0/a']

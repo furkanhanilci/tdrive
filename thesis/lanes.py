@@ -8,6 +8,8 @@ import os
 import sys
 from pathlib import Path
 
+import numpy as np
+
 from route_judge import HALF_LANE, Progress
 
 
@@ -55,13 +57,14 @@ def read(folder, maps={}):
         maps[spec['town']] = carla.Map(spec['town'], path.read_text())
     m, p = maps[spec['town']], Progress(spec['line'])
     way = [m.get_waypoint(carla.Location(x, y, 0.)) for x, y in spec['line']]
+    spot = np.array([(q.transform.location.x, q.transform.location.y) for q in way])
     rows = []
     for x in (folder/'referee.jsonl').open():
         r = json.loads(x)
         s, side = p.step(r['x'], r['y'])
         i = max(0, min(int((p.at <= s).sum())-1, len(p.line)-2))
         (ax, ay), (bx, by) = p.line[i], p.line[i+1]
-        near = min(way, key=lambda q: (q.transform.location.x-r['x'])**2+(q.transform.location.y-r['y'])**2)
+        near = way[int(((spot-(r['x'], r['y']))**2).sum(1).argmin())]
         z = near.transform.location.z
         here = under(r['x'], r['y'], lambda x, y: m.get_waypoint(carla.Location(x, y, z), project_to_road=False, lane_type=carla.LaneType.Any),
                      lambda x, y: m.get_waypoint(carla.Location(x, y, z)))

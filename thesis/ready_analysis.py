@@ -154,15 +154,24 @@ def questions(t):
     return q
 
 
-def table(root):
+def finished(root):
+    arms = sorted(p for p in Path(root).iterdir() if p.is_dir() and not p.name.startswith('card'))
+    return [f for arm in arms for f in sorted(arm.iterdir()) if (f/'end.json').exists() and '.fault' not in f.name]
+
+
+def drive(f):
     import lanes
     from main_score import judge
-    out = {}
-    for arm in sorted(p for p in Path(root).iterdir() if p.is_dir() and not p.name.startswith('card')):
-        for f in sorted(arm.iterdir()):
-            if (f/'end.json').exists() and '.fault' not in f.name:
-                spec = json.loads((f/'spec.json').read_text())
-                out.setdefault(arm.name, {})[f.name] = dict(judge(f), **lanes.read(f), town=spec['town'], too_fast=too_fast(map(json.loads, (f/'referee.jsonl').open()), spec['target_kmh']))
+    spec = json.loads((f/'spec.json').read_text())
+    return dict(judge(f), **lanes.read(f), town=spec['town'], too_fast=too_fast(map(json.loads, (f/'referee.jsonl').open()), spec['target_kmh']))
+
+
+def table(root, workers=16):
+    from multiprocessing import Pool
+    folders, out = finished(root), {}
+    with Pool(workers) as pool:
+        for f, r in zip(folders, pool.map(drive, folders, chunksize=1)):
+            out.setdefault(f.parent.name, {})[f.name] = r
     return out
 
 
