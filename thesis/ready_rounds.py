@@ -12,6 +12,8 @@ from pathlib import Path
 
 from ready_learn import schedule
 
+TRIES = 4
+
 
 def jobs(arm, seed, out):
     home, groups, todo = out/f'{arm}-{seed}', [], []
@@ -54,10 +56,15 @@ def work(j, world, card):
             if not (place/'done').exists():
                 raise RuntimeError(('no recording', s['id']))
     world.down()                                          # teaching needs the memory of the simulator
-    rc = call(['train', j['arm'], j['seed'], j['round'], j['out'], j['before'] or '-', *[','.join(map(str, g)) for g in j['groups']]], j['out']/'train.log', env, 3600)
-    print(time.strftime('%H:%M'), j['arm'], j['seed'], 'round', j['round'], 'taught, rc', rc, flush=True)
-    if rc:
-        raise RuntimeError('training failed')
+    # CARLA and CUDA number the two cards the other way round, so the card with room for teaching is named on its own.
+    env.update(CUDA_VISIBLE_DEVICES=os.environ.get('READY_TEACH', str(card)), PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True')
+    for n in range(TRIES):
+        rc = call(['train', j['arm'], j['seed'], j['round'], j['out'], j['before'] or '-', *[','.join(map(str, g)) for g in j['groups']]], j['out']/'train.log', env, 3600)
+        print(time.strftime('%H:%M'), j['arm'], j['seed'], 'round', j['round'], 'taught, rc', rc, flush=True)
+        if not rc:
+            return
+        time.sleep(120)
+    raise RuntimeError('training failed')
 
 
 if __name__ == '__main__':
