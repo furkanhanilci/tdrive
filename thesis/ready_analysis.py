@@ -177,13 +177,15 @@ def table(root, workers=16):
 
 if __name__ == '__main__':
     t, root = table(sys.argv[1]), Path(sys.argv[1])
+    told = {}
     for a, rows in t.items():
         v = [dict(r, **{'strict_success': r['success'], 'strict_ds': r['ds'], 'first_ds': first_rules(r)['ds'], 'first_success': first_rules(r)['success']}, **public(r)) for r in rows.values()]
         print(a, len(v), ' '.join(f'{k}={np.mean([x[k] for x in v]):.2f}' for k in ('ds', 'success', 'rc', 'red', 'wrong', 'beside', 'strict_success', 'first_ds', 'first_success', 'mean_kmh', 'too_fast', 'ax_p95', 'jerk_p95')),
               'contacts', sum(sum(x['contacts'].values()) for x in v), 'why', {w: sum(x['why'] == w for x in v) for w in sorted({x['why'] for x in v})})
         said = [c for f in rows for c in sentences(root/a/f)]
         if said:
-            print('   sentences', count(said))
+            told[a] = count(said)
+            print('   sentences', told[a])
     done = {}
     for name, ask in (('main', questions), ('learning', learning), ('sentences', sentences_matter), ('harm', harm), ('rule_based', rule_based), ('by_map', by_map)):
         try:
@@ -191,4 +193,4 @@ if __name__ == '__main__':
             print(name, json.dumps(done[name], indent=1))
         except ValueError as exc:
             print(name, 'no tests yet', exc)
-    Path(sys.argv[2]).write_text(json.dumps(dict(rows=t, questions=done), indent=1))
+    Path(sys.argv[2]).write_text(json.dumps(dict(rows=t, questions=done, sentences=told), indent=1))
