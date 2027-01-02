@@ -16,6 +16,8 @@ def kind(here, yaw, side):
 
     yaw is the heading of the route in degrees, side the distance to it. The nearest lane of the map may be the opposite one.
     """
+    if here is not None and str(here.lane_type) == 'Shoulder' and abs(side) <= HALF_LANE:
+        return 'route'                 # some routes begin on a lane the map calls a shoulder
     if here is None or str(here.lane_type) != 'Driving':
         return 'off'
     if here.is_junction:

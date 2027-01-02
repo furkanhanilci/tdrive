@@ -18,3 +18,13 @@ def test_every_place_gets_its_name_from_the_heading_of_the_route():
 def test_the_share_counts_metres_and_not_standing_time():
     rows = [(0., 'route'), (10., 'route'), (10., 'off'), (10., 'off'), (15., 'oncoming'), (20., 'beside')]
     assert share(rows, 20.) == dict(wrong=.25, beside=.25)
+
+
+def test_a_route_that_runs_on_a_marked_shoulder_may_be_followed():
+    from types import SimpleNamespace as N
+
+    from lanes import kind
+    at = lambda what, yaw=0., j=False: N(lane_type=what, is_junction=j, transform=N(rotation=N(yaw=yaw)))
+    assert kind(at('Shoulder'), 0., 1.) == 'route' and kind(at('Shoulder'), 0., -1.) == 'route'
+    assert kind(at('Shoulder'), 0., 2.5) == 'off' and kind(at('Driving', 180.), 0., 3.) == 'oncoming'
+    assert kind(at('Driving', 0., True), 0., 1.) == 'junction'
