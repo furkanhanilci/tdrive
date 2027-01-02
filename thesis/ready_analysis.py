@@ -135,6 +135,19 @@ def too_fast(rows, wanted):
     return float(np.mean([x > wanted for x in v])) if v else 0.
 
 
+def idle(rows, near=15.):
+    """Longest standstill in seconds with no red or yellow light and nobody close ahead. Exploratory, not in the preregistration."""
+    best = n = 0
+    for r in rows:
+        free = r['kmh'] < 1. and r['light'] not in ('Red', 'Yellow')
+        if free:
+            c, s = math.cos(r['yaw']), math.sin(r['yaw'])
+            free = not any(0 < (a[2]-r['x'])*c+(a[3]-r['y'])*s < near and abs(-(a[2]-r['x'])*s+(a[3]-r['y'])*c) < WIDE for a in r['actors'])
+        n = n+1 if free else 0
+        best = max(best, n)
+    return best*.05
+
+
 def questions(t):
     one = lambda arm, key: read(t[arm], key)
     full(t, ('N0', 'N1', 'P0'), NEED)
@@ -163,7 +176,8 @@ def drive(f):
     import lanes
     from main_score import judge
     spec = json.loads((f/'spec.json').read_text())
-    return dict(judge(f), **lanes.read(f), town=spec['town'], too_fast=too_fast(map(json.loads, (f/'referee.jsonl').open()), spec['target_kmh']))
+    rows = [json.loads(x) for x in (f/'referee.jsonl').open()]
+    return dict(judge(f), **lanes.read(f), town=spec['town'], too_fast=too_fast(rows, spec['target_kmh']), idle=idle(rows))
 
 
 def table(root, workers=16):

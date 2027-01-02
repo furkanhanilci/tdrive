@@ -91,3 +91,12 @@ def test_finished_drives_are_listed_once_and_faulty_ones_never(tmp_path):
         if end:
             (tmp_path/name/'end.json').write_text('{}')
     assert [str(f.relative_to(tmp_path)) for f in finished(tmp_path)] == ['K0/a', 'N0/a']
+
+
+def test_standing_without_a_reason_is_timed_and_waiting_is_not():
+    from ready_analysis import idle
+    at = lambda kmh, light=None, actors=(): dict(x=0., y=0., yaw=0., kmh=kmh, light=light, actors=list(actors))
+    car = [7, 'vehicle', 8., 0., 0., 0., 0., 2.4, 1.]
+    assert idle([at(0.)]*40+[at(20.)]+[at(0.)]*100) == 5.                          # the longest one, in seconds
+    assert idle([at(0., 'Red')]*100+[at(0.)]*20) == 1. and idle([at(0., actors=[car])]*100) == 0.
+    assert idle([at(0., actors=[[7, 'vehicle', -8., 0., 0., 0., 0., 2.4, 1.]])]*100) == 5.      # a car behind is no reason

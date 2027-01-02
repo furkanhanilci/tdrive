@@ -113,7 +113,17 @@ def document(d):
         if rows.get(a):
             m = means(rows[a])
             out.append(f"| {a} · {name(a)} | %{tr(100*m['too_fast'], 0)} | {tr(m['ax_p95'])} m/s² | {tr(m['jerk_p95'])} m/s³ |")
-    return '\n'.join(out+['', 'Modele hedef hız söylenmez.', ''])
+    out += ['', 'Modele hedef hız söylenmez.', '']
+    arms = [a for a in MAIN[:5] if rows.get(a)]
+    shared = set.intersection(*[set(rows[a]) for a in arms]) if arms else set()
+    if shared and all('idle' in rows[a][r] for a in arms for r in shared):
+        out += ['## 9. Keşif: sebepsiz duruş (ön kayıtta yok)', '', f'En uzun duruş: kırmızı ya da sarı ışık yok, 15 m içinde önde kimse yok. {len(shared)} ortak rota. Ölçü sonuçlar görüldükten sonra seçildi, kanıt değil ipucudur.', '',
+                '| Kol | Ortalama en uzun duruş | 30 saniyeyi aşan sürüş |', '|---|---|---|']
+        for a in arms:
+            v = [rows[a][r]['idle'] for r in shared]
+            out.append(f'| {a} · {name(a)} | {tr(np.mean(v))} s | {sum(x > 30 for x in v)} |')
+        out.append('')
+    return '\n'.join(out)
 
 
 def axes(w, h):

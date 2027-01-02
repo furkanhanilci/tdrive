@@ -32,3 +32,11 @@ def test_every_drive_has_one_ending():
 
 def test_success_is_shown_in_points_like_the_score():
     assert effects({'N0-RB success': dict(n=30, mean=.2, low=.1, high=.3, p=.01)}) == [('N0-RB success', 20., 10., 30.)]
+
+
+def test_the_exploratory_table_says_so_and_uses_only_shared_routes():
+    rows = dict(N0={'a': row(idle=40.), 'b': row(idle=2.), 'c': row(idle=50.)}, N1={'a': row(idle=1.), 'b': row(idle=2.)})
+    text = document(dict(rows=rows, questions={}, sentences={}))
+    part = text.split('## 9. ')[1]
+    assert 'Keşif' in part and 'ön kayıtta yok' in part and '2 ortak rota' in part
+    assert '| N0 · Sayı, sessiz | 21,0 s | 1 |' in part and '| N1 · Sayı, açıklamalı | 1,5 s | 0 |' in part
