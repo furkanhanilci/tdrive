@@ -129,3 +129,23 @@ Pilot cümleleriyle denenen ilk ölçü yanlıştı: "sağ öndeki araç" iddias
 **Şerit ölçüsünde düzeltme (10 kısa rotadan sonra).** `planning-small-27` haritanın "banket" dediği bir şeritte başlıyor. Rotanın tam üstünde giden araç ilk metrelerde yol dışı sayılıyordu. Rota çizgisine 1,75 m'den yakın banket artık rotadan sayılır. Kaldırım, boşluk ve ters yön kuralları değişmedi.
 
 Aynı anda bir sorgu hatası da giderildi: simülatörün haritası kavşak içinde, şerit merkezine 0,8 m uzaktaki noktaya bile "yol yok" diyebiliyor. Bir sürüş şeridinin yarı genişliği içindeki araç artık o şeritte sayılır. Hata, katı ölçüde başarılı sürüşlerin açık ölçüde başarısız görünmesinden anlaşıldı.
+
+---
+
+## Ek 3 (2 Ocak 2027, ilk Bench2Drive sürüşünden önce) · Muadillerle karşılaştırma
+
+**Neden.** 30 ana rota bize aittir, başka sistemlerin sonucu o rotalarda yoktur. Bench2Drive alanın ortak sınavıdır: 220 kısa rota, 44 olay türü, yazarların puanlayıcısı ve puanı. Burada sayılar yayımlanmış sistemlerle yan yana konabilir.
+
+**Kollar.** N1 ve N0, ana sürüşlerdeki ayarlarla. Cümle her beşinci adımda yenilenir, yazarların özgün kodu her adımda yazar. 4 m/s ile başlatma ve ek kalkış kuralı burada yoktur. Yazarların 2 saniyelik başlangıç beklemesi ve kendi kalkış düzeni aynen kalır. Kural tabanlı RB-2 bu puanlayıcıya bağlı değildir, koşmaz.
+
+**Ölçü.** Sürüş puanı ve başarı oranı, puanlayıcının kendi tanımıyla. İkincil ve betimleyicidir, üç ana sorunun Holm düzeltmesine girmez.
+
+**Karşılaştırmalar.**
+
+1. N1 ve N0, aynı 220 rotada eşli.
+2. UniAD-Base, UniAD-Tiny ve VAD: yazarlarının yayımladığı rota rota sonuçlarla eşli fark. Yalnız iki tarafta da bulunan rotalar. Bu sistemleri biz koşturmadık.
+3. TransFuser++, ORION, DriveAdapter, TCP ve özgün SimLingo: makalelerindeki ortalamalar tabloda verilir, sınama yapılmaz.
+
+**Sıra ve durma.** Rotalar sabit karışık sırada (tohum 307) koşar, her rota iki kolda art arda sürülür. Zaman yetmezse ilk n rota raporlanır ve n yazılır. Simülatör ya da sürücü çökmesi bir kez yinelenir.
+
+**Sınırlar.** Rotaların çoğu Town12 ve Town13'tedir (151 / 220), model bu haritalarda eğitildi. Yani bu sınav "bilinmeyen yol" ölçmez. Muadillerin sonuçları kendi makinelerinde alınmıştır. Town12'de eğitilen T1–T4 kolları burada sınanmaz. Puanlayıcının, çökmede aynı karttaki bütün simülatörleri kapatan satırı çıkarıldı, puana etkisi yoktur.

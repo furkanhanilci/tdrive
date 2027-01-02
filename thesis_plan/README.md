@@ -32,6 +32,7 @@ Amaç literatürde kabul görecek, tekrarlanabilir bir karşılaştırma. Sistem
 | [11 · Testler ve senaryolar](11_testler_ve_senaryolar.md) | Ne tür testler, hangi olaylar, kaç sürüş? |
 | [12 · Tez önerisiyle uyum](12_tez_onerisi_uyumu.md) | Öneride söz verilen her madde planın neresinde? |
 | [13 · Süre optimizasyonu](13_sure_optimizasyonu.md) | Neyi canlı, neyi çevrimdışı ölçüyoruz, ne kadar sürer? |
+| [14 · Muadillerle karşılaştırma](14_muadil_karsilastirma.md) | Yayımlanmış sistemlere göre neredeyiz? |
 
 Adım 1–4 sırayla yapılır. Adım 6, adım 2 ile aynı anda hazırlanabilir, ama ölçümler canlı sürüşle aynı anda koşulmaz.
 
