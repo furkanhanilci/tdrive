@@ -48,3 +48,37 @@ def test_the_side_named_in_the_sentence_decides_where_the_car_must_be():
     assert truth(right, at(16., 8.)) == dict(side_car_true=True) and truth(left, at(16., 8.)) == dict(side_car_true=False)
     assert truth(right, at(16., 30.)) == dict(side_car_true=False) and truth(right, at(70., 8.)) == dict(side_car_true=False)
     assert truth('Follow the red car that is to the front.', at(45., 0.)) == dict(car_true=True)
+
+
+def rows_of(n, **k):
+    return {f'r{i}': row(mean_kmh=20., **k) for i in range(n)}
+
+
+def test_each_disturbance_is_compared_with_the_same_arm_on_the_same_routes():
+    from ready_analysis import harm
+    t = dict(N0=rows_of(30), H0night=rows_of(10, rc=80.))
+    out = harm(t)
+    assert list(out) == ['H0night-N0'] and out['H0night-N0']['ds']['n'] == 10 and out['H0night-N0']['ds']['mean'] == -20.
+    assert harm(dict(t, H0night=rows_of(9))) == {}                         # not complete, so not shown
+    out = harm(dict(Dsame=rows_of(12), Dwrong=rows_of(12, rc=40.), K0=rows_of(30)))
+    assert list(out) == ['Dwrong-Dsame'] and out['Dwrong-Dsame']['rc']['mean'] == -60.
+
+
+def test_the_rule_based_system_is_compared_only_on_all_thirty_routes():
+    from ready_analysis import rule_based
+    t = dict(N0=rows_of(30), RB=rows_of(30, rc=50.))
+    assert rule_based(t)['N0-RB ds']['mean'] == 50. and rule_based(t)['N0-RB success']['mean'] == 1.
+    with pytest.raises(ValueError, match='not complete'):
+        rule_based(dict(t, RB=rows_of(29)))
+
+
+def test_the_map_the_model_never_saw_gets_its_own_means():
+    from ready_analysis import by_map
+    t = dict(N0={'a': row(town='Town06', rc=40.), 'b': row(town='Town01'), 'c': row(town='Town02', rc=80.)})
+    out = by_map(t)['N0']
+    assert out['unseen'] == dict(n=1, ds=40., rc=40., success=0.) and out['seen'] == dict(n=2, ds=90., rc=90., success=.5)
+
+
+def test_the_share_above_the_wanted_speed_counts_only_moving_time():
+    from ready_analysis import too_fast
+    assert too_fast([dict(kmh=v) for v in (0., 0., 30., 50.)], 40.) == .5 and too_fast([dict(kmh=0.)], 40.) == 0.

@@ -101,6 +101,40 @@ def sentences_matter(t):
     return {f'{a}-W1 {name}': compare(read(t[a], key), read(t['W1'], key)) for a in ('W2', 'W3', 'W0') for name, key in (('ds', 'ds'), ('kmh', 'mean_kmh'))}
 
 
+def harm(t):
+    """Night, blur, late commands and other words against the same arm on the same routes. Descriptive, incomplete arms are left out."""
+    from ready_campaign import HARM, SPEAK
+    out = {}
+    for arm, base, need in [(a, b, 10) for a, (b, _) in HARM.items()]+[(a, 'Dsame', 12) for a in SPEAK if a != 'Dsame']:
+        rows = t.get(arm, {})
+        if len(rows) == need and set(rows) <= set(t.get(base, {})):
+            out[f'{arm}-{base}'] = {k: compare(read(rows, k), {r: v for r, v in read(t[base], k).items() if r in rows}) for k in ('ds', 'rc', 'success', 'mean_kmh')}
+    return out
+
+
+def rule_based(t):
+    full(t, ('N0', 'RB'), NEED)
+    return {f'N0-RB {k}': compare(read(t['N0'], k), read(t['RB'], k)) for k in ('ds', 'rc', 'success', 'mean_kmh')}
+
+
+def by_map(t, unseen=('Town06', 'Town07')):
+    """The released model never trained on these towns. Descriptive."""
+    out = {}
+    for arm, rows in t.items():
+        out[arm] = {}
+        for name, want in (('unseen', True), ('seen', False)):
+            v = [dict(r, **public(r)) for r in rows.values() if (r['town'] in unseen) == want]
+            if v:
+                out[arm][name] = dict(n=len(v), **{k: float(np.mean([x[k] for x in v])) for k in ('ds', 'rc', 'success')})
+    return out
+
+
+def too_fast(rows, wanted):
+    """Share of the moving time above the speed the scenario asks for. The model is never told that speed."""
+    v = [r['kmh'] for r in rows if r['kmh'] >= 1.]
+    return float(np.mean([x > wanted for x in v])) if v else 0.
+
+
 def questions(t):
     one = lambda arm, key: read(t[arm], key)
     full(t, ('N0', 'N1', 'P0'), NEED)
@@ -128,7 +162,7 @@ def table(root):
         for f in sorted(arm.iterdir()):
             if (f/'end.json').exists() and '.fault' not in f.name:
                 spec = json.loads((f/'spec.json').read_text())
-                out.setdefault(arm.name, {})[f.name] = dict(judge(f), **lanes.read(f), town=spec['town'])
+                out.setdefault(arm.name, {})[f.name] = dict(judge(f), **lanes.read(f), town=spec['town'], too_fast=too_fast(map(json.loads, (f/'referee.jsonl').open()), spec['target_kmh']))
     return out
 
 
@@ -136,13 +170,13 @@ if __name__ == '__main__':
     t, root = table(sys.argv[1]), Path(sys.argv[1])
     for a, rows in t.items():
         v = [dict(r, **{'strict_success': r['success'], 'strict_ds': r['ds'], 'first_ds': first_rules(r)['ds'], 'first_success': first_rules(r)['success']}, **public(r)) for r in rows.values()]
-        print(a, len(v), ' '.join(f'{k}={np.mean([x[k] for x in v]):.2f}' for k in ('ds', 'success', 'rc', 'red', 'wrong', 'beside', 'strict_success', 'first_ds', 'first_success', 'mean_kmh')),
+        print(a, len(v), ' '.join(f'{k}={np.mean([x[k] for x in v]):.2f}' for k in ('ds', 'success', 'rc', 'red', 'wrong', 'beside', 'strict_success', 'first_ds', 'first_success', 'mean_kmh', 'too_fast', 'ax_p95', 'jerk_p95')),
               'contacts', sum(sum(x['contacts'].values()) for x in v), 'why', {w: sum(x['why'] == w for x in v) for w in sorted({x['why'] for x in v})})
         said = [c for f in rows for c in sentences(root/a/f)]
         if said:
             print('   sentences', count(said))
     done = {}
-    for name, ask in (('main', questions), ('learning', learning), ('sentences', sentences_matter)):
+    for name, ask in (('main', questions), ('learning', learning), ('sentences', sentences_matter), ('harm', harm), ('rule_based', rule_based), ('by_map', by_map)):
         try:
             done[name] = ask(t)
             print(name, json.dumps(done[name], indent=1))
